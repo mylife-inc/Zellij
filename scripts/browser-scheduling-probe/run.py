@@ -61,6 +61,7 @@ started = time.time()
 metadata = {"profile": profile, "allowedCpus": allowed, "selectedCpus": selected,
             "competitors": 1 if profile == "contended" else 0,
             "command": command, "startedAtEpoch": started,
+            "traceScreenshots": os.environ.get("PROBE_SCREENSHOTS", "true") != "false",
             "graphicsOverrides": {key: os.environ.get(key) for key in
                 ('LIBGL_ALWAYS_SOFTWARE', 'GALLIUM_DRIVER', 'WEBKIT_SKIA_ENABLE_CPU_RENDERING')},
             "clockTicksPerSecond": os.sysconf('SC_CLK_TCK'),

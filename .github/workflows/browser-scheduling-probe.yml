@@ -1,4 +1,4 @@
-name: Browser compositor comparison
+name: Browser trace frame comparison
 on:
   push:
     branches: [codex/browser-scheduling-probe]
@@ -6,15 +6,15 @@ permissions:
   contents: read
 jobs:
   probe:
-    name: compositor / ${{ matrix.case }}
+    name: trace frames / ${{ matrix.case }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { case: default, profile: one-cpu, workers: 2 }
-          - { case: softpipe, profile: one-cpu, workers: 2 }
+          - { case: default, profile: one-cpu, workers: 2, screenshots: 'true' }
+          - { case: dom-only, profile: one-cpu, workers: 2, screenshots: 'false' }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -47,14 +47,11 @@ jobs:
           PROBE_VARIANT: showcase-control
           PROBE_PROFILE: ${{ matrix.profile }}
           PROBE_WORKERS: ${{ matrix.workers }}
-          PROBE_GRAPHICS: ${{ matrix.case }}
+          PROBE_SCREENSHOTS: ${{ matrix.screenshots }}
           DEBUG: pw:browser
         shell: bash
         run: |
           set -euo pipefail
-          if [[ "$PROBE_GRAPHICS" == softpipe ]]; then
-            export LIBGL_ALWAYS_SOFTWARE=true GALLIUM_DRIVER=softpipe
-          fi
           # This diagnostic initializes EGL before the test in both arms; it
           # does not open a Playwright page or change the resize sequence.
           eglinfo -B > ../../scheduling-results/egl.txt 2>&1 || echo "eglinfo exit: $?" >> ../../scheduling-results/egl.txt
@@ -65,7 +62,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: compositor-${{ matrix.case }}
+          name: trace-frames-${{ matrix.case }}
           path: |
             scheduling-results/
             examples/showcase/scheduling-results/
