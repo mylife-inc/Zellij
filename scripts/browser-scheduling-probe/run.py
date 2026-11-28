@@ -16,6 +16,23 @@ output.mkdir(parents=True, exist_ok=True)
 allowed = sorted(os.sched_getaffinity(0))
 selected = allowed if profile == "available" else allowed[:1]
 os.sched_setaffinity(0, selected)
+def thread_states(process):
+    records = []
+    try:
+        tasks = list((process / 'task').iterdir())
+    except FileNotFoundError:
+        return records
+    for task in tasks:
+        try:
+            stat = (task / 'stat').read_text().rsplit(')', 1)[1].split()
+            records.append({'tid': int(task.name), 'name': (task / 'comm').read_text().strip(),
+                            'state': stat[0], 'userTicks': int(stat[11]),
+                            'systemTicks': int(stat[12]), 'startedTicks': int(stat[19]),
+                            'waitChannel': (task / 'wchan').read_text().strip()})
+        except (FileNotFoundError, ProcessLookupError, PermissionError):
+            pass
+    return records
+
 def browser_processes():
     records = []
     for entry in Path('/proc').iterdir():
@@ -34,7 +51,8 @@ def browser_processes():
                             'ppid': int(stat[1]), 'userTicks': int(stat[11]),
                             'systemTicks': int(stat[12]), 'threads': int(stat[17]),
                             'startedTicks': int(stat[19]),
-                            'waitChannel': (entry / 'wchan').read_text().strip()})
+                            'waitChannel': (entry / 'wchan').read_text().strip(),
+                            'threadStates': thread_states(entry) if executable == 'WPEWebProcess' else []})
         except (FileNotFoundError, ProcessLookupError, PermissionError):
             pass
     return records

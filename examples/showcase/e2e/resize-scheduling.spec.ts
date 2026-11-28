@@ -1,5 +1,8 @@
 import { test, expect, type Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+const runNative = promisify(execFile);
 import { browserFailureState } from '../../../scripts/browser-failure-state.mjs';
 const variants = [
   { name: 'showcase-control', url: '/' },
@@ -16,6 +19,14 @@ test.afterEach(async ({ page }, info) => {
     worker: info.parallelIndex, capturedAtEpochMs: Date.now(), pageErrors: observedErrors.get(page) ?? [],
     state: await browserFailureState(page) }, null, 2));
   await info.attach('resize-state', { path: output, contentType: 'application/json' });
+  // Native attachment pauses only these synthetic browser processes after the
+  // original failure and responsive-state capture. Never alter the passing path.
+  try {
+    await runNative('python3', ['../../scripts/browser-scheduling-probe/stacks.py', info.outputPath('native-stacks')],
+      { timeout: 12_000, maxBuffer: 1024 * 1024 });
+  } catch (error) {
+    await writeFile(info.outputPath('native-capture-error.txt'), String(error));
+  }
 });
 
 // Distinct cases share the normal two worker/browser processes. No repeat-each
