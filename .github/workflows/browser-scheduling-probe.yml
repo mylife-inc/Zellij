@@ -1,4 +1,4 @@
-name: Browser native thread profiling
+name: Browser compositor comparison
 on:
   push:
     branches: [codex/browser-scheduling-probe]
@@ -6,15 +6,15 @@ permissions:
   contents: read
 jobs:
   probe:
-    name: threads / ${{ matrix.case }}
+    name: compositor / ${{ matrix.case }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { case: paired, profile: one-cpu, workers: 2 }
-          - { case: isolated, profile: contended, workers: 1 }
+          - { case: default, profile: one-cpu, workers: 2 }
+          - { case: softpipe, profile: one-cpu, workers: 2 }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -24,7 +24,7 @@ jobs:
       - name: Install failure-only native debugger
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y gdb
+          sudo apt-get install -y gdb mesa-utils
       - run: npm ci
       - run: npm run build --workspace @shebka/zellij
       - run: node scripts/browser-resize-reduction/build.mjs
@@ -37,16 +37,27 @@ jobs:
           cp node_modules/playwright-core/browsers.json scheduling-results/browsers.json
           node --version > scheduling-results/node.txt
           npx playwright --version > scheduling-results/playwright.txt
+      - name: Record graphics libraries
+        run: |
+          cat /etc/os-release > scheduling-results/os.txt
+          dpkg-query -W | awk '$1 ~ /^(libegl-mesa|mesa-libgallium|libllvm)/' > scheduling-results/graphics-packages.txt
       - name: Natural resize sequence with zero retries
         working-directory: examples/showcase
         env:
           PROBE_VARIANT: showcase-control
           PROBE_PROFILE: ${{ matrix.profile }}
           PROBE_WORKERS: ${{ matrix.workers }}
+          PROBE_GRAPHICS: ${{ matrix.case }}
           DEBUG: pw:browser
         shell: bash
         run: |
           set -euo pipefail
+          if [[ "$PROBE_GRAPHICS" == softpipe ]]; then
+            export LIBGL_ALWAYS_SOFTWARE=true GALLIUM_DRIVER=softpipe
+          fi
+          # This diagnostic initializes EGL before the test in both arms; it
+          # does not open a Playwright page or change the resize sequence.
+          eglinfo -B > ../../scheduling-results/egl.txt 2>&1 || echo "eglinfo exit: $?" >> ../../scheduling-results/egl.txt
           python3 ../../scripts/browser-scheduling-probe/run.py "$PROBE_PROFILE" ../../scheduling-results/host npx playwright test --config playwright.scheduling.config.ts --workers "$PROBE_WORKERS" 2>&1 | tee ../../scheduling-results/browser.log
       - name: Summarize structured resize outcomes
         if: always() && hashFiles('examples/showcase/scheduling-results/results.json') != ''
@@ -54,7 +65,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: threads-${{ matrix.case }}
+          name: compositor-${{ matrix.case }}
           path: |
             scheduling-results/
             examples/showcase/scheduling-results/

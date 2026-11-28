@@ -16,13 +16,13 @@ test.afterEach(async ({ page }, info) => {
   if (info.status === info.expectedStatus) return;
   const output = info.outputPath('resize-state.json');
   await writeFile(output, JSON.stringify({ status: info.status, title: info.title,
-    worker: info.parallelIndex, capturedAtEpochMs: Date.now(), pageErrors: observedErrors.get(page) ?? [],
+    worker: info.parallelIndex, workerPid: process.pid, capturedAtEpochMs: Date.now(), pageErrors: observedErrors.get(page) ?? [],
     state: await browserFailureState(page) }, null, 2));
   await info.attach('resize-state', { path: output, contentType: 'application/json' });
   // Native attachment pauses only these synthetic browser processes after the
   // original failure and responsive-state capture. Never alter the passing path.
   try {
-    await runNative('python3', ['../../scripts/browser-scheduling-probe/stacks.py', info.outputPath('native-stacks')],
+    await runNative('python3', ['../../scripts/browser-scheduling-probe/stacks.py', info.outputPath('native-stacks'), String(process.pid)],
       { timeout: 12_000, maxBuffer: 1024 * 1024 });
   } catch (error) {
     await writeFile(info.outputPath('native-capture-error.txt'), String(error));

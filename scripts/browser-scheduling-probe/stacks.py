@@ -10,15 +10,36 @@ import sys
 import time
 
 output = Path(sys.argv[1]); output.mkdir(parents=True, exist_ok=True)
+worker_pid = int(sys.argv[2])
+parents = {}
+for entry in Path('/proc').iterdir():
+    if not entry.name.isdigit(): continue
+    try:
+        parents[int(entry.name)] = int((entry / 'stat').read_text().rsplit(')', 1)[1].split()[1])
+    except (FileNotFoundError, ProcessLookupError, PermissionError): pass
+
+def belongs_to_worker(pid):
+    seen = set()
+    while pid > 1 and pid not in seen:
+        if pid == worker_pid: return True
+        seen.add(pid); pid = parents.get(pid, 0)
+    return False
+
 processes = []
 for entry in Path('/proc').iterdir():
     if not entry.name.isdigit(): continue
     try:
-        if Path(os.readlink(entry / 'exe')).name != 'WPEWebProcess': continue
+        if not belongs_to_worker(int(entry.name)) or Path(os.readlink(entry / 'exe')).name != 'WPEWebProcess': continue
         stat = (entry / 'stat').read_text().rsplit(')', 1)[1].split()
         processes.append({'pid': int(entry.name), 'ppid': int(stat[1]), 'startedTicks': int(stat[19])})
     except (FileNotFoundError, ProcessLookupError, PermissionError):
         pass
+
+if len(processes) != 1:
+    (output / 'captures.json').write_text(json.dumps({'workerPid': worker_pid,
+        'captureError': 'Expected exactly one owned web process; no attachment attempted',
+        'processes': processes}, indent=2)+'\n')
+    raise SystemExit(1)
 
 def capture(process):
     pid = process['pid']; started = time.time()
@@ -27,7 +48,7 @@ def capture(process):
                '-ex', 'set pagination off', '-ex', 'set print frame-arguments none',
                '-ex', 'set print entry-values no', '-ex', 'set auto-load off',
                '-ex', 'set debuginfod enabled off',
-               '-ex', 'info sharedlibrary', '-ex', 'thread apply all bt 16', '-ex', 'detach']
+               '-ex', 'info sharedlibrary', '-ex', 'info proc mappings', '-ex', 'thread apply all bt 32', '-ex', 'detach']
     result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                             text=True, env={**os.environ, 'DEBUGINFOD_URLS': ''})
     log = result.stdout
@@ -41,7 +62,7 @@ def capture(process):
             if int(stat[19]) == process['startedTicks']:
                 os.kill(pid, signal.SIGCONT); resumed = True
         except (FileNotFoundError, ProcessLookupError): pass
-    return {**process, 'startedAtEpoch': started, 'elapsedSeconds': time.time()-started,
+    return {**process, 'workerPid': worker_pid, 'startedAtEpoch': started, 'elapsedSeconds': time.time()-started,
             'exitCode': result.returncode, 'resumedAfterTimeoutOrError': resumed,
             'hasStackFrames': '\n#0 ' in log}
 

@@ -61,6 +61,8 @@ started = time.time()
 metadata = {"profile": profile, "allowedCpus": allowed, "selectedCpus": selected,
             "competitors": 1 if profile == "contended" else 0,
             "command": command, "startedAtEpoch": started,
+            "graphicsOverrides": {key: os.environ.get(key) for key in
+                ('LIBGL_ALWAYS_SOFTWARE', 'GALLIUM_DRIVER', 'WEBKIT_SKIA_ENABLE_CPU_RENDERING')},
             "clockTicksPerSecond": os.sysconf('SC_CLK_TCK'),
             "cpuModel": next((line.split(':', 1)[1].strip() for line in Path('/proc/cpuinfo').read_text().splitlines() if line.startswith('model name')), None)}
 (output / "scheduling.json").write_text(json.dumps(metadata, indent=2) + "\n")
