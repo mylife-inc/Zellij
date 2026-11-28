@@ -8,6 +8,21 @@ External test projects are not Zellij deliverables or product backlog.
 Last refreshed: **2026-11-28**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
 
+**2026-11-28: native compositor work identified during resize delays**
+
+The [native thread comparisons](specs/zellij-browser-scheduling-2026-11-28.md#native-thread-profiles)
+add five retained failures across 192 cases (187 pass), bringing the scheduling
+investigation to 20 failures. Thread counters locate the active work in WebKit's
+compositor while main threads are mostly polling. Worker-scoped capture binds
+one failure to LLVM optimization on that page's compositor. Softpipe and a
+trace-without-screenshots arm each pass 32 cases while their default controls
+fail; these bounded contrasts are not established fixes. Six original artifacts
+and derived evidence are retained. Product code and ordinary CI are unchanged;
+rc.25 remains current and both historical findings remain open. Next: reduce the
+rendered content/compiler/capture interaction with a failing control, preserving
+original assertions. Do not classify the separate released focus fix as the
+historical stall's correction.
+
 **2026-11-28: restricted scheduling reproduces historical resize symptom**
 
 The [scheduling comparison](specs/zellij-browser-scheduling-2026-11-28.md)

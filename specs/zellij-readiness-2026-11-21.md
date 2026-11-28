@@ -1,5 +1,14 @@
 # Zellij readiness — 21 November 2026
 
+Updated 28 November: [native thread profiling](zellij-browser-scheduling-2026-11-28.md#native-thread-profiles)
+locates compositor CPU work during five additional resize failures, including an
+LLVM optimization stack attributed to the failing page. The three comparisons
+pass 187 of 192 cases without retries; 20 scheduling failures are now retained.
+Softpipe and trace recording without screenshots each pass their bounded arm
+while default controls fail. Neither is an established product correction.
+The next task is to reduce the rendered content/compiler/capture interaction;
+both historical findings remain open and rc.25 stays current.
+
 Updated 28 November: the [CPU scheduling comparison](zellij-browser-scheduling-2026-11-28.md)
 reproduces six stale-menu resize failures on the current engine under restricted
 CPU affinity. DOM/timers remain responsive while frame samples are absent or
