@@ -155,6 +155,147 @@ attribution. A browser update or product change would still require comparison
 against the failing condition; neither a timeout increase nor passing repetitions
 would establish a correction. The separate hydration timeout remains unresolved.
 
+## Native thread profiles
+
+[Run 46192993526](https://github.com/mylife-inc/Zellij/actions/runs/46192993526)
+at `77add55da7dc823e8c9f39310a1fbe7519d3a45a` adds per-thread CPU counters to the
+two-second host samples and native stack capture after a failed assertion and
+its DOM/timer sample. It keeps the original sequence, five-second assertions,
+32 cases per arm and zero retries. The paired arm uses two workers on one CPU;
+the isolated arm uses one worker sharing one CPU with a CPU-bound competitor.
+
+The paired arm passes 30 cases and fails two original stale-More assertions.
+The isolated arm passes all 32 cases. Neither arm has skips or runner errors.
+The two failures retain More after capture, report no page errors, and record
+zero and one animation callbacks respectively. The passing isolated arm changes
+both browser concurrency and competing work; it does not prove that two browser
+processes are necessary for a failure.
+
+The thread counters locate the active work more precisely:
+
+| Failure | Sample interval before capture | Compositor CPU use | Main-thread CPU use |
+| --- | --- | --- | --- |
+| Sequence 1 | 2.041 s | 49.00% and 48.51% of one CPU, in the two web processes | 0.49% each |
+| Sequence 3 | 2.069 s | 37.70% in the web process present in both samples | 0.48% in that process |
+
+These are deltas between samples inside the five seconds before capture, not
+averages over the complete assertion. Newly started threads without two samples
+are excluded. The Linux thread name is truncated to `eadedCompositor`.
+
+GDB captures all four targeted processes successfully. One hot compositor stack
+is in LLVM live-interval/register-allocation and MCJIT code generation. The
+other three compositor stacks are in Mesa EGL/Gallium memory clear/copy paths.
+Three main-thread stacks are polling. This identifies graphics/compositor work
+in the observed processes; it does not identify a Zellij calculation or prove
+continuous execution in any single function during the preceding interval.
+Mesa documents LLVMpipe as a software rasterizer using LLVM runtime code
+generation ([driver documentation](https://docs.mesa3d.org/drivers/llvmpipe.html)).
+That is consistent with the stack, but this first run did not record the selected
+driver independently.
+
+This first debugger version attaches to both live web processes after a failure;
+it cannot assign either native PID to the failing page. Each attachment pauses
+its target for approximately two to three seconds. The second failure's
+five-second pre-capture interval starts after both first attachments finish, so
+those pauses do not directly overlap that interval. Timing perturbation remains
+a limitation, including effects on the other worker. There are no core dumps,
+argument values, local variables or environment dumps. Full source/report
+identities, original artifact ZIPs, snapshots, counters and stacks are retained
+in the [compositor evidence](evidence/zellij-browser-compositor-2026-11-28.json).
+
+## Page ownership and graphics comparison
+
+The follow-up at `b8286d66384238a9f25327d1263cea71ae5256b6` records the failing
+Playwright worker PID, follows native parent-process relationships, and requires
+exactly one descendant `WPEWebProcess` before attaching. Ambiguous ownership
+causes a diagnostic error without attachment. It also records graphics package
+versions and EGL information before the test. The comparison selects either the
+default graphics path or `LIBGL_ALWAYS_SOFTWARE=true GALLIUM_DRIVER=softpipe`,
+which Mesa documents as a software-renderer selection
+([environment variables](https://docs.mesa3d.org/envvars.html#gallium-driver)).
+Both arms retain two workers, one CPU, 32 cases and the original assertions.
+
+In [run 46193991262](https://github.com/mylife-inc/Zellij/actions/runs/46193991262),
+the default arm passes 30 cases and fails two stale-More assertions. Both
+ownership checks and native captures succeed, binding workers 5425/5426 to
+web processes 5501/5502. Both state samples retain More and record no animation
+callback or page error. The matching compositor threads each consume 47.41% of
+one CPU over the first failure's 2.046-second sample interval. Main threads
+consume 0.49% each. The second interval shows 45.60% per compositor.
+
+The hot compositor PCs fall in anonymous executable mappings with no symbols
+and unreliable backtraces. They establish neither a named shader nor a specific
+native function. Both main-thread stacks are polling. The EGL probe reports
+LLVMpipe, LLVM 21.1.8 and Mesa 26.0.8-1ubuntu0.3 for the default environment;
+this is an independent EGL probe, not a query of the browser's own GL context.
+The first capture overlaps the tail of the other worker's failure interval.
+It does not attach to that other worker, but debugger CPU contention remains a
+possible perturbation and the second failure is not an independent control.
+
+The Softpipe arm passes all 32 cases / 160 cycles with no retries, skips,
+runner errors or captured page errors. Its independent EGL probe reports
+Softpipe. The run takes 597.95 seconds, compared with 217.93 seconds for the
+default arm, which stops two cases early. This is not a throughput benchmark
+or a recommendation to change the normal CI driver. It shows a useful bounded
+contrast with the default renderer; the earlier all-passing control still
+prevents treating any single passing batch as a reliable correction.
+
+The pinned WebKit source gives a plausible mechanism for responsive JavaScript
+with delayed rendering. Playwright 1.62.1 names WebKit base
+`343e13bf22dca9d0ec227801419aab0f9001a32f`; its coordinated `LayerTreeHost`
+defers rendering updates while waiting for compositor completion, then schedules
+pending updates when completion arrives. This is **an inference consistent with
+the samples**, not a measured value of that internal wait flag or proof of the
+historical failures' cause. See the
+[pinned source](https://github.com/WebKit/WebKit/blob/343e13bf22dca9d0ec227801419aab0f9001a32f/Source/WebKit/WebProcess/WebPage/CoordinatedGraphics/LayerTreeHost.cpp)
+and [Playwright's base revision](https://github.com/microsoft/playwright/blob/v1.62.1/browser_patches/webkit/UPSTREAM_CONFIG.sh).
+
+## Trace-frame comparison and current conclusion
+
+Because the compositor captures include graphics memory copies and compilation,
+the next comparison isolates screenshot-frame recording. Source
+`13b274fe8aeb483921e1898bb51e5493df979437` changes only the investigation config
+to select trace screenshots on or off. Both arms keep DOM/network tracing,
+default graphics, two workers, one CPU, the same 32 cases, original assertions
+and worker-scoped failure capture. Neither changes product code.
+
+[Run 46194583007](https://github.com/mylife-inc/Zellij/actions/runs/46194583007)
+passes 31 cases and fails one with default screenshot recording; the arm without
+screenshot frames passes all 32 cases / 160 cycles. Neither has retries, skips,
+runner errors or captured page errors. Durations are 213.36 and 129.92 seconds
+respectively; the failed default case stops early, so these are run durations,
+not a controlled rendering-throughput measure.
+
+The default failure is again stale More after widening, with responsive DOM/timer
+capture and no sampled animation callback. Its worker 5427 owns web process
+5502. The matching compositor thread uses 32.59% of one CPU over a 4.111-second
+sample interval before capture, compared with 0.24% for the main thread. The
+native stack now identifies LLVM's `ReassociatePass::getRank` on that **failing
+page's compositor**, while the main thread is polling. Attachment succeeds and
+there is no earlier debugger capture in this arm. This removes the first run's
+page-attribution ambiguity for the observed LLVM optimization work.
+
+Across the three new profiling runs, 187 cases pass and five fail, bringing the
+retained scheduling investigation to **20 stale-menu/frame-delay failures**.
+All six new original artifacts are SHA-256 verified and retained. Their five
+failure traces contain loopback showcase requests without authorization or
+cookie headers. The engine, CLI and showcase content match current main;
+the investigation branch diverges only in diagnostics and prior record files.
+
+The evidence narrows the active work to native compositing and, in an attributed
+failure, LLVM optimization. Both alternate runs pass while their controls fail,
+but each arm uses a separate runner and the failure is intermittent. Disabling
+trace screenshots changes observation overhead; selecting Softpipe changes the
+rendering backend. Neither establishes a portable product fix or proves the
+same condition in the original CI failures. Normal CI retains its renderer,
+screenshots, deadlines and retry policy. The separate Chromium hydration finding
+has no new reproduction in these WebKit-only runs and remains open.
+
+The next reduction should identify which rendered content/shader and capture
+interaction produce the expensive compiler work, using a failing control and
+measured frame progress. A reduced fixture must reproduce before it can justify
+an upstream report or a product optimization. No external report has been sent.
+
 ## Boundaries
 
 This is a bounded scheduling experiment, not a reconstruction of every process
