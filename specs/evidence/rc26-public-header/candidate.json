@@ -1,0 +1,41 @@
+{
+  "version": "v0.2.0-rc.26",
+  "mode": "candidate",
+  "checkedAt": "2026-11-29T02:59:19.398Z",
+  "checks": [
+    {
+      "browser": "chromium",
+      "browserVersion": "151.0.7922.34",
+      "initial": {
+        "transition": "transform, background-color, border-color",
+        "backdrop": "none",
+        "solid": "false"
+      },
+      "solid": {
+        "transition": "transform, background-color, border-color",
+        "backdrop": "saturate(1.8) blur(20px)",
+        "solid": "true"
+      },
+      "reducedMotion": "none",
+      "httpRequests": [],
+      "browserErrors": []
+    },
+    {
+      "browser": "webkit",
+      "browserVersion": "26.5",
+      "initial": {
+        "transition": "transform, background-color, border-color",
+        "backdrop": "none",
+        "solid": "false"
+      },
+      "solid": {
+        "transition": "transform, background-color, border-color",
+        "backdrop": "saturate(1.8) blur(20px)",
+        "solid": "true"
+      },
+      "reducedMotion": "none",
+      "httpRequests": [],
+      "browserErrors": []
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "version": "v0.2.0-rc.25",
+  "mode": "baseline",
+  "checkedAt": "2026-11-29T01:50:24.520Z",
+  "checks": [
+    {
+      "browser": "chromium",
+      "browserVersion": "151.0.7922.34",
+      "initial": {
+        "transition": "transform, background-color, border-color, backdrop-filter",
+        "backdrop": "none",
+        "solid": "false"
+      },
+      "solid": {
+        "transition": "transform, background-color, border-color, backdrop-filter",
+        "backdrop": "saturate(1.8) blur(20px)",
+        "solid": "true"
+      },
+      "reducedMotion": "none",
+      "httpRequests": [],
+      "browserErrors": []
+    },
+    {
+      "browser": "webkit",
+      "browserVersion": "26.5",
+      "initial": {
+        "transition": "transform, background-color, border-color, backdrop-filter",
+        "backdrop": "none",
+        "solid": "false"
+      },
+      "solid": {
+        "transition": "transform, background-color, border-color, backdrop-filter",
+        "backdrop": "saturate(1.8) blur(20px)",
+        "solid": "true"
+      },
+      "reducedMotion": "none",
+      "httpRequests": [],
+      "browserErrors": []
+    }
+  ]
+}

@@ -1,5 +1,16 @@
 # Zellij readiness — 21 November 2026
 
+Updated 28 November: **v0.2.0-rc.26** is published and independently verified.
+All 37 source CI and nine PDF jobs pass. GitHub interrupts six tagged verification
+jobs after publication; independent acceptance `46218983489` passes all 18 jobs
+against the same immutable tag. The original failed run is retained. Both
+repositories contain 58 matching assets; public Mac and local default-home
+cold/offline checks pass. Owned channel recipes are published; all eight actual rc.25-to-rc.26
+upgrades pass. The validated guides in PR #278 are ready for publication. See the
+[rc.26 release record](zellij-rc26-release-2026-11-28.md). Historical rendering and
+hydration investigations remain open; provider/catalog checks and retirement
+remain separate.
+
 Updated 28 November: [rc.26 source preparation](zellij-rc26-release-2026-11-28.md)
 packages the header mitigation. A later main Windows job exposes an
 [image-assertion navigation race](zellij-dev-reload-assertions-2026-11-28.md), now
