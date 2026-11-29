@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Read inventory, review or verify rc.16–rc.18, or use the frozen rc.12 executor
+        description: Read inventory, check rc.21, or replay a frozen historical review
         type: choice
-        options: [inventory, review, verify-retained, retire-images]
+        options: [inventory, rc21-preflight, rc21-verify, review, verify-retained, retire-images]
         default: inventory
       plan_sha256:
         description: Exact SHA256 of the committed retirement plan (required for deletion)
@@ -38,6 +38,20 @@ jobs:
         run: node --test scripts/retire-release-images.test.mjs scripts/review-release-retention.test.mjs scripts/retire-reviewed-distributions.test.mjs
       - name: Check native release deletion safeguards without networking
         run: python3 scripts/retire-native-releases.test.py specs/evidence/zellij-rc15-native-retirement-plan-2026-11-20.json
+      - name: Test rc.21 scope and resumption guards
+        run: node --test scripts/retire-rc21-assets.test.mjs
+      - name: Check committed rc.21 plan without deleting
+        if: inputs.mode == 'rc21-preflight' || inputs.mode == 'rc21-verify'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RETENTION_MODE: ${{ inputs.mode }}
+        run: |
+          plan=specs/evidence/zellij-rc21-execution-plan-2026-11-29.json
+          RETIRE_PLAN_SHA256="$(sha256sum "$plan" | cut -d ' ' -f1)"
+          export RETIRE_PLAN_SHA256
+          mode=preflight
+          if [ "$RETENTION_MODE" = rc21-verify ]; then mode=verify; fi
+          node scripts/retire-rc21-assets.mjs "$mode" "$plan" "$RUNNER_TEMP/rc21-check.json"
       - name: List exact Zellij release and image version identities
         env:
           GH_TOKEN: ${{ github.token }}
@@ -65,6 +79,7 @@ jobs:
             ${{ runner.temp }}/retirement-inventory.json
             ${{ runner.temp }}/retention-review.json
             ${{ runner.temp }}/retention-check.json
+            ${{ runner.temp }}/rc21-check.json
           if-no-files-found: error
           retention-days: 7
   retire-images:
