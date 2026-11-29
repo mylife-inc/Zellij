@@ -1,0 +1,2 @@
+chromium: old callback rejects on navigation; locator assertion survives three navigations; wrong final width still fails.
+webkit: old callback rejects on navigation; locator assertion survives three navigations; wrong final width still fails.

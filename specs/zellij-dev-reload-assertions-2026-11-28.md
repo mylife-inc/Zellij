@@ -34,3 +34,10 @@ candidate before release. Local ordinary wrapper acceptance now passes both
 Chromium and WebKit, including reloads, search, image updates, invalid-edit
 recovery and all 13 theme fonts. The original failed run is not erased by later
 checks.
+
+Fixing commit `46ebb84` (PR #277, merge `9a4c47e`) passes all 37 fresh source CI
+jobs in `46212296471`. Windows x64 job `141188892918` passes real cached browser
+acceptance with no system tools, including all four image-only edits, invalid-edit
+recovery and clean shutdown. A separate Intel Mac run with public rc.25 packages
+also passes the corrected harness with an empty PATH. These results qualify the
+assertion correction; the prior main failure remains recorded above.

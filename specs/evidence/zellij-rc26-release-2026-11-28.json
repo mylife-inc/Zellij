@@ -1,0 +1,1777 @@
+{
+  "schemaVersion": 1,
+  "version": "v0.2.0-rc.26",
+  "status": "published-and-verified-guides-ready-for-production",
+  "source": {
+    "pr": 277,
+    "head": "46ebb840f2b161931cf669f74397a5b795569408",
+    "merge": "9a4c47e9bbb1e6f3f3704adaee34427eaecd940a",
+    "tree": "a17922047d4ae41b3debbfda53bdfd0c53af6227",
+    "ci": {
+      "id": 46212296471,
+      "head": "46ebb840f2b161931cf669f74397a5b795569408",
+      "attempt": 1,
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141188477802,
+          "name": "Embedded schema is current",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188477887,
+          "name": "Website and book templates",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188477889,
+          "name": "Native images (amd64)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188477896,
+          "name": "Native images (arm64)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188477907,
+          "name": "Portable docs (windows-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188477934,
+          "name": "Engine",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188477973,
+          "name": "Portable docs (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188477975,
+          "name": "Rich website without HTTP",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188477982,
+          "name": "websites / Websites (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188477986,
+          "name": "Showcase end to end",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188478005,
+          "name": "next-pdf / Next PDF (ubuntu-24.04-arm)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188478006,
+          "name": "Portable docs (macos-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188478012,
+          "name": "book-pdf / LuaLaTeX (ubuntu-latest, docker)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188478021,
+          "name": "book-pdf / LuaLaTeX (ubuntu-24.04-arm, docker)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188478023,
+          "name": "CLI",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188478028,
+          "name": "book-pdf / LuaLaTeX (ubuntu-latest, podman)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188478034,
+          "name": "next-pdf / Next PDF (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188478045,
+          "name": "websites / Websites (ubuntu-24.04-arm)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188478063,
+          "name": "native-packages / Compile shared rich renderer",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188892918,
+          "name": "native-packages / Package and install (x86_64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188892927,
+          "name": "native-packages / Package and install (aarch64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188892935,
+          "name": "native-packages / Package and install (x86_64-unknown-linux-gnu)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188892957,
+          "name": "native-packages / Package and install (aarch64-unknown-linux-gnu)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188892980,
+          "name": "native-packages / Package and install (aarch64-apple-darwin)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188892992,
+          "name": "native-packages / Package and install (x86_64-apple-darwin)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141189136940,
+          "name": "Combined image manifests",
+          "conclusion": "success"
+        },
+        {
+          "id": 141195664843,
+          "name": "Rich standalone file website",
+          "conclusion": "success"
+        },
+        {
+          "id": 141195664960,
+          "name": "homebrew / Homebrew (macos-15)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141195664969,
+          "name": "scoop / Scoop (x86_64-pc-windows-msvc, pwsh)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141195664972,
+          "name": "homebrew / Homebrew (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141195664976,
+          "name": "scoop / Scoop (aarch64-pc-windows-msvc, pwsh)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141195664978,
+          "name": "scoop / Scoop (x86_64-pc-windows-msvc, powershell.exe)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141195664981,
+          "name": "scoop / Scoop (aarch64-pc-windows-msvc, powershell.exe)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141195664999,
+          "name": "homebrew / Homebrew (ubuntu-24.04-arm)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141195665025,
+          "name": "homebrew / Homebrew (macos-15-intel)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141195665162,
+          "name": "winget / WinGet lifecycle (x86_64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141195665342,
+          "name": "winget / WinGet lifecycle (aarch64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141195666593,
+          "name": "winget / WinGet binary (${{ matrix.target }})",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    "pdf": {
+      "id": 46212296461,
+      "head": "46ebb840f2b161931cf669f74397a5b795569408",
+      "attempt": 1,
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141188477438,
+          "name": "Compile PDF companion renderer",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188477549,
+          "name": "PDF source correspondence",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188713355,
+          "name": "Offline LuaHBTeX (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188713365,
+          "name": "Offline LuaHBTeX (windows-11-arm)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188713366,
+          "name": "Offline LuaHBTeX (macos-15-intel)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188713376,
+          "name": "Offline LuaHBTeX (macos-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188713378,
+          "name": "Offline LuaHBTeX (windows-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141188713390,
+          "name": "Offline LuaHBTeX (ubuntu-24.04-arm)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141195068233,
+          "name": "PDF package and source parity",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "browser": {
+      "stats": {
+        "startTime": "2026-11-29T01:42:45.803Z",
+        "duration": 319012.467,
+        "expected": 556,
+        "skipped": 173,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "retryAttempts": 0,
+      "runnerErrors": 0,
+      "artifact": {
+        "id": 15290851015,
+        "sha256": "df20ca27467cd13aa081c8160df19dd847bec2ff4f7a0ea82956429d5f08b903"
+      }
+    },
+    "localPreflight": {
+      "rustTests": 863,
+      "engineTests": 556,
+      "productionAdvisories": 0,
+      "developmentAdvisories": 0
+    },
+    "duplicateMainCi": {
+      "id": 46215018643,
+      "conclusion": "cancelled",
+      "reason": "Identical qualified tree; no observed failures before cancelling the redundant run. Not a passing run."
+    },
+    "mainImages": {
+      "id": 46215018671,
+      "passed": 13,
+      "conclusion": "success"
+    }
+  },
+  "developmentAssertion": {
+    "failedRun": 46210562815,
+    "failedJob": 141183322768,
+    "failedSource": "36856f52c5f067354aea65f02f2224cabcd4d726",
+    "fix": "46ebb840f2b161931cf669f74397a5b795569408",
+    "passingWindowsJob": 141188892918,
+    "localWrapperBrowsers": [
+      "chromium",
+      "webkit"
+    ],
+    "publicRc25MacHarness": "passed with empty system PATH"
+  },
+  "guides": {
+    "preparedHead": "c882c0b3c2799664187eea1c8eb21ddd8f34c1f8",
+    "validation": {
+      "id": 46212743903,
+      "head": "c882c0b3c2799664187eea1c8eb21ddd8f34c1f8",
+      "attempt": 1,
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141189877269,
+          "name": "Validate and build documentation",
+          "conclusion": "success"
+        },
+        {
+          "id": 141190417860,
+          "name": "Publish production documentation",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    "preservedRoutes": 46,
+    "addedRoutes": 15,
+    "preservedHeadingIds": 282,
+    "compatibilityMappings": 82,
+    "byteIdenticalImages": 29,
+    "browserErrors": 0,
+    "pr": 278,
+    "finalSiteInputsMatchQualifiedHead": true,
+    "runtimeInputsMatchReleaseTag": true
+  },
+  "release": {
+    "id": 46215272560,
+    "status": "completed",
+    "attempt1": {
+      "conclusion": "failure",
+      "passed": 49,
+      "cancelled": 6,
+      "cancelledAt": "2026-11-29T03:02:38Z",
+      "annotations": [
+        {
+          "jobId": 141206501364,
+          "annotations": [
+            {
+              "path": ".github",
+              "blob_href": "https://github.com/mylife-inc/Zellij/blob/9a4c47e9bbb1e6f3f3704adaee34427eaecd940a/.github",
+              "start_line": 1,
+              "start_column": null,
+              "end_line": 1,
+              "end_column": null,
+              "annotation_level": "failure",
+              "title": "",
+              "message": "GitHub Actions has encountered an internal error when running your job.",
+              "raw_details": ""
+            }
+          ]
+        },
+        {
+          "jobId": 141206501374,
+          "annotations": [
+            {
+              "path": ".github",
+              "blob_href": "https://github.com/mylife-inc/Zellij/blob/9a4c47e9bbb1e6f3f3704adaee34427eaecd940a/.github",
+              "start_line": 1,
+              "start_column": null,
+              "end_line": 1,
+              "end_column": null,
+              "annotation_level": "failure",
+              "title": "",
+              "message": "GitHub Actions has encountered an internal error when running your job.",
+              "raw_details": ""
+            }
+          ]
+        },
+        {
+          "jobId": 141206501384,
+          "annotations": [
+            {
+              "path": ".github",
+              "blob_href": "https://github.com/mylife-inc/Zellij/blob/9a4c47e9bbb1e6f3f3704adaee34427eaecd940a/.github",
+              "start_line": 1,
+              "start_column": null,
+              "end_line": 1,
+              "end_column": null,
+              "annotation_level": "failure",
+              "title": "",
+              "message": "GitHub Actions has encountered an internal error when running your job.",
+              "raw_details": ""
+            },
+            {
+              "path": ".github",
+              "blob_href": "https://github.com/mylife-inc/Zellij/blob/9a4c47e9bbb1e6f3f3704adaee34427eaecd940a/.github",
+              "start_line": 1,
+              "start_column": null,
+              "end_line": 1,
+              "end_column": null,
+              "annotation_level": "notice",
+              "title": "",
+              "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+              "raw_details": ""
+            }
+          ]
+        },
+        {
+          "jobId": 141206501385,
+          "annotations": [
+            {
+              "path": ".github",
+              "blob_href": "https://github.com/mylife-inc/Zellij/blob/9a4c47e9bbb1e6f3f3704adaee34427eaecd940a/.github",
+              "start_line": 1,
+              "start_column": null,
+              "end_line": 1,
+              "end_column": null,
+              "annotation_level": "failure",
+              "title": "",
+              "message": "GitHub Actions has encountered an internal error when running your job.",
+              "raw_details": ""
+            }
+          ]
+        },
+        {
+          "jobId": 141206501393,
+          "annotations": [
+            {
+              "path": ".github",
+              "blob_href": "https://github.com/mylife-inc/Zellij/blob/9a4c47e9bbb1e6f3f3704adaee34427eaecd940a/.github",
+              "start_line": 1,
+              "start_column": null,
+              "end_line": 1,
+              "end_column": null,
+              "annotation_level": "failure",
+              "title": "",
+              "message": "GitHub Actions has encountered an internal error when running your job.",
+              "raw_details": ""
+            }
+          ]
+        },
+        {
+          "jobId": 141206501395,
+          "annotations": [
+            {
+              "path": ".github",
+              "blob_href": "https://github.com/mylife-inc/Zellij/blob/9a4c47e9bbb1e6f3f3704adaee34427eaecd940a/.github",
+              "start_line": 1,
+              "start_column": null,
+              "end_line": 1,
+              "end_column": null,
+              "annotation_level": "failure",
+              "title": "",
+              "message": "GitHub Actions has encountered an internal error when running your job.",
+              "raw_details": ""
+            }
+          ]
+        }
+      ],
+      "logRetrieval": "GitHub returned BlobNotFound for cancelled job log archives.",
+      "jobs": [
+        {
+          "id": 141197839728,
+          "name": "Verify",
+          "conclusion": "success"
+        },
+        {
+          "id": 141198765560,
+          "name": "Documentation site",
+          "conclusion": "success"
+        },
+        {
+          "id": 141198765660,
+          "name": "Image maths \u00b7 arm64",
+          "conclusion": "success"
+        },
+        {
+          "id": 141198765661,
+          "name": "Image maths \u00b7 amd64",
+          "conclusion": "success"
+        },
+        {
+          "id": 141198765679,
+          "name": "Image none \u00b7 arm64",
+          "conclusion": "success"
+        },
+        {
+          "id": 141198765685,
+          "name": "Image diagrams \u00b7 arm64",
+          "conclusion": "success"
+        },
+        {
+          "id": 141198765687,
+          "name": "binaries / Compile shared rich renderer",
+          "conclusion": "success"
+        },
+        {
+          "id": 141198765713,
+          "name": "Image all \u00b7 amd64",
+          "conclusion": "success"
+        },
+        {
+          "id": 141198765736,
+          "name": "pdf / PDF source correspondence",
+          "conclusion": "success"
+        },
+        {
+          "id": 141198765737,
+          "name": "Image all \u00b7 arm64",
+          "conclusion": "success"
+        },
+        {
+          "id": 141198765750,
+          "name": "pdf / Compile PDF companion renderer",
+          "conclusion": "success"
+        },
+        {
+          "id": 141198765759,
+          "name": "Image diagrams \u00b7 amd64",
+          "conclusion": "success"
+        },
+        {
+          "id": 141198765804,
+          "name": "Image none \u00b7 amd64",
+          "conclusion": "success"
+        },
+        {
+          "id": 141198888714,
+          "name": "Publish image none",
+          "conclusion": "success"
+        },
+        {
+          "id": 141198888723,
+          "name": "Publish image diagrams",
+          "conclusion": "success"
+        },
+        {
+          "id": 141198888772,
+          "name": "Publish image all",
+          "conclusion": "success"
+        },
+        {
+          "id": 141198888784,
+          "name": "Publish image maths",
+          "conclusion": "success"
+        },
+        {
+          "id": 141198926088,
+          "name": "binaries / Package and install (x86_64-apple-darwin)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141198926094,
+          "name": "binaries / Package and install (x86_64-unknown-linux-gnu)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141198926096,
+          "name": "binaries / Package and install (x86_64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141198926100,
+          "name": "binaries / Package and install (aarch64-apple-darwin)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141198926101,
+          "name": "binaries / Package and install (aarch64-unknown-linux-gnu)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141198926142,
+          "name": "binaries / Package and install (aarch64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141198974517,
+          "name": "pdf / Offline LuaHBTeX (windows-11-arm)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141198974545,
+          "name": "pdf / Offline LuaHBTeX (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141198974547,
+          "name": "pdf / Offline LuaHBTeX (windows-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141198974550,
+          "name": "pdf / Offline LuaHBTeX (ubuntu-24.04-arm)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141198974557,
+          "name": "pdf / Offline LuaHBTeX (macos-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141198974595,
+          "name": "pdf / Offline LuaHBTeX (macos-15-intel)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141204136269,
+          "name": "scoop / Scoop (x86_64-pc-windows-msvc, pwsh)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141204136284,
+          "name": "scoop / Scoop (aarch64-pc-windows-msvc, pwsh)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141204136291,
+          "name": "scoop / Scoop (aarch64-pc-windows-msvc, powershell.exe)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141204136344,
+          "name": "scoop / Scoop (x86_64-pc-windows-msvc, powershell.exe)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141204136474,
+          "name": "winget / WinGet lifecycle (x86_64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141204136489,
+          "name": "winget / WinGet lifecycle (aarch64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141204137184,
+          "name": "winget / WinGet binary (${{ matrix.target }})",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 141206120796,
+          "name": "pdf / PDF package and source parity",
+          "conclusion": "success"
+        },
+        {
+          "id": 141206218650,
+          "name": "Publish the release",
+          "conclusion": "success"
+        },
+        {
+          "id": 141206501357,
+          "name": "Verify published artifacts / Published cached PDF (x86_64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141206501361,
+          "name": "Verify published artifacts / Published images (ubuntu-24.04-arm)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141206501364,
+          "name": "Verify published artifacts / Published install (aarch64-unknown-linux-gnu)",
+          "conclusion": "cancelled"
+        },
+        {
+          "id": 141206501374,
+          "name": "Verify published artifacts / Published install (x86_64-unknown-linux-gnu)",
+          "conclusion": "cancelled"
+        },
+        {
+          "id": 141206501379,
+          "name": "Verify published artifacts / Published images (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141206501384,
+          "name": "Verify published artifacts / Published install (aarch64-apple-darwin)",
+          "conclusion": "cancelled"
+        },
+        {
+          "id": 141206501385,
+          "name": "Verify published artifacts / Published install (aarch64-pc-windows-msvc)",
+          "conclusion": "cancelled"
+        },
+        {
+          "id": 141206501393,
+          "name": "Verify published artifacts / Published install (x86_64-apple-darwin)",
+          "conclusion": "cancelled"
+        },
+        {
+          "id": 141206501395,
+          "name": "Verify published artifacts / Published install (x86_64-pc-windows-msvc)",
+          "conclusion": "cancelled"
+        },
+        {
+          "id": 141206501404,
+          "name": "Verify published artifacts / Published cached PDF (aarch64-apple-darwin)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141206501406,
+          "name": "Verify published artifacts / Published cached PDF (x86_64-unknown-linux-gnu)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141206501408,
+          "name": "Verify published artifacts / Published cached PDF (x86_64-apple-darwin)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141206501409,
+          "name": "Verify published artifacts / Published cached PDF (aarch64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141206501410,
+          "name": "Verify published artifacts / Published cached PDF (aarch64-unknown-linux-gnu)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141206501450,
+          "name": "Verify published artifacts / Published Next PDF / Next PDF (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141206501493,
+          "name": "Verify published artifacts / Published websites / Websites (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141206501514,
+          "name": "Verify published artifacts / Published Next PDF / Next PDF (ubuntu-24.04-arm)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141206501518,
+          "name": "Verify published artifacts / Published websites / Websites (ubuntu-24.04-arm)",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "attempt2": {
+      "conclusion": "failure",
+      "scheduledJobs": 0,
+      "note": "The failed-jobs retry scheduled no jobs; no assets were rebuilt or replaced."
+    },
+    "conclusion": "failure",
+    "independentAcceptance": {
+      "id": 46218983489,
+      "head": "9a4c47e9bbb1e6f3f3704adaee34427eaecd940a",
+      "attempt": 1,
+      "status": "completed",
+      "note": "Existing release-acceptance.yml dispatched against the same immutable tag, verifying published archives without rebuilding or republishing.",
+      "conclusion": "success",
+      "passed": 18,
+      "jobs": [
+        {
+          "id": 141209312330,
+          "name": "Published images (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141209312441,
+          "name": "Published install (x86_64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141209312444,
+          "name": "Published cached PDF (x86_64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141209312464,
+          "name": "Published websites / Websites (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141209312465,
+          "name": "Published install (x86_64-apple-darwin)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141209312471,
+          "name": "Published Next PDF / Next PDF (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141209312500,
+          "name": "Published images (ubuntu-24.04-arm)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141209312508,
+          "name": "Published install (aarch64-unknown-linux-gnu)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141209312517,
+          "name": "Published install (aarch64-apple-darwin)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141209312544,
+          "name": "Published install (x86_64-unknown-linux-gnu)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141209312559,
+          "name": "Published cached PDF (aarch64-apple-darwin)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141209312609,
+          "name": "Published install (aarch64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141209312619,
+          "name": "Published cached PDF (aarch64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141209312627,
+          "name": "Published cached PDF (aarch64-unknown-linux-gnu)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141209312641,
+          "name": "Published cached PDF (x86_64-apple-darwin)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141209312646,
+          "name": "Published cached PDF (x86_64-unknown-linux-gnu)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141209312702,
+          "name": "Published Next PDF / Next PDF (ubuntu-24.04-arm)",
+          "conclusion": "success"
+        },
+        {
+          "id": 141209312735,
+          "name": "Published websites / Websites (ubuntu-24.04-arm)",
+          "conclusion": "success"
+        }
+      ]
+    }
+  },
+  "publicAssets": [
+    {
+      "tag": "v0.2.0-rc.26",
+      "id": 462029484,
+      "url": "https://github.com/mylife-inc/Zellij/releases/tag/v0.2.0-rc.26",
+      "publishedAt": "2026-11-29T02:55:32Z",
+      "assets": [
+        {
+          "name": "SHA256SUMS",
+          "size": 3378,
+          "digest": "sha256:9296d93405899860ade775bbc06e3be583cd274d01ad4a6c6e38556fb1fbb812"
+        },
+        {
+          "name": "install.ps1",
+          "size": 7573,
+          "digest": "sha256:f652f0ac06bf1794be6f48c32a22e8d0a78fece873f6b1d53102ed16069a07a1"
+        },
+        {
+          "name": "install.sh",
+          "size": 13685,
+          "digest": "sha256:fdaea859ada3b454522a2413dc5d7e59908cf6d506e24457e93cd8925a3297a0"
+        },
+        {
+          "name": "template-api-platform-0.1.3.tar.gz",
+          "size": 6378,
+          "digest": "sha256:61407682a63600d07320a8df7584671136e4d2d1103008bc798164feb3bfdedb"
+        },
+        {
+          "name": "template-book-classic-0.3.0.tar.gz",
+          "size": 4544,
+          "digest": "sha256:78b2643a7dc7bd386e8b3459c09738a0131b8690856096b7fa87fc73f9612e54"
+        },
+        {
+          "name": "template-book-study-0.2.0.tar.gz",
+          "size": 3995,
+          "digest": "sha256:c7eccf296906314f77bcfcddcbcc0cc70e24691820e95ceaa0ae96aaccb1be15"
+        },
+        {
+          "name": "template-book-technical-0.2.0.tar.gz",
+          "size": 4086,
+          "digest": "sha256:803a4a00e749dd8138781d6a46487b31addacbd6a7567626e0cd9c5aaed61e43"
+        },
+        {
+          "name": "template-creative-studio-0.1.4.tar.gz",
+          "size": 6393,
+          "digest": "sha256:97a2009e4d9e43091852ad87cecf8bb37ac7f6d955c884c0ad75ce2beb6fb781"
+        },
+        {
+          "name": "template-product-docs-0.1.0.tar.gz",
+          "size": 1297,
+          "digest": "sha256:f183fc035b1300dc8799592d008341162b5a1361d2b0f7402fb11f5e3dfdfd9f"
+        },
+        {
+          "name": "template-product-launch-0.1.4.tar.gz",
+          "size": 6613,
+          "digest": "sha256:b7f2d12a38466332812ada0efed4359cca3af9d7708791a37ab52cac42d33c9f"
+        },
+        {
+          "name": "template-product-studio-0.1.3.tar.gz",
+          "size": 3148,
+          "digest": "sha256:db431725b2be6d8668eb64fd4f110f330278378313a1b02bf50596957524f62b"
+        },
+        {
+          "name": "template-software-platform-0.1.4.tar.gz",
+          "size": 6505,
+          "digest": "sha256:d261693c60c5425ecb34697f201868489d1ba6fc224a1e1ec76e33994126b1d1"
+        },
+        {
+          "name": "templates-catalog.json",
+          "size": 9540,
+          "digest": "sha256:c52aad23455fb51cabfc1eb3770926a8e91cfd2364a374fb2a25b54583cddf32"
+        },
+        {
+          "name": "zel-development-v0.2.0-rc.26-darwin-arm64.tar.gz",
+          "size": 121938132,
+          "digest": "sha256:c32c37dbedd1cb43acad38659b7ad376a020d5cace093341fc859d5a75c61a7f"
+        },
+        {
+          "name": "zel-development-v0.2.0-rc.26-darwin-arm64.tar.gz.sha256",
+          "size": 115,
+          "digest": "sha256:d13a2369f1f9079d879a517d61d078020db4749ebfd208367ca39305cd6fa6b1"
+        },
+        {
+          "name": "zel-development-v0.2.0-rc.26-darwin-x64.tar.gz",
+          "size": 123895185,
+          "digest": "sha256:a57aa53e0a34375325d49f5fcb85ece60fd4738f6580e6d80b6f90865633d37d"
+        },
+        {
+          "name": "zel-development-v0.2.0-rc.26-darwin-x64.tar.gz.sha256",
+          "size": 113,
+          "digest": "sha256:f4731c276c06ed1af82fe9f685baa21c844a92b6c72d63c0140601a2916807d9"
+        },
+        {
+          "name": "zel-development-v0.2.0-rc.26-linux-arm64.tar.gz",
+          "size": 122426973,
+          "digest": "sha256:1b34150e8dabb0ff86039c74095a87b8fd2c52a7711f708f8b05a8596e16b4be"
+        },
+        {
+          "name": "zel-development-v0.2.0-rc.26-linux-arm64.tar.gz.sha256",
+          "size": 114,
+          "digest": "sha256:f29c2edc84e2f799c01c148d7a7752ff6acb322df27f572759efb30fba83cb2b"
+        },
+        {
+          "name": "zel-development-v0.2.0-rc.26-linux-x64.tar.gz",
+          "size": 125608271,
+          "digest": "sha256:889700f6ac544ba04d2a6ee0e2064cbd9774cbd9eaa0dfbf40872144b3cef4f9"
+        },
+        {
+          "name": "zel-development-v0.2.0-rc.26-linux-x64.tar.gz.sha256",
+          "size": 112,
+          "digest": "sha256:cc273bc86c8d1f4a2586bcbc4a28d6e0cdaecd38112d1f28be9d1ca4cf0a7930"
+        },
+        {
+          "name": "zel-development-v0.2.0-rc.26-win-arm64.tar.gz",
+          "size": 122250394,
+          "digest": "sha256:bdd6fa1c3678e1d40ae003763ce6dec876461bcf346c37ea66eaca7f23520fd2"
+        },
+        {
+          "name": "zel-development-v0.2.0-rc.26-win-arm64.tar.gz.sha256",
+          "size": 112,
+          "digest": "sha256:1ca38c5b99665b29447888bb6ca29c250a13214da8a3646e1cbc72a407845cd7"
+        },
+        {
+          "name": "zel-development-v0.2.0-rc.26-win-x64.tar.gz",
+          "size": 125323018,
+          "digest": "sha256:3ee7f69edcee19161d535fa3d337dd860f64bd40533643d3d24c23fbf0cf419e"
+        },
+        {
+          "name": "zel-development-v0.2.0-rc.26-win-x64.tar.gz.sha256",
+          "size": 110,
+          "digest": "sha256:ebac05bd7b55268a4d8493d08119229da5c52cf0e02eee14de9b7f98f932dbb2"
+        },
+        {
+          "name": "zel-pdf-sources-v0.2.0-rc.26.tar.gz",
+          "size": 430328408,
+          "digest": "sha256:15b36b11da852e2b21cc248b4cf54c49c2aa439ca5c1df2a787f987400b33ac0"
+        },
+        {
+          "name": "zel-pdf-sources-v0.2.0-rc.26.tar.gz.sha256",
+          "size": 102,
+          "digest": "sha256:1e926e9cc5f110e7f7cf57aa13d55738606f010341ab106484f0fe8ff75588e7"
+        },
+        {
+          "name": "zel-pdf-v0.2.0-rc.26.tar.gz",
+          "size": 11793101,
+          "digest": "sha256:06984babab74bdafbec5a5176a2c3c400a6f18214dafe4a21336fad256d100a7"
+        },
+        {
+          "name": "zel-pdf-v0.2.0-rc.26.tar.gz.sha256",
+          "size": 94,
+          "digest": "sha256:97a18f129c9aa04e235d175976ab70e66adb37d22f1a136b50dbcdf35cd70669"
+        },
+        {
+          "name": "zel-renderer-v0.2.0-rc.26-darwin-arm64.tar.gz",
+          "size": 46743622,
+          "digest": "sha256:4b06fd0ea586dd33291b76eab4aaaf1b7138af072f270562f0fe6cc502e2a744"
+        },
+        {
+          "name": "zel-renderer-v0.2.0-rc.26-darwin-arm64.tar.gz.sha256",
+          "size": 112,
+          "digest": "sha256:9e126c88aaac324d854a3d2210c5578fdc4ba5a2a601f1cb8f5c1731cf21b73f"
+        },
+        {
+          "name": "zel-renderer-v0.2.0-rc.26-darwin-x64.tar.gz",
+          "size": 48103529,
+          "digest": "sha256:eff0cae49c96985425432b4639fef3eddd688d4ff63b853c2ad3a50f5b29c7c1"
+        },
+        {
+          "name": "zel-renderer-v0.2.0-rc.26-darwin-x64.tar.gz.sha256",
+          "size": 110,
+          "digest": "sha256:1b9027c1a1a93742acb82059912a94cf35507a20d050d3911b86305d3e857993"
+        },
+        {
+          "name": "zel-renderer-v0.2.0-rc.26-linux-arm64.tar.gz",
+          "size": 51818722,
+          "digest": "sha256:01bdac9c4e9b04cc43502ad9ef5c1e9a9de5c7046911da74b15159098bfd0d66"
+        },
+        {
+          "name": "zel-renderer-v0.2.0-rc.26-linux-arm64.tar.gz.sha256",
+          "size": 111,
+          "digest": "sha256:c786b70168fd93db4aa4a69561d0aa44a74259436639cb9f7a6e805f90ede175"
+        },
+        {
+          "name": "zel-renderer-v0.2.0-rc.26-linux-x64.tar.gz",
+          "size": 52136106,
+          "digest": "sha256:2f17636b7dcd886ad74e15e5e3ed1c4ea141aaeb5699d4ddd2ebfb0357d451db"
+        },
+        {
+          "name": "zel-renderer-v0.2.0-rc.26-linux-x64.tar.gz.sha256",
+          "size": 109,
+          "digest": "sha256:46fcb957c5000f7a402b3ad0ea796da8d18fa184d07b8aab99c5b068ca2b3651"
+        },
+        {
+          "name": "zel-renderer-v0.2.0-rc.26-win-arm64.tar.gz",
+          "size": 38274055,
+          "digest": "sha256:b2795332cfbe407bc3974da7b8356e841ec5fefc832abf72fbedf347c56625da"
+        },
+        {
+          "name": "zel-renderer-v0.2.0-rc.26-win-arm64.tar.gz.sha256",
+          "size": 109,
+          "digest": "sha256:ea63bb3f36793b92d76a80c02d255967fc0c296c55d9434b57f88aa74a14e3b1"
+        },
+        {
+          "name": "zel-renderer-v0.2.0-rc.26-win-x64.tar.gz",
+          "size": 42326673,
+          "digest": "sha256:000fd42c6cd7c019bf947686ae94a2ae0157596d910488f6fd9371cf021899ab"
+        },
+        {
+          "name": "zel-renderer-v0.2.0-rc.26-win-x64.tar.gz.sha256",
+          "size": 107,
+          "digest": "sha256:6d1bd1809a4588bff57c1f5b410358490c899cfd148350319a0153c3deca669d"
+        },
+        {
+          "name": "zel-sources-v0.2.0-rc.26.tar.gz",
+          "size": 8187154,
+          "digest": "sha256:fdbf92c8473557f691b3151fb1df280042033562089cb1905d931846cba10d6b"
+        },
+        {
+          "name": "zel-sources-v0.2.0-rc.26.tar.gz.sha256",
+          "size": 98,
+          "digest": "sha256:39675041ce28e36426687ac8ea72163109f657f3e1afe121b2ce461db76f8ab0"
+        },
+        {
+          "name": "zel-v0.2.0-rc.26-aarch64-apple-darwin.tar.gz",
+          "size": 10029720,
+          "digest": "sha256:2813d904d6d655d979f9b9d4c85dcd015829bb7734b2ed7f1eb847244f4665cb"
+        },
+        {
+          "name": "zel-v0.2.0-rc.26-aarch64-apple-darwin.tar.gz.sha256",
+          "size": 111,
+          "digest": "sha256:2b55d0b04ce9208e7a4c2146d0520d0c6b26a63dce3d1a632e59dded90bfd7b0"
+        },
+        {
+          "name": "zel-v0.2.0-rc.26-aarch64-pc-windows-msvc.zip",
+          "size": 10445647,
+          "digest": "sha256:6db19603b061b6864137209b85b1e363e9afda24ef27bbbf1e80d90a5b3827c9"
+        },
+        {
+          "name": "zel-v0.2.0-rc.26-aarch64-pc-windows-msvc.zip.sha256",
+          "size": 111,
+          "digest": "sha256:5d1fb1f115ad7a6e80b6bf0769378b1247016c3fa1b0ec779592bfdb14f1665f"
+        },
+        {
+          "name": "zel-v0.2.0-rc.26-aarch64-unknown-linux-gnu.tar.gz",
+          "size": 10287308,
+          "digest": "sha256:9a3935b6aec2282972d0c6283409bd0e9f5e5a74c4581abad38f0d36d04ebe62"
+        },
+        {
+          "name": "zel-v0.2.0-rc.26-aarch64-unknown-linux-gnu.tar.gz.sha256",
+          "size": 116,
+          "digest": "sha256:8c034e75c40b003b89b5e3eac469a1da3593337d2057dd13bbd0c5b7187dab08"
+        },
+        {
+          "name": "zel-v0.2.0-rc.26-x86_64-apple-darwin.tar.gz",
+          "size": 10131996,
+          "digest": "sha256:6ef94ed0bf9731cf8e8e4778cc9595f0aab37f9a579078367a7c58564bc81222"
+        },
+        {
+          "name": "zel-v0.2.0-rc.26-x86_64-apple-darwin.tar.gz.sha256",
+          "size": 110,
+          "digest": "sha256:a7d9042e8cedf345b69a0d05dbcb049968f223b42ed40ad2577f922fcdbf8959"
+        },
+        {
+          "name": "zel-v0.2.0-rc.26-x86_64-pc-windows-msvc.zip",
+          "size": 10621391,
+          "digest": "sha256:8d6cd3a280aa5617d0599966c4ce7eddedcb6a6903328e0d9e19a1cd04425c48"
+        },
+        {
+          "name": "zel-v0.2.0-rc.26-x86_64-pc-windows-msvc.zip.sha256",
+          "size": 110,
+          "digest": "sha256:7c5c274117bc362a8113a093855eb1f25fc723de9e3727a10fc8fa32bd95241b"
+        },
+        {
+          "name": "zel-v0.2.0-rc.26-x86_64-unknown-linux-gnu.tar.gz",
+          "size": 10423360,
+          "digest": "sha256:bfbcaae9cbc3819b5dceda22b0502df9a349b2112749f7bee8e821e8f381f69e"
+        },
+        {
+          "name": "zel-v0.2.0-rc.26-x86_64-unknown-linux-gnu.tar.gz.sha256",
+          "size": 115,
+          "digest": "sha256:61f01e5f24d0054620cc585c221e87683c899324b2db9adeb6408b493fe7e1f9"
+        },
+        {
+          "name": "zel-winget-v0.2.0-rc.26.zip",
+          "size": 1636,
+          "digest": "sha256:7e81296a0ea9f5b22891e166cb86e21664b7dcb64c2dc4b6b3a809e0ced3fb60"
+        },
+        {
+          "name": "zel.json",
+          "size": 1526,
+          "digest": "sha256:433b84b62710ebbc3b495055d76147c4df4dd28d71d180ab210b7e6a9d885fdb"
+        },
+        {
+          "name": "zel.rb",
+          "size": 2388,
+          "digest": "sha256:57d499e1f1f9f7f1ef10d6662ebcee9e951ac1f6d34e15e1f5dd38b3f6c74a50"
+        }
+      ]
+    },
+    {
+      "tag": "zellij-v0.2.0-rc.26",
+      "id": 462029641,
+      "url": "https://github.com/mylife-inc/releases/releases/tag/zellij-v0.2.0-rc.26",
+      "publishedAt": "2026-11-29T02:55:54Z",
+      "assets": [
+        {
+          "name": "SHA256SUMS",
+          "size": 3378,
+          "digest": "sha256:9296d93405899860ade775bbc06e3be583cd274d01ad4a6c6e38556fb1fbb812"
+        },
+        {
+          "name": "install.ps1",
+          "size": 7573,
+          "digest": "sha256:f652f0ac06bf1794be6f48c32a22e8d0a78fece873f6b1d53102ed16069a07a1"
+        },
+        {
+          "name": "install.sh",
+          "size": 13685,
+          "digest": "sha256:fdaea859ada3b454522a2413dc5d7e59908cf6d506e24457e93cd8925a3297a0"
+        },
+        {
+          "name": "template-api-platform-0.1.3.tar.gz",
+          "size": 6378,
+          "digest": "sha256:61407682a63600d07320a8df7584671136e4d2d1103008bc798164feb3bfdedb"
+        },
+        {
+          "name": "template-book-classic-0.3.0.tar.gz",
+          "size": 4544,
+          "digest": "sha256:78b2643a7dc7bd386e8b3459c09738a0131b8690856096b7fa87fc73f9612e54"
+        },
+        {
+          "name": "template-book-study-0.2.0.tar.gz",
+          "size": 3995,
+          "digest": "sha256:c7eccf296906314f77bcfcddcbcc0cc70e24691820e95ceaa0ae96aaccb1be15"
+        },
+        {
+          "name": "template-book-technical-0.2.0.tar.gz",
+          "size": 4086,
+          "digest": "sha256:803a4a00e749dd8138781d6a46487b31addacbd6a7567626e0cd9c5aaed61e43"
+        },
+        {
+          "name": "template-creative-studio-0.1.4.tar.gz",
+          "size": 6393,
+          "digest": "sha256:97a2009e4d9e43091852ad87cecf8bb37ac7f6d955c884c0ad75ce2beb6fb781"
+        },
+        {
+          "name": "template-product-docs-0.1.0.tar.gz",
+          "size": 1297,
+          "digest": "sha256:f183fc035b1300dc8799592d008341162b5a1361d2b0f7402fb11f5e3dfdfd9f"
+        },
+        {
+          "name": "template-product-launch-0.1.4.tar.gz",
+          "size": 6613,
+          "digest": "sha256:b7f2d12a38466332812ada0efed4359cca3af9d7708791a37ab52cac42d33c9f"
+        },
+        {
+          "name": "template-product-studio-0.1.3.tar.gz",
+          "size": 3148,
+          "digest": "sha256:db431725b2be6d8668eb64fd4f110f330278378313a1b02bf50596957524f62b"
+        },
+        {
+          "name": "template-software-platform-0.1.4.tar.gz",
+          "size": 6505,
+          "digest": "sha256:d261693c60c5425ecb34697f201868489d1ba6fc224a1e1ec76e33994126b1d1"
+        },
+        {
+          "name": "templates-catalog.json",
+          "size": 9540,
+          "digest": "sha256:c52aad23455fb51cabfc1eb3770926a8e91cfd2364a374fb2a25b54583cddf32"
+        },
+        {
+          "name": "zel-development-v0.2.0-rc.26-darwin-arm64.tar.gz",
+          "size": 121938132,
+          "digest": "sha256:c32c37dbedd1cb43acad38659b7ad376a020d5cace093341fc859d5a75c61a7f"
+        },
+        {
+          "name": "zel-development-v0.2.0-rc.26-darwin-arm64.tar.gz.sha256",
+          "size": 115,
+          "digest": "sha256:d13a2369f1f9079d879a517d61d078020db4749ebfd208367ca39305cd6fa6b1"
+        },
+        {
+          "name": "zel-development-v0.2.0-rc.26-darwin-x64.tar.gz",
+          "size": 123895185,
+          "digest": "sha256:a57aa53e0a34375325d49f5fcb85ece60fd4738f6580e6d80b6f90865633d37d"
+        },
+        {
+          "name": "zel-development-v0.2.0-rc.26-darwin-x64.tar.gz.sha256",
+          "size": 113,
+          "digest": "sha256:f4731c276c06ed1af82fe9f685baa21c844a92b6c72d63c0140601a2916807d9"
+        },
+        {
+          "name": "zel-development-v0.2.0-rc.26-linux-arm64.tar.gz",
+          "size": 122426973,
+          "digest": "sha256:1b34150e8dabb0ff86039c74095a87b8fd2c52a7711f708f8b05a8596e16b4be"
+        },
+        {
+          "name": "zel-development-v0.2.0-rc.26-linux-arm64.tar.gz.sha256",
+          "size": 114,
+          "digest": "sha256:f29c2edc84e2f799c01c148d7a7752ff6acb322df27f572759efb30fba83cb2b"
+        },
+        {
+          "name": "zel-development-v0.2.0-rc.26-linux-x64.tar.gz",
+          "size": 125608271,
+          "digest": "sha256:889700f6ac544ba04d2a6ee0e2064cbd9774cbd9eaa0dfbf40872144b3cef4f9"
+        },
+        {
+          "name": "zel-development-v0.2.0-rc.26-linux-x64.tar.gz.sha256",
+          "size": 112,
+          "digest": "sha256:cc273bc86c8d1f4a2586bcbc4a28d6e0cdaecd38112d1f28be9d1ca4cf0a7930"
+        },
+        {
+          "name": "zel-development-v0.2.0-rc.26-win-arm64.tar.gz",
+          "size": 122250394,
+          "digest": "sha256:bdd6fa1c3678e1d40ae003763ce6dec876461bcf346c37ea66eaca7f23520fd2"
+        },
+        {
+          "name": "zel-development-v0.2.0-rc.26-win-arm64.tar.gz.sha256",
+          "size": 112,
+          "digest": "sha256:1ca38c5b99665b29447888bb6ca29c250a13214da8a3646e1cbc72a407845cd7"
+        },
+        {
+          "name": "zel-development-v0.2.0-rc.26-win-x64.tar.gz",
+          "size": 125323018,
+          "digest": "sha256:3ee7f69edcee19161d535fa3d337dd860f64bd40533643d3d24c23fbf0cf419e"
+        },
+        {
+          "name": "zel-development-v0.2.0-rc.26-win-x64.tar.gz.sha256",
+          "size": 110,
+          "digest": "sha256:ebac05bd7b55268a4d8493d08119229da5c52cf0e02eee14de9b7f98f932dbb2"
+        },
+        {
+          "name": "zel-pdf-sources-v0.2.0-rc.26.tar.gz",
+          "size": 430328408,
+          "digest": "sha256:15b36b11da852e2b21cc248b4cf54c49c2aa439ca5c1df2a787f987400b33ac0"
+        },
+        {
+          "name": "zel-pdf-sources-v0.2.0-rc.26.tar.gz.sha256",
+          "size": 102,
+          "digest": "sha256:1e926e9cc5f110e7f7cf57aa13d55738606f010341ab106484f0fe8ff75588e7"
+        },
+        {
+          "name": "zel-pdf-v0.2.0-rc.26.tar.gz",
+          "size": 11793101,
+          "digest": "sha256:06984babab74bdafbec5a5176a2c3c400a6f18214dafe4a21336fad256d100a7"
+        },
+        {
+          "name": "zel-pdf-v0.2.0-rc.26.tar.gz.sha256",
+          "size": 94,
+          "digest": "sha256:97a18f129c9aa04e235d175976ab70e66adb37d22f1a136b50dbcdf35cd70669"
+        },
+        {
+          "name": "zel-renderer-v0.2.0-rc.26-darwin-arm64.tar.gz",
+          "size": 46743622,
+          "digest": "sha256:4b06fd0ea586dd33291b76eab4aaaf1b7138af072f270562f0fe6cc502e2a744"
+        },
+        {
+          "name": "zel-renderer-v0.2.0-rc.26-darwin-arm64.tar.gz.sha256",
+          "size": 112,
+          "digest": "sha256:9e126c88aaac324d854a3d2210c5578fdc4ba5a2a601f1cb8f5c1731cf21b73f"
+        },
+        {
+          "name": "zel-renderer-v0.2.0-rc.26-darwin-x64.tar.gz",
+          "size": 48103529,
+          "digest": "sha256:eff0cae49c96985425432b4639fef3eddd688d4ff63b853c2ad3a50f5b29c7c1"
+        },
+        {
+          "name": "zel-renderer-v0.2.0-rc.26-darwin-x64.tar.gz.sha256",
+          "size": 110,
+          "digest": "sha256:1b9027c1a1a93742acb82059912a94cf35507a20d050d3911b86305d3e857993"
+        },
+        {
+          "name": "zel-renderer-v0.2.0-rc.26-linux-arm64.tar.gz",
+          "size": 51818722,
+          "digest": "sha256:01bdac9c4e9b04cc43502ad9ef5c1e9a9de5c7046911da74b15159098bfd0d66"
+        },
+        {
+          "name": "zel-renderer-v0.2.0-rc.26-linux-arm64.tar.gz.sha256",
+          "size": 111,
+          "digest": "sha256:c786b70168fd93db4aa4a69561d0aa44a74259436639cb9f7a6e805f90ede175"
+        },
+        {
+          "name": "zel-renderer-v0.2.0-rc.26-linux-x64.tar.gz",
+          "size": 52136106,
+          "digest": "sha256:2f17636b7dcd886ad74e15e5e3ed1c4ea141aaeb5699d4ddd2ebfb0357d451db"
+        },
+        {
+          "name": "zel-renderer-v0.2.0-rc.26-linux-x64.tar.gz.sha256",
+          "size": 109,
+          "digest": "sha256:46fcb957c5000f7a402b3ad0ea796da8d18fa184d07b8aab99c5b068ca2b3651"
+        },
+        {
+          "name": "zel-renderer-v0.2.0-rc.26-win-arm64.tar.gz",
+          "size": 38274055,
+          "digest": "sha256:b2795332cfbe407bc3974da7b8356e841ec5fefc832abf72fbedf347c56625da"
+        },
+        {
+          "name": "zel-renderer-v0.2.0-rc.26-win-arm64.tar.gz.sha256",
+          "size": 109,
+          "digest": "sha256:ea63bb3f36793b92d76a80c02d255967fc0c296c55d9434b57f88aa74a14e3b1"
+        },
+        {
+          "name": "zel-renderer-v0.2.0-rc.26-win-x64.tar.gz",
+          "size": 42326673,
+          "digest": "sha256:000fd42c6cd7c019bf947686ae94a2ae0157596d910488f6fd9371cf021899ab"
+        },
+        {
+          "name": "zel-renderer-v0.2.0-rc.26-win-x64.tar.gz.sha256",
+          "size": 107,
+          "digest": "sha256:6d1bd1809a4588bff57c1f5b410358490c899cfd148350319a0153c3deca669d"
+        },
+        {
+          "name": "zel-sources-v0.2.0-rc.26.tar.gz",
+          "size": 8187154,
+          "digest": "sha256:fdbf92c8473557f691b3151fb1df280042033562089cb1905d931846cba10d6b"
+        },
+        {
+          "name": "zel-sources-v0.2.0-rc.26.tar.gz.sha256",
+          "size": 98,
+          "digest": "sha256:39675041ce28e36426687ac8ea72163109f657f3e1afe121b2ce461db76f8ab0"
+        },
+        {
+          "name": "zel-v0.2.0-rc.26-aarch64-apple-darwin.tar.gz",
+          "size": 10029720,
+          "digest": "sha256:2813d904d6d655d979f9b9d4c85dcd015829bb7734b2ed7f1eb847244f4665cb"
+        },
+        {
+          "name": "zel-v0.2.0-rc.26-aarch64-apple-darwin.tar.gz.sha256",
+          "size": 111,
+          "digest": "sha256:2b55d0b04ce9208e7a4c2146d0520d0c6b26a63dce3d1a632e59dded90bfd7b0"
+        },
+        {
+          "name": "zel-v0.2.0-rc.26-aarch64-pc-windows-msvc.zip",
+          "size": 10445647,
+          "digest": "sha256:6db19603b061b6864137209b85b1e363e9afda24ef27bbbf1e80d90a5b3827c9"
+        },
+        {
+          "name": "zel-v0.2.0-rc.26-aarch64-pc-windows-msvc.zip.sha256",
+          "size": 111,
+          "digest": "sha256:5d1fb1f115ad7a6e80b6bf0769378b1247016c3fa1b0ec779592bfdb14f1665f"
+        },
+        {
+          "name": "zel-v0.2.0-rc.26-aarch64-unknown-linux-gnu.tar.gz",
+          "size": 10287308,
+          "digest": "sha256:9a3935b6aec2282972d0c6283409bd0e9f5e5a74c4581abad38f0d36d04ebe62"
+        },
+        {
+          "name": "zel-v0.2.0-rc.26-aarch64-unknown-linux-gnu.tar.gz.sha256",
+          "size": 116,
+          "digest": "sha256:8c034e75c40b003b89b5e3eac469a1da3593337d2057dd13bbd0c5b7187dab08"
+        },
+        {
+          "name": "zel-v0.2.0-rc.26-x86_64-apple-darwin.tar.gz",
+          "size": 10131996,
+          "digest": "sha256:6ef94ed0bf9731cf8e8e4778cc9595f0aab37f9a579078367a7c58564bc81222"
+        },
+        {
+          "name": "zel-v0.2.0-rc.26-x86_64-apple-darwin.tar.gz.sha256",
+          "size": 110,
+          "digest": "sha256:a7d9042e8cedf345b69a0d05dbcb049968f223b42ed40ad2577f922fcdbf8959"
+        },
+        {
+          "name": "zel-v0.2.0-rc.26-x86_64-pc-windows-msvc.zip",
+          "size": 10621391,
+          "digest": "sha256:8d6cd3a280aa5617d0599966c4ce7eddedcb6a6903328e0d9e19a1cd04425c48"
+        },
+        {
+          "name": "zel-v0.2.0-rc.26-x86_64-pc-windows-msvc.zip.sha256",
+          "size": 110,
+          "digest": "sha256:7c5c274117bc362a8113a093855eb1f25fc723de9e3727a10fc8fa32bd95241b"
+        },
+        {
+          "name": "zel-v0.2.0-rc.26-x86_64-unknown-linux-gnu.tar.gz",
+          "size": 10423360,
+          "digest": "sha256:bfbcaae9cbc3819b5dceda22b0502df9a349b2112749f7bee8e821e8f381f69e"
+        },
+        {
+          "name": "zel-v0.2.0-rc.26-x86_64-unknown-linux-gnu.tar.gz.sha256",
+          "size": 115,
+          "digest": "sha256:61f01e5f24d0054620cc585c221e87683c899324b2db9adeb6408b493fe7e1f9"
+        },
+        {
+          "name": "zel-winget-v0.2.0-rc.26.zip",
+          "size": 1636,
+          "digest": "sha256:7e81296a0ea9f5b22891e166cb86e21664b7dcb64c2dc4b6b3a809e0ced3fb60"
+        },
+        {
+          "name": "zel.json",
+          "size": 1526,
+          "digest": "sha256:433b84b62710ebbc3b495055d76147c4df4dd28d71d180ab210b7e6a9d885fdb"
+        },
+        {
+          "name": "zel.rb",
+          "size": 2388,
+          "digest": "sha256:57d499e1f1f9f7f1ef10d6662ebcee9e951ac1f6d34e15e1f5dd38b3f6c74a50"
+        }
+      ]
+    }
+  ],
+  "publicHeader": {
+    "fixture": "examples/showcase/content",
+    "baseline": {
+      "version": "v0.2.0-rc.25",
+      "mode": "baseline",
+      "checkedAt": "2026-11-29T01:50:24.520Z",
+      "checks": [
+        {
+          "browser": "chromium",
+          "browserVersion": "151.0.7922.34",
+          "initial": {
+            "transition": "transform, background-color, border-color, backdrop-filter",
+            "backdrop": "none",
+            "solid": "false"
+          },
+          "solid": {
+            "transition": "transform, background-color, border-color, backdrop-filter",
+            "backdrop": "saturate(1.8) blur(20px)",
+            "solid": "true"
+          },
+          "reducedMotion": "none",
+          "httpRequests": [],
+          "browserErrors": []
+        },
+        {
+          "browser": "webkit",
+          "browserVersion": "26.5",
+          "initial": {
+            "transition": "transform, background-color, border-color, backdrop-filter",
+            "backdrop": "none",
+            "solid": "false"
+          },
+          "solid": {
+            "transition": "transform, background-color, border-color, backdrop-filter",
+            "backdrop": "saturate(1.8) blur(20px)",
+            "solid": "true"
+          },
+          "reducedMotion": "none",
+          "httpRequests": [],
+          "browserErrors": []
+        }
+      ]
+    },
+    "candidate": {
+      "version": "v0.2.0-rc.26",
+      "mode": "candidate",
+      "checkedAt": "2026-11-29T02:59:19.398Z",
+      "checks": [
+        {
+          "browser": "chromium",
+          "browserVersion": "151.0.7922.34",
+          "initial": {
+            "transition": "transform, background-color, border-color",
+            "backdrop": "none",
+            "solid": "false"
+          },
+          "solid": {
+            "transition": "transform, background-color, border-color",
+            "backdrop": "saturate(1.8) blur(20px)",
+            "solid": "true"
+          },
+          "reducedMotion": "none",
+          "httpRequests": [],
+          "browserErrors": []
+        },
+        {
+          "browser": "webkit",
+          "browserVersion": "26.5",
+          "initial": {
+            "transition": "transform, background-color, border-color",
+            "backdrop": "none",
+            "solid": "false"
+          },
+          "solid": {
+            "transition": "transform, background-color, border-color",
+            "backdrop": "saturate(1.8) blur(20px)",
+            "solid": "true"
+          },
+          "reducedMotion": "none",
+          "httpRequests": [],
+          "browserErrors": []
+        }
+      ]
+    }
+  },
+  "independentMac": {
+    "target": "x86_64-apple-darwin",
+    "repositories": [
+      "mylife-inc/Zellij",
+      "mylife-inc/releases"
+    ],
+    "conclusion": "success",
+    "realCachedDevelopmentBrowser": true,
+    "coverage": [
+      "checksum and installer verification",
+      "native upgrade protections",
+      "authoring and nine presets",
+      "portable build, serve, view and shutdown",
+      "rich file and HTTP generation, offline rebuild and validation",
+      "watch and invalid-edit recovery",
+      "editable sources",
+      "cached Next development, offline restart, edit recovery and shutdown",
+      "automatic Chromium reload, 13 fonts, math and diagrams",
+      "cache integrity, occupied ports, session cleanup and template verification"
+    ]
+  },
+  "localInstallation": {
+    "version": "zel 0.2.0-rc.26",
+    "binary": "~/Dev/config/zellij/bin/zel",
+    "sha256": "30acba4cef9656bce89b2a08498e7969f5944ba6228f6757e932f8ddbc156327",
+    "defaultResourceHome": "~/Dev/config/zellij",
+    "coldCache": true,
+    "emptySystemPath": true,
+    "build": true,
+    "offlineRebuild": true,
+    "offlineCheck": true
+  },
+  "channels": {
+    "homebrew": {
+      "repository": "mylife-inc/homebrew-tap",
+      "pr": 2,
+      "head": "838227ce5357274b6fd70e205ebe160078aa0cfc",
+      "merge": "5f7be48948ba484b965f834e9ca290bfe76d4ac2",
+      "prQualification": {
+        "url": "https://github.com/mylife-inc/homebrew-tap/actions/runs/46218261816",
+        "attempt": 1,
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 141207151163,
+            "name": "Install, upgrade and uninstall (ubuntu-latest)",
+            "conclusion": "success"
+          },
+          {
+            "id": 141207151342,
+            "name": "Install, upgrade and uninstall (ubuntu-24.04-arm)",
+            "conclusion": "success"
+          },
+          {
+            "id": 141207151408,
+            "name": "Install, upgrade and uninstall (macos-15)",
+            "conclusion": "success"
+          },
+          {
+            "id": 141207151433,
+            "name": "Install, upgrade and uninstall (macos-15-intel)",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "actualUpgrade": {
+        "url": "https://github.com/mylife-inc/homebrew-tap/actions/runs/46220130556",
+        "from": "0.2.0-rc.25",
+        "to": "0.2.0-rc.26",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "head": "5f7be48948ba484b965f834e9ca290bfe76d4ac2",
+        "jobs": [
+          {
+            "id": 141212728530,
+            "name": "Install, upgrade and uninstall (ubuntu-latest)",
+            "conclusion": "success"
+          },
+          {
+            "id": 141212728766,
+            "name": "Install, upgrade and uninstall (macos-15)",
+            "conclusion": "success"
+          },
+          {
+            "id": 141212728769,
+            "name": "Install, upgrade and uninstall (ubuntu-24.04-arm)",
+            "conclusion": "success"
+          },
+          {
+            "id": 141212728781,
+            "name": "Install, upgrade and uninstall (macos-15-intel)",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "recipeMatchesPublishedAsset": true
+    },
+    "scoop": {
+      "repository": "mylife-inc/scoop-bucket",
+      "pr": 2,
+      "head": "4f13cff2550a94755e64899148c37191ff22c644",
+      "merge": "43ad977a9cf8b160030238450dcdc1aa439fc417",
+      "prQualification": {
+        "url": "https://github.com/mylife-inc/scoop-bucket/actions/runs/46218266549",
+        "attempt": 1,
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 141207166283,
+            "name": "Scoop (x86_64-pc-windows-msvc, pwsh)",
+            "conclusion": "success"
+          },
+          {
+            "id": 141207166458,
+            "name": "Scoop (aarch64-pc-windows-msvc, powershell.exe)",
+            "conclusion": "success"
+          },
+          {
+            "id": 141207166474,
+            "name": "Scoop (aarch64-pc-windows-msvc, pwsh)",
+            "conclusion": "success"
+          },
+          {
+            "id": 141207166486,
+            "name": "Scoop (x86_64-pc-windows-msvc, powershell.exe)",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "actualUpgrade": {
+        "url": "https://github.com/mylife-inc/scoop-bucket/actions/runs/46220138719",
+        "from": "0.2.0-rc.25",
+        "to": "0.2.0-rc.26",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "head": "43ad977a9cf8b160030238450dcdc1aa439fc417",
+        "jobs": [
+          {
+            "id": 141212752974,
+            "name": "Scoop (aarch64-pc-windows-msvc, powershell.exe)",
+            "conclusion": "success"
+          },
+          {
+            "id": 141212753131,
+            "name": "Scoop (x86_64-pc-windows-msvc, powershell.exe)",
+            "conclusion": "success"
+          },
+          {
+            "id": 141212753163,
+            "name": "Scoop (x86_64-pc-windows-msvc, pwsh)",
+            "conclusion": "success"
+          },
+          {
+            "id": 141212753205,
+            "name": "Scoop (aarch64-pc-windows-msvc, pwsh)",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "recipeMatchesPublishedAsset": true
+    },
+    "confirmations": [
+      {
+        "channel": "homebrew",
+        "job": 141212728530,
+        "name": "Install, upgrade and uninstall (ubuntu-latest)",
+        "confirmation": [
+          "2026-11-29T03:24:04.1649196Z Verified actual CLI upgrade: 0.2.0-rc.25 to 0.2.0-rc.26"
+        ]
+      },
+      {
+        "channel": "homebrew",
+        "job": 141212728766,
+        "name": "Install, upgrade and uninstall (macos-15)",
+        "confirmation": [
+          "2026-11-29T03:24:01.5416610Z Verified actual CLI upgrade: 0.2.0-rc.25 to 0.2.0-rc.26"
+        ]
+      },
+      {
+        "channel": "homebrew",
+        "job": 141212728769,
+        "name": "Install, upgrade and uninstall (ubuntu-24.04-arm)",
+        "confirmation": [
+          "2026-11-29T03:24:08.8326527Z Verified actual CLI upgrade: 0.2.0-rc.25 to 0.2.0-rc.26"
+        ]
+      },
+      {
+        "channel": "homebrew",
+        "job": 141212728781,
+        "name": "Install, upgrade and uninstall (macos-15-intel)",
+        "confirmation": [
+          "2026-11-29T03:24:45.6036580Z Verified actual CLI upgrade: 0.2.0-rc.25 to 0.2.0-rc.26"
+        ]
+      },
+      {
+        "channel": "scoop",
+        "job": 141212753131,
+        "name": "Scoop (x86_64-pc-windows-msvc, powershell.exe)",
+        "confirmation": [
+          "2026-11-29T03:24:37.1536611Z Verified actual CLI upgrade: 0.2.0-rc.25 to 0.2.0-rc.26\r"
+        ]
+      },
+      {
+        "channel": "scoop",
+        "job": 141212753163,
+        "name": "Scoop (x86_64-pc-windows-msvc, pwsh)",
+        "confirmation": [
+          "2026-11-29T03:24:38.1654835Z Verified actual CLI upgrade: 0.2.0-rc.25 to 0.2.0-rc.26\r"
+        ]
+      },
+      {
+        "channel": "scoop",
+        "job": 141212753205,
+        "name": "Scoop (aarch64-pc-windows-msvc, pwsh)",
+        "confirmation": [
+          "2026-11-29T03:25:22.7671868Z Verified actual CLI upgrade: 0.2.0-rc.25 to 0.2.0-rc.26\r"
+        ]
+      },
+      {
+        "channel": "scoop",
+        "job": 141212752974,
+        "name": "Scoop (aarch64-pc-windows-msvc, powershell.exe)",
+        "confirmation": [
+          "2026-11-29T03:30:58.7181314Z Verified actual CLI upgrade: 0.2.0-rc.25 to 0.2.0-rc.26\r"
+        ]
+      }
+    ]
+  },
+  "tag": {
+    "name": "v0.2.0-rc.26",
+    "source": "9a4c47e9bbb1e6f3f3704adaee34427eaecd940a",
+    "unchanged": true
+  },
+  "deferred": [
+    "Historical rendering scheduling root-cause closure",
+    "Separate documentation hydration finding",
+    "Live provider verification",
+    "External catalog acceptance",
+    "Retirement under compatibility and source-retention guards"
+  ]
+}

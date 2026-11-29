@@ -1,7 +1,27 @@
 # Rc.26 header rendering release — 28 November 2026
 
-Status: source candidate preparation. Rc.25 remains the published installation
-target until the tagged release and public-download acceptance pass.
+Status: rc.26 assets are published in both repositories. Source qualification
+and independent public Mac verification pass. After GitHub interrupted the
+tagged workflow, independent cross-platform acceptance `46218983489` passes all
+18 jobs against the same immutable tag. All eight owned-channel upgrades pass;
+the revised guides are ready for production publication.
+
+## Qualified source
+
+[PR #277](https://github.com/mylife-inc/Zellij/pull/277) merges as `9a4c47e`,
+tree-identical to qualified `46ebb84` (`a179220` tree). Source CI `46212296471`
+passes all 37 executable jobs; cached PDF `46212296461` passes all nine, both
+on attempt 1. The browser artifact contains 556 expected results, 173 conditional
+skips, zero flaky/unexpected results, zero retries and zero runner errors.
+Windows x64 job `141188892918` passes the previously failing image reload check.
+
+The fresh pre-tag audit reports no production or development advisories. The
+ordinary release helper passes typechecking, schema drift, formatting, Clippy,
+556 engine tests and 863 Rust tests before tagging `9a4c47e`. Redundant main CI
+`46215018643` is cancelled only after verifying tree equality and absence of
+observed failures; it is not a passing run. All 13 main-image jobs in
+`46215018671` pass independently. Source/run identities are retained in the
+[release evidence](evidence/zellij-rc26-release-2026-11-28.json).
 
 ## Scope
 
@@ -14,18 +34,66 @@ of every historical rendering delay. The separate hydration finding stays open.
 
 The [development image assertion correction](zellij-dev-reload-assertions-2026-11-28.md)
 addresses the later Windows x64 failure on merged main. The original PR passed
-37 CI jobs, but that did not supersede this later failure. The candidate requires
-fresh native acceptance with navigation-aware assertions and unchanged deadlines.
+37 CI jobs, but that did not supersede this later failure. The candidate's fresh
+native acceptance passes with navigation-aware assertions and unchanged deadlines.
 
 The Rust workspace and standalone Docker recipe advance to `0.2.0-rc.26`.
 There is no command, schema, template identity or PDF licensing change. Published
-installation guides remain on rc.25 until verification. Provider/catalog checks
+installation guides advance to rc.26 after verification. Provider/catalog checks
 and distribution retirement remain separate; no old versions are removed here.
 
-## Required release gates
+## Published artifacts and verification
 
-- Qualify the final source with normal CI and PDF acceptance.
-- Run a fresh dependency audit and the ordinary release helper before tagging.
-- Verify all release jobs, all six native targets and matching public assets.
-- Independently exercise downloaded artifacts and real owned-channel upgrades.
-- Update installation guides after acceptance and verify production publication.
+Both repositories contain 58 matching assets, including the native installers,
+rich renderer, development runtime and PDF runtime with its corresponding source.
+The tag remains `v0.2.0-rc.26` at `9a4c47e`; no asset is replaced for verification.
+
+Tagged [release run 46215272560](https://github.com/mylife-inc/Zellij/actions/runs/46215272560)
+passes 49 jobs, then GitHub cancels all six public native installer jobs together
+at 03:02:38 UTC on 29 November. Each check annotation says GitHub Actions
+encountered an internal error. No job has a test-failure conclusion; cancelled
+log retrieval returns `BlobNotFound`. The failed-jobs retry ends without
+scheduling any jobs. The original workflow remains failed and is not counted as
+a clean first attempt. The existing public acceptance workflow is dispatched
+against the same immutable tag. [Run 46218983489](https://github.com/mylife-inc/Zellij/actions/runs/46218983489)
+passes all 18 jobs on its first attempt: all six public native installations,
+six cached PDF checks, both image architectures, both Next-PDF architectures and
+both website-template checks. It downloads the existing artifacts without
+rebuilding or republishing them.
+
+Independent Intel Mac public acceptance passes against both repositories,
+including installers, upgrade protections, authoring, rich builds, validation,
+watch recovery, editable sources, cached development with real browser reloads,
+offline restart, shutdown and templates. The installed local CLI matches the
+verified public archive and passes default-home cold generation, offline rebuild
+and offline validation with an empty system PATH.
+
+The same repository showcase was built from public rc.25 and rc.26 downloads,
+with isolated resource homes and empty PATH. The [header comparison](evidence/rc26-public-header/README.md)
+opens the generated home page using `file://` in Chromium and WebKit. Rc.26
+omits only filter interpolation, retains transform/background/border transitions,
+and preserves the Cupertino frosted endpoint. Both versions disable transitions
+under reduced motion. Neither run makes HTTP requests or reports browser errors.
+This verifies the published change, not every route or the historical root cause.
+
+## Channels and guides
+
+Both owned channel PRs pass four native lifecycle jobs each. Their published
+recipes match the verified release attachments exactly. Homebrew PR #2 merges
+as `5f7be48`; Scoop PR #2 merges as `43ad977`. Merge commits skip redundant
+automatic jobs, and explicit workflows exercise the full lifecycle with an
+actual rc.25-to-rc.26 upgrade. Homebrew `46220130556` passes all four jobs;
+Scoop `46220138719` passes all four too, both runs on attempt 1. Every job log
+confirms the actual old and new executable versions.
+
+The installation guide draft passes strict local validation and documentation
+workflow `46212743903`: 46 original plus 15 added routes, 282 original heading IDs,
+82 compatibility mappings and 29 byte-identical original images, with no captured
+browser errors. Evidence-only edits preserve those validated site inputs.
+PR #278 is ready for production publication. Its runtime inputs match the
+qualified release tag; site inputs match validated guide head `c882c0b`. The
+documentation workflow will independently build, preserve and publish that site.
+
+The historical rendering root cause and separate documentation hydration finding
+remain open. Deferred provider/catalog verification and retirement are separate;
+no old distributions are removed here. This is not stable 1.0 or a zero-bug claim.
