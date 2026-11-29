@@ -9,6 +9,7 @@ const variants = [
   { name: 'escape-cancel', url: '/' },
   { name: 'showcase-flat', url: '/' },
   { name: 'header-no-backdrop', url: '/' },
+  { name: 'header-instant-backdrop', url: '/' },
   { name: 'dom-effects', url: '/__resize-reduction/dom.html' },
   { name: 'dom-flat', url: '/__resize-reduction/dom.html?effects=off' },
 ].filter(variant => variant.name === (process.env.PROBE_VARIANT ?? 'showcase-control'));
@@ -32,7 +33,9 @@ test.afterEach(async ({ page }, info) => {
 
 // Distinct cases share the normal two worker/browser processes. No repeat-each
 // worker restart, active heartbeat or injected stall; assertion deadlines stay 5s.
-for (let iteration = 0; iteration < 32; iteration++) {
+const cases = Number(process.env.PROBE_CASES ?? 32);
+if (!Number.isInteger(cases) || cases < 1 || cases > 64) throw new Error('PROBE_CASES must be 1..64');
+for (let iteration = 0; iteration < cases; iteration++) {
   for (const variant of variants) {
     test(`${variant.name} / sequence ${iteration + 1}`, async ({ page }, info) => {
       const errors: string[] = [];
@@ -54,6 +57,9 @@ for (let iteration = 0; iteration < 32; iteration++) {
       });
       if (variant.name === 'header-no-backdrop') await page.addStyleTag({ content:
         '.zellij-header { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }',
+      });
+      if (variant.name === 'header-instant-backdrop') await page.addStyleTag({ content:
+        '.zellij-header { transition-property: transform, background-color, border-color !important; }',
       });
       for (let cycle = 0; cycle < 5; cycle++) {
         await test.step(`narrow/open/Escape/widen ${cycle + 1}`, async () => {
