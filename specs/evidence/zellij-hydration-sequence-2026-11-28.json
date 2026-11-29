@@ -1,0 +1,4998 @@
+{
+  "schemaVersion": 1,
+  "status": "bounded-investigation-complete-hydration-unresolved",
+  "recordedAt": "2026-11-29T04:49:30.683576+00:00",
+  "currentProductSource": "bf5d3aef6436983a79c03683fd6e6ac423a5be54",
+  "publishedCandidate": "v0.2.0-rc.26",
+  "historicalSource": "3d3b4260e41be106aac6be3286961d5d979498d0",
+  "review": {
+    "documentation": {
+      "since": "2026-11-13T00:00:00Z",
+      "runCount": 110,
+      "conclusions": {
+        "success": 108,
+        "cancelled": 2
+      },
+      "retriedRuns": [
+        46210562791,
+        44667179804
+      ],
+      "cancelledBeforeBrowser": [
+        45561220846,
+        44989625352
+      ]
+    },
+    "sourceCi": {
+      "since": "2026-11-27T00:00:00Z",
+      "runCount": 18,
+      "conclusions": {
+        "cancelled": 6,
+        "success": 11,
+        "failure": 1
+      },
+      "engineConclusions": {
+        "cancelled": 5,
+        "success": 12,
+        "failure": 1
+      }
+    },
+    "finding": "No new hydration failure in this bounded review; cancelled and retried runs retain their original outcomes.",
+    "documentationRuns": [
+      {
+        "id": 46220955686,
+        "created_at": "2026-11-29T03:34:10Z",
+        "head_sha": "699978b9f184d605915046d1d10d5500bccc4aed",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 46212743903,
+        "created_at": "2026-11-29T01:46:51Z",
+        "head_sha": "c882c0b3c2799664187eea1c8eb21ddd8f34c1f8",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 46210562791,
+        "created_at": "2026-11-29T01:18:30Z",
+        "head_sha": "36856f52c5f067354aea65f02f2224cabcd4d726",
+        "run_attempt": 2,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 46208071151,
+        "created_at": "2026-11-29T00:47:20Z",
+        "head_sha": "2a857664bdbfabb02e128fb2a2f498a2cb6f0aaf",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 46208004177,
+        "created_at": "2026-11-29T00:46:30Z",
+        "head_sha": "cf20774f0d223edcccc573dece0bd90d01e04ae1",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 46103727723,
+        "created_at": "2026-11-28T03:37:11Z",
+        "head_sha": "665cc43b70cf3b0c030b1be7fe4b267b0cfe1827",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 46098484138,
+        "created_at": "2026-11-28T02:31:20Z",
+        "head_sha": "244e4c5bc93f71a7a93f5e4bc8df85453ec38978",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 46089063545,
+        "created_at": "2026-11-28T00:39:38Z",
+        "head_sha": "f287b7436918f25c89d84a78dded507e5e4680a6",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 46085981969,
+        "created_at": "2026-11-28T00:05:11Z",
+        "head_sha": "30b06ca5cea08f38d1ba65ba8a4a9bf1a6f21402",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45806880663,
+        "created_at": "2026-11-26T11:02:26Z",
+        "head_sha": "c583efbaa515b2454d683b845baf137dbfaedddc",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45802055641,
+        "created_at": "2026-11-26T10:31:00Z",
+        "head_sha": "b6df903bc07042042ffa5da35bce52635679b904",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45791394799,
+        "created_at": "2026-11-26T09:22:41Z",
+        "head_sha": "2c3b7daa3be5b0f218b4584a8074e77b4f25d848",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45786080567,
+        "created_at": "2026-11-26T08:47:00Z",
+        "head_sha": "a3933b62b6cb382a2c21b769db8b6674db335211",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45778612289,
+        "created_at": "2026-11-26T07:52:48Z",
+        "head_sha": "288913cb74b9b9fb42207d72ffa7e520edd27cda",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45773987813,
+        "created_at": "2026-11-26T07:15:36Z",
+        "head_sha": "120cea98b2a9c8b296233134a145494c174ff174",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45769701259,
+        "created_at": "2026-11-26T06:39:28Z",
+        "head_sha": "54251255d05038e8525c7e1a9c170365b3bde1bc",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45764485531,
+        "created_at": "2026-11-26T05:53:16Z",
+        "head_sha": "85cea58c88eca5f93b5d3c64b1932ff1153c5b84",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45760836465,
+        "created_at": "2026-11-26T05:19:29Z",
+        "head_sha": "1e8f437844deee518f89e0c84c732199331f1515",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45760401481,
+        "created_at": "2026-11-26T05:15:29Z",
+        "head_sha": "37da78fdfe56daea3ef52ddd2dfcd2f9df391be4",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45759087026,
+        "created_at": "2026-11-26T05:03:32Z",
+        "head_sha": "7d11015e9da1a08f75b51b3254257b8916e4b736",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45757913718,
+        "created_at": "2026-11-26T04:52:14Z",
+        "head_sha": "d02bcec6542f9f8596b83e8f7791e765aaf74293",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45756990436,
+        "created_at": "2026-11-26T04:43:19Z",
+        "head_sha": "87be1bac3d7c43ab556a19322ea008332b4fcdb9",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45755246998,
+        "created_at": "2026-11-26T04:26:48Z",
+        "head_sha": "6b15bd6157b4c0a4d2985667696c8a160d3dd03e",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45751882892,
+        "created_at": "2026-11-26T03:54:51Z",
+        "head_sha": "f231e11d02f9908d42283de933a086f47e431253",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45749096433,
+        "created_at": "2026-11-26T03:28:07Z",
+        "head_sha": "e7d6a98786ec2647b0f2e25297d4077c7bec18ea",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45745470449,
+        "created_at": "2026-11-26T02:54:16Z",
+        "head_sha": "cc193d624e945f99d7aaabe3f9e185e28691afb1",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45744719627,
+        "created_at": "2026-11-26T02:47:14Z",
+        "head_sha": "3d7ab748b1b986650531c1731232be115f310a20",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45720791311,
+        "created_at": "2026-11-25T23:21:57Z",
+        "head_sha": "0d7e3a11dd8610fc7be8672cab2be5df1d2626f2",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45717207862,
+        "created_at": "2026-11-25T22:55:07Z",
+        "head_sha": "e6b11b7bf4670d8b9bba2c10d9d38bd93463945a",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45688978580,
+        "created_at": "2026-11-25T19:49:32Z",
+        "head_sha": "0adba60f2ea9820a1d6752e82b2c186ccb5ab1b8",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45682344211,
+        "created_at": "2026-11-25T19:09:20Z",
+        "head_sha": "f00aca63f411d632c484b9c2edb95f3fdbc3074c",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45678848161,
+        "created_at": "2026-11-25T18:48:17Z",
+        "head_sha": "b17f4db950063a79aab5c40f1c68501fec792e95",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45677799079,
+        "created_at": "2026-11-25T18:41:59Z",
+        "head_sha": "58996634e18b917435c3b799fabd9e7e33cdab99",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45677019331,
+        "created_at": "2026-11-25T18:37:16Z",
+        "head_sha": "ac69e5cbf3774fd750d91743ff37f60dc3253707",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45581948168,
+        "created_at": "2026-11-25T09:04:33Z",
+        "head_sha": "b9f23eaa499492d8350ff8ced7c86d67e3c07618",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45577816193,
+        "created_at": "2026-11-25T08:36:46Z",
+        "head_sha": "539d6b13a6653f94b411e0622239ab9649396835",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45576632321,
+        "created_at": "2026-11-25T08:28:52Z",
+        "head_sha": "757cbba27ec594c97ba7bd7721ef405a1373618a",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45564988393,
+        "created_at": "2026-11-25T07:01:56Z",
+        "head_sha": "65249fa7b685879538bfcc4719414e90d15b176e",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45561362493,
+        "created_at": "2026-11-25T06:32:30Z",
+        "head_sha": "0396005fb55fd30d05a0ed28fc8b98471134c991",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45561220846,
+        "created_at": "2026-11-25T06:31:20Z",
+        "head_sha": "db34745f6cb66b36a1b97630d17b6bff2d1df878",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "cancelled"
+      },
+      {
+        "id": 45561063952,
+        "created_at": "2026-11-25T06:30:11Z",
+        "head_sha": "c6ca0f76d9bdeafe8ea9bd7374a6ea8c90f67116",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45552922736,
+        "created_at": "2026-11-25T05:20:46Z",
+        "head_sha": "67a411e0ec69311caa3da9d9a3d7b236e3392d93",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45548294537,
+        "created_at": "2026-11-25T04:39:39Z",
+        "head_sha": "0d83284051795c108fe4dbceffdaee140c916d34",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45538460646,
+        "created_at": "2026-11-25T03:13:25Z",
+        "head_sha": "f8578e565bc9507782f42022dcacc331c4c15fa0",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45535195304,
+        "created_at": "2026-11-25T02:45:18Z",
+        "head_sha": "9498a7552e04d4e45dce6ebb4fd9e321e950edf7",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45530964705,
+        "created_at": "2026-11-25T02:09:53Z",
+        "head_sha": "013dc78ed8bab4bf2a4428de649aa7bd7f1b2477",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45530308458,
+        "created_at": "2026-11-25T02:04:23Z",
+        "head_sha": "57119548a68dfeb03891e501bdb2adb543d52cf2",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45530113030,
+        "created_at": "2026-11-25T02:02:45Z",
+        "head_sha": "83dec90d245fb4a6b9389c5135207fb543aed3a4",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45529933882,
+        "created_at": "2026-11-25T02:01:16Z",
+        "head_sha": "52fe4ed3de77439c9c2374d71890c34cd3f6925f",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45498740731,
+        "created_at": "2026-11-24T22:12:38Z",
+        "head_sha": "191a882339727aece2d56c9e0f13b2eb4dca64c5",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45494370780,
+        "created_at": "2026-11-24T21:45:59Z",
+        "head_sha": "03d0d00cfbea91e0f761a92ddd0ac7397874eee8",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45493349928,
+        "created_at": "2026-11-24T21:39:48Z",
+        "head_sha": "2f8e5b592068feee8720ee16aefba406a90d9eef",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45308679236,
+        "created_at": "2026-11-24T01:56:13Z",
+        "head_sha": "e64e07cb81d764e5ff2a9482f5d4247c27b831d9",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45305132278,
+        "created_at": "2026-11-24T01:27:07Z",
+        "head_sha": "c1d768ab65fa9cfd295239f1e26b6f9d9b97fc4f",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45304356684,
+        "created_at": "2026-11-24T01:20:49Z",
+        "head_sha": "06e26789e51f51709fc18631929ebc0edecb8772",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45010872211,
+        "created_at": "2026-11-22T10:07:27Z",
+        "head_sha": "9e7c58eb7d6e4d65810ab321c2dfe8744b948f7e",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45010001410,
+        "created_at": "2026-11-22T09:56:58Z",
+        "head_sha": "9bfbf1cae8377f61a740814f05e519ad2fe33302",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45007103195,
+        "created_at": "2026-11-22T09:20:56Z",
+        "head_sha": "3d3b4260e41be106aac6be3286961d5d979498d0",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45004886307,
+        "created_at": "2026-11-22T08:53:10Z",
+        "head_sha": "bedf63eb865250bc2bce689d01694bb5cdb03792",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45003811900,
+        "created_at": "2026-11-22T08:39:14Z",
+        "head_sha": "d1ace51c588b7efb60c3f019007bf2ad68272b92",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45003586282,
+        "created_at": "2026-11-22T08:36:13Z",
+        "head_sha": "ed5e768f8f2e649dafab37a3b7dab35d5e856181",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44993302913,
+        "created_at": "2026-11-22T06:20:49Z",
+        "head_sha": "43894a128311ec798a41fda0d1326daeaba47152",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44993009663,
+        "created_at": "2026-11-22T06:16:53Z",
+        "head_sha": "dcf5adc309471847005078c7bed5ec97a30c7fcf",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44992644419,
+        "created_at": "2026-11-22T06:11:54Z",
+        "head_sha": "604bab2b24eee2595beecf1fb795c280efb26b01",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44991379592,
+        "created_at": "2026-11-22T05:54:18Z",
+        "head_sha": "05007219997a254292b8b4177750e1a4f792168a",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44989625352,
+        "created_at": "2026-11-22T05:29:32Z",
+        "head_sha": "faaee97afb21f89723989e4c063ea78c34079e96",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "cancelled"
+      },
+      {
+        "id": 44987846526,
+        "created_at": "2026-11-22T05:05:10Z",
+        "head_sha": "15b66254e35e9e1c10c7d13a7daf310d894688c1",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44987721767,
+        "created_at": "2026-11-22T05:03:29Z",
+        "head_sha": "e3bc39ac296ed8c58721a3aa6d1551bff26ccca8",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44986539962,
+        "created_at": "2026-11-22T04:46:47Z",
+        "head_sha": "baaf064a25062c9b93842c29ab0d6a71944924f7",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44986078406,
+        "created_at": "2026-11-22T04:40:24Z",
+        "head_sha": "b8f59a34f94abb16c0422caee2a2123f1ad0e095",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44985792844,
+        "created_at": "2026-11-22T04:36:22Z",
+        "head_sha": "6d5b2390e156b34aefd281a974cbd5bb765ddd6c",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44985612124,
+        "created_at": "2026-11-22T04:33:56Z",
+        "head_sha": "464e8fcebdb329512e90aa7c7f7099e9f784f4b9",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44983234027,
+        "created_at": "2026-11-22T04:02:00Z",
+        "head_sha": "e82a58653210acd68a638c7155866e561aebdc3d",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44951019765,
+        "created_at": "2026-11-21T21:20:27Z",
+        "head_sha": "01f90e9c65c461c2d561c89e364c66bde074df7e",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44949492320,
+        "created_at": "2026-11-21T21:03:13Z",
+        "head_sha": "127fb1360f5ebec6db467e86fc9c43cbdd3f8677",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44893589525,
+        "created_at": "2026-11-21T10:17:01Z",
+        "head_sha": "4d1654954e027dc6905775f90a5ab60672c0fa07",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44890416851,
+        "created_at": "2026-11-21T09:36:54Z",
+        "head_sha": "6c752c3c312a04ad031127882549a3c472fe9b19",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44883600267,
+        "created_at": "2026-11-21T08:10:15Z",
+        "head_sha": "2e8be27764909f21d61d5d407d1f7d8ab9700cec",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44883320551,
+        "created_at": "2026-11-21T08:06:45Z",
+        "head_sha": "e9ce97a8ecc72e56617c5ea930ca24fafa708b37",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44876017308,
+        "created_at": "2026-11-21T06:32:20Z",
+        "head_sha": "02ea7f7c63c39f68801a506a7c098e7048e1f43a",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44875709182,
+        "created_at": "2026-11-21T06:28:33Z",
+        "head_sha": "f26000faa1cd2e827f0da735a91ce9bc4df2a23c",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44730090071,
+        "created_at": "2026-11-20T11:44:49Z",
+        "head_sha": "ad70e529922e008ca9c9b74d67f4ff8c68f5ad7a",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44729618731,
+        "created_at": "2026-11-20T11:41:15Z",
+        "head_sha": "8fbbb8839498a9d400f46ee3f5cb5957f9d02f59",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44716061784,
+        "created_at": "2026-11-20T10:04:22Z",
+        "head_sha": "7bacba01ef1638a21b5a5d10da5c9ee6e81be176",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44712966349,
+        "created_at": "2026-11-20T09:42:18Z",
+        "head_sha": "6b0d6e49e733c8f37f28b618912f51a2b6c1d9e4",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44712312302,
+        "created_at": "2026-11-20T09:37:33Z",
+        "head_sha": "2343b35652c039de19de33d69902e7d078574fc4",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44711923180,
+        "created_at": "2026-11-20T09:34:50Z",
+        "head_sha": "3df914c2ced39f30af238b37af3ed95aa7d178ed",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44689951271,
+        "created_at": "2026-11-20T06:44:37Z",
+        "head_sha": "508c8492742d921009c390af7969aa7f025924ef",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44689179460,
+        "created_at": "2026-11-20T06:38:03Z",
+        "head_sha": "4bc0c86ef78d9b4fd0615e9c6cd03def434fd596",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44685970298,
+        "created_at": "2026-11-20T06:10:48Z",
+        "head_sha": "0e0258611d9d11c4299e180938d2417b337c58a0",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44681636242,
+        "created_at": "2026-11-20T05:31:55Z",
+        "head_sha": "7f4bc741bd2ef7cca2784a6767223c97f22cb27a",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44680967106,
+        "created_at": "2026-11-20T05:25:48Z",
+        "head_sha": "460cad282690f55419c861d29ccc63bb9559c98d",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44670647146,
+        "created_at": "2026-11-20T03:52:41Z",
+        "head_sha": "05a062dac93f12ea39555160caec7a01c08032e1",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44669980020,
+        "created_at": "2026-11-20T03:46:32Z",
+        "head_sha": "d7f748c2923f6d6c9adcbf13d9e412d339f3bd8f",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44667179804,
+        "created_at": "2026-11-20T03:21:37Z",
+        "head_sha": "9206950a35bf845dc3d639baac740f8073ddd7ee",
+        "run_attempt": 2,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44662762038,
+        "created_at": "2026-11-20T02:43:02Z",
+        "head_sha": "39503d76afda5f144648b8f65ea5da9ac5a545c1",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44661261207,
+        "created_at": "2026-11-20T02:30:17Z",
+        "head_sha": "ebc26d5e90b0f2f2c86e34f2d8fd8782c8d6d7cf",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44645212486,
+        "created_at": "2026-11-20T00:21:30Z",
+        "head_sha": "de409a637461645f4bb478bfa4f6bf00d8a83349",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44640508886,
+        "created_at": "2026-11-19T23:46:59Z",
+        "head_sha": "3c81d6bd79ca242592f3e949a7f34d63db29d244",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44637241596,
+        "created_at": "2026-11-19T23:23:25Z",
+        "head_sha": "73979dede7c5029b014c72405b5ef71c9ed3e705",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44632923189,
+        "created_at": "2026-11-19T22:54:28Z",
+        "head_sha": "5a03e13f25ac1d8e53b7fa5aec86b44c3e384a9e",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44628797416,
+        "created_at": "2026-11-19T22:27:30Z",
+        "head_sha": "d3cc2d5078d8d1d554aff30b340d085ec718ed3a",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44627745419,
+        "created_at": "2026-11-19T22:20:50Z",
+        "head_sha": "3ae872f7cdba717605e996ae6d0b7dd0a5e75f71",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44627014633,
+        "created_at": "2026-11-19T22:16:21Z",
+        "head_sha": "27545c08ff3f6380a35ba4fcc74b69f392bb3240",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44625255528,
+        "created_at": "2026-11-19T22:05:42Z",
+        "head_sha": "80119b64f9f1f0e4fd48d8e6b02423bbb70a626d",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44623359144,
+        "created_at": "2026-11-19T21:54:03Z",
+        "head_sha": "d4e9b9ee0d0fa4ffd3c34057c1be449837f250d7",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44612823122,
+        "created_at": "2026-11-19T20:50:58Z",
+        "head_sha": "c4c2bb4bb22f9a8a4148ef9742823bf159cbd6cd",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44605947651,
+        "created_at": "2026-11-19T20:10:38Z",
+        "head_sha": "a59b8304d96a803b3aa6e8247a9dc9cd35269b8d",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44603977683,
+        "created_at": "2026-11-19T19:59:27Z",
+        "head_sha": "be1190838991a3972844a3551aba3b5186303878",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 44602927331,
+        "created_at": "2026-11-19T19:53:10Z",
+        "head_sha": "a56843f8188ff92198ffa2aae11c2ccf7c2c53ef",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "sourceCiRuns": [
+      {
+        "id": 46215018643,
+        "created_at": "2026-11-29T02:16:27Z",
+        "head_sha": "9a4c47e9bbb1e6f3f3704adaee34427eaecd940a",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "cancelled"
+      },
+      {
+        "id": 46212296471,
+        "created_at": "2026-11-29T01:40:57Z",
+        "head_sha": "46ebb840f2b161931cf669f74397a5b795569408",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 46210562815,
+        "created_at": "2026-11-29T01:18:30Z",
+        "head_sha": "36856f52c5f067354aea65f02f2224cabcd4d726",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 46208071190,
+        "created_at": "2026-11-29T00:47:20Z",
+        "head_sha": "2a857664bdbfabb02e128fb2a2f498a2cb6f0aaf",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 46208004343,
+        "created_at": "2026-11-29T00:46:30Z",
+        "head_sha": "cf20774f0d223edcccc573dece0bd90d01e04ae1",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "cancelled"
+      },
+      {
+        "id": 46198132716,
+        "created_at": "2026-11-28T22:44:12Z",
+        "head_sha": "95a387fb8272a789b4a4f906793d293b2098372e",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 46195381510,
+        "created_at": "2026-11-28T22:11:19Z",
+        "head_sha": "fa490386690e97bef78dfc181c9ae2dce6fc971f",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 46137348189,
+        "created_at": "2026-11-28T10:54:20Z",
+        "head_sha": "8591cd92ef1d96b7e92de9706f8ee286a58892ff",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 46134705505,
+        "created_at": "2026-11-28T10:20:23Z",
+        "head_sha": "649e9f9a0d6960b286fe7554081814dc471efd5b",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 46134613128,
+        "created_at": "2026-11-28T10:19:16Z",
+        "head_sha": "13f4763f16455ae24a3f96beb040935e8f8ab1ca",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "cancelled"
+      },
+      {
+        "id": 46098006538,
+        "created_at": "2026-11-28T02:25:35Z",
+        "head_sha": "988e3212a6dc127a9c2ab2556657ad02d5861aa3",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "cancelled"
+      },
+      {
+        "id": 46095168788,
+        "created_at": "2026-11-28T01:51:08Z",
+        "head_sha": "eac6ca0f39b69dcb33fae16f30088191e470e03e",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 46095045589,
+        "created_at": "2026-11-28T01:49:39Z",
+        "head_sha": "7886b03b3ee6a917382fd065fd4d8789cf474a74",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "cancelled"
+      },
+      {
+        "id": 46089063609,
+        "created_at": "2026-11-28T00:39:38Z",
+        "head_sha": "f287b7436918f25c89d84a78dded507e5e4680a6",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "cancelled"
+      },
+      {
+        "id": 46085981975,
+        "created_at": "2026-11-28T00:05:11Z",
+        "head_sha": "30b06ca5cea08f38d1ba65ba8a4a9bf1a6f21402",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45956665792,
+        "created_at": "2026-11-27T07:10:41Z",
+        "head_sha": "24784c90e0cf429927df3d4aa2eff5461ec5428d",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45934928276,
+        "created_at": "2026-11-27T03:34:11Z",
+        "head_sha": "5096ec1b0c7d7c3bb18b135044dc5a6abe03c28d",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 45923597757,
+        "created_at": "2026-11-27T01:37:16Z",
+        "head_sha": "ff78154fcf0ca7f21ce91344b9821e73a81c86cf",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "jobReview": [
+      {
+        "run": 46215018643,
+        "attempt": 1,
+        "kind": "CI",
+        "jobs": [
+          {
+            "id": 141197026399,
+            "name": "Engine",
+            "conclusion": "cancelled",
+            "steps": []
+          }
+        ]
+      },
+      {
+        "run": 46212296471,
+        "attempt": 1,
+        "kind": "CI",
+        "jobs": [
+          {
+            "id": 141188477934,
+            "name": "Engine",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Set up job",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:41:00Z",
+                "completed_at": "2026-11-29T01:41:02Z"
+              },
+              {
+                "name": "Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:41:02Z",
+                "completed_at": "2026-11-29T01:41:04Z"
+              },
+              {
+                "name": "Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:41:04Z",
+                "completed_at": "2026-11-29T01:41:10Z"
+              },
+              {
+                "name": "Run npm ci",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:41:10Z",
+                "completed_at": "2026-11-29T01:41:18Z"
+              },
+              {
+                "name": "Run node --test scripts/publish-docs.test.mjs scripts/check-print-fonts.test.mjs scripts/retire-release-images.test.mjs scripts/review-release-retention.test.mjs scripts/retire-reviewed-distributions.test.mjs scripts/homebrew-formula.test.mjs scripts/scoop-manifest.test.mjs scripts/winget-manifest.test.mjs scripts/release-policy.test.mjs scripts/download-release.test.mjs scripts/check-delivery-http.test.mjs scripts/check-live-providers.test.mjs scripts/check-vercel-live.test.mjs scripts/check-fly-live.test.mjs scripts/check-s3-live.test.mjs scripts/preview-client.test.mjs scripts/browser-failure-state.test.mjs scripts/report-browser-results.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:41:18Z",
+                "completed_at": "2026-11-29T01:41:21Z"
+              },
+              {
+                "name": "Run node --test scripts/check-dependency-audit.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:41:21Z",
+                "completed_at": "2026-11-29T01:41:21Z"
+              },
+              {
+                "name": "Audit production and development dependencies",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:41:21Z",
+                "completed_at": "2026-11-29T01:41:22Z"
+              },
+              {
+                "name": "Optional Next development dependency lock and audit",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:41:22Z",
+                "completed_at": "2026-11-29T01:41:22Z"
+              },
+              {
+                "name": "Run npm run typecheck",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:41:22Z",
+                "completed_at": "2026-11-29T01:41:40Z"
+              },
+              {
+                "name": "Run npm test",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:41:40Z",
+                "completed_at": "2026-11-29T01:41:53Z"
+              },
+              {
+                "name": "Run npm run build --workspace @shebka/zellij",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:41:53Z",
+                "completed_at": "2026-11-29T01:42:10Z"
+              },
+              {
+                "name": "Installed development watcher owns its child process",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:42:10Z",
+                "completed_at": "2026-11-29T01:42:12Z"
+              },
+              {
+                "name": "Authored examples pass deep and strict validation",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:42:12Z",
+                "completed_at": "2026-11-29T01:42:14Z"
+              },
+              {
+                "name": "Build documentation with the preserved authored images",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:42:14Z",
+                "completed_at": "2026-11-29T01:42:55Z"
+              },
+              {
+                "name": "Run npx playwright install --with-deps chromium --only-shell",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:42:55Z",
+                "completed_at": "2026-11-29T01:43:09Z"
+              },
+              {
+                "name": "Published documentation routes, bookmarks, assets and search survive",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:43:09Z",
+                "completed_at": "2026-11-29T01:43:20Z"
+              },
+              {
+                "name": "Documentation tolerates head annotations and rejects hydration and runtime errors",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:43:20Z",
+                "completed_at": "2026-11-29T01:44:02Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:44:02Z",
+                "completed_at": "2026-11-29T01:44:02Z"
+              },
+              {
+                "name": "Post Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:44:02Z",
+                "completed_at": "2026-11-29T01:44:02Z"
+              },
+              {
+                "name": "Post Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:44:02Z",
+                "completed_at": "2026-11-29T01:44:02Z"
+              },
+              {
+                "name": "Complete job",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:44:02Z",
+                "completed_at": "2026-11-29T01:44:02Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run": 46210562815,
+        "attempt": 1,
+        "kind": "CI",
+        "jobs": [
+          {
+            "id": 141183101110,
+            "name": "Engine",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Set up job",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:18:33Z",
+                "completed_at": "2026-11-29T01:18:34Z"
+              },
+              {
+                "name": "Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:18:34Z",
+                "completed_at": "2026-11-29T01:18:36Z"
+              },
+              {
+                "name": "Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:18:36Z",
+                "completed_at": "2026-11-29T01:18:39Z"
+              },
+              {
+                "name": "Run npm ci",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:18:39Z",
+                "completed_at": "2026-11-29T01:18:47Z"
+              },
+              {
+                "name": "Run node --test scripts/publish-docs.test.mjs scripts/check-print-fonts.test.mjs scripts/retire-release-images.test.mjs scripts/review-release-retention.test.mjs scripts/retire-reviewed-distributions.test.mjs scripts/homebrew-formula.test.mjs scripts/scoop-manifest.test.mjs scripts/winget-manifest.test.mjs scripts/release-policy.test.mjs scripts/download-release.test.mjs scripts/check-delivery-http.test.mjs scripts/check-live-providers.test.mjs scripts/check-vercel-live.test.mjs scripts/check-fly-live.test.mjs scripts/check-s3-live.test.mjs scripts/preview-client.test.mjs scripts/browser-failure-state.test.mjs scripts/report-browser-results.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:18:47Z",
+                "completed_at": "2026-11-29T01:18:51Z"
+              },
+              {
+                "name": "Run node --test scripts/check-dependency-audit.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:18:51Z",
+                "completed_at": "2026-11-29T01:18:51Z"
+              },
+              {
+                "name": "Audit production and development dependencies",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:18:51Z",
+                "completed_at": "2026-11-29T01:18:52Z"
+              },
+              {
+                "name": "Optional Next development dependency lock and audit",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:18:52Z",
+                "completed_at": "2026-11-29T01:18:53Z"
+              },
+              {
+                "name": "Run npm run typecheck",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:18:53Z",
+                "completed_at": "2026-11-29T01:19:14Z"
+              },
+              {
+                "name": "Run npm test",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:19:14Z",
+                "completed_at": "2026-11-29T01:19:31Z"
+              },
+              {
+                "name": "Run npm run build --workspace @shebka/zellij",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:19:31Z",
+                "completed_at": "2026-11-29T01:19:50Z"
+              },
+              {
+                "name": "Installed development watcher owns its child process",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:19:50Z",
+                "completed_at": "2026-11-29T01:19:52Z"
+              },
+              {
+                "name": "Authored examples pass deep and strict validation",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:19:52Z",
+                "completed_at": "2026-11-29T01:19:55Z"
+              },
+              {
+                "name": "Build documentation with the preserved authored images",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:19:55Z",
+                "completed_at": "2026-11-29T01:20:42Z"
+              },
+              {
+                "name": "Run npx playwright install --with-deps chromium --only-shell",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:20:42Z",
+                "completed_at": "2026-11-29T01:20:58Z"
+              },
+              {
+                "name": "Published documentation routes, bookmarks, assets and search survive",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:20:58Z",
+                "completed_at": "2026-11-29T01:21:10Z"
+              },
+              {
+                "name": "Documentation tolerates head annotations and rejects hydration and runtime errors",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:21:10Z",
+                "completed_at": "2026-11-29T01:21:55Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:21:55Z",
+                "completed_at": "2026-11-29T01:21:55Z"
+              },
+              {
+                "name": "Post Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:21:55Z",
+                "completed_at": "2026-11-29T01:21:56Z"
+              },
+              {
+                "name": "Post Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:21:56Z",
+                "completed_at": "2026-11-29T01:21:56Z"
+              },
+              {
+                "name": "Complete job",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:21:56Z",
+                "completed_at": "2026-11-29T01:21:56Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run": 46208071190,
+        "attempt": 1,
+        "kind": "CI",
+        "jobs": [
+          {
+            "id": 141175314112,
+            "name": "Engine",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Set up job",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:47:40Z",
+                "completed_at": "2026-11-29T00:47:40Z"
+              },
+              {
+                "name": "Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:47:40Z",
+                "completed_at": "2026-11-29T00:47:43Z"
+              },
+              {
+                "name": "Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:47:43Z",
+                "completed_at": "2026-11-29T00:47:45Z"
+              },
+              {
+                "name": "Run npm ci",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:47:45Z",
+                "completed_at": "2026-11-29T00:47:57Z"
+              },
+              {
+                "name": "Run node --test scripts/publish-docs.test.mjs scripts/check-print-fonts.test.mjs scripts/retire-release-images.test.mjs scripts/review-release-retention.test.mjs scripts/retire-reviewed-distributions.test.mjs scripts/homebrew-formula.test.mjs scripts/scoop-manifest.test.mjs scripts/winget-manifest.test.mjs scripts/release-policy.test.mjs scripts/download-release.test.mjs scripts/check-delivery-http.test.mjs scripts/check-live-providers.test.mjs scripts/check-vercel-live.test.mjs scripts/check-fly-live.test.mjs scripts/check-s3-live.test.mjs scripts/preview-client.test.mjs scripts/browser-failure-state.test.mjs scripts/report-browser-results.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:47:57Z",
+                "completed_at": "2026-11-29T00:48:01Z"
+              },
+              {
+                "name": "Run node --test scripts/check-dependency-audit.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:48:01Z",
+                "completed_at": "2026-11-29T00:48:02Z"
+              },
+              {
+                "name": "Audit production and development dependencies",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:48:02Z",
+                "completed_at": "2026-11-29T00:48:03Z"
+              },
+              {
+                "name": "Optional Next development dependency lock and audit",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:48:03Z",
+                "completed_at": "2026-11-29T00:48:03Z"
+              },
+              {
+                "name": "Run npm run typecheck",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:48:03Z",
+                "completed_at": "2026-11-29T00:48:31Z"
+              },
+              {
+                "name": "Run npm test",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:48:31Z",
+                "completed_at": "2026-11-29T00:48:53Z"
+              },
+              {
+                "name": "Run npm run build --workspace @shebka/zellij",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:48:53Z",
+                "completed_at": "2026-11-29T00:49:17Z"
+              },
+              {
+                "name": "Installed development watcher owns its child process",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:49:17Z",
+                "completed_at": "2026-11-29T00:49:19Z"
+              },
+              {
+                "name": "Authored examples pass deep and strict validation",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:49:19Z",
+                "completed_at": "2026-11-29T00:49:23Z"
+              },
+              {
+                "name": "Build documentation with the preserved authored images",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:49:23Z",
+                "completed_at": "2026-11-29T00:50:25Z"
+              },
+              {
+                "name": "Run npx playwright install --with-deps chromium --only-shell",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:50:25Z",
+                "completed_at": "2026-11-29T00:50:41Z"
+              },
+              {
+                "name": "Published documentation routes, bookmarks, assets and search survive",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:50:41Z",
+                "completed_at": "2026-11-29T00:50:57Z"
+              },
+              {
+                "name": "Documentation tolerates head annotations and rejects hydration and runtime errors",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:50:57Z",
+                "completed_at": "2026-11-29T00:51:49Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:51:49Z",
+                "completed_at": "2026-11-29T00:51:50Z"
+              },
+              {
+                "name": "Post Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:51:50Z",
+                "completed_at": "2026-11-29T00:51:50Z"
+              },
+              {
+                "name": "Post Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:51:50Z",
+                "completed_at": "2026-11-29T00:51:50Z"
+              },
+              {
+                "name": "Complete job",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:51:50Z",
+                "completed_at": "2026-11-29T00:51:50Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run": 46208004343,
+        "attempt": 1,
+        "kind": "CI",
+        "jobs": [
+          {
+            "id": 141175032971,
+            "name": "Engine",
+            "conclusion": "cancelled",
+            "steps": [
+              {
+                "name": "Set up job",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:46:34Z",
+                "completed_at": "2026-11-29T00:46:34Z"
+              },
+              {
+                "name": "Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:46:34Z",
+                "completed_at": "2026-11-29T00:46:37Z"
+              },
+              {
+                "name": "Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:46:37Z",
+                "completed_at": "2026-11-29T00:46:40Z"
+              },
+              {
+                "name": "Run npm ci",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:46:40Z",
+                "completed_at": "2026-11-29T00:46:50Z"
+              },
+              {
+                "name": "Run node --test scripts/publish-docs.test.mjs scripts/check-print-fonts.test.mjs scripts/retire-release-images.test.mjs scripts/review-release-retention.test.mjs scripts/retire-reviewed-distributions.test.mjs scripts/homebrew-formula.test.mjs scripts/scoop-manifest.test.mjs scripts/winget-manifest.test.mjs scripts/release-policy.test.mjs scripts/download-release.test.mjs scripts/check-delivery-http.test.mjs scripts/check-live-providers.test.mjs scripts/check-vercel-live.test.mjs scripts/check-fly-live.test.mjs scripts/check-s3-live.test.mjs scripts/preview-client.test.mjs scripts/browser-failure-state.test.mjs scripts/report-browser-results.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:46:50Z",
+                "completed_at": "2026-11-29T00:46:54Z"
+              },
+              {
+                "name": "Run node --test scripts/check-dependency-audit.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:46:54Z",
+                "completed_at": "2026-11-29T00:46:54Z"
+              },
+              {
+                "name": "Audit production and development dependencies",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:46:54Z",
+                "completed_at": "2026-11-29T00:46:55Z"
+              },
+              {
+                "name": "Optional Next development dependency lock and audit",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:46:55Z",
+                "completed_at": "2026-11-29T00:46:56Z"
+              },
+              {
+                "name": "Run npm run typecheck",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:46:56Z",
+                "completed_at": "2026-11-29T00:47:20Z"
+              },
+              {
+                "name": "Run npm test",
+                "conclusion": "cancelled",
+                "started_at": "2026-11-29T00:47:20Z",
+                "completed_at": "2026-11-29T00:47:33Z"
+              },
+              {
+                "name": "Run npm run build --workspace @shebka/zellij",
+                "conclusion": "skipped",
+                "started_at": "2026-11-29T00:47:33Z",
+                "completed_at": "2026-11-29T00:47:33Z"
+              },
+              {
+                "name": "Installed development watcher owns its child process",
+                "conclusion": "skipped",
+                "started_at": "2026-11-29T00:47:33Z",
+                "completed_at": "2026-11-29T00:47:33Z"
+              },
+              {
+                "name": "Authored examples pass deep and strict validation",
+                "conclusion": "skipped",
+                "started_at": "2026-11-29T00:47:33Z",
+                "completed_at": "2026-11-29T00:47:33Z"
+              },
+              {
+                "name": "Build documentation with the preserved authored images",
+                "conclusion": "skipped",
+                "started_at": "2026-11-29T00:47:33Z",
+                "completed_at": "2026-11-29T00:47:33Z"
+              },
+              {
+                "name": "Run npx playwright install --with-deps chromium --only-shell",
+                "conclusion": "skipped",
+                "started_at": "2026-11-29T00:47:33Z",
+                "completed_at": "2026-11-29T00:47:33Z"
+              },
+              {
+                "name": "Published documentation routes, bookmarks, assets and search survive",
+                "conclusion": "skipped",
+                "started_at": "2026-11-29T00:47:33Z",
+                "completed_at": "2026-11-29T00:47:33Z"
+              },
+              {
+                "name": "Documentation tolerates head annotations and rejects hydration and runtime errors",
+                "conclusion": "skipped",
+                "started_at": "2026-11-29T00:47:33Z",
+                "completed_at": "2026-11-29T00:47:33Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:47:33Z",
+                "completed_at": "2026-11-29T00:47:34Z"
+              },
+              {
+                "name": "Post Run actions/setup-node@v7",
+                "conclusion": "skipped",
+                "started_at": "2026-11-29T00:47:34Z",
+                "completed_at": "2026-11-29T00:47:34Z"
+              },
+              {
+                "name": "Post Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:47:34Z",
+                "completed_at": "2026-11-29T00:47:34Z"
+              },
+              {
+                "name": "Complete job",
+                "conclusion": "success",
+                "started_at": "2026-11-29T00:47:34Z",
+                "completed_at": "2026-11-29T00:47:34Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run": 46198132716,
+        "attempt": 1,
+        "kind": "CI",
+        "jobs": [
+          {
+            "id": 141143929916,
+            "name": "Engine",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Set up job",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:44:15Z",
+                "completed_at": "2026-11-28T22:44:16Z"
+              },
+              {
+                "name": "Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:44:16Z",
+                "completed_at": "2026-11-28T22:44:18Z"
+              },
+              {
+                "name": "Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:44:18Z",
+                "completed_at": "2026-11-28T22:44:20Z"
+              },
+              {
+                "name": "Run npm ci",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:44:20Z",
+                "completed_at": "2026-11-28T22:44:31Z"
+              },
+              {
+                "name": "Run node --test scripts/publish-docs.test.mjs scripts/check-print-fonts.test.mjs scripts/retire-release-images.test.mjs scripts/review-release-retention.test.mjs scripts/retire-reviewed-distributions.test.mjs scripts/homebrew-formula.test.mjs scripts/scoop-manifest.test.mjs scripts/winget-manifest.test.mjs scripts/release-policy.test.mjs scripts/download-release.test.mjs scripts/check-delivery-http.test.mjs scripts/check-live-providers.test.mjs scripts/check-vercel-live.test.mjs scripts/check-fly-live.test.mjs scripts/check-s3-live.test.mjs scripts/preview-client.test.mjs scripts/browser-failure-state.test.mjs scripts/report-browser-results.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:44:31Z",
+                "completed_at": "2026-11-28T22:44:36Z"
+              },
+              {
+                "name": "Run node --test scripts/check-dependency-audit.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:44:36Z",
+                "completed_at": "2026-11-28T22:44:36Z"
+              },
+              {
+                "name": "Audit production and development dependencies",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:44:36Z",
+                "completed_at": "2026-11-28T22:44:37Z"
+              },
+              {
+                "name": "Optional Next development dependency lock and audit",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:44:37Z",
+                "completed_at": "2026-11-28T22:44:38Z"
+              },
+              {
+                "name": "Run npm run typecheck",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:44:38Z",
+                "completed_at": "2026-11-28T22:45:06Z"
+              },
+              {
+                "name": "Run npm test",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:45:06Z",
+                "completed_at": "2026-11-28T22:45:29Z"
+              },
+              {
+                "name": "Run npm run build --workspace @shebka/zellij",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:45:29Z",
+                "completed_at": "2026-11-28T22:45:54Z"
+              },
+              {
+                "name": "Installed development watcher owns its child process",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:45:54Z",
+                "completed_at": "2026-11-28T22:45:56Z"
+              },
+              {
+                "name": "Authored examples pass deep and strict validation",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:45:56Z",
+                "completed_at": "2026-11-28T22:46:00Z"
+              },
+              {
+                "name": "Build documentation with the preserved authored images",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:46:00Z",
+                "completed_at": "2026-11-28T22:47:03Z"
+              },
+              {
+                "name": "Run npx playwright install --with-deps chromium --only-shell",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:47:03Z",
+                "completed_at": "2026-11-28T22:47:18Z"
+              },
+              {
+                "name": "Published documentation routes, bookmarks, assets and search survive",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:47:18Z",
+                "completed_at": "2026-11-28T22:47:34Z"
+              },
+              {
+                "name": "Documentation tolerates head annotations and rejects hydration and runtime errors",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:47:34Z",
+                "completed_at": "2026-11-28T22:48:27Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:48:27Z",
+                "completed_at": "2026-11-28T22:48:27Z"
+              },
+              {
+                "name": "Post Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:48:27Z",
+                "completed_at": "2026-11-28T22:48:27Z"
+              },
+              {
+                "name": "Post Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:48:27Z",
+                "completed_at": "2026-11-28T22:48:27Z"
+              },
+              {
+                "name": "Complete job",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:48:27Z",
+                "completed_at": "2026-11-28T22:48:28Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run": 46195381510,
+        "attempt": 1,
+        "kind": "CI",
+        "jobs": [
+          {
+            "id": 141135265905,
+            "name": "Engine",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Set up job",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:11:23Z",
+                "completed_at": "2026-11-28T22:11:24Z"
+              },
+              {
+                "name": "Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:11:24Z",
+                "completed_at": "2026-11-28T22:11:27Z"
+              },
+              {
+                "name": "Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:11:27Z",
+                "completed_at": "2026-11-28T22:11:30Z"
+              },
+              {
+                "name": "Run npm ci",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:11:30Z",
+                "completed_at": "2026-11-28T22:11:42Z"
+              },
+              {
+                "name": "Run node --test scripts/publish-docs.test.mjs scripts/check-print-fonts.test.mjs scripts/retire-release-images.test.mjs scripts/review-release-retention.test.mjs scripts/retire-reviewed-distributions.test.mjs scripts/homebrew-formula.test.mjs scripts/scoop-manifest.test.mjs scripts/winget-manifest.test.mjs scripts/release-policy.test.mjs scripts/download-release.test.mjs scripts/check-delivery-http.test.mjs scripts/check-live-providers.test.mjs scripts/check-vercel-live.test.mjs scripts/check-fly-live.test.mjs scripts/check-s3-live.test.mjs scripts/preview-client.test.mjs scripts/browser-failure-state.test.mjs scripts/report-browser-results.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:11:42Z",
+                "completed_at": "2026-11-28T22:11:47Z"
+              },
+              {
+                "name": "Run node --test scripts/check-dependency-audit.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:11:47Z",
+                "completed_at": "2026-11-28T22:11:47Z"
+              },
+              {
+                "name": "Audit production and development dependencies",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:11:47Z",
+                "completed_at": "2026-11-28T22:11:48Z"
+              },
+              {
+                "name": "Optional Next development dependency lock and audit",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:11:48Z",
+                "completed_at": "2026-11-28T22:11:48Z"
+              },
+              {
+                "name": "Run npm run typecheck",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:11:48Z",
+                "completed_at": "2026-11-28T22:12:16Z"
+              },
+              {
+                "name": "Run npm test",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:12:16Z",
+                "completed_at": "2026-11-28T22:12:39Z"
+              },
+              {
+                "name": "Run npm run build --workspace @shebka/zellij",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:12:39Z",
+                "completed_at": "2026-11-28T22:13:03Z"
+              },
+              {
+                "name": "Installed development watcher owns its child process",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:13:03Z",
+                "completed_at": "2026-11-28T22:13:05Z"
+              },
+              {
+                "name": "Authored examples pass deep and strict validation",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:13:05Z",
+                "completed_at": "2026-11-28T22:13:09Z"
+              },
+              {
+                "name": "Build documentation with the preserved authored images",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:13:09Z",
+                "completed_at": "2026-11-28T22:14:11Z"
+              },
+              {
+                "name": "Run npx playwright install --with-deps chromium --only-shell",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:14:11Z",
+                "completed_at": "2026-11-28T22:14:27Z"
+              },
+              {
+                "name": "Published documentation routes, bookmarks, assets and search survive",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:14:27Z",
+                "completed_at": "2026-11-28T22:14:43Z"
+              },
+              {
+                "name": "Documentation tolerates head annotations and rejects hydration and runtime errors",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:14:43Z",
+                "completed_at": "2026-11-28T22:15:34Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:15:34Z",
+                "completed_at": "2026-11-28T22:15:34Z"
+              },
+              {
+                "name": "Post Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:15:34Z",
+                "completed_at": "2026-11-28T22:15:35Z"
+              },
+              {
+                "name": "Post Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:15:35Z",
+                "completed_at": "2026-11-28T22:15:35Z"
+              },
+              {
+                "name": "Complete job",
+                "conclusion": "success",
+                "started_at": "2026-11-28T22:15:35Z",
+                "completed_at": "2026-11-28T22:15:35Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run": 46137348189,
+        "attempt": 1,
+        "kind": "CI",
+        "jobs": [
+          {
+            "id": 140955504193,
+            "name": "Engine",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Set up job",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:54:23Z",
+                "completed_at": "2026-11-28T10:54:25Z"
+              },
+              {
+                "name": "Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:54:25Z",
+                "completed_at": "2026-11-28T10:54:28Z"
+              },
+              {
+                "name": "Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:54:28Z",
+                "completed_at": "2026-11-28T10:54:34Z"
+              },
+              {
+                "name": "Run npm ci",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:54:34Z",
+                "completed_at": "2026-11-28T10:54:42Z"
+              },
+              {
+                "name": "Run node --test scripts/publish-docs.test.mjs scripts/check-print-fonts.test.mjs scripts/retire-release-images.test.mjs scripts/review-release-retention.test.mjs scripts/retire-reviewed-distributions.test.mjs scripts/homebrew-formula.test.mjs scripts/scoop-manifest.test.mjs scripts/winget-manifest.test.mjs scripts/release-policy.test.mjs scripts/download-release.test.mjs scripts/check-delivery-http.test.mjs scripts/check-live-providers.test.mjs scripts/check-vercel-live.test.mjs scripts/check-fly-live.test.mjs scripts/check-s3-live.test.mjs scripts/preview-client.test.mjs scripts/browser-failure-state.test.mjs scripts/report-browser-results.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:54:42Z",
+                "completed_at": "2026-11-28T10:54:45Z"
+              },
+              {
+                "name": "Run node --test scripts/check-dependency-audit.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:54:45Z",
+                "completed_at": "2026-11-28T10:54:45Z"
+              },
+              {
+                "name": "Audit production and development dependencies",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:54:45Z",
+                "completed_at": "2026-11-28T10:54:46Z"
+              },
+              {
+                "name": "Optional Next development dependency lock and audit",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:54:46Z",
+                "completed_at": "2026-11-28T10:54:46Z"
+              },
+              {
+                "name": "Run npm run typecheck",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:54:46Z",
+                "completed_at": "2026-11-28T10:55:06Z"
+              },
+              {
+                "name": "Run npm test",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:55:06Z",
+                "completed_at": "2026-11-28T10:55:21Z"
+              },
+              {
+                "name": "Run npm run build --workspace @shebka/zellij",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:55:21Z",
+                "completed_at": "2026-11-28T10:55:38Z"
+              },
+              {
+                "name": "Installed development watcher owns its child process",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:55:38Z",
+                "completed_at": "2026-11-28T10:55:40Z"
+              },
+              {
+                "name": "Authored examples pass deep and strict validation",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:55:40Z",
+                "completed_at": "2026-11-28T10:55:43Z"
+              },
+              {
+                "name": "Build documentation with the preserved authored images",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:55:43Z",
+                "completed_at": "2026-11-28T10:56:23Z"
+              },
+              {
+                "name": "Run npx playwright install --with-deps chromium --only-shell",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:56:23Z",
+                "completed_at": "2026-11-28T10:56:48Z"
+              },
+              {
+                "name": "Published documentation routes, bookmarks, assets and search survive",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:56:48Z",
+                "completed_at": "2026-11-28T10:57:01Z"
+              },
+              {
+                "name": "Documentation tolerates head annotations and rejects hydration and runtime errors",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:57:01Z",
+                "completed_at": "2026-11-28T10:57:41Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:57:41Z",
+                "completed_at": "2026-11-28T10:57:41Z"
+              },
+              {
+                "name": "Post Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:57:41Z",
+                "completed_at": "2026-11-28T10:57:41Z"
+              },
+              {
+                "name": "Post Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:57:41Z",
+                "completed_at": "2026-11-28T10:57:41Z"
+              },
+              {
+                "name": "Complete job",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:57:41Z",
+                "completed_at": "2026-11-28T10:57:41Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run": 46134705505,
+        "attempt": 1,
+        "kind": "CI",
+        "jobs": [
+          {
+            "id": 140947391386,
+            "name": "Engine",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Set up job",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:20:46Z",
+                "completed_at": "2026-11-28T10:20:47Z"
+              },
+              {
+                "name": "Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:20:47Z",
+                "completed_at": "2026-11-28T10:20:49Z"
+              },
+              {
+                "name": "Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:20:49Z",
+                "completed_at": "2026-11-28T10:20:51Z"
+              },
+              {
+                "name": "Run npm ci",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:20:51Z",
+                "completed_at": "2026-11-28T10:20:57Z"
+              },
+              {
+                "name": "Run node --test scripts/publish-docs.test.mjs scripts/check-print-fonts.test.mjs scripts/retire-release-images.test.mjs scripts/review-release-retention.test.mjs scripts/retire-reviewed-distributions.test.mjs scripts/homebrew-formula.test.mjs scripts/scoop-manifest.test.mjs scripts/winget-manifest.test.mjs scripts/release-policy.test.mjs scripts/download-release.test.mjs scripts/check-delivery-http.test.mjs scripts/check-live-providers.test.mjs scripts/check-vercel-live.test.mjs scripts/check-fly-live.test.mjs scripts/check-s3-live.test.mjs scripts/preview-client.test.mjs scripts/browser-failure-state.test.mjs scripts/report-browser-results.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:20:57Z",
+                "completed_at": "2026-11-28T10:21:00Z"
+              },
+              {
+                "name": "Run node --test scripts/check-dependency-audit.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:21:00Z",
+                "completed_at": "2026-11-28T10:21:00Z"
+              },
+              {
+                "name": "Audit production and development dependencies",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:21:00Z",
+                "completed_at": "2026-11-28T10:21:01Z"
+              },
+              {
+                "name": "Optional Next development dependency lock and audit",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:21:01Z",
+                "completed_at": "2026-11-28T10:21:01Z"
+              },
+              {
+                "name": "Run npm run typecheck",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:21:01Z",
+                "completed_at": "2026-11-28T10:21:17Z"
+              },
+              {
+                "name": "Run npm test",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:21:17Z",
+                "completed_at": "2026-11-28T10:21:29Z"
+              },
+              {
+                "name": "Run npm run build --workspace @shebka/zellij",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:21:29Z",
+                "completed_at": "2026-11-28T10:21:43Z"
+              },
+              {
+                "name": "Installed development watcher owns its child process",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:21:43Z",
+                "completed_at": "2026-11-28T10:21:45Z"
+              },
+              {
+                "name": "Authored examples pass deep and strict validation",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:21:45Z",
+                "completed_at": "2026-11-28T10:21:48Z"
+              },
+              {
+                "name": "Build documentation with the preserved authored images",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:21:48Z",
+                "completed_at": "2026-11-28T10:22:23Z"
+              },
+              {
+                "name": "Run npx playwright install --with-deps chromium --only-shell",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:22:23Z",
+                "completed_at": "2026-11-28T10:22:33Z"
+              },
+              {
+                "name": "Published documentation routes, bookmarks, assets and search survive",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:22:33Z",
+                "completed_at": "2026-11-28T10:22:44Z"
+              },
+              {
+                "name": "Documentation tolerates head annotations and rejects hydration and runtime errors",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:22:44Z",
+                "completed_at": "2026-11-28T10:23:24Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:23:24Z",
+                "completed_at": "2026-11-28T10:23:24Z"
+              },
+              {
+                "name": "Post Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:23:24Z",
+                "completed_at": "2026-11-28T10:23:24Z"
+              },
+              {
+                "name": "Post Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:23:24Z",
+                "completed_at": "2026-11-28T10:23:24Z"
+              },
+              {
+                "name": "Complete job",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:23:24Z",
+                "completed_at": "2026-11-28T10:23:24Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run": 46134613128,
+        "attempt": 1,
+        "kind": "CI",
+        "jobs": [
+          {
+            "id": 140947019220,
+            "name": "Engine",
+            "conclusion": "cancelled",
+            "steps": [
+              {
+                "name": "Set up job",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:19:20Z",
+                "completed_at": "2026-11-28T10:19:21Z"
+              },
+              {
+                "name": "Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:19:21Z",
+                "completed_at": "2026-11-28T10:19:23Z"
+              },
+              {
+                "name": "Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:19:23Z",
+                "completed_at": "2026-11-28T10:19:26Z"
+              },
+              {
+                "name": "Run npm ci",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:19:26Z",
+                "completed_at": "2026-11-28T10:19:36Z"
+              },
+              {
+                "name": "Run node --test scripts/publish-docs.test.mjs scripts/check-print-fonts.test.mjs scripts/retire-release-images.test.mjs scripts/review-release-retention.test.mjs scripts/retire-reviewed-distributions.test.mjs scripts/homebrew-formula.test.mjs scripts/scoop-manifest.test.mjs scripts/winget-manifest.test.mjs scripts/release-policy.test.mjs scripts/download-release.test.mjs scripts/check-delivery-http.test.mjs scripts/check-live-providers.test.mjs scripts/check-vercel-live.test.mjs scripts/check-fly-live.test.mjs scripts/check-s3-live.test.mjs scripts/preview-client.test.mjs scripts/browser-failure-state.test.mjs scripts/report-browser-results.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:19:36Z",
+                "completed_at": "2026-11-28T10:19:41Z"
+              },
+              {
+                "name": "Run node --test scripts/check-dependency-audit.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:19:41Z",
+                "completed_at": "2026-11-28T10:19:41Z"
+              },
+              {
+                "name": "Audit production and development dependencies",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:19:41Z",
+                "completed_at": "2026-11-28T10:19:42Z"
+              },
+              {
+                "name": "Optional Next development dependency lock and audit",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:19:42Z",
+                "completed_at": "2026-11-28T10:19:42Z"
+              },
+              {
+                "name": "Run npm run typecheck",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:19:42Z",
+                "completed_at": "2026-11-28T10:20:11Z"
+              },
+              {
+                "name": "Run npm test",
+                "conclusion": "cancelled",
+                "started_at": "2026-11-28T10:20:11Z",
+                "completed_at": "2026-11-28T10:20:36Z"
+              },
+              {
+                "name": "Run npm run build --workspace @shebka/zellij",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T10:20:36Z",
+                "completed_at": "2026-11-28T10:20:36Z"
+              },
+              {
+                "name": "Installed development watcher owns its child process",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T10:20:36Z",
+                "completed_at": "2026-11-28T10:20:36Z"
+              },
+              {
+                "name": "Authored examples pass deep and strict validation",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T10:20:36Z",
+                "completed_at": "2026-11-28T10:20:36Z"
+              },
+              {
+                "name": "Build documentation with the preserved authored images",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T10:20:36Z",
+                "completed_at": "2026-11-28T10:20:36Z"
+              },
+              {
+                "name": "Run npx playwright install --with-deps chromium --only-shell",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T10:20:36Z",
+                "completed_at": "2026-11-28T10:20:36Z"
+              },
+              {
+                "name": "Published documentation routes, bookmarks, assets and search survive",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T10:20:36Z",
+                "completed_at": "2026-11-28T10:20:36Z"
+              },
+              {
+                "name": "Documentation tolerates head annotations and rejects hydration and runtime errors",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T10:20:36Z",
+                "completed_at": "2026-11-28T10:20:36Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:20:36Z",
+                "completed_at": "2026-11-28T10:20:36Z"
+              },
+              {
+                "name": "Post Run actions/setup-node@v7",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T10:20:36Z",
+                "completed_at": "2026-11-28T10:20:36Z"
+              },
+              {
+                "name": "Post Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:20:36Z",
+                "completed_at": "2026-11-28T10:20:36Z"
+              },
+              {
+                "name": "Complete job",
+                "conclusion": "success",
+                "started_at": "2026-11-28T10:20:36Z",
+                "completed_at": "2026-11-28T10:20:36Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run": 46098006538,
+        "attempt": 1,
+        "kind": "CI",
+        "jobs": [
+          {
+            "id": 140833749285,
+            "name": "Engine",
+            "conclusion": "cancelled",
+            "steps": [
+              {
+                "name": "Set up job",
+                "conclusion": "success",
+                "started_at": "2026-11-28T02:25:38Z",
+                "completed_at": "2026-11-28T02:25:39Z"
+              },
+              {
+                "name": "Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T02:25:39Z",
+                "completed_at": "2026-11-28T02:25:41Z"
+              },
+              {
+                "name": "Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T02:25:41Z",
+                "completed_at": "2026-11-28T02:25:47Z"
+              },
+              {
+                "name": "Run npm ci",
+                "conclusion": "success",
+                "started_at": "2026-11-28T02:25:47Z",
+                "completed_at": "2026-11-28T02:25:59Z"
+              },
+              {
+                "name": "Run node --test scripts/publish-docs.test.mjs scripts/check-print-fonts.test.mjs scripts/retire-release-images.test.mjs scripts/review-release-retention.test.mjs scripts/retire-reviewed-distributions.test.mjs scripts/homebrew-formula.test.mjs scripts/scoop-manifest.test.mjs scripts/winget-manifest.test.mjs scripts/release-policy.test.mjs scripts/download-release.test.mjs scripts/check-delivery-http.test.mjs scripts/check-live-providers.test.mjs scripts/check-vercel-live.test.mjs scripts/check-fly-live.test.mjs scripts/check-s3-live.test.mjs scripts/preview-client.test.mjs scripts/browser-failure-state.test.mjs scripts/report-browser-results.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-28T02:25:59Z",
+                "completed_at": "2026-11-28T02:26:03Z"
+              },
+              {
+                "name": "Run node --test scripts/check-dependency-audit.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-28T02:26:03Z",
+                "completed_at": "2026-11-28T02:26:03Z"
+              },
+              {
+                "name": "Audit production and development dependencies",
+                "conclusion": "success",
+                "started_at": "2026-11-28T02:26:03Z",
+                "completed_at": "2026-11-28T02:26:04Z"
+              },
+              {
+                "name": "Optional Next development dependency lock and audit",
+                "conclusion": "success",
+                "started_at": "2026-11-28T02:26:04Z",
+                "completed_at": "2026-11-28T02:26:05Z"
+              },
+              {
+                "name": "Run npm run typecheck",
+                "conclusion": "cancelled",
+                "started_at": "2026-11-28T02:26:05Z",
+                "completed_at": "2026-11-28T02:26:31Z"
+              },
+              {
+                "name": "Run npm test",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T02:26:31Z",
+                "completed_at": "2026-11-28T02:26:31Z"
+              },
+              {
+                "name": "Run npm run build --workspace @shebka/zellij",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T02:26:31Z",
+                "completed_at": "2026-11-28T02:26:31Z"
+              },
+              {
+                "name": "Installed development watcher owns its child process",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T02:26:31Z",
+                "completed_at": "2026-11-28T02:26:31Z"
+              },
+              {
+                "name": "Authored examples pass deep and strict validation",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T02:26:31Z",
+                "completed_at": "2026-11-28T02:26:31Z"
+              },
+              {
+                "name": "Build documentation with the preserved authored images",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T02:26:31Z",
+                "completed_at": "2026-11-28T02:26:31Z"
+              },
+              {
+                "name": "Run npx playwright install --with-deps chromium --only-shell",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T02:26:31Z",
+                "completed_at": "2026-11-28T02:26:31Z"
+              },
+              {
+                "name": "Published documentation routes, bookmarks, assets and search survive",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T02:26:31Z",
+                "completed_at": "2026-11-28T02:26:31Z"
+              },
+              {
+                "name": "Documentation tolerates head annotations and rejects hydration and runtime errors",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T02:26:31Z",
+                "completed_at": "2026-11-28T02:26:31Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T02:26:31Z",
+                "completed_at": "2026-11-28T02:26:32Z"
+              },
+              {
+                "name": "Post Run actions/setup-node@v7",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T02:26:32Z",
+                "completed_at": "2026-11-28T02:26:32Z"
+              },
+              {
+                "name": "Post Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T02:26:32Z",
+                "completed_at": "2026-11-28T02:26:32Z"
+              },
+              {
+                "name": "Complete job",
+                "conclusion": "success",
+                "started_at": "2026-11-28T02:26:32Z",
+                "completed_at": "2026-11-28T02:26:32Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run": 46095168788,
+        "attempt": 1,
+        "kind": "CI",
+        "jobs": [
+          {
+            "id": 140824826308,
+            "name": "Engine",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Set up job",
+                "conclusion": "success",
+                "started_at": "2026-11-28T01:51:31Z",
+                "completed_at": "2026-11-28T01:51:32Z"
+              },
+              {
+                "name": "Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T01:51:32Z",
+                "completed_at": "2026-11-28T01:51:34Z"
+              },
+              {
+                "name": "Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T01:51:34Z",
+                "completed_at": "2026-11-28T01:51:40Z"
+              },
+              {
+                "name": "Run npm ci",
+                "conclusion": "success",
+                "started_at": "2026-11-28T01:51:40Z",
+                "completed_at": "2026-11-28T01:51:47Z"
+              },
+              {
+                "name": "Run node --test scripts/publish-docs.test.mjs scripts/check-print-fonts.test.mjs scripts/retire-release-images.test.mjs scripts/review-release-retention.test.mjs scripts/retire-reviewed-distributions.test.mjs scripts/homebrew-formula.test.mjs scripts/scoop-manifest.test.mjs scripts/winget-manifest.test.mjs scripts/release-policy.test.mjs scripts/download-release.test.mjs scripts/check-delivery-http.test.mjs scripts/check-live-providers.test.mjs scripts/check-vercel-live.test.mjs scripts/check-fly-live.test.mjs scripts/check-s3-live.test.mjs scripts/preview-client.test.mjs scripts/browser-failure-state.test.mjs scripts/report-browser-results.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-28T01:51:47Z",
+                "completed_at": "2026-11-28T01:51:51Z"
+              },
+              {
+                "name": "Run node --test scripts/check-dependency-audit.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-28T01:51:51Z",
+                "completed_at": "2026-11-28T01:51:51Z"
+              },
+              {
+                "name": "Audit production and development dependencies",
+                "conclusion": "success",
+                "started_at": "2026-11-28T01:51:51Z",
+                "completed_at": "2026-11-28T01:51:52Z"
+              },
+              {
+                "name": "Optional Next development dependency lock and audit",
+                "conclusion": "success",
+                "started_at": "2026-11-28T01:51:52Z",
+                "completed_at": "2026-11-28T01:51:52Z"
+              },
+              {
+                "name": "Run npm run typecheck",
+                "conclusion": "success",
+                "started_at": "2026-11-28T01:51:52Z",
+                "completed_at": "2026-11-28T01:52:11Z"
+              },
+              {
+                "name": "Run npm test",
+                "conclusion": "success",
+                "started_at": "2026-11-28T01:52:11Z",
+                "completed_at": "2026-11-28T01:52:27Z"
+              },
+              {
+                "name": "Run npm run build --workspace @shebka/zellij",
+                "conclusion": "success",
+                "started_at": "2026-11-28T01:52:27Z",
+                "completed_at": "2026-11-28T01:52:43Z"
+              },
+              {
+                "name": "Installed development watcher owns its child process",
+                "conclusion": "success",
+                "started_at": "2026-11-28T01:52:43Z",
+                "completed_at": "2026-11-28T01:52:45Z"
+              },
+              {
+                "name": "Authored examples pass deep and strict validation",
+                "conclusion": "success",
+                "started_at": "2026-11-28T01:52:45Z",
+                "completed_at": "2026-11-28T01:52:48Z"
+              },
+              {
+                "name": "Build documentation with the preserved authored images",
+                "conclusion": "success",
+                "started_at": "2026-11-28T01:52:48Z",
+                "completed_at": "2026-11-28T01:53:27Z"
+              },
+              {
+                "name": "Run npx playwright install --with-deps chromium --only-shell",
+                "conclusion": "success",
+                "started_at": "2026-11-28T01:53:27Z",
+                "completed_at": "2026-11-28T01:53:43Z"
+              },
+              {
+                "name": "Published documentation routes, bookmarks, assets and search survive",
+                "conclusion": "success",
+                "started_at": "2026-11-28T01:53:43Z",
+                "completed_at": "2026-11-28T01:53:54Z"
+              },
+              {
+                "name": "Documentation tolerates head annotations and rejects hydration and runtime errors",
+                "conclusion": "success",
+                "started_at": "2026-11-28T01:53:54Z",
+                "completed_at": "2026-11-28T01:54:35Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T01:54:35Z",
+                "completed_at": "2026-11-28T01:54:35Z"
+              },
+              {
+                "name": "Post Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T01:54:35Z",
+                "completed_at": "2026-11-28T01:54:35Z"
+              },
+              {
+                "name": "Post Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T01:54:35Z",
+                "completed_at": "2026-11-28T01:54:35Z"
+              },
+              {
+                "name": "Complete job",
+                "conclusion": "success",
+                "started_at": "2026-11-28T01:54:35Z",
+                "completed_at": "2026-11-28T01:54:35Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run": 46095045589,
+        "attempt": 1,
+        "kind": "CI",
+        "jobs": [
+          {
+            "id": 140824370403,
+            "name": "Engine",
+            "conclusion": "failure",
+            "steps": [
+              {
+                "name": "Set up job",
+                "conclusion": "success",
+                "started_at": "2026-11-28T01:50:19Z",
+                "completed_at": "2026-11-28T01:50:20Z"
+              },
+              {
+                "name": "Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T01:50:20Z",
+                "completed_at": "2026-11-28T01:50:22Z"
+              },
+              {
+                "name": "Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T01:50:22Z",
+                "completed_at": "2026-11-28T01:50:26Z"
+              },
+              {
+                "name": "Run npm ci",
+                "conclusion": "success",
+                "started_at": "2026-11-28T01:50:26Z",
+                "completed_at": "2026-11-28T01:50:38Z"
+              },
+              {
+                "name": "Run node --test scripts/publish-docs.test.mjs scripts/check-print-fonts.test.mjs scripts/retire-release-images.test.mjs scripts/review-release-retention.test.mjs scripts/retire-reviewed-distributions.test.mjs scripts/homebrew-formula.test.mjs scripts/scoop-manifest.test.mjs scripts/winget-manifest.test.mjs scripts/release-policy.test.mjs scripts/download-release.test.mjs scripts/check-delivery-http.test.mjs scripts/check-live-providers.test.mjs scripts/check-vercel-live.test.mjs scripts/check-fly-live.test.mjs scripts/check-s3-live.test.mjs scripts/preview-client.test.mjs scripts/browser-failure-state.test.mjs scripts/report-browser-results.test.mjs",
+                "conclusion": "failure",
+                "started_at": "2026-11-28T01:50:38Z",
+                "completed_at": "2026-11-28T01:50:43Z"
+              },
+              {
+                "name": "Run node --test scripts/check-dependency-audit.test.mjs",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T01:50:43Z",
+                "completed_at": "2026-11-28T01:50:43Z"
+              },
+              {
+                "name": "Audit production and development dependencies",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T01:50:43Z",
+                "completed_at": "2026-11-28T01:50:43Z"
+              },
+              {
+                "name": "Optional Next development dependency lock and audit",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T01:50:43Z",
+                "completed_at": "2026-11-28T01:50:43Z"
+              },
+              {
+                "name": "Run npm run typecheck",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T01:50:43Z",
+                "completed_at": "2026-11-28T01:50:43Z"
+              },
+              {
+                "name": "Run npm test",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T01:50:43Z",
+                "completed_at": "2026-11-28T01:50:43Z"
+              },
+              {
+                "name": "Run npm run build --workspace @shebka/zellij",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T01:50:43Z",
+                "completed_at": "2026-11-28T01:50:43Z"
+              },
+              {
+                "name": "Installed development watcher owns its child process",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T01:50:43Z",
+                "completed_at": "2026-11-28T01:50:43Z"
+              },
+              {
+                "name": "Authored examples pass deep and strict validation",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T01:50:43Z",
+                "completed_at": "2026-11-28T01:50:43Z"
+              },
+              {
+                "name": "Build documentation with the preserved authored images",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T01:50:43Z",
+                "completed_at": "2026-11-28T01:50:43Z"
+              },
+              {
+                "name": "Run npx playwright install --with-deps chromium --only-shell",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T01:50:43Z",
+                "completed_at": "2026-11-28T01:50:43Z"
+              },
+              {
+                "name": "Published documentation routes, bookmarks, assets and search survive",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T01:50:43Z",
+                "completed_at": "2026-11-28T01:50:43Z"
+              },
+              {
+                "name": "Documentation tolerates head annotations and rejects hydration and runtime errors",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T01:50:43Z",
+                "completed_at": "2026-11-28T01:50:43Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T01:50:43Z",
+                "completed_at": "2026-11-28T01:50:43Z"
+              },
+              {
+                "name": "Post Run actions/setup-node@v7",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T01:50:43Z",
+                "completed_at": "2026-11-28T01:50:43Z"
+              },
+              {
+                "name": "Post Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T01:50:43Z",
+                "completed_at": "2026-11-28T01:50:43Z"
+              },
+              {
+                "name": "Complete job",
+                "conclusion": "success",
+                "started_at": "2026-11-28T01:50:43Z",
+                "completed_at": "2026-11-28T01:50:43Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run": 46089063609,
+        "attempt": 1,
+        "kind": "CI",
+        "jobs": [
+          {
+            "id": 140805457894,
+            "name": "Engine",
+            "conclusion": "cancelled",
+            "steps": [
+              {
+                "name": "Set up job",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:39:40Z",
+                "completed_at": "2026-11-28T00:39:41Z"
+              },
+              {
+                "name": "Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:39:41Z",
+                "completed_at": "2026-11-28T00:39:43Z"
+              },
+              {
+                "name": "Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:39:43Z",
+                "completed_at": "2026-11-28T00:39:46Z"
+              },
+              {
+                "name": "Run npm ci",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:39:46Z",
+                "completed_at": "2026-11-28T00:39:54Z"
+              },
+              {
+                "name": "Run node --test scripts/publish-docs.test.mjs scripts/check-print-fonts.test.mjs scripts/retire-release-images.test.mjs scripts/review-release-retention.test.mjs scripts/retire-reviewed-distributions.test.mjs scripts/homebrew-formula.test.mjs scripts/scoop-manifest.test.mjs scripts/winget-manifest.test.mjs scripts/release-policy.test.mjs scripts/download-release.test.mjs scripts/check-delivery-http.test.mjs scripts/check-live-providers.test.mjs scripts/check-vercel-live.test.mjs scripts/check-fly-live.test.mjs scripts/check-s3-live.test.mjs scripts/preview-client.test.mjs scripts/browser-failure-state.test.mjs scripts/report-browser-results.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:39:54Z",
+                "completed_at": "2026-11-28T00:39:58Z"
+              },
+              {
+                "name": "Run node --test scripts/check-dependency-audit.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:39:58Z",
+                "completed_at": "2026-11-28T00:39:58Z"
+              },
+              {
+                "name": "Audit production and development dependencies",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:39:58Z",
+                "completed_at": "2026-11-28T00:39:59Z"
+              },
+              {
+                "name": "Optional Next development dependency lock and audit",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:39:59Z",
+                "completed_at": "2026-11-28T00:39:59Z"
+              },
+              {
+                "name": "Run npm run typecheck",
+                "conclusion": "cancelled",
+                "started_at": "2026-11-28T00:39:59Z",
+                "completed_at": "2026-11-28T00:40:14Z"
+              },
+              {
+                "name": "Run npm test",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T00:40:14Z",
+                "completed_at": "2026-11-28T00:40:14Z"
+              },
+              {
+                "name": "Run npm run build --workspace @shebka/zellij",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T00:40:14Z",
+                "completed_at": "2026-11-28T00:40:14Z"
+              },
+              {
+                "name": "Installed development watcher owns its child process",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T00:40:14Z",
+                "completed_at": "2026-11-28T00:40:14Z"
+              },
+              {
+                "name": "Authored examples pass deep and strict validation",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T00:40:14Z",
+                "completed_at": "2026-11-28T00:40:14Z"
+              },
+              {
+                "name": "Build documentation with the preserved authored images",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T00:40:14Z",
+                "completed_at": "2026-11-28T00:40:14Z"
+              },
+              {
+                "name": "Run npx playwright install --with-deps chromium --only-shell",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T00:40:14Z",
+                "completed_at": "2026-11-28T00:40:14Z"
+              },
+              {
+                "name": "Published documentation routes, bookmarks, assets and search survive",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T00:40:14Z",
+                "completed_at": "2026-11-28T00:40:14Z"
+              },
+              {
+                "name": "Documentation tolerates head annotations and rejects hydration and runtime errors",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T00:40:14Z",
+                "completed_at": "2026-11-28T00:40:14Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:40:14Z",
+                "completed_at": "2026-11-28T00:40:15Z"
+              },
+              {
+                "name": "Post Run actions/setup-node@v7",
+                "conclusion": "skipped",
+                "started_at": "2026-11-28T00:40:15Z",
+                "completed_at": "2026-11-28T00:40:15Z"
+              },
+              {
+                "name": "Post Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:40:15Z",
+                "completed_at": "2026-11-28T00:40:15Z"
+              },
+              {
+                "name": "Complete job",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:40:15Z",
+                "completed_at": "2026-11-28T00:40:15Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run": 46085981975,
+        "attempt": 1,
+        "kind": "CI",
+        "jobs": [
+          {
+            "id": 140795528917,
+            "name": "Engine",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Set up job",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:05:14Z",
+                "completed_at": "2026-11-28T00:05:14Z"
+              },
+              {
+                "name": "Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:05:14Z",
+                "completed_at": "2026-11-28T00:05:17Z"
+              },
+              {
+                "name": "Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:05:17Z",
+                "completed_at": "2026-11-28T00:05:19Z"
+              },
+              {
+                "name": "Run npm ci",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:05:19Z",
+                "completed_at": "2026-11-28T00:05:31Z"
+              },
+              {
+                "name": "Run node --test scripts/publish-docs.test.mjs scripts/check-print-fonts.test.mjs scripts/retire-release-images.test.mjs scripts/review-release-retention.test.mjs scripts/retire-reviewed-distributions.test.mjs scripts/homebrew-formula.test.mjs scripts/scoop-manifest.test.mjs scripts/winget-manifest.test.mjs scripts/release-policy.test.mjs scripts/download-release.test.mjs scripts/check-delivery-http.test.mjs scripts/check-live-providers.test.mjs scripts/check-vercel-live.test.mjs scripts/check-fly-live.test.mjs scripts/check-s3-live.test.mjs scripts/preview-client.test.mjs scripts/browser-failure-state.test.mjs scripts/report-browser-results.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:05:31Z",
+                "completed_at": "2026-11-28T00:05:35Z"
+              },
+              {
+                "name": "Run node --test scripts/check-dependency-audit.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:05:35Z",
+                "completed_at": "2026-11-28T00:05:35Z"
+              },
+              {
+                "name": "Audit production and development dependencies",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:05:35Z",
+                "completed_at": "2026-11-28T00:05:37Z"
+              },
+              {
+                "name": "Optional Next development dependency lock and audit",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:05:37Z",
+                "completed_at": "2026-11-28T00:05:37Z"
+              },
+              {
+                "name": "Run npm run typecheck",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:05:37Z",
+                "completed_at": "2026-11-28T00:06:05Z"
+              },
+              {
+                "name": "Run npm test",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:06:05Z",
+                "completed_at": "2026-11-28T00:06:28Z"
+              },
+              {
+                "name": "Run npm run build --workspace @shebka/zellij",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:06:28Z",
+                "completed_at": "2026-11-28T00:06:52Z"
+              },
+              {
+                "name": "Installed development watcher owns its child process",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:06:52Z",
+                "completed_at": "2026-11-28T00:06:55Z"
+              },
+              {
+                "name": "Authored examples pass deep and strict validation",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:06:55Z",
+                "completed_at": "2026-11-28T00:06:58Z"
+              },
+              {
+                "name": "Build documentation with the preserved authored images",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:06:58Z",
+                "completed_at": "2026-11-28T00:07:59Z"
+              },
+              {
+                "name": "Run npx playwright install --with-deps chromium --only-shell",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:07:59Z",
+                "completed_at": "2026-11-28T00:08:14Z"
+              },
+              {
+                "name": "Published documentation routes, bookmarks, assets and search survive",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:08:14Z",
+                "completed_at": "2026-11-28T00:08:30Z"
+              },
+              {
+                "name": "Documentation tolerates head annotations and rejects hydration and runtime errors",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:08:30Z",
+                "completed_at": "2026-11-28T00:09:21Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:09:21Z",
+                "completed_at": "2026-11-28T00:09:21Z"
+              },
+              {
+                "name": "Post Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:09:21Z",
+                "completed_at": "2026-11-28T00:09:22Z"
+              },
+              {
+                "name": "Post Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:09:22Z",
+                "completed_at": "2026-11-28T00:09:22Z"
+              },
+              {
+                "name": "Complete job",
+                "conclusion": "success",
+                "started_at": "2026-11-28T00:09:22Z",
+                "completed_at": "2026-11-28T00:09:22Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run": 45956665792,
+        "attempt": 1,
+        "kind": "CI",
+        "jobs": [
+          {
+            "id": 140364613777,
+            "name": "Engine",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Set up job",
+                "conclusion": "success",
+                "started_at": "2026-11-27T07:10:44Z",
+                "completed_at": "2026-11-27T07:10:44Z"
+              },
+              {
+                "name": "Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-27T07:10:44Z",
+                "completed_at": "2026-11-27T07:10:46Z"
+              },
+              {
+                "name": "Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-27T07:10:46Z",
+                "completed_at": "2026-11-27T07:10:47Z"
+              },
+              {
+                "name": "Run npm ci",
+                "conclusion": "success",
+                "started_at": "2026-11-27T07:10:47Z",
+                "completed_at": "2026-11-27T07:10:54Z"
+              },
+              {
+                "name": "Run node --test scripts/publish-docs.test.mjs scripts/check-print-fonts.test.mjs scripts/retire-release-images.test.mjs scripts/review-release-retention.test.mjs scripts/retire-reviewed-distributions.test.mjs scripts/homebrew-formula.test.mjs scripts/scoop-manifest.test.mjs scripts/winget-manifest.test.mjs scripts/release-policy.test.mjs scripts/download-release.test.mjs scripts/check-delivery-http.test.mjs scripts/check-live-providers.test.mjs scripts/check-vercel-live.test.mjs scripts/check-fly-live.test.mjs scripts/check-s3-live.test.mjs scripts/preview-client.test.mjs scripts/browser-failure-state.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-27T07:10:54Z",
+                "completed_at": "2026-11-27T07:10:57Z"
+              },
+              {
+                "name": "Run node --test scripts/check-dependency-audit.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-27T07:10:57Z",
+                "completed_at": "2026-11-27T07:10:57Z"
+              },
+              {
+                "name": "Audit production and development dependencies",
+                "conclusion": "success",
+                "started_at": "2026-11-27T07:10:57Z",
+                "completed_at": "2026-11-27T07:10:58Z"
+              },
+              {
+                "name": "Optional Next development dependency lock and audit",
+                "conclusion": "success",
+                "started_at": "2026-11-27T07:10:58Z",
+                "completed_at": "2026-11-27T07:10:58Z"
+              },
+              {
+                "name": "Run npm run typecheck",
+                "conclusion": "success",
+                "started_at": "2026-11-27T07:10:58Z",
+                "completed_at": "2026-11-27T07:11:15Z"
+              },
+              {
+                "name": "Run npm test",
+                "conclusion": "success",
+                "started_at": "2026-11-27T07:11:15Z",
+                "completed_at": "2026-11-27T07:11:29Z"
+              },
+              {
+                "name": "Run npm run build --workspace @shebka/zellij",
+                "conclusion": "success",
+                "started_at": "2026-11-27T07:11:29Z",
+                "completed_at": "2026-11-27T07:11:44Z"
+              },
+              {
+                "name": "Installed development watcher owns its child process",
+                "conclusion": "success",
+                "started_at": "2026-11-27T07:11:44Z",
+                "completed_at": "2026-11-27T07:11:47Z"
+              },
+              {
+                "name": "Authored examples pass deep and strict validation",
+                "conclusion": "success",
+                "started_at": "2026-11-27T07:11:47Z",
+                "completed_at": "2026-11-27T07:11:49Z"
+              },
+              {
+                "name": "Build documentation with the preserved authored images",
+                "conclusion": "success",
+                "started_at": "2026-11-27T07:11:49Z",
+                "completed_at": "2026-11-27T07:12:26Z"
+              },
+              {
+                "name": "Run npx playwright install --with-deps chromium --only-shell",
+                "conclusion": "success",
+                "started_at": "2026-11-27T07:12:26Z",
+                "completed_at": "2026-11-27T07:12:37Z"
+              },
+              {
+                "name": "Published documentation routes, bookmarks, assets and search survive",
+                "conclusion": "success",
+                "started_at": "2026-11-27T07:12:37Z",
+                "completed_at": "2026-11-27T07:12:48Z"
+              },
+              {
+                "name": "Documentation tolerates head annotations and rejects hydration and runtime errors",
+                "conclusion": "success",
+                "started_at": "2026-11-27T07:12:48Z",
+                "completed_at": "2026-11-27T07:13:30Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-27T07:13:30Z",
+                "completed_at": "2026-11-27T07:13:30Z"
+              },
+              {
+                "name": "Post Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-27T07:13:30Z",
+                "completed_at": "2026-11-27T07:13:30Z"
+              },
+              {
+                "name": "Post Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-27T07:13:30Z",
+                "completed_at": "2026-11-27T07:13:30Z"
+              },
+              {
+                "name": "Complete job",
+                "conclusion": "success",
+                "started_at": "2026-11-27T07:13:30Z",
+                "completed_at": "2026-11-27T07:13:30Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run": 45934928276,
+        "attempt": 1,
+        "kind": "CI",
+        "jobs": [
+          {
+            "id": 140295829846,
+            "name": "Engine",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Set up job",
+                "conclusion": "success",
+                "started_at": "2026-11-27T03:34:14Z",
+                "completed_at": "2026-11-27T03:34:15Z"
+              },
+              {
+                "name": "Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-27T03:34:15Z",
+                "completed_at": "2026-11-27T03:34:17Z"
+              },
+              {
+                "name": "Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-27T03:34:17Z",
+                "completed_at": "2026-11-27T03:34:21Z"
+              },
+              {
+                "name": "Run npm ci",
+                "conclusion": "success",
+                "started_at": "2026-11-27T03:34:21Z",
+                "completed_at": "2026-11-27T03:34:31Z"
+              },
+              {
+                "name": "Run node --test scripts/publish-docs.test.mjs scripts/check-print-fonts.test.mjs scripts/retire-release-images.test.mjs scripts/review-release-retention.test.mjs scripts/retire-reviewed-distributions.test.mjs scripts/homebrew-formula.test.mjs scripts/scoop-manifest.test.mjs scripts/winget-manifest.test.mjs scripts/release-policy.test.mjs scripts/download-release.test.mjs scripts/check-delivery-http.test.mjs scripts/check-live-providers.test.mjs scripts/check-vercel-live.test.mjs scripts/check-fly-live.test.mjs scripts/check-s3-live.test.mjs scripts/preview-client.test.mjs scripts/browser-failure-state.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-27T03:34:31Z",
+                "completed_at": "2026-11-27T03:34:35Z"
+              },
+              {
+                "name": "Run node --test scripts/check-dependency-audit.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-27T03:34:35Z",
+                "completed_at": "2026-11-27T03:34:35Z"
+              },
+              {
+                "name": "Audit production and development dependencies",
+                "conclusion": "success",
+                "started_at": "2026-11-27T03:34:35Z",
+                "completed_at": "2026-11-27T03:34:36Z"
+              },
+              {
+                "name": "Optional Next development dependency lock and audit",
+                "conclusion": "success",
+                "started_at": "2026-11-27T03:34:36Z",
+                "completed_at": "2026-11-27T03:34:36Z"
+              },
+              {
+                "name": "Run npm run typecheck",
+                "conclusion": "success",
+                "started_at": "2026-11-27T03:34:36Z",
+                "completed_at": "2026-11-27T03:34:58Z"
+              },
+              {
+                "name": "Run npm test",
+                "conclusion": "success",
+                "started_at": "2026-11-27T03:34:58Z",
+                "completed_at": "2026-11-27T03:35:15Z"
+              },
+              {
+                "name": "Run npm run build --workspace @shebka/zellij",
+                "conclusion": "success",
+                "started_at": "2026-11-27T03:35:15Z",
+                "completed_at": "2026-11-27T03:35:34Z"
+              },
+              {
+                "name": "Installed development watcher owns its child process",
+                "conclusion": "success",
+                "started_at": "2026-11-27T03:35:34Z",
+                "completed_at": "2026-11-27T03:35:36Z"
+              },
+              {
+                "name": "Authored examples pass deep and strict validation",
+                "conclusion": "success",
+                "started_at": "2026-11-27T03:35:36Z",
+                "completed_at": "2026-11-27T03:35:39Z"
+              },
+              {
+                "name": "Build documentation with the preserved authored images",
+                "conclusion": "success",
+                "started_at": "2026-11-27T03:35:39Z",
+                "completed_at": "2026-11-27T03:36:24Z"
+              },
+              {
+                "name": "Run npx playwright install --with-deps chromium --only-shell",
+                "conclusion": "success",
+                "started_at": "2026-11-27T03:36:24Z",
+                "completed_at": "2026-11-27T03:36:40Z"
+              },
+              {
+                "name": "Published documentation routes, bookmarks, assets and search survive",
+                "conclusion": "success",
+                "started_at": "2026-11-27T03:36:40Z",
+                "completed_at": "2026-11-27T03:36:52Z"
+              },
+              {
+                "name": "Documentation tolerates head annotations and rejects hydration and runtime errors",
+                "conclusion": "success",
+                "started_at": "2026-11-27T03:36:52Z",
+                "completed_at": "2026-11-27T03:37:35Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-27T03:37:35Z",
+                "completed_at": "2026-11-27T03:37:35Z"
+              },
+              {
+                "name": "Post Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-27T03:37:35Z",
+                "completed_at": "2026-11-27T03:37:36Z"
+              },
+              {
+                "name": "Post Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-27T03:37:36Z",
+                "completed_at": "2026-11-27T03:37:36Z"
+              },
+              {
+                "name": "Complete job",
+                "conclusion": "success",
+                "started_at": "2026-11-27T03:37:36Z",
+                "completed_at": "2026-11-27T03:37:36Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run": 45923597757,
+        "attempt": 1,
+        "kind": "CI",
+        "jobs": [
+          {
+            "id": 140259748138,
+            "name": "Engine",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Set up job",
+                "conclusion": "success",
+                "started_at": "2026-11-27T01:37:19Z",
+                "completed_at": "2026-11-27T01:37:19Z"
+              },
+              {
+                "name": "Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-27T01:37:19Z",
+                "completed_at": "2026-11-27T01:37:21Z"
+              },
+              {
+                "name": "Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-27T01:37:21Z",
+                "completed_at": "2026-11-27T01:37:23Z"
+              },
+              {
+                "name": "Run npm ci",
+                "conclusion": "success",
+                "started_at": "2026-11-27T01:37:23Z",
+                "completed_at": "2026-11-27T01:37:32Z"
+              },
+              {
+                "name": "Run node --test scripts/publish-docs.test.mjs scripts/check-print-fonts.test.mjs scripts/retire-release-images.test.mjs scripts/review-release-retention.test.mjs scripts/homebrew-formula.test.mjs scripts/scoop-manifest.test.mjs scripts/winget-manifest.test.mjs scripts/release-policy.test.mjs scripts/download-release.test.mjs scripts/check-delivery-http.test.mjs scripts/check-live-providers.test.mjs scripts/check-vercel-live.test.mjs scripts/check-fly-live.test.mjs scripts/check-s3-live.test.mjs scripts/preview-client.test.mjs scripts/browser-failure-state.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-27T01:37:32Z",
+                "completed_at": "2026-11-27T01:37:35Z"
+              },
+              {
+                "name": "Run node --test scripts/check-dependency-audit.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-27T01:37:35Z",
+                "completed_at": "2026-11-27T01:37:35Z"
+              },
+              {
+                "name": "Audit production and development dependencies",
+                "conclusion": "success",
+                "started_at": "2026-11-27T01:37:35Z",
+                "completed_at": "2026-11-27T01:37:36Z"
+              },
+              {
+                "name": "Optional Next development dependency lock and audit",
+                "conclusion": "success",
+                "started_at": "2026-11-27T01:37:36Z",
+                "completed_at": "2026-11-27T01:37:36Z"
+              },
+              {
+                "name": "Run npm run typecheck",
+                "conclusion": "success",
+                "started_at": "2026-11-27T01:37:36Z",
+                "completed_at": "2026-11-27T01:37:57Z"
+              },
+              {
+                "name": "Run npm test",
+                "conclusion": "success",
+                "started_at": "2026-11-27T01:37:57Z",
+                "completed_at": "2026-11-27T01:38:14Z"
+              },
+              {
+                "name": "Run npm run build --workspace @shebka/zellij",
+                "conclusion": "success",
+                "started_at": "2026-11-27T01:38:14Z",
+                "completed_at": "2026-11-27T01:38:32Z"
+              },
+              {
+                "name": "Installed development watcher owns its child process",
+                "conclusion": "success",
+                "started_at": "2026-11-27T01:38:32Z",
+                "completed_at": "2026-11-27T01:38:35Z"
+              },
+              {
+                "name": "Authored examples pass deep and strict validation",
+                "conclusion": "success",
+                "started_at": "2026-11-27T01:38:35Z",
+                "completed_at": "2026-11-27T01:38:38Z"
+              },
+              {
+                "name": "Build documentation with the preserved authored images",
+                "conclusion": "success",
+                "started_at": "2026-11-27T01:38:38Z",
+                "completed_at": "2026-11-27T01:39:24Z"
+              },
+              {
+                "name": "Run npx playwright install --with-deps chromium --only-shell",
+                "conclusion": "success",
+                "started_at": "2026-11-27T01:39:24Z",
+                "completed_at": "2026-11-27T01:39:40Z"
+              },
+              {
+                "name": "Published documentation routes, bookmarks, assets and search survive",
+                "conclusion": "success",
+                "started_at": "2026-11-27T01:39:40Z",
+                "completed_at": "2026-11-27T01:39:53Z"
+              },
+              {
+                "name": "Documentation tolerates head annotations and rejects hydration and runtime errors",
+                "conclusion": "success",
+                "started_at": "2026-11-27T01:39:53Z",
+                "completed_at": "2026-11-27T01:40:37Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-27T01:40:37Z",
+                "completed_at": "2026-11-27T01:40:37Z"
+              },
+              {
+                "name": "Post Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-27T01:40:37Z",
+                "completed_at": "2026-11-27T01:40:37Z"
+              },
+              {
+                "name": "Post Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-27T01:40:37Z",
+                "completed_at": "2026-11-27T01:40:37Z"
+              },
+              {
+                "name": "Complete job",
+                "conclusion": "success",
+                "started_at": "2026-11-27T01:40:37Z",
+                "completed_at": "2026-11-27T01:40:37Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run": 46210562791,
+        "attempt": 1,
+        "kind": "documentation",
+        "jobs": [
+          {
+            "id": 141183100407,
+            "name": "Validate and build documentation",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Set up job",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:18:33Z",
+                "completed_at": "2026-11-29T01:18:34Z"
+              },
+              {
+                "name": "Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:18:34Z",
+                "completed_at": "2026-11-29T01:18:36Z"
+              },
+              {
+                "name": "Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:18:36Z",
+                "completed_at": "2026-11-29T01:18:39Z"
+              },
+              {
+                "name": "Run npm ci",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:18:39Z",
+                "completed_at": "2026-11-29T01:18:48Z"
+              },
+              {
+                "name": "Run node --test scripts/publish-docs.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:18:48Z",
+                "completed_at": "2026-11-29T01:18:49Z"
+              },
+              {
+                "name": "Run npm run build --workspace @shebka/zellij",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:18:49Z",
+                "completed_at": "2026-11-29T01:19:07Z"
+              },
+              {
+                "name": "Validate authored documentation",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:19:07Z",
+                "completed_at": "2026-11-29T01:19:09Z"
+              },
+              {
+                "name": "Build with the preserved authored images",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:19:09Z",
+                "completed_at": "2026-11-29T01:19:54Z"
+              },
+              {
+                "name": "Run npx playwright install --with-deps chromium --only-shell",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:19:54Z",
+                "completed_at": "2026-11-29T01:20:09Z"
+              },
+              {
+                "name": "Verify routes, bookmarks, assets, hydration and search",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:20:09Z",
+                "completed_at": "2026-11-29T01:20:21Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:20:21Z",
+                "completed_at": "2026-11-29T01:20:24Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v7",
+                "conclusion": "skipped",
+                "started_at": "2026-11-29T01:20:24Z",
+                "completed_at": "2026-11-29T01:20:24Z"
+              },
+              {
+                "name": "Post Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:20:24Z",
+                "completed_at": "2026-11-29T01:20:24Z"
+              },
+              {
+                "name": "Post Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:20:24Z",
+                "completed_at": "2026-11-29T01:20:24Z"
+              },
+              {
+                "name": "Complete job",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:20:24Z",
+                "completed_at": "2026-11-29T01:20:24Z"
+              }
+            ]
+          },
+          {
+            "id": 141183576023,
+            "name": "Publish production documentation",
+            "conclusion": "failure",
+            "steps": [
+              {
+                "name": "Set up job",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:22:56Z",
+                "completed_at": "2026-11-29T01:22:57Z"
+              },
+              {
+                "name": "Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:22:57Z",
+                "completed_at": "2026-11-29T01:22:59Z"
+              },
+              {
+                "name": "Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:22:59Z",
+                "completed_at": "2026-11-29T01:22:59Z"
+              },
+              {
+                "name": "Run actions/download-artifact@v8",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:22:59Z",
+                "completed_at": "2026-11-29T01:23:01Z"
+              },
+              {
+                "name": "Install the pinned deployment client without production credentials",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:23:01Z",
+                "completed_at": "2026-11-29T01:23:23Z"
+              },
+              {
+                "name": "Verify the destination, upload a draft and promote the checked artifact",
+                "conclusion": "failure",
+                "started_at": "2026-11-29T01:23:23Z",
+                "completed_at": "2026-11-29T01:23:33Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:23:33Z",
+                "completed_at": "2026-11-29T01:23:33Z"
+              },
+              {
+                "name": "Post Run actions/setup-node@v7",
+                "conclusion": "skipped",
+                "started_at": "2026-11-29T01:23:33Z",
+                "completed_at": "2026-11-29T01:23:33Z"
+              },
+              {
+                "name": "Post Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:23:33Z",
+                "completed_at": "2026-11-29T01:23:33Z"
+              },
+              {
+                "name": "Complete job",
+                "conclusion": "success",
+                "started_at": "2026-11-29T01:23:33Z",
+                "completed_at": "2026-11-29T01:23:33Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run": 45561220846,
+        "attempt": 1,
+        "kind": "documentation",
+        "jobs": [
+          {
+            "id": 139025124660,
+            "name": "Validate and build documentation",
+            "conclusion": "cancelled",
+            "steps": [
+              {
+                "name": "Set up job",
+                "conclusion": "success",
+                "started_at": "2026-11-25T06:31:36Z",
+                "completed_at": "2026-11-25T06:31:37Z"
+              },
+              {
+                "name": "Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-25T06:31:37Z",
+                "completed_at": "2026-11-25T06:31:39Z"
+              },
+              {
+                "name": "Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-25T06:31:39Z",
+                "completed_at": "2026-11-25T06:31:45Z"
+              },
+              {
+                "name": "Run npm ci",
+                "conclusion": "success",
+                "started_at": "2026-11-25T06:31:45Z",
+                "completed_at": "2026-11-25T06:31:56Z"
+              },
+              {
+                "name": "Run node --test scripts/publish-docs.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-25T06:31:56Z",
+                "completed_at": "2026-11-25T06:31:57Z"
+              },
+              {
+                "name": "Run npm run build --workspace @shebka/zellij",
+                "conclusion": "success",
+                "started_at": "2026-11-25T06:31:57Z",
+                "completed_at": "2026-11-25T06:32:21Z"
+              },
+              {
+                "name": "Validate authored documentation",
+                "conclusion": "success",
+                "started_at": "2026-11-25T06:32:21Z",
+                "completed_at": "2026-11-25T06:32:23Z"
+              },
+              {
+                "name": "Build with the preserved authored images",
+                "conclusion": "cancelled",
+                "started_at": "2026-11-25T06:32:23Z",
+                "completed_at": "2026-11-25T06:32:58Z"
+              },
+              {
+                "name": "Run npx playwright install --with-deps chromium --only-shell",
+                "conclusion": "skipped",
+                "started_at": "2026-11-25T06:32:58Z",
+                "completed_at": "2026-11-25T06:32:58Z"
+              },
+              {
+                "name": "Verify routes, bookmarks, assets, hydration and search",
+                "conclusion": "skipped",
+                "started_at": "2026-11-25T06:32:58Z",
+                "completed_at": "2026-11-25T06:32:58Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v7",
+                "conclusion": "skipped",
+                "started_at": "2026-11-25T06:32:58Z",
+                "completed_at": "2026-11-25T06:32:58Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v7",
+                "conclusion": "skipped",
+                "started_at": "2026-11-25T06:32:58Z",
+                "completed_at": "2026-11-25T06:32:58Z"
+              },
+              {
+                "name": "Post Run actions/setup-node@v7",
+                "conclusion": "skipped",
+                "started_at": "2026-11-25T06:32:58Z",
+                "completed_at": "2026-11-25T06:32:58Z"
+              },
+              {
+                "name": "Post Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-25T06:32:58Z",
+                "completed_at": "2026-11-25T06:32:58Z"
+              },
+              {
+                "name": "Complete job",
+                "conclusion": "success",
+                "started_at": "2026-11-25T06:32:58Z",
+                "completed_at": "2026-11-25T06:32:58Z"
+              }
+            ]
+          },
+          {
+            "id": 139025796932,
+            "name": "Publish production documentation",
+            "conclusion": "cancelled",
+            "steps": []
+          }
+        ]
+      },
+      {
+        "run": 44989625352,
+        "attempt": 1,
+        "kind": "documentation",
+        "jobs": [
+          {
+            "id": 137107639420,
+            "name": "Validate and build documentation",
+            "conclusion": "cancelled",
+            "steps": [
+              {
+                "name": "Set up job",
+                "conclusion": "success",
+                "started_at": "2026-11-22T05:29:34Z",
+                "completed_at": "2026-11-22T05:29:35Z"
+              },
+              {
+                "name": "Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-22T05:29:35Z",
+                "completed_at": "2026-11-22T05:29:37Z"
+              },
+              {
+                "name": "Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-22T05:29:37Z",
+                "completed_at": "2026-11-22T05:29:39Z"
+              },
+              {
+                "name": "Run npm ci",
+                "conclusion": "success",
+                "started_at": "2026-11-22T05:29:39Z",
+                "completed_at": "2026-11-22T05:29:52Z"
+              },
+              {
+                "name": "Run node --test scripts/publish-docs.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-22T05:29:52Z",
+                "completed_at": "2026-11-22T05:29:52Z"
+              },
+              {
+                "name": "Run npm run build --workspace @shebka/zellij",
+                "conclusion": "cancelled",
+                "started_at": "2026-11-22T05:29:52Z",
+                "completed_at": "2026-11-22T05:30:10Z"
+              },
+              {
+                "name": "Validate authored documentation",
+                "conclusion": "skipped",
+                "started_at": "2026-11-22T05:30:10Z",
+                "completed_at": "2026-11-22T05:30:10Z"
+              },
+              {
+                "name": "Build with the preserved authored images",
+                "conclusion": "skipped",
+                "started_at": "2026-11-22T05:30:10Z",
+                "completed_at": "2026-11-22T05:30:10Z"
+              },
+              {
+                "name": "Run npx playwright install --with-deps chromium --only-shell",
+                "conclusion": "skipped",
+                "started_at": "2026-11-22T05:30:10Z",
+                "completed_at": "2026-11-22T05:30:10Z"
+              },
+              {
+                "name": "Verify routes, bookmarks, assets, hydration and search",
+                "conclusion": "skipped",
+                "started_at": "2026-11-22T05:30:10Z",
+                "completed_at": "2026-11-22T05:30:10Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v7",
+                "conclusion": "skipped",
+                "started_at": "2026-11-22T05:30:10Z",
+                "completed_at": "2026-11-22T05:30:10Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v7",
+                "conclusion": "skipped",
+                "started_at": "2026-11-22T05:30:10Z",
+                "completed_at": "2026-11-22T05:30:10Z"
+              },
+              {
+                "name": "Post Run actions/setup-node@v7",
+                "conclusion": "skipped",
+                "started_at": "2026-11-22T05:30:10Z",
+                "completed_at": "2026-11-22T05:30:10Z"
+              },
+              {
+                "name": "Post Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-22T05:30:10Z",
+                "completed_at": "2026-11-22T05:30:10Z"
+              },
+              {
+                "name": "Complete job",
+                "conclusion": "success",
+                "started_at": "2026-11-22T05:30:10Z",
+                "completed_at": "2026-11-22T05:30:10Z"
+              }
+            ]
+          },
+          {
+            "id": 137107780097,
+            "name": "Publish production documentation",
+            "conclusion": "cancelled",
+            "steps": []
+          }
+        ]
+      },
+      {
+        "run": 44667179804,
+        "attempt": 1,
+        "kind": "documentation",
+        "jobs": [
+          {
+            "id": 136059202839,
+            "name": "Validate and build documentation",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Set up job",
+                "conclusion": "success",
+                "started_at": "2026-11-20T03:21:40Z",
+                "completed_at": "2026-11-20T03:21:40Z"
+              },
+              {
+                "name": "Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-20T03:21:40Z",
+                "completed_at": "2026-11-20T03:21:42Z"
+              },
+              {
+                "name": "Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-20T03:21:42Z",
+                "completed_at": "2026-11-20T03:21:44Z"
+              },
+              {
+                "name": "Run npm ci",
+                "conclusion": "success",
+                "started_at": "2026-11-20T03:21:44Z",
+                "completed_at": "2026-11-20T03:21:56Z"
+              },
+              {
+                "name": "Run node --test scripts/publish-docs.test.mjs",
+                "conclusion": "success",
+                "started_at": "2026-11-20T03:21:56Z",
+                "completed_at": "2026-11-20T03:21:56Z"
+              },
+              {
+                "name": "Run npm run build --workspace @shebka/zellij",
+                "conclusion": "success",
+                "started_at": "2026-11-20T03:21:56Z",
+                "completed_at": "2026-11-20T03:22:20Z"
+              },
+              {
+                "name": "Validate authored documentation",
+                "conclusion": "success",
+                "started_at": "2026-11-20T03:22:20Z",
+                "completed_at": "2026-11-20T03:22:22Z"
+              },
+              {
+                "name": "Build with the preserved authored images",
+                "conclusion": "success",
+                "started_at": "2026-11-20T03:22:22Z",
+                "completed_at": "2026-11-20T03:23:21Z"
+              },
+              {
+                "name": "Run npx playwright install --with-deps chromium --only-shell",
+                "conclusion": "success",
+                "started_at": "2026-11-20T03:23:21Z",
+                "completed_at": "2026-11-20T03:26:37Z"
+              },
+              {
+                "name": "Verify routes, bookmarks, assets, hydration and search",
+                "conclusion": "success",
+                "started_at": "2026-11-20T03:26:37Z",
+                "completed_at": "2026-11-20T03:26:55Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-20T03:26:55Z",
+                "completed_at": "2026-11-20T03:26:57Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v7",
+                "conclusion": "skipped",
+                "started_at": "2026-11-20T03:26:57Z",
+                "completed_at": "2026-11-20T03:26:57Z"
+              },
+              {
+                "name": "Post Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-20T03:26:57Z",
+                "completed_at": "2026-11-20T03:26:57Z"
+              },
+              {
+                "name": "Post Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-20T03:26:57Z",
+                "completed_at": "2026-11-20T03:26:57Z"
+              },
+              {
+                "name": "Complete job",
+                "conclusion": "success",
+                "started_at": "2026-11-20T03:26:57Z",
+                "completed_at": "2026-11-20T03:26:58Z"
+              }
+            ]
+          },
+          {
+            "id": 136061220951,
+            "name": "Publish production documentation",
+            "conclusion": "failure",
+            "steps": [
+              {
+                "name": "Set up job",
+                "conclusion": "success",
+                "started_at": "2026-11-20T03:27:02Z",
+                "completed_at": "2026-11-20T03:27:04Z"
+              },
+              {
+                "name": "Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-20T03:27:04Z",
+                "completed_at": "2026-11-20T03:27:06Z"
+              },
+              {
+                "name": "Run actions/setup-node@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-20T03:27:06Z",
+                "completed_at": "2026-11-20T03:27:07Z"
+              },
+              {
+                "name": "Run actions/download-artifact@v8",
+                "conclusion": "success",
+                "started_at": "2026-11-20T03:27:07Z",
+                "completed_at": "2026-11-20T03:27:09Z"
+              },
+              {
+                "name": "Install the pinned deployment client without production credentials",
+                "conclusion": "success",
+                "started_at": "2026-11-20T03:27:09Z",
+                "completed_at": "2026-11-20T03:27:43Z"
+              },
+              {
+                "name": "Verify the destination, upload a draft and promote the checked artifact",
+                "conclusion": "failure",
+                "started_at": "2026-11-20T03:27:43Z",
+                "completed_at": "2026-11-20T03:27:56Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-20T03:27:56Z",
+                "completed_at": "2026-11-20T03:27:57Z"
+              },
+              {
+                "name": "Post Run actions/setup-node@v7",
+                "conclusion": "skipped",
+                "started_at": "2026-11-20T03:27:57Z",
+                "completed_at": "2026-11-20T03:27:57Z"
+              },
+              {
+                "name": "Post Run actions/checkout@v7",
+                "conclusion": "success",
+                "started_at": "2026-11-20T03:27:57Z",
+                "completed_at": "2026-11-20T03:27:57Z"
+              },
+              {
+                "name": "Complete job",
+                "conclusion": "success",
+                "started_at": "2026-11-20T03:27:57Z",
+                "completed_at": "2026-11-20T03:27:57Z"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "experiment": {
+    "source": "8fa236426af8fcbd89b3a3a743a56789331ec03c",
+    "run": 46226148629,
+    "profiles": [
+      "available",
+      "one-cpu"
+    ],
+    "orders": {
+      "available": [
+        "full",
+        "positive",
+        "positive",
+        "full",
+        "full",
+        "positive"
+      ],
+      "one-cpu": [
+        "positive",
+        "full",
+        "full",
+        "positive",
+        "positive",
+        "full"
+      ]
+    },
+    "readinessDeadlineMs": 15000,
+    "checkerSubprocessDeadlineMs": 90000,
+    "integrationTestDeadlineMs": 120000,
+    "retries": 0,
+    "status": "completed",
+    "verifiedProfiles": {
+      "available": {
+        "profile": "available",
+        "host": {
+          "profile": "available",
+          "allowedCpus": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "selectedCpus": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+          "startedAtEpoch": 1795927610.8042867,
+          "completedAtEpoch": 1795927860.4073842,
+          "exitCode": 0
+        },
+        "outcomes": {
+          "order": "forward",
+          "sequence": [
+            "full",
+            "positive",
+            "positive",
+            "full",
+            "full",
+            "positive"
+          ],
+          "sourceHashes": {
+            "scripts/check-docs-preservation.mjs": "f5fff4f9a1c6d3b3ec41fd72f78ec2159eb26336e51a7885a2b88e0b909300a9",
+            "scripts/check-docs-preservation.test.mjs": "f62c09c1c0afedae52430d73d2f674cb3e3c59c997316852c4e6ff955d943fb6",
+            "scripts/browser-failure-state.mjs": "28615a045d30050760d83dbf5c2e2a57c67b7f72778f51f913a80922407d3a53",
+            "package-lock.json": "0623ce7d920e99c07a8d658e8998ff4b6f22793df5159c147075d539da4a1ab3"
+          },
+          "node": "v24.22.3",
+          "startedAt": "2026-11-29T04:46:50.834Z",
+          "rounds": [
+            {
+              "round": 1,
+              "mode": "full",
+              "startedAt": "2026-11-29T04:46:50.834Z",
+              "commands": [
+                {
+                  "label": "ordinary",
+                  "args": [
+                    "scripts/check-docs-preservation.mjs"
+                  ],
+                  "code": 0,
+                  "signal": null,
+                  "elapsedMs": 14382,
+                  "preservationPassed": true,
+                  "passed": 0,
+                  "failed": 0,
+                  "skipped": 0,
+                  "stdoutSha256": "faef7dedd8b0d60363117cb2a641ae3245576aee6fe7fa9eaa85bdedb149ddd8",
+                  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                {
+                  "label": "regressions",
+                  "args": [
+                    "--test",
+                    "--test-reporter=tap",
+                    "scripts/check-docs-preservation.test.mjs"
+                  ],
+                  "code": 0,
+                  "signal": null,
+                  "elapsedMs": 46670,
+                  "preservationPassed": false,
+                  "passed": 6,
+                  "failed": 0,
+                  "skipped": 0,
+                  "stdoutSha256": "a30e0af2c7107e9c6e5d47671f241690ad63726a19b9014159af020b70e467f4",
+                  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              ],
+              "passed": true
+            },
+            {
+              "round": 2,
+              "mode": "positive",
+              "startedAt": "2026-11-29T04:47:51.889Z",
+              "commands": [
+                {
+                  "label": "regressions",
+                  "args": [
+                    "--test",
+                    "--test-reporter=tap",
+                    "--test-name-pattern=^preservation accepts ",
+                    "scripts/check-docs-preservation.test.mjs"
+                  ],
+                  "code": 0,
+                  "signal": null,
+                  "elapsedMs": 24948,
+                  "preservationPassed": false,
+                  "passed": 2,
+                  "failed": 0,
+                  "skipped": 0,
+                  "stdoutSha256": "0184d110da352017d52c9e258f02966419ec6a9856c93bf724c8539981ab81cc",
+                  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              ],
+              "passed": true
+            },
+            {
+              "round": 3,
+              "mode": "positive",
+              "startedAt": "2026-11-29T04:48:16.838Z",
+              "commands": [
+                {
+                  "label": "regressions",
+                  "args": [
+                    "--test",
+                    "--test-reporter=tap",
+                    "--test-name-pattern=^preservation accepts ",
+                    "scripts/check-docs-preservation.test.mjs"
+                  ],
+                  "code": 0,
+                  "signal": null,
+                  "elapsedMs": 24990,
+                  "preservationPassed": false,
+                  "passed": 2,
+                  "failed": 0,
+                  "skipped": 0,
+                  "stdoutSha256": "59c71d2c4621de003ab7de18310020f46de5bd84a30d43104cb0c22980f82016",
+                  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              ],
+              "passed": true
+            },
+            {
+              "round": 4,
+              "mode": "full",
+              "startedAt": "2026-11-29T04:48:41.829Z",
+              "commands": [
+                {
+                  "label": "ordinary",
+                  "args": [
+                    "scripts/check-docs-preservation.mjs"
+                  ],
+                  "code": 0,
+                  "signal": null,
+                  "elapsedMs": 12159,
+                  "preservationPassed": true,
+                  "passed": 0,
+                  "failed": 0,
+                  "skipped": 0,
+                  "stdoutSha256": "faef7dedd8b0d60363117cb2a641ae3245576aee6fe7fa9eaa85bdedb149ddd8",
+                  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                {
+                  "label": "regressions",
+                  "args": [
+                    "--test",
+                    "--test-reporter=tap",
+                    "scripts/check-docs-preservation.test.mjs"
+                  ],
+                  "code": 0,
+                  "signal": null,
+                  "elapsedMs": 45462,
+                  "preservationPassed": false,
+                  "passed": 6,
+                  "failed": 0,
+                  "skipped": 0,
+                  "stdoutSha256": "e4b829b5e06f5465ec12c6b12a35cba6bcb9296700ee23950267e4cee9b6011d",
+                  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              ],
+              "passed": true
+            },
+            {
+              "round": 5,
+              "mode": "full",
+              "startedAt": "2026-11-29T04:49:39.451Z",
+              "commands": [
+                {
+                  "label": "ordinary",
+                  "args": [
+                    "scripts/check-docs-preservation.mjs"
+                  ],
+                  "code": 0,
+                  "signal": null,
+                  "elapsedMs": 12312,
+                  "preservationPassed": true,
+                  "passed": 0,
+                  "failed": 0,
+                  "skipped": 0,
+                  "stdoutSha256": "faef7dedd8b0d60363117cb2a641ae3245576aee6fe7fa9eaa85bdedb149ddd8",
+                  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                {
+                  "label": "regressions",
+                  "args": [
+                    "--test",
+                    "--test-reporter=tap",
+                    "scripts/check-docs-preservation.test.mjs"
+                  ],
+                  "code": 0,
+                  "signal": null,
+                  "elapsedMs": 44647,
+                  "preservationPassed": false,
+                  "passed": 6,
+                  "failed": 0,
+                  "skipped": 0,
+                  "stdoutSha256": "856d654e53a00f6da6242ea92771ffe9730a6fbc96b88404673d72c694b87d91",
+                  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              ],
+              "passed": true
+            },
+            {
+              "round": 6,
+              "mode": "positive",
+              "startedAt": "2026-11-29T04:50:36.413Z",
+              "commands": [
+                {
+                  "label": "regressions",
+                  "args": [
+                    "--test",
+                    "--test-reporter=tap",
+                    "--test-name-pattern=^preservation accepts ",
+                    "scripts/check-docs-preservation.test.mjs"
+                  ],
+                  "code": 0,
+                  "signal": null,
+                  "elapsedMs": 23971,
+                  "preservationPassed": false,
+                  "passed": 2,
+                  "failed": 0,
+                  "skipped": 0,
+                  "stdoutSha256": "efbffb55ecdaef979c1efab88d5196c9a3d3afd66fe67d12ac75158b52a4b465",
+                  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              ],
+              "passed": true
+            }
+          ],
+          "completedAt": "2026-11-29T04:51:00.384Z",
+          "passed": true
+        },
+        "archiveSha256": "0be22b0902f4014f966eec31388a5f7b8c7f8ebe59cb1eee6a721595d0268db7",
+        "unexpectedDiagnosticFiles": [],
+        "historicalStatus": " M examples/zellij-docs/next-env.d.ts\n"
+      },
+      "one-cpu": {
+        "profile": "one-cpu",
+        "host": {
+          "profile": "one-cpu",
+          "allowedCpus": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "selectedCpus": [
+            0
+          ],
+          "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+          "startedAtEpoch": 1795927617.5019057,
+          "completedAtEpoch": 1795928097.497758,
+          "exitCode": 0
+        },
+        "outcomes": {
+          "order": "reverse",
+          "sequence": [
+            "positive",
+            "full",
+            "full",
+            "positive",
+            "positive",
+            "full"
+          ],
+          "sourceHashes": {
+            "scripts/check-docs-preservation.mjs": "f5fff4f9a1c6d3b3ec41fd72f78ec2159eb26336e51a7885a2b88e0b909300a9",
+            "scripts/check-docs-preservation.test.mjs": "f62c09c1c0afedae52430d73d2f674cb3e3c59c997316852c4e6ff955d943fb6",
+            "scripts/browser-failure-state.mjs": "28615a045d30050760d83dbf5c2e2a57c67b7f72778f51f913a80922407d3a53",
+            "package-lock.json": "0623ce7d920e99c07a8d658e8998ff4b6f22793df5159c147075d539da4a1ab3"
+          },
+          "node": "v24.22.3",
+          "startedAt": "2026-11-29T04:46:57.546Z",
+          "rounds": [
+            {
+              "round": 1,
+              "mode": "positive",
+              "startedAt": "2026-11-29T04:46:57.547Z",
+              "commands": [
+                {
+                  "label": "regressions",
+                  "args": [
+                    "--test",
+                    "--test-reporter=tap",
+                    "--test-name-pattern=^preservation accepts ",
+                    "scripts/check-docs-preservation.test.mjs"
+                  ],
+                  "code": 0,
+                  "signal": null,
+                  "elapsedMs": 55523,
+                  "preservationPassed": false,
+                  "passed": 2,
+                  "failed": 0,
+                  "skipped": 0,
+                  "stdoutSha256": "609d3fb71b5b6a9f9ec111cbac886fb9a2a7513dc03411fd2caa13f29f16874b",
+                  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              ],
+              "passed": true
+            },
+            {
+              "round": 2,
+              "mode": "full",
+              "startedAt": "2026-11-29T04:47:53.072Z",
+              "commands": [
+                {
+                  "label": "ordinary",
+                  "args": [
+                    "scripts/check-docs-preservation.mjs"
+                  ],
+                  "code": 0,
+                  "signal": null,
+                  "elapsedMs": 27270,
+                  "preservationPassed": true,
+                  "passed": 0,
+                  "failed": 0,
+                  "skipped": 0,
+                  "stdoutSha256": "faef7dedd8b0d60363117cb2a641ae3245576aee6fe7fa9eaa85bdedb149ddd8",
+                  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                {
+                  "label": "regressions",
+                  "args": [
+                    "--test",
+                    "--test-reporter=tap",
+                    "scripts/check-docs-preservation.test.mjs"
+                  ],
+                  "code": 0,
+                  "signal": null,
+                  "elapsedMs": 77416,
+                  "preservationPassed": false,
+                  "passed": 6,
+                  "failed": 0,
+                  "skipped": 0,
+                  "stdoutSha256": "dd1b35f3746d98039720e7c4a32e48bcff25c80c90395b4b626d0b190c45d47a",
+                  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              ],
+              "passed": true
+            },
+            {
+              "round": 3,
+              "mode": "full",
+              "startedAt": "2026-11-29T04:49:37.759Z",
+              "commands": [
+                {
+                  "label": "ordinary",
+                  "args": [
+                    "scripts/check-docs-preservation.mjs"
+                  ],
+                  "code": 0,
+                  "signal": null,
+                  "elapsedMs": 27188,
+                  "preservationPassed": true,
+                  "passed": 0,
+                  "failed": 0,
+                  "skipped": 0,
+                  "stdoutSha256": "faef7dedd8b0d60363117cb2a641ae3245576aee6fe7fa9eaa85bdedb149ddd8",
+                  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                {
+                  "label": "regressions",
+                  "args": [
+                    "--test",
+                    "--test-reporter=tap",
+                    "scripts/check-docs-preservation.test.mjs"
+                  ],
+                  "code": 0,
+                  "signal": null,
+                  "elapsedMs": 77559,
+                  "preservationPassed": false,
+                  "passed": 6,
+                  "failed": 0,
+                  "skipped": 0,
+                  "stdoutSha256": "2d64fcae86a88c6d90ce66088809f76ef3ae97e549b889327257bab2cda3e90d",
+                  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              ],
+              "passed": true
+            },
+            {
+              "round": 4,
+              "mode": "positive",
+              "startedAt": "2026-11-29T04:51:22.507Z",
+              "commands": [
+                {
+                  "label": "regressions",
+                  "args": [
+                    "--test",
+                    "--test-reporter=tap",
+                    "--test-name-pattern=^preservation accepts ",
+                    "scripts/check-docs-preservation.test.mjs"
+                  ],
+                  "code": 0,
+                  "signal": null,
+                  "elapsedMs": 55270,
+                  "preservationPassed": false,
+                  "passed": 2,
+                  "failed": 0,
+                  "skipped": 0,
+                  "stdoutSha256": "5f009bd17150131ec201458e07ccd64b9fcbbbf596c9c31c79f5661cc4c3c471",
+                  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              ],
+              "passed": true
+            },
+            {
+              "round": 5,
+              "mode": "positive",
+              "startedAt": "2026-11-29T04:52:17.778Z",
+              "commands": [
+                {
+                  "label": "regressions",
+                  "args": [
+                    "--test",
+                    "--test-reporter=tap",
+                    "--test-name-pattern=^preservation accepts ",
+                    "scripts/check-docs-preservation.test.mjs"
+                  ],
+                  "code": 0,
+                  "signal": null,
+                  "elapsedMs": 55342,
+                  "preservationPassed": false,
+                  "passed": 2,
+                  "failed": 0,
+                  "skipped": 0,
+                  "stdoutSha256": "08e6916611ed0c793283c0f9f3614a6926b985dc83a744eb3271a2c269c9341b",
+                  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              ],
+              "passed": true
+            },
+            {
+              "round": 6,
+              "mode": "full",
+              "startedAt": "2026-11-29T04:53:13.120Z",
+              "commands": [
+                {
+                  "label": "ordinary",
+                  "args": [
+                    "scripts/check-docs-preservation.mjs"
+                  ],
+                  "code": 0,
+                  "signal": null,
+                  "elapsedMs": 26766,
+                  "preservationPassed": true,
+                  "passed": 0,
+                  "failed": 0,
+                  "skipped": 0,
+                  "stdoutSha256": "faef7dedd8b0d60363117cb2a641ae3245576aee6fe7fa9eaa85bdedb149ddd8",
+                  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                {
+                  "label": "regressions",
+                  "args": [
+                    "--test",
+                    "--test-reporter=tap",
+                    "scripts/check-docs-preservation.test.mjs"
+                  ],
+                  "code": 0,
+                  "signal": null,
+                  "elapsedMs": 77560,
+                  "preservationPassed": false,
+                  "passed": 6,
+                  "failed": 0,
+                  "skipped": 0,
+                  "stdoutSha256": "24a3916c7060081e675927eef73b60860db829d536db6746047ed9f9edb23aa7",
+                  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              ],
+              "passed": true
+            }
+          ],
+          "completedAt": "2026-11-29T04:54:57.447Z",
+          "passed": true
+        },
+        "archiveSha256": "983bcfe98f000ad1c34664120305f893bb09be2b1ddae519335763cdd085b732",
+        "unexpectedDiagnosticFiles": [],
+        "historicalStatus": " M examples/zellij-docs/next-env.d.ts\n"
+      }
+    },
+    "sourceVerification": "The checker, integration tests, capture helper and lockfile hashes match the historical commit. Git reports only Next-generated next-env.d.ts changed during build.",
+    "conclusion": "success",
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 141231563394,
+        "name": "historical sequence / one-cpu / reverse",
+        "conclusion": "success"
+      },
+      {
+        "id": 141231563584,
+        "name": "historical sequence / available / forward",
+        "conclusion": "success"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 15296480340,
+        "file": "evidence/hydration-sequence-2026-11-28/hydration-sequence-available.zip",
+        "sha256": "0be22b0902f4014f966eec31388a5f7b8c7f8ebe59cb1eee6a721595d0268db7",
+        "size": 21961,
+        "members": [
+          {
+            "name": "historical-source.txt",
+            "sha256": "321af01c04c795fed6054cd2becf72413d3a3a6be4f834dd2b182f476da0f583",
+            "size": 41
+          },
+          {
+            "name": "historical-status.txt",
+            "sha256": "1b88c2bd70318a86c5fb391ceaf016cc253da938ce447214865ece4ed93c5c05",
+            "size": 38
+          },
+          {
+            "name": "browsers.json",
+            "sha256": "f306eed529599b1eaf2f8a85db9de2b23e1a3fe36c2b66434b7c9434fb627a99",
+            "size": 1780
+          },
+          {
+            "name": "host-samples.jsonl",
+            "sha256": "eaaf65a75a631144ae604a385beee9ab3dccee1f52e58dcad9faefe2d69d4b8b",
+            "size": 70935
+          },
+          {
+            "name": "host.json",
+            "sha256": "1ff7582a54f3e7ee98a55bc71781e71f204e22aa031e4509b89b99754dbc65d9",
+            "size": 280
+          },
+          {
+            "name": "outcomes.json",
+            "sha256": "2babd4b5fd737b1fc8f940df32139f590e36655d938f0a84d759cfe54ea0e03a",
+            "size": 6767
+          },
+          {
+            "name": "probe-source.txt",
+            "sha256": "1ee267ae7ab40ced6ade2d387a3c4839c1fdb0c02dabb6420ac87e276faea2f0",
+            "size": 41
+          },
+          {
+            "name": "round-1-ordinary.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          {
+            "name": "round-1-ordinary.stdout.log",
+            "sha256": "faef7dedd8b0d60363117cb2a641ae3245576aee6fe7fa9eaa85bdedb149ddd8",
+            "size": 210
+          },
+          {
+            "name": "round-1-regressions.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          {
+            "name": "round-1-regressions.stdout.log",
+            "sha256": "a30e0af2c7107e9c6e5d47671f241690ad63726a19b9014159af020b70e467f4",
+            "size": 1234
+          },
+          {
+            "name": "round-2-regressions.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          {
+            "name": "round-2-regressions.stdout.log",
+            "sha256": "0184d110da352017d52c9e258f02966419ec6a9856c93bf724c8539981ab81cc",
+            "size": 461
+          },
+          {
+            "name": "round-3-regressions.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          {
+            "name": "round-3-regressions.stdout.log",
+            "sha256": "59c71d2c4621de003ab7de18310020f46de5bd84a30d43104cb0c22980f82016",
+            "size": 461
+          },
+          {
+            "name": "round-4-ordinary.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          {
+            "name": "round-4-ordinary.stdout.log",
+            "sha256": "faef7dedd8b0d60363117cb2a641ae3245576aee6fe7fa9eaa85bdedb149ddd8",
+            "size": 210
+          },
+          {
+            "name": "round-4-regressions.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          {
+            "name": "round-4-regressions.stdout.log",
+            "sha256": "e4b829b5e06f5465ec12c6b12a35cba6bcb9296700ee23950267e4cee9b6011d",
+            "size": 1234
+          },
+          {
+            "name": "round-5-ordinary.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          {
+            "name": "round-5-ordinary.stdout.log",
+            "sha256": "faef7dedd8b0d60363117cb2a641ae3245576aee6fe7fa9eaa85bdedb149ddd8",
+            "size": 210
+          },
+          {
+            "name": "round-5-regressions.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          {
+            "name": "round-5-regressions.stdout.log",
+            "sha256": "856d654e53a00f6da6242ea92771ffe9730a6fbc96b88404673d72c694b87d91",
+            "size": 1234
+          },
+          {
+            "name": "round-6-regressions.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          {
+            "name": "round-6-regressions.stdout.log",
+            "sha256": "efbffb55ecdaef979c1efab88d5196c9a3d3afd66fe67d12ac75158b52a4b465",
+            "size": 461
+          }
+        ],
+        "browsers": {
+          "comment": "Do not edit this file, use utils/roll_browser.js",
+          "browsers": [
+            {
+              "name": "chromium",
+              "revision": "1234",
+              "installByDefault": true,
+              "browserVersion": "151.0.7922.34",
+              "title": "Chrome for Testing"
+            },
+            {
+              "name": "chromium-headless-shell",
+              "revision": "1234",
+              "installByDefault": true,
+              "browserVersion": "151.0.7922.34",
+              "title": "Chrome Headless Shell"
+            },
+            {
+              "name": "chromium-tip-of-tree",
+              "revision": "1433",
+              "installByDefault": false,
+              "browserVersion": "151.0.7893.0",
+              "title": "Chrome Canary for Testing"
+            },
+            {
+              "name": "chromium-tip-of-tree-headless-shell",
+              "revision": "1433",
+              "installByDefault": false,
+              "browserVersion": "151.0.7893.0",
+              "title": "Chrome Canary Headless Shell"
+            },
+            {
+              "name": "firefox",
+              "revision": "1538",
+              "installByDefault": true,
+              "browserVersion": "153.0",
+              "title": "Firefox"
+            },
+            {
+              "name": "firefox-beta",
+              "revision": "1526",
+              "installByDefault": false,
+              "browserVersion": "152.0b1",
+              "title": "Firefox Beta"
+            },
+            {
+              "name": "webkit",
+              "revision": "2336",
+              "installByDefault": true,
+              "revisionOverrides": {
+                "mac14": "2251",
+                "mac14-arm64": "2251",
+                "ubuntu20.04-x64": "2092",
+                "ubuntu20.04-arm64": "2092"
+              },
+              "browserVersion": "26.5",
+              "title": "WebKit"
+            },
+            {
+              "name": "ffmpeg",
+              "revision": "1011",
+              "installByDefault": true
+            },
+            {
+              "name": "winldd",
+              "revision": "1007",
+              "installByDefault": false
+            },
+            {
+              "name": "android",
+              "revision": "1001",
+              "installByDefault": false
+            }
+          ]
+        }
+      },
+      {
+        "id": 15296550384,
+        "file": "evidence/hydration-sequence-2026-11-28/hydration-sequence-one-cpu.zip",
+        "sha256": "983bcfe98f000ad1c34664120305f893bb09be2b1ddae519335763cdd085b732",
+        "size": 17687,
+        "members": [
+          {
+            "name": "browsers.json",
+            "sha256": "f306eed529599b1eaf2f8a85db9de2b23e1a3fe36c2b66434b7c9434fb627a99",
+            "size": 1780
+          },
+          {
+            "name": "historical-status.txt",
+            "sha256": "1b88c2bd70318a86c5fb391ceaf016cc253da938ce447214865ece4ed93c5c05",
+            "size": 38
+          },
+          {
+            "name": "historical-source.txt",
+            "sha256": "321af01c04c795fed6054cd2becf72413d3a3a6be4f834dd2b182f476da0f583",
+            "size": 41
+          },
+          {
+            "name": "host-samples.jsonl",
+            "sha256": "5e0e05c99a972792d53d922fc12a6d167560f42078959743600006a0e939a26f",
+            "size": 75762
+          },
+          {
+            "name": "host.json",
+            "sha256": "12d3bb458914709633e48fa5f66f13ac9c20b8ed5f5bae83d0284973bf3b5336",
+            "size": 256
+          },
+          {
+            "name": "outcomes.json",
+            "sha256": "f4f25f4a9baefcf4dd675bc2ffc379a77b0d7d69edebdd268ed38458451747e9",
+            "size": 6767
+          },
+          {
+            "name": "probe-source.txt",
+            "sha256": "1ee267ae7ab40ced6ade2d387a3c4839c1fdb0c02dabb6420ac87e276faea2f0",
+            "size": 41
+          },
+          {
+            "name": "round-1-regressions.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          {
+            "name": "round-1-regressions.stdout.log",
+            "sha256": "609d3fb71b5b6a9f9ec111cbac886fb9a2a7513dc03411fd2caa13f29f16874b",
+            "size": 460
+          },
+          {
+            "name": "round-2-ordinary.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          {
+            "name": "round-2-ordinary.stdout.log",
+            "sha256": "faef7dedd8b0d60363117cb2a641ae3245576aee6fe7fa9eaa85bdedb149ddd8",
+            "size": 210
+          },
+          {
+            "name": "round-2-regressions.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          {
+            "name": "round-2-regressions.stdout.log",
+            "sha256": "dd1b35f3746d98039720e7c4a32e48bcff25c80c90395b4b626d0b190c45d47a",
+            "size": 1233
+          },
+          {
+            "name": "round-3-ordinary.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          {
+            "name": "round-3-ordinary.stdout.log",
+            "sha256": "faef7dedd8b0d60363117cb2a641ae3245576aee6fe7fa9eaa85bdedb149ddd8",
+            "size": 210
+          },
+          {
+            "name": "round-3-regressions.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          {
+            "name": "round-3-regressions.stdout.log",
+            "sha256": "2d64fcae86a88c6d90ce66088809f76ef3ae97e549b889327257bab2cda3e90d",
+            "size": 1233
+          },
+          {
+            "name": "round-4-regressions.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          {
+            "name": "round-4-regressions.stdout.log",
+            "sha256": "5f009bd17150131ec201458e07ccd64b9fcbbbf596c9c31c79f5661cc4c3c471",
+            "size": 461
+          },
+          {
+            "name": "round-5-regressions.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          {
+            "name": "round-5-regressions.stdout.log",
+            "sha256": "08e6916611ed0c793283c0f9f3614a6926b985dc83a744eb3271a2c269c9341b",
+            "size": 461
+          },
+          {
+            "name": "round-6-ordinary.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          {
+            "name": "round-6-ordinary.stdout.log",
+            "sha256": "faef7dedd8b0d60363117cb2a641ae3245576aee6fe7fa9eaa85bdedb149ddd8",
+            "size": 210
+          },
+          {
+            "name": "round-6-regressions.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          {
+            "name": "round-6-regressions.stdout.log",
+            "sha256": "24a3916c7060081e675927eef73b60860db829d536db6746047ed9f9edb23aa7",
+            "size": 1234
+          }
+        ],
+        "browsers": {
+          "comment": "Do not edit this file, use utils/roll_browser.js",
+          "browsers": [
+            {
+              "name": "chromium",
+              "revision": "1234",
+              "installByDefault": true,
+              "browserVersion": "151.0.7922.34",
+              "title": "Chrome for Testing"
+            },
+            {
+              "name": "chromium-headless-shell",
+              "revision": "1234",
+              "installByDefault": true,
+              "browserVersion": "151.0.7922.34",
+              "title": "Chrome Headless Shell"
+            },
+            {
+              "name": "chromium-tip-of-tree",
+              "revision": "1433",
+              "installByDefault": false,
+              "browserVersion": "151.0.7893.0",
+              "title": "Chrome Canary for Testing"
+            },
+            {
+              "name": "chromium-tip-of-tree-headless-shell",
+              "revision": "1433",
+              "installByDefault": false,
+              "browserVersion": "151.0.7893.0",
+              "title": "Chrome Canary Headless Shell"
+            },
+            {
+              "name": "firefox",
+              "revision": "1538",
+              "installByDefault": true,
+              "browserVersion": "153.0",
+              "title": "Firefox"
+            },
+            {
+              "name": "firefox-beta",
+              "revision": "1526",
+              "installByDefault": false,
+              "browserVersion": "152.0b1",
+              "title": "Firefox Beta"
+            },
+            {
+              "name": "webkit",
+              "revision": "2336",
+              "installByDefault": true,
+              "revisionOverrides": {
+                "mac14": "2251",
+                "mac14-arm64": "2251",
+                "ubuntu20.04-x64": "2092",
+                "ubuntu20.04-arm64": "2092"
+              },
+              "browserVersion": "26.5",
+              "title": "WebKit"
+            },
+            {
+              "name": "ffmpeg",
+              "revision": "1011",
+              "installByDefault": true
+            },
+            {
+              "name": "winldd",
+              "revision": "1007",
+              "installByDefault": false
+            },
+            {
+              "name": "android",
+              "revision": "1001",
+              "installByDefault": false
+            }
+          ]
+        }
+      }
+    ],
+    "totals": {
+      "rounds": 12,
+      "ordinaryPreservationChecks": 6,
+      "positiveIntegrationCases": 24,
+      "negativeIntegrationCases": 24,
+      "failed": 0,
+      "retries": 0,
+      "skipped": 0,
+      "unexpectedDiagnosticFiles": 0
+    }
+  },
+  "limits": [
+    "The two CPU profiles use separate runners; between-profile differences cannot establish a CPU-only cause.",
+    "Within each host, both sequences share the historical build and installed browsers.",
+    "This reproduces the browser command sequence, not every preceding compilation and audit workload or the original runner hardware.",
+    "A later pass does not erase a failure; the original hydration finding remains open."
+  ],
+  "conclusion": "The exact historical browser sequence, including preceding deliberate-error cases, passes in both bounded profiles. It provides no failing control, no root-cause diagnosis, and no evidence justifying product or deadline changes."
+}
