@@ -32,7 +32,7 @@ for arm,build in arms:
  target=output/arm;target.mkdir(parents=True,exist_ok=False)
  cache=Path(tempfile.mkdtemp(prefix='zellij-source-cache-',dir=os.environ.get('RUNNER_TEMP')))
  assert not list(cache.iterdir())
- shutil.copytree(builds/build,app/'.next')
+ shutil.copytree(builds/build,app/'.next',symlinks=True)
  env={**os.environ,'PROBE_CASES':'32','PROBE_SCREENSHOTS':'true','PROBE_RESULTS':str(target/'playwright'),
       'PROBE_VARIANT':'showcase-control','MESA_SHADER_CACHE_DIR':str(cache)}
  for key in ['GALLIVM_DEBUG','GALLIVM_PERF','GALLIUM_DRIVER','LIBGL_ALWAYS_SOFTWARE','WEBKIT_SKIA_ENABLE_CPU_RENDERING']:env.pop(key,None)
