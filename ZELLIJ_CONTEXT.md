@@ -8,6 +8,16 @@ External test projects are not Zellij deliverables or product backlog.
 Last refreshed: **2026-11-28**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
 
+**2026-11-28: rc.26 source candidate preparation**
+
+The [rc.26 release record](specs/zellij-rc26-release-2026-11-28.md) packages the
+header mitigation from merged PR #276. The subsequent main CI catches a Windows
+image-assertion race during intentional development reloads; the [failure record](specs/zellij-dev-reload-assertions-2026-11-28.md)
+retains its source/run identity and correction. Fresh candidate CI is required.
+Source preparation does not establish publication: rc.25 remains the public
+installation target. Command syntax, template identities, PDF licensing and
+deferred provider/catalog boundaries are unchanged. No distributions are retired.
+
 **2026-11-28: header filter interpolation mitigation qualified**
 
 The [compiler/filter comparison](specs/zellij-browser-scheduling-2026-11-28.md#compiler-and-header-filter-comparison)

@@ -147,14 +147,16 @@ try {
       await page.keyboard.press('Escape');
       await expect(page.locator('mjx-container svg')).toBeVisible({ timeout: 30000 });
       await expect(page.locator('.zellij-mermaid svg')).toBeVisible({ timeout: 30000 });
-      await expect.poll(() => page.getByAltText('Watched image').evaluate((img) => img.naturalWidth)).toBe(120);
+      await expect(page.getByAltText('Watched image')).toHaveJSProperty('naturalWidth', 120);
       // Images alone must trigger a reload with a new fingerprint too.
       for (const width of cached ? [160, 180, 200, 160] : [160]) {
         await put('assets/diagram.svg', svg(width));
         // Exercise requests arriving during asset-driven reloads. A development
         // bundler must not expose a partially rewritten Next build manifest.
         await Promise.all([
-          expect.poll(() => page.getByAltText('Watched image').evaluate((img) => img.naturalWidth), { timeout: 30000 }).toBe(width),
+          // Locator assertions re-resolve across the expected full-page reload.
+          // An evaluate callback can lose its context and abort expect.poll.
+          expect(page.getByAltText('Watched image')).toHaveJSProperty('naturalWidth', width, { timeout: 30000 }),
           ...(cached ? [1, 2].map(async () => {
             const response = await fetch(`${origin}/manual`, { signal: AbortSignal.timeout(30000) });
             assert.equal(response.status, 200, 'page request during asset reload');
@@ -191,7 +193,7 @@ try {
         return ++polls >= 2;
       }, 'browser settles on the last successful preparation');
       await expect(page.locator(`h2#${token.toLowerCase()}`)).toBeVisible();
-      await expect.poll(() => page.getByAltText('Watched image').evaluate((img) => img.naturalWidth)).toBe(160);
+      await expect(page.getByAltText('Watched image')).toHaveJSProperty('naturalWidth', 160);
     }
     const goodNavigations = navigations;
     const priorErrors = (log.match(/Preparation failed/g) ?? []).length;
@@ -204,7 +206,7 @@ try {
       await delay(1500); // span the browser poll after the watcher reported failure
       assert.equal(navigations, goodNavigations, 'invalid edit must retain the open document');
       await expect(page.locator(`h2#${token.toLowerCase()}`)).toBeVisible();
-      await expect.poll(() => page.getByAltText('Watched image').evaluate((img) => img.naturalWidth)).toBe(160);
+      await expect(page.getByAltText('Watched image')).toHaveJSProperty('naturalWidth', 160);
     }
     await put('01-guide/index.mdx', markdown(`Recovered${name}`));
     await rm(path.join(content, '01-guide/extra.mdx'));
@@ -213,7 +215,7 @@ try {
     if (page) {
       await expect(page.locator(`h2#recovered${name}`)).toBeVisible({ timeout: 30000 });
       await expect(page.getByRole('link', { name: `Added${name}`, exact: true })).toHaveCount(0);
-      await expect.poll(() => page.getByAltText('Watched image').evaluate((img) => img.naturalWidth)).toBe(140);
+      await expect(page.getByAltText('Watched image')).toHaveJSProperty('naturalWidth', 140);
       assert.deepEqual(browserErrors, [], `${name}: browser hydration and reload must not report errors`);
     }
     await browser?.close(); browser = undefined;
