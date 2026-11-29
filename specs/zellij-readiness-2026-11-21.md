@@ -1,5 +1,14 @@
 # Zellij readiness — 21 November 2026
 
+Updated 28 November: [compiled header qualification](zellij-browser-scheduling-2026-11-28.md#compiled-candidate-qualification)
+supports source mitigation `af1ecfa`: keep the frosted header, but do not animate
+its backdrop filter. The compiled candidate passes all 96 restricted-CPU cases;
+the controls pass 95 and reproduce one stale-menu failure. Local navigation and
+both rich offline browsers pass. The wider comparison retains five new failures
+across 448 cases (25 scheduling failures in total). Historical resize/root-cause
+closure and the separate hydration finding remain open; rc.25 is unchanged.
+Check normal PR/main CI before packaging the mitigation in a later candidate.
+
 Updated 28 November: [native thread profiling](zellij-browser-scheduling-2026-11-28.md#native-thread-profiles)
 locates compositor CPU work during five additional resize failures, including an
 LLVM optimization stack attributed to the failing page. The three comparisons

@@ -296,12 +296,175 @@ interaction produce the expensive compiler work, using a failing control and
 measured frame progress. A reduced fixture must reproduce before it can justify
 an upstream report or a product optimization. No external report has been sent.
 
+## Compiler and header-filter comparison
+
+The retained host records expose an additional limitation in the earlier
+cross-runner comparisons: `threads-paired`, `compositor-default` and
+`trace-frames-default` ran on AMD EPYC 7763 processors. Their passing comparison
+arms ran on EPYC 9V74 or 9V45 processors. CPU model is therefore another possible
+confound, alongside runner load and intermittent reproduction; those contrasts
+must not be treated as causal proof.
+
+The header provides a concrete content hypothesis. In
+`engine/packages/zellij/src/chrome/nav-bar-client.tsx`, opening a menu makes a
+transparent landing-page header solid. Closing it restores transparency. The
+header CSS interpolates `backdrop-filter` over 200 ms; Cupertino's solid header
+uses `saturate(180%) blur(20px)`. Intermediate filter values might require
+additional graphics compilation or rendering. This is a hypothesis, not an
+identified expensive shader. The mega panel itself is opaque.
+
+Source `bec1f823f99b0aad2e0b4ca7426da8decf104cde` runs three independent-runner
+arms in [run 46204924716](https://github.com/mylife-inc/Zellij/actions/runs/46204924716).
+Each keeps two workers, one CPU, 32 distinct cases, five requested cycles per
+case, screenshot tracing, zero retries and the original assertions/deadlines.
+All three runners report EPYC 9V74. The engine, CLI and showcase content match
+the main record baseline `95a387f`.
+
+| Arm | Pass | Fail | Intervention |
+| --- | ---: | ---: | --- |
+| Default | 31 | 1 | Normal rendering |
+| Compiler `nopt` requested | 32 | 0 | Requests `GALLIVM_PERF=nopt` |
+| Header backdrop disabled | 32 | 0 | Overrides only the header's backdrop filter |
+
+The default failure retains More after widening to 1600 pixels. DOM/timer
+capture completes in 322 ms with no animation callback or page error. Numeric
+ancestry binds worker 5296 through launcher 5319 and UI process 5330 to web
+process 5379. Its compositor thread 5410 consumes 33.57% of one CPU over the
+2.025-second pre-capture interval. The sampled PC lies in an anonymous executable
+mapping and has no reliable symbolic unwind; this sample cannot identify its
+shader or function. The main thread is polling. There is no earlier debugger
+attachment in this arm.
+
+All arms request `GALLIVM_DEBUG=perf`, but **none emits compiler timing lines**.
+Do not interpret that absence as zero compilation. Inspection of upstream
+[Mesa 26.0.8 source](https://archive.mesa3d.org/mesa-26.0.8.tar.xz)
+(`caf1c0061a68e88dfa74967a7e780c0e85d65b6c4e334cd69095a5dc54ad78bc`)
+shows the flag and `nopt` parser in `lp_bld_init_common.c` are available in release
+builds, but the timing output calls `debug_printf`, which is a no-op without
+`MESA_DEBUG` in `src/util/u_debug.h`. The hosted Ubuntu package's exact build
+configuration and the browser subprocess's received environment have not been
+measured. These runs establish neither per-shader timing nor direct confirmation
+of the selected compiler optimization path.
+
+The header override is injected **after** navigation and font readiness, before
+resize cycles. It does not remove initial-render work. Separate hosts and the
+small, intermittent failure count still prevent calling either passing arm a
+fix.
+
+## Same-host filter comparison
+
+Source `405259f5c140111822b8cb28c10c68c4d0879085` adds sequential arms to
+[run 46205369022](https://github.com/mylife-inc/Zellij/actions/runs/46205369022).
+Each runner executes five arms of 16 cases, with controls first and last and
+reversed intervention order between runners. Every arm starts a new Playwright
+invocation and initially empty, distinct `MESA_SHADER_CACHE_DIR` path. This
+controls host identity and requested disk-cache location, not all OS caches or
+runner-load effects; the cache's actual use was not measured in this run.
+Assertions, screenshots, two workers, one CPU and zero retries remain unchanged.
+
+| Arm | Forward: Intel Xeon Platinum 8573C | Reverse: AMD EPYC 9V74 |
+| --- | ---: | ---: |
+| Default before | 15 pass / 1 fail | 15 pass / 1 fail |
+| Compiler `nopt` requested | 16 pass / 0 fail | 16 pass / 0 fail |
+| Header filter interpolation removed | 16 pass / 0 fail | 16 pass / 0 fail |
+| Header backdrop disabled | 16 pass / 0 fail | 16 pass / 0 fail |
+| Default after | 15 pass / 1 fail | 16 pass / 0 fail |
+
+The interpolation arm overrides only the header's `transition-property`, keeping
+transform, background-color and border-color transitions. The final solid
+backdrop filter remains. Both CSS interventions are injected after navigation
+and font readiness, so initial rendering is unchanged. Table rows align the
+arms for comparison; the reverse runner executes the three middle arms in the
+opposite order.
+
+All three failures are stale-More assertions. Two state samples contain no
+animation callback; the forward final control records one callback during its
+sample. Scoped native captures succeed. The forward first control attributes
+39.88% compositor CPU over 4.062 seconds to web process 5595 / thread 5615; its
+stack names LLVM `TargetLowering::SimplifyDemandedBits`. The other two hot
+compositor captures are in Mesa/anonymous executable code without sufficient
+symbols to identify a shader. These are isolated samples after the failure,
+not continuous profiles or proof of one shared expensive function.
+
+The forward runner's two failing controls strengthen the evidence for reducing
+filter animation cost. The reverse final control passes, reinforcing that the
+symptom is intermittent. All 160 cases have one result at retry zero, no skipped
+cases, runner errors or captured page errors. Together with the preceding batch,
+these runs add **four failures in 256 cases** (252 pass), bringing retained
+scheduling failures to **24**. Five original artifacts and their SHA-256
+identities are retained in
+[the compiler evidence](evidence/zellij-browser-compiler-2026-11-28.json).
+Their four failure traces contain only loopback showcase requests, with no
+authorization or cookie headers.
+
+The candidate change `af1ecfabde10627b4da3baa8909fe7f15c2f0c2e` removes only
+`backdrop-filter` from the product header's transition list. It preserves the
+solid/transparent styles and other transitions. A separate compiled-build
+comparison is required before accepting that change: injected test CSS is not
+the shipping renderer, and these bounded results do not establish that all
+historical failures have the same cause. Rc.25 remains the published candidate.
+
+## Compiled candidate qualification
+
+Probe source `2c32d385d08a2217116137cb6ceb513c59c6a96c` compares independently
+built Next outputs from the baseline stylesheet at `95a387f` and candidate
+`af1ecfa`, after verifying that this is the only product source difference.
+Each arm restores its build at the same application path, starts fresh browser
+processes and uses an initially empty Mesa cache. It injects no header override
+and sets no compiler/driver override. The same 32 cases, two workers, one CPU,
+screenshots and zero-retry assertion policy apply to each arm.
+
+The first setup attempt,
+[46206453806](https://github.com/mylife-inc/Zellij/actions/runs/46206453806),
+stops before any browser case: copying the moved build follows relative Next
+dependency symlinks that are temporarily unresolved. Probe correction `2c32d38`
+preserves the links and restores them at their original location. A local
+synthetic copy/move check verifies the restored target. This attempt contributes
+no browser result or product failure to the counts below.
+
+[Run 46206683867](https://github.com/mylife-inc/Zellij/actions/runs/46206683867)
+then completes all six arms:
+
+| Host and execution order | Pass | Fail |
+| --- | ---: | ---: |
+| Intel Xeon Platinum 8573C: baseline before | 31 | 1 |
+| Intel: candidate | 32 | 0 |
+| Intel: baseline after | 32 | 0 |
+| AMD EPYC 9V45: candidate before | 32 | 0 |
+| AMD: baseline | 32 | 0 |
+| AMD: candidate after | 32 | 0 |
+
+The candidate passes **96 cases / 480 requested resize cycles**. The controls
+pass 95 and fail one; all 192 cases have one result at retry zero, with no skips,
+runner errors or captured page errors. The failing baseline again retains More
+after widening. The passing final control and all-passing AMD comparison confirm
+that the failure remains intermittent. The source intervention is a bounded
+mitigation supported by the earlier filter ablation and this compiled comparison,
+not proof that every historical occurrence has this cause.
+
+Every arm writes its separate cache. Candidate arms leave 80 files, while
+baseline arms leave 124–129 files. Those are cache-file counts, not measured
+shader compilations or a timing benchmark; failed cases can stop early. The
+record includes both stylesheet hashes, per-arm cache paths/counts, CPU models,
+reports and original artifacts. Across these three successful diagnostic runs,
+**443 of 448 cases pass and five fail**, bringing the retained scheduling total
+to **25 failures**. Seven original artifacts are retained in the compiler evidence.
+
+Local candidate acceptance also passes the engine build and normal/export
+showcase builds. The focused navigation suite passes 133 cases, with 95 existing
+device-conditional skips and zero retries, failures or runner errors. The rich
+file export visits all 16 routes in Chromium and WebKit with no page/request
+errors or HTTP requests. The product change requires normal PR CI before merge;
+it is not included in published rc.25. The Chromium hydration finding has no
+new reproduction or correction in this work.
+
 ## Boundaries
 
 This is a bounded scheduling experiment, not a reconstruction of every process
-running during the original failures. Each profile uses a separate hosted runner;
-CPU affinity and contention are deliberate perturbations, while build/run noise
-is not fully controlled. The current source contains the independently proven
+running during the original failures. The earlier profiles use separate hosted
+runners; later comparisons run several arms on each host. CPU affinity and
+contention are deliberate perturbations, while build/run noise is not fully
+controlled. The current source contains the independently proven
 focus correction; this experiment must not reclassify that correction as the
 historical missing-frame or hydration root cause.
 
