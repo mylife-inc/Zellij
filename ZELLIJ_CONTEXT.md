@@ -8,7 +8,7 @@ External test projects are not Zellij deliverables or product backlog.
 Last refreshed: **2026-11-28**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
 
-**2026-11-28: rc.26 public verification complete; delivery in progress**
+**2026-11-28: rc.26 release and documentation delivery complete**
 
 PR #277 merged as `9a4c47e`, tree-identical to qualified `46ebb84`. All 37
 source CI jobs, nine PDF jobs and 556 browser cases pass without retries. Both
@@ -19,7 +19,10 @@ immutable tag without rebuilding artifacts. Public Chromium/WebKit checks retain
 the themed frosted endpoint while confirming the filter animation is removed.
 Independent Mac checks against both repositories and local default-home
 cold/offline checks pass. Homebrew/Scoop recipes are published; all eight actual rc.25-to-rc.26
-upgrades pass. PR #278 is ready to publish the validated installation guides. See the
+upgrades pass. PR #278 merges as `699978b`; production run `46220955686` passes
+both jobs. Ten live Quickstart/CLI pages show the expected instructions, hydrate
+and report no captured browser errors. Release pages link to the exact guide
+revision; a fresh inventory confirms all assets and tags are unchanged. See the
 [release record](specs/zellij-rc26-release-2026-11-28.md). The historical rendering
 root cause and separate hydration finding remain open. Command syntax, template
 identities and PDF licensing are unchanged; no distributions are retired.
