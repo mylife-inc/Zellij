@@ -1,0 +1,61 @@
+name: Historical hydration sequence comparison
+on:
+  push:
+    branches: [codex/hydration-sequence-probe]
+permissions:
+  contents: read
+jobs:
+  compare:
+    name: historical sequence / ${{ matrix.profile }} / ${{ matrix.order }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { profile: available, order: forward }
+          - { profile: one-cpu, order: reverse }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: probe
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: 3d3b4260e41be106aac6be3286961d5d979498d0
+          path: historical
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.22.3
+          cache: npm
+          cache-dependency-path: historical/package-lock.json
+      - run: npm ci
+        working-directory: historical
+      - run: npm run build --workspace @shebka/zellij
+        working-directory: historical
+      - name: Build the historical documentation fixture
+        working-directory: historical/examples/zellij-docs
+        env:
+          ZELLIJ_OUTPUT: export
+        run: |
+          node ../../engine/packages/zellij/bin/zellij.mjs prepare
+          node ../../node_modules/next/dist/bin/next build --webpack
+      - run: npx playwright install --with-deps chromium --only-shell
+        working-directory: historical
+      - name: Record immutable sources and browser identities
+        run: |
+          mkdir -p results
+          git -C probe rev-parse HEAD > results/probe-source.txt
+          git -C historical rev-parse HEAD > results/historical-source.txt
+          cp historical/node_modules/playwright-core/browsers.json results/browsers.json
+          git -C historical status --porcelain > results/historical-status.txt
+      - name: Interleave full and positive-only historical commands
+        run: python3 probe/scripts/hydration-sequence-probe/launch.py '${{ matrix.profile }}' results node probe/scripts/hydration-sequence-probe/run.mjs historical results '${{ matrix.order }}'
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: hydration-sequence-${{ matrix.profile }}
+          path: results/
+          retention-days: 14
+          if-no-files-found: error
