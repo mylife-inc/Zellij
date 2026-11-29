@@ -13,15 +13,15 @@
     "name": "static",
     "config": "portable/static.yaml",
     "workflow": "acceptance-static.yml",
-    "image": "ghcr.io/mylife-inc/zellij/acceptance-static:0.2.0-rc.24",
-    "configSha256": "d018aa4e7a6f8ff82a4d47af1a3dedde8187a8279f6aa07e30f2210ff1b19348"
+    "image": "ghcr.io/mylife-inc/zellij/acceptance-static:0.2.0-rc.26",
+    "configSha256": "844deed6671cd87dcbe82a91cf3a73342e3914e577cdc1a33fd191e476d93482"
   },
   {
     "name": "next",
     "config": "portable/next.yaml",
     "workflow": "acceptance-next.yml",
-    "image": "ghcr.io/mylife-inc/zellij/acceptance-next:0.2.0-rc.24",
-    "configSha256": "4695d03fbd91ab558b8f1aee0a27239cc9384e9c0ab42ce8ec8826b4a0735926"
+    "image": "ghcr.io/mylife-inc/zellij/acceptance-next:0.2.0-rc.26",
+    "configSha256": "5f7d8bae8f02886ac5fd4925054b6ffa2d92228d65d5385aba2569b9b159ee16"
   },
   {
     "name": "netlify-portable",
