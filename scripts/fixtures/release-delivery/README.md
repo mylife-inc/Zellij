@@ -95,7 +95,10 @@ The separate deferred provider workflows still pin rc.19; retain that release
 and its images. Do not dispatch Netlify or other provider deployments as part
 of this migration.
 
-Rc.26 migration (28 November): the six configurations and generated workflows
-now select the published rc.26 executable and matching engine. Both inspector
-targets are regenerated from those configurations. Qualification and publication
-are tracked in [the migration record](../../../specs/zellij-rc26-delivery-acceptance-2026-11-28.md).
+Rc.26 qualification (28 November): PR #281 merges as `46b4f90` after all six
+verification workflows and 37 source CI jobs pass on attempt 1. Static/Next
+publication runs `46235770876` / `46235772797` and fresh-pull run `46235926974`
+pass; anonymous registry digests match. Both inspector targets derive from the
+same rc.26 configurations. Compressed layers are 7,290,396 / 79,232,744 bytes.
+See [the migration record](../../../specs/zellij-rc26-delivery-acceptance-2026-11-28.md).
+Deferred provider workflows still retain rc.19; no provider deployment occurred.

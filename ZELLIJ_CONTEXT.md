@@ -8,16 +8,26 @@ External test projects are not Zellij deliverables or product backlog.
 Last refreshed: **2026-11-28**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
 
-**2026-11-28: rc.26 generated delivery migration prepared**
+**2026-11-28: rc.26 generated delivery qualification complete**
 
 The [delivery migration](specs/zellij-rc26-delivery-acceptance-2026-11-28.md)
-updates all six generated GitHub workflows, their configurations and both
-hash-bound inspection targets from rc.24 to the published rc.26. Public and
-source executables reproduce the generated files; local HTTP/metadata guards
-and workflow lint pass. Remote qualification, image publication and independent
-pulls remain pending. The current readiness table now reflects rc.26 guides and
-installation evidence. Deferred provider workflows retain rc.19; no provider
-publication or retirement is part of this migration.
+merges in PR #281 as `46b4f90`, tree-identical to qualified `249051b`.
+All six generated workflows and all 37 source CI jobs pass on attempt 1;
+the showcase passes 556 cases with zero retries. Both manual image publications
+and fresh-pull inspection `46235926974` pass. Anonymous registry reads match
+the pulled digests; compressed static/Next layers are 7,290,396 / 79,232,744
+bytes, essentially unchanged from rc.24. The readiness table reflects current
+rc.26 installation and guides. Deferred provider workflows retain rc.19;
+no provider deployment, native release or retirement occurs.
+
+The [read-only retention review](specs/zellij-retention-dependencies-2026-11-28.md)
+identifies rc.21 as the next cleanup candidate. Its four base tags have 14
+exclusive manifest versions in the recorded snapshot; all nine template
+archives have matching retained copies verified by 18 fresh public downloads.
+PDF runtime/source preservation must be settled before a new exact-scope
+execution plan. Current/previous releases, compatibility/catalog/provider
+inputs, failure tags and unreferenced history remain protected. This review
+is not executable; never reuse a completed cleanup plan.
 
 **2026-11-28: full historical hydration sequence replay complete**
 

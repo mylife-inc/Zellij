@@ -7,6 +7,11 @@ The preceding [read-only review](zellij-retention-review-2026-11-26.md) records
 the scope and corrected image-inspection target. The rc.15/rc.12 execution below is history.
 Earlier records and failed attempts remain historical.
 
+The [28 November dependency review](zellij-retention-dependencies-2026-11-28.md)
+identifies rc.21 for a later cleanup after PDF runtime/source preservation is
+settled. It verifies retained template copies and records manifest dependencies;
+it is read-only and does not supersede the completed execution records.
+
 ## User decision
 
 - Prefer the short installed executable and Homebrew formula name `zel`.
