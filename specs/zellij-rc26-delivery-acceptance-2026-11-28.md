@@ -1,6 +1,7 @@
 # Rc.26 generated delivery acceptance — 28 November 2026
 
-Status: local preparation complete; remote qualification and publication pending.
+Status: complete. [Machine-readable evidence](evidence/zellij-rc26-delivery-acceptance-2026-11-28.json)
+records source and job identities, image digests and verification limits.
 
 ## Scope
 
@@ -33,10 +34,66 @@ Baseline: `eb5bcb59ed6da45409e67df54465de57b870b6c9`. Published candidate:
 - The readiness table now reflects already-completed rc.26 installation,
   owned-channel upgrades and public guide delivery.
 
-## Pending qualification
+## Qualification
 
-Run all six generated verification workflows and required source CI. After
-qualification and merge, publish both acceptance images, independently pull
-and inspect them on fresh runners, then compare anonymous registry digests and
-compressed layer sizes. Record exact source, job, artifact and image identities.
-No provider deployment or obsolete-release deletion is included in this step.
+[PR #281](https://github.com/mylife-inc/Zellij/pull/281) qualifies
+`249051b04d2b4075c447350cfa76afd0557a5945` and merges as
+`46b4f90c73af705857169481ec33464143434eec`. Both have tree
+`9ca1049963b4219f44b3ebb04007d8d70beb6318`.
+
+CI [46233578948](https://github.com/mylife-inc/Zellij/actions/runs/46233578948)
+passes all 37 executable jobs on attempt 1, with one conditional placeholder
+skipped. The showcase passes 556 cases, with 173 conditional skips, zero retries,
+zero unexpected outcomes and no runner errors. Chromium/WebKit development
+reload and invalid-edit recovery checks pass.
+
+All six generated verification workflows pass on attempt 1. Their logs confirm
+rc.26 installation; both hosted exports use the rc.26 renderer cache. All four
+publication jobs are skipped on pull requests, as intended.
+
+| Verification workflow | Run |
+| --- | --- |
+| Portable | [46233578936](https://github.com/mylife-inc/Zellij/actions/runs/46233578936) |
+| Hosted | [46233578918](https://github.com/mylife-inc/Zellij/actions/runs/46233578918) |
+| Static image | [46233578923](https://github.com/mylife-inc/Zellij/actions/runs/46233578923) |
+| Next image | [46233578939](https://github.com/mylife-inc/Zellij/actions/runs/46233578939) |
+| Netlify portable, build only | [46233578917](https://github.com/mylife-inc/Zellij/actions/runs/46233578917) |
+| Netlify hosted, build only | [46233578942](https://github.com/mylife-inc/Zellij/actions/runs/46233578942) |
+
+Duplicate automatic main CI/base-image builds were skipped after source
+qualification; merged-tree identity was verified before publication. Skipped
+runs are not counted as additional passing evidence.
+
+## Publication and independent pulls
+
+Manual main runs publish the static image in
+[46235770876](https://github.com/mylife-inc/Zellij/actions/runs/46235770876) and
+the Next image in [46235772797](https://github.com/mylife-inc/Zellij/actions/runs/46235772797).
+Both pass on attempt 1 at `46b4f90`. Fresh-runner inspection
+[46235926974](https://github.com/mylife-inc/Zellij/actions/runs/46235926974)
+passes both images at that same source on attempt 1; its live-provider job is
+skipped. Each pulled tag agrees with the regenerated, hash-bound metadata.
+
+| Image | Pulled registry digest | Compressed layers | Change from rc.24 |
+| --- | --- | --- | --- |
+| `acceptance-static:0.2.0-rc.26` | `sha256:50e7023e401078f88ade53cf60bf5e104b37480c250041289e4c84f7799cab18` | 7,290,396 bytes | +22 bytes |
+| `acceptance-next:0.2.0-rc.26` | `sha256:810ede02598ee3b2f0b0f31dd256c956cafef86955ee73558487f9d8703bfb43` | 79,232,744 bytes | −29,515 bytes |
+
+Checks cover Linux amd64, nonroot `nginx`/`nextjs` users, startup, the image's
+health command, expected pages/assets and source-file isolation. Anonymous
+registry reads independently resolve the same tag digests and confirm public
+access. Manifest and configuration bytes match their advertised digests. Sizes
+are compressed layer totals for these fixtures, not installed sizes or measured
+registry storage savings. Source CI separately covers both Linux architectures.
+
+The [read-only retention review](zellij-retention-dependencies-2026-11-28.md)
+identifies rc.21 as a candidate for a later scoped cleanup, preserving current,
+upgrade, compatibility, catalog and deferred-provider inputs. It records the
+PDF source/runtime preservation boundary and 18 fresh retained-template checks;
+it does not delete anything or reuse an old execution plan.
+
+Rc.26 remains the published native candidate. No new native release, channel
+update, production documentation deployment, provider deployment or retirement
+occurred. Deferred providers still require rc.19. Historical browser findings
+and the PDF Wasm mitigation remain separate; these checks do not establish
+zero bugs or stable 1.0 readiness.
