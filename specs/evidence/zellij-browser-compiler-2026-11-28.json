@@ -3354,7 +3354,7 @@
   ],
   "localAcceptance": {
     "productSource": "af1ecfabde10627b4da3baa8909fe7f15c2f0c2e",
-    "platform": "macOS arm64",
+    "platform": "macOS x86_64",
     "engineBuild": "pass",
     "showcaseBuild": "pass",
     "showcaseExportBuild": "pass",
