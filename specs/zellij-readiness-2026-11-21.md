@@ -1,5 +1,11 @@
 # Zellij readiness — 21 November 2026
 
+Updated 28 November: [rc.26 source preparation](zellij-rc26-release-2026-11-28.md)
+packages the header mitigation. A later main Windows job exposes an
+[image-assertion navigation race](zellij-dev-reload-assertions-2026-11-28.md), now
+corrected without changing expected results or deadlines. Fresh native and
+release acceptance are required; rc.25 remains the public installation target.
+
 Updated 28 November: [compiled header qualification](zellij-browser-scheduling-2026-11-28.md#compiled-candidate-qualification)
 supports source mitigation `af1ecfa`: keep the frosted header, but do not animate
 its backdrop filter. The compiled candidate passes all 96 restricted-CPU cases;
