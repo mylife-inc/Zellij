@@ -12,11 +12,12 @@
   position: relative;
   z-index: 50;
   width: 100%;
+  /* Keep frosted endpoints without interpolating blur/saturation during menu
+     toggles and viewport resizes on software-rendered browsers. */
   transition:
     transform var(--zellij-motion-duration) var(--zellij-motion-ease),
     background-color 200ms ease,
-    border-color 200ms ease,
-    backdrop-filter 200ms ease;
+    border-color 200ms ease;
 }
 
 .zellij-header-sticky {

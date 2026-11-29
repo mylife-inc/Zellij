@@ -1,0 +1,3391 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "repository": "mylife-inc/Zellij",
+  "recordBaseline": "95a387fb8272a789b4a4f906793d293b2098372e",
+  "status": "Investigation; no product correction or historical closure established.",
+  "methodNotes": [
+    "Each case has one result at retry zero and up to five requested resize cycles; failed cases stop early.",
+    "Thread CPU rates use adjacent samples within five seconds before failure-state capture and refer to one logical CPU. Native attachment happens afterward and perturbs later execution.",
+    "Sequential arms share a host and use fresh browser invocations and initially empty distinct Mesa disk-cache paths. They do not control all OS cache or runner-load effects.",
+    "Injected header overrides in the first two runs are applied after navigation and font readiness, before resize cycles. The compiled comparison uses unmodified test styles and separately built product CSS.",
+    "Requested GALLIVM_DEBUG=perf produced no compiler timing lines; absence does not mean zero compilation. Upstream debug_printf is disabled without MESA_DEBUG."
+  ],
+  "runs": [
+    {
+      "id": 46204924716,
+      "url": "https://github.com/mylife-inc/Zellij/actions/runs/46204924716",
+      "attempt": 1,
+      "jobs": [
+        {
+          "artifact": {
+            "id": 15287367417,
+            "name": "compiler-default",
+            "sha256": "461a73c813ad46da50279b4ccd889c4a0f52c9a714af906e100ea0c739639809",
+            "sizeBytes": 394023,
+            "path": "specs/evidence/browser-compiler-2026-11-28/compiler-default.zip"
+          },
+          "source": "bec1f823f99b0aad2e0b4ca7426da8decf104cde",
+          "arms": [
+            {
+              "name": "compiler-default",
+              "stats": {
+                "startTime": "2026-11-29T00:10:34.982Z",
+                "duration": 178523.19199999998,
+                "expected": 31,
+                "skipped": 0,
+                "unexpected": 1,
+                "flaky": 0
+              },
+              "retries": 0,
+              "runnerErrors": [],
+              "scheduling": {
+                "profile": "one-cpu",
+                "allowedCpus": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "selectedCpus": [
+                  0
+                ],
+                "competitors": 0,
+                "command": [
+                  "npx",
+                  "playwright",
+                  "test",
+                  "--config",
+                  "playwright.scheduling.config.ts",
+                  "--workers",
+                  "2"
+                ],
+                "startedAtEpoch": 1795911034.1834922,
+                "traceScreenshots": true,
+                "graphicsOverrides": {
+                  "LIBGL_ALWAYS_SOFTWARE": null,
+                  "GALLIUM_DRIVER": null,
+                  "WEBKIT_SKIA_ENABLE_CPU_RENDERING": null,
+                  "GALLIVM_DEBUG": "perf",
+                  "GALLIVM_PERF": null
+                },
+                "clockTicksPerSecond": 100,
+                "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+                "commandPid": 5242,
+                "exitCode": 1,
+                "capturedExecutables": [
+                  "MiniBrowser",
+                  "WPENetworkProcess",
+                  "WPEWebProcess"
+                ],
+                "capturedWebProcess": true,
+                "elapsedSeconds": 179.59989094734192
+              },
+              "failures": [
+                {
+                  "state": {
+                    "status": "failed",
+                    "title": "showcase-control / sequence 2",
+                    "worker": 1,
+                    "workerPid": 5296,
+                    "capturedAtEpochMs": 1795911058400,
+                    "pageErrors": [],
+                    "state": {
+                      "before": {
+                        "at": 20098,
+                        "url": "http://127.0.0.1:4317/",
+                        "readyState": "complete",
+                        "visibility": "visible",
+                        "documentFocus": true,
+                        "viewport": {
+                          "width": 1600,
+                          "height": 900
+                        },
+                        "scroll": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "fontStatus": "loaded",
+                        "active": {
+                          "tag": "BUTTON",
+                          "id": "",
+                          "class": "zellij-nav-link zellij-nav-trigger",
+                          "role": null,
+                          "label": null
+                        },
+                        "header": {
+                          "x": 0,
+                          "y": 0,
+                          "width": 1600,
+                          "height": 89
+                        },
+                        "navigation": {
+                          "box": {
+                            "x": 803.140625,
+                            "y": 40,
+                            "width": 91.953125,
+                            "height": 48
+                          },
+                          "measured": "true",
+                          "items": [
+                            "more"
+                          ],
+                          "probeWidths": [
+                            144.359375,
+                            91.40625,
+                            113.796875,
+                            83.359375,
+                            80.140625,
+                            91.953125
+                          ],
+                          "probeFonts": [
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            }
+                          ],
+                          "gap": "4px",
+                          "font": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif"
+                        },
+                        "themeControls": [
+                          {
+                            "tag": "BUTTON",
+                            "id": "",
+                            "class": "zellij-icon-button",
+                            "role": null,
+                            "label": "Change theme",
+                            "box": {
+                              "x": 1374.09375,
+                              "y": 46,
+                              "width": 36,
+                              "height": 36
+                            },
+                            "display": "grid",
+                            "visibility": "visible",
+                            "hiddenBy": null
+                          },
+                          {
+                            "tag": "BUTTON",
+                            "id": "",
+                            "class": "zellij-icon-button",
+                            "role": null,
+                            "label": "Switch to dark theme",
+                            "box": {
+                              "x": 1418.09375,
+                              "y": 46,
+                              "width": 36,
+                              "height": 36
+                            },
+                            "display": "grid",
+                            "visibility": "visible",
+                            "hiddenBy": null
+                          }
+                        ],
+                        "drawerCount": 0
+                      },
+                      "frameTimes": [],
+                      "after": {
+                        "at": 20420,
+                        "url": "http://127.0.0.1:4317/",
+                        "readyState": "complete",
+                        "visibility": "visible",
+                        "documentFocus": true,
+                        "viewport": {
+                          "width": 1600,
+                          "height": 900
+                        },
+                        "scroll": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "fontStatus": "loaded",
+                        "active": {
+                          "tag": "BUTTON",
+                          "id": "",
+                          "class": "zellij-nav-link zellij-nav-trigger",
+                          "role": null,
+                          "label": null
+                        },
+                        "header": {
+                          "x": 0,
+                          "y": 0,
+                          "width": 1600,
+                          "height": 89
+                        },
+                        "navigation": {
+                          "box": {
+                            "x": 803.140625,
+                            "y": 40,
+                            "width": 91.953125,
+                            "height": 48
+                          },
+                          "measured": "true",
+                          "items": [
+                            "more"
+                          ],
+                          "probeWidths": [
+                            144.359375,
+                            91.40625,
+                            113.796875,
+                            83.359375,
+                            80.140625,
+                            91.953125
+                          ],
+                          "probeFonts": [
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            }
+                          ],
+                          "gap": "4px",
+                          "font": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif"
+                        },
+                        "themeControls": [
+                          {
+                            "tag": "BUTTON",
+                            "id": "",
+                            "class": "zellij-icon-button",
+                            "role": null,
+                            "label": "Change theme",
+                            "box": {
+                              "x": 1374.09375,
+                              "y": 46,
+                              "width": 36,
+                              "height": 36
+                            },
+                            "display": "grid",
+                            "visibility": "visible",
+                            "hiddenBy": null
+                          },
+                          {
+                            "tag": "BUTTON",
+                            "id": "",
+                            "class": "zellij-icon-button",
+                            "role": null,
+                            "label": "Switch to dark theme",
+                            "box": {
+                              "x": 1418.09375,
+                              "y": 46,
+                              "width": 36,
+                              "height": 36
+                            },
+                            "display": "grid",
+                            "visibility": "visible",
+                            "hiddenBy": null
+                          }
+                        ],
+                        "drawerCount": 0
+                      }
+                    }
+                  },
+                  "error": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('navigation', { name: 'Main', exact: true }).locator('[data-nav-index=\"more\"] > button')\nExpected: 0\nReceived: 1\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveCount\" with timeout 5000ms\n  - waiting for getByRole('navigation', { name: 'Main', exact: true }).locator('[data-nav-index=\"more\"] > button')\n    14 \u00d7 locator resolved to 1 element\n       - unexpected value \"1\"\n",
+                  "nativeCaptures": [
+                    {
+                      "pid": 5379,
+                      "ppid": 5330,
+                      "startedTicks": 17881,
+                      "ownershipChain": [
+                        {
+                          "pid": 5379,
+                          "ppid": 5330,
+                          "startedTicks": 17881
+                        },
+                        {
+                          "pid": 5330,
+                          "ppid": 5319,
+                          "startedTicks": 17796
+                        },
+                        {
+                          "pid": 5319,
+                          "ppid": 5296,
+                          "startedTicks": 17793
+                        },
+                        {
+                          "pid": 5296,
+                          "ppid": 5255,
+                          "startedTicks": 17705
+                        }
+                      ],
+                      "workerPid": 5296,
+                      "startedAtEpoch": 1795911059.062885,
+                      "elapsedSeconds": 2.646627426147461,
+                      "exitCode": 0,
+                      "resumedAfterTimeoutOrError": false,
+                      "hasStackFrames": true
+                    }
+                  ],
+                  "preCaptureCpuWindow": {
+                    "startElapsedSeconds": 20.396308660507202,
+                    "endElapsedSeconds": 22.421691417694092,
+                    "durationSeconds": 2.0253827571868896,
+                    "threads": [
+                      {
+                        "pid": 5379,
+                        "tid": 5410,
+                        "name": "eadedCompositor",
+                        "cpuPercent": 33.57
+                      },
+                      {
+                        "pid": 5470,
+                        "tid": 5490,
+                        "name": "eadedCompositor",
+                        "cpuPercent": 30.61
+                      },
+                      {
+                        "pid": 5470,
+                        "tid": 5470,
+                        "name": "WPEWebProcess",
+                        "cpuPercent": 10.86
+                      },
+                      {
+                        "pid": 5470,
+                        "tid": 5501,
+                        "name": "JITWorker",
+                        "cpuPercent": 6.42
+                      },
+                      {
+                        "pid": 5470,
+                        "tid": 5504,
+                        "name": "JITWorker",
+                        "cpuPercent": 1.48
+                      },
+                      {
+                        "pid": 5379,
+                        "tid": 5398,
+                        "name": "ReceiveQueue",
+                        "cpuPercent": 0.49
+                      },
+                      {
+                        "pid": 5470,
+                        "tid": 5476,
+                        "name": "WPEWebProcess",
+                        "cpuPercent": 0.49
+                      },
+                      {
+                        "pid": 5470,
+                        "tid": 5481,
+                        "name": "ReceiveQueue",
+                        "cpuPercent": 0.49
+                      },
+                      {
+                        "pid": 5470,
+                        "tid": 5505,
+                        "name": "JITWorker",
+                        "cpuPercent": 0.49
+                      }
+                    ]
+                  },
+                  "selectedStacks": [
+                    {
+                      "pid": 5379,
+                      "tid": 5410,
+                      "name": "eadedCompositor",
+                      "frames": [
+                        "#0  0x000078323c349761 in ?? ()",
+                        "#1  0x3f80000000000000 in ?? ()",
+                        "#2  0x0000000100000000 in ?? ()",
+                        "#3  0x0000000000000000 in ?? ()"
+                      ]
+                    },
+                    {
+                      "pid": 5379,
+                      "tid": 5379,
+                      "name": "WPEWebProcess",
+                      "frames": [
+                        "#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56",
+                        "#1  0x00007832970a830c in __internal_syscall_cancel (a1=..., a2=..., a3=..., a4=..., a5=..., a6=..., nr=...) at ./nptl/cancellation.c:49",
+                        "#2  __syscall_cancel (a1=..., a2=..., a3=..., a4=..., a5=..., a6=..., nr=...) at ./nptl/cancellation.c:75",
+                        "#3  0x00007832971300fe in __GI___poll (fds=..., nfds=..., timeout=...) at ../sysdeps/unix/sysv/linux/poll.c:29",
+                        "#4  0x000078329aaabf0f in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#5  0x000078329aaac267 in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#6  0x0000783299502880 in WebKit::WebProcessMain(int, char**) () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#7  0x000078329702a8c1 in __libc_start_call_main (main=..., argc=..., argv=...) at ../sysdeps/nptl/libc_start_call_main.h:59",
+                        "#8  0x000078329702a9d8 in __libc_start_main_impl (main=..., argc=..., argv=..., init=..., fini=..., rtld_fini=..., stack_end=...) at ../csu/libc-start.c:360",
+                        "#9  0x000062d365703075 in ?? ()"
+                      ]
+                    }
+                  ],
+                  "stateArchivePath": "examples/showcase/scheduling-results/cases/resize-scheduling-showcase-control-sequence-2/resize-state.json"
+                }
+              ],
+              "compilerTimingLines": 0
+            }
+          ],
+          "networkAudit": {
+            "traceArchives": 1,
+            "networkEntries": 25,
+            "unexpectedHosts": [],
+            "credentialHeaders": []
+          },
+          "egl.txt": "GBM platform:\neglinfo: eglInitialize failed\n\nWayland platform:\neglinfo: eglInitialize failed\n\nX11 platform:\neglinfo: eglInitialize failed\n\nSurfaceless platform:\nEGL API version: 1.5\nEGL vendor string: Mesa Project\nEGL version string: 1.5\nEGL client APIs: OpenGL OpenGL_ES \nOpenGL core profile vendor: Mesa\nOpenGL core profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL core profile version: 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3\nOpenGL core profile shading language version: 4.50\nOpenGL compatibility profile vendor: Mesa\nOpenGL compatibility profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL compatibility profile version: 4.5 (Compatibility Profile) Mesa 26.0.8-1ubuntu0.3\nOpenGL compatibility profile shading language version: 4.50\nOpenGL ES profile vendor: Mesa\nOpenGL ES profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL ES profile version: OpenGL ES 3.2 Mesa 26.0.8-1ubuntu0.3\nOpenGL ES profile shading language version: OpenGL ES GLSL ES 3.20\n\nDevice platform:\nDevice #0:\n\nPlatform Device platform:\nEGL API version: 1.5\nEGL vendor string: Mesa Project\nEGL version string: 1.5\nEGL client APIs: OpenGL OpenGL_ES \nOpenGL core profile vendor: Mesa\nOpenGL core profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL core profile version: 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3\nOpenGL core profile shading language version: 4.50\nOpenGL compatibility profile vendor: Mesa\nOpenGL compatibility profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL compatibility profile version: 4.5 (Compatibility Profile) Mesa 26.0.8-1ubuntu0.3\nOpenGL compatibility profile shading language version: 4.50\nOpenGL ES profile vendor: Mesa\nOpenGL ES profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL ES profile version: OpenGL ES 3.2 Mesa 26.0.8-1ubuntu0.3\nOpenGL ES profile shading language version: OpenGL ES GLSL ES 3.20\n\neglinfo exit: 3\n",
+          "graphics-packages.txt": "libegl-mesa0:amd64\t26.0.8-1ubuntu0.3\nlibllvm20:amd64\t1:20.1.8-2ubuntu8\nlibllvm21:amd64\t1:21.1.8-6ubuntu1\nlibllvm22:amd64\t1:22.1.2-1ubuntu1\nmesa-libgallium:amd64\t26.0.8-1ubuntu0.3\n",
+          "os.txt": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"26.04\"\nVERSION=\"26.04.1 LTS (Resolute Raccoon)\"\nVERSION_CODENAME=resolute\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=resolute\nLOGO=ubuntu-logo\n"
+        },
+        {
+          "artifact": {
+            "id": 15287217772,
+            "name": "compiler-header-no-backdrop",
+            "sha256": "088ad4e2e18da0797dec1e912e9d81fdde379124ba025c037354130fb81882f9",
+            "sizeBytes": 38759,
+            "path": "specs/evidence/browser-compiler-2026-11-28/compiler-header-no-backdrop.zip"
+          },
+          "source": "bec1f823f99b0aad2e0b4ca7426da8decf104cde",
+          "arms": [
+            {
+              "name": "compiler-header-no-backdrop",
+              "stats": {
+                "startTime": "2026-11-29T00:10:06.379Z",
+                "duration": 178668.495,
+                "expected": 32,
+                "skipped": 0,
+                "unexpected": 0,
+                "flaky": 0
+              },
+              "retries": 0,
+              "runnerErrors": [],
+              "scheduling": {
+                "profile": "one-cpu",
+                "allowedCpus": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "selectedCpus": [
+                  0
+                ],
+                "competitors": 0,
+                "command": [
+                  "npx",
+                  "playwright",
+                  "test",
+                  "--config",
+                  "playwright.scheduling.config.ts",
+                  "--workers",
+                  "2"
+                ],
+                "startedAtEpoch": 1795911005.5709658,
+                "traceScreenshots": true,
+                "graphicsOverrides": {
+                  "LIBGL_ALWAYS_SOFTWARE": null,
+                  "GALLIUM_DRIVER": null,
+                  "WEBKIT_SKIA_ENABLE_CPU_RENDERING": null,
+                  "GALLIVM_DEBUG": "perf",
+                  "GALLIVM_PERF": null
+                },
+                "clockTicksPerSecond": 100,
+                "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+                "commandPid": 5227,
+                "exitCode": 0,
+                "capturedExecutables": [
+                  "MiniBrowser",
+                  "WPENetworkProcess",
+                  "WPEWebProcess"
+                ],
+                "capturedWebProcess": true,
+                "elapsedSeconds": 179.9974262714386
+              },
+              "failures": [],
+              "compilerTimingLines": 0
+            }
+          ],
+          "networkAudit": {
+            "traceArchives": 0,
+            "networkEntries": 0,
+            "unexpectedHosts": [],
+            "credentialHeaders": []
+          },
+          "egl.txt": "GBM platform:\neglinfo: eglInitialize failed\n\nWayland platform:\neglinfo: eglInitialize failed\n\nX11 platform:\neglinfo: eglInitialize failed\n\nSurfaceless platform:\nEGL API version: 1.5\nEGL vendor string: Mesa Project\nEGL version string: 1.5\nEGL client APIs: OpenGL OpenGL_ES \nOpenGL core profile vendor: Mesa\nOpenGL core profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL core profile version: 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3\nOpenGL core profile shading language version: 4.50\nOpenGL compatibility profile vendor: Mesa\nOpenGL compatibility profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL compatibility profile version: 4.5 (Compatibility Profile) Mesa 26.0.8-1ubuntu0.3\nOpenGL compatibility profile shading language version: 4.50\nOpenGL ES profile vendor: Mesa\nOpenGL ES profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL ES profile version: OpenGL ES 3.2 Mesa 26.0.8-1ubuntu0.3\nOpenGL ES profile shading language version: OpenGL ES GLSL ES 3.20\n\nDevice platform:\nDevice #0:\n\nPlatform Device platform:\nEGL API version: 1.5\nEGL vendor string: Mesa Project\nEGL version string: 1.5\nEGL client APIs: OpenGL OpenGL_ES \nOpenGL core profile vendor: Mesa\nOpenGL core profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL core profile version: 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3\nOpenGL core profile shading language version: 4.50\nOpenGL compatibility profile vendor: Mesa\nOpenGL compatibility profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL compatibility profile version: 4.5 (Compatibility Profile) Mesa 26.0.8-1ubuntu0.3\nOpenGL compatibility profile shading language version: 4.50\nOpenGL ES profile vendor: Mesa\nOpenGL ES profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL ES profile version: OpenGL ES 3.2 Mesa 26.0.8-1ubuntu0.3\nOpenGL ES profile shading language version: OpenGL ES GLSL ES 3.20\n\neglinfo exit: 3\n",
+          "graphics-packages.txt": "libegl-mesa0:amd64\t26.0.8-1ubuntu0.3\nlibllvm20:amd64\t1:20.1.8-2ubuntu8\nlibllvm21:amd64\t1:21.1.8-6ubuntu1\nlibllvm22:amd64\t1:22.1.2-1ubuntu1\nmesa-libgallium:amd64\t26.0.8-1ubuntu0.3\n",
+          "os.txt": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"26.04\"\nVERSION=\"26.04.1 LTS (Resolute Raccoon)\"\nVERSION_CODENAME=resolute\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=resolute\nLOGO=ubuntu-logo\n"
+        },
+        {
+          "artifact": {
+            "id": 15287491814,
+            "name": "compiler-no-optimization",
+            "sha256": "ee6a439ff94c4ef2ff890088889a6d0ae7ce5dc6aa9276087899380f80969f71",
+            "sizeBytes": 41303,
+            "path": "specs/evidence/browser-compiler-2026-11-28/compiler-no-optimization.zip"
+          },
+          "source": "bec1f823f99b0aad2e0b4ca7426da8decf104cde",
+          "arms": [
+            {
+              "name": "compiler-no-optimization",
+              "stats": {
+                "startTime": "2026-11-29T00:10:04.450Z",
+                "duration": 204807.887,
+                "expected": 32,
+                "skipped": 0,
+                "unexpected": 0,
+                "flaky": 0
+              },
+              "retries": 0,
+              "runnerErrors": [],
+              "scheduling": {
+                "profile": "one-cpu",
+                "allowedCpus": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "selectedCpus": [
+                  0
+                ],
+                "competitors": 0,
+                "command": [
+                  "npx",
+                  "playwright",
+                  "test",
+                  "--config",
+                  "playwright.scheduling.config.ts",
+                  "--workers",
+                  "2"
+                ],
+                "startedAtEpoch": 1795911003.6614304,
+                "traceScreenshots": true,
+                "graphicsOverrides": {
+                  "LIBGL_ALWAYS_SOFTWARE": null,
+                  "GALLIUM_DRIVER": null,
+                  "WEBKIT_SKIA_ENABLE_CPU_RENDERING": null,
+                  "GALLIVM_DEBUG": "perf",
+                  "GALLIVM_PERF": "nopt"
+                },
+                "clockTicksPerSecond": 100,
+                "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+                "commandPid": 5241,
+                "exitCode": 0,
+                "capturedExecutables": [
+                  "MiniBrowser",
+                  "WPENetworkProcess",
+                  "WPEWebProcess"
+                ],
+                "capturedWebProcess": true,
+                "elapsedSeconds": 205.93154644966125
+              },
+              "failures": [],
+              "compilerTimingLines": 0
+            }
+          ],
+          "networkAudit": {
+            "traceArchives": 0,
+            "networkEntries": 0,
+            "unexpectedHosts": [],
+            "credentialHeaders": []
+          },
+          "egl.txt": "GBM platform:\neglinfo: eglInitialize failed\n\nWayland platform:\neglinfo: eglInitialize failed\n\nX11 platform:\neglinfo: eglInitialize failed\n\nSurfaceless platform:\nEGL API version: 1.5\nEGL vendor string: Mesa Project\nEGL version string: 1.5\nEGL client APIs: OpenGL OpenGL_ES \nOpenGL core profile vendor: Mesa\nOpenGL core profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL core profile version: 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3\nOpenGL core profile shading language version: 4.50\nOpenGL compatibility profile vendor: Mesa\nOpenGL compatibility profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL compatibility profile version: 4.5 (Compatibility Profile) Mesa 26.0.8-1ubuntu0.3\nOpenGL compatibility profile shading language version: 4.50\nOpenGL ES profile vendor: Mesa\nOpenGL ES profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL ES profile version: OpenGL ES 3.2 Mesa 26.0.8-1ubuntu0.3\nOpenGL ES profile shading language version: OpenGL ES GLSL ES 3.20\n\nDevice platform:\nDevice #0:\n\nPlatform Device platform:\nEGL API version: 1.5\nEGL vendor string: Mesa Project\nEGL version string: 1.5\nEGL client APIs: OpenGL OpenGL_ES \nOpenGL core profile vendor: Mesa\nOpenGL core profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL core profile version: 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3\nOpenGL core profile shading language version: 4.50\nOpenGL compatibility profile vendor: Mesa\nOpenGL compatibility profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL compatibility profile version: 4.5 (Compatibility Profile) Mesa 26.0.8-1ubuntu0.3\nOpenGL compatibility profile shading language version: 4.50\nOpenGL ES profile vendor: Mesa\nOpenGL ES profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL ES profile version: OpenGL ES 3.2 Mesa 26.0.8-1ubuntu0.3\nOpenGL ES profile shading language version: OpenGL ES GLSL ES 3.20\n\neglinfo exit: 3\n",
+          "graphics-packages.txt": "libegl-mesa0:amd64\t26.0.8-1ubuntu0.3\nlibllvm20:amd64\t1:20.1.8-2ubuntu8\nlibllvm21:amd64\t1:21.1.8-6ubuntu1\nlibllvm22:amd64\t1:22.1.2-1ubuntu1\nmesa-libgallium:amd64\t26.0.8-1ubuntu0.3\n",
+          "os.txt": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"26.04\"\nVERSION=\"26.04.1 LTS (Resolute Raccoon)\"\nVERSION_CODENAME=resolute\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=resolute\nLOGO=ubuntu-logo\n"
+        }
+      ]
+    },
+    {
+      "id": 46205369022,
+      "url": "https://github.com/mylife-inc/Zellij/actions/runs/46205369022",
+      "attempt": 1,
+      "jobs": [
+        {
+          "artifact": {
+            "id": 15287747109,
+            "name": "same-host-forward",
+            "sha256": "407739446ea6215590c90d8446eb3242044c1a5f7cd72e237d226186fc7640eb",
+            "sizeBytes": 749437,
+            "path": "specs/evidence/browser-compiler-2026-11-28/same-host-forward.zip"
+          },
+          "source": "405259f5c140111822b8cb28c10c68c4d0879085",
+          "arms": [
+            {
+              "name": "default-before",
+              "stats": {
+                "startTime": "2026-11-29T00:15:37.820Z",
+                "duration": 103295.986,
+                "expected": 15,
+                "skipped": 0,
+                "unexpected": 1,
+                "flaky": 0
+              },
+              "retries": 0,
+              "runnerErrors": [],
+              "scheduling": {
+                "profile": "one-cpu",
+                "allowedCpus": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "selectedCpus": [
+                  0
+                ],
+                "competitors": 0,
+                "command": [
+                  "npx",
+                  "playwright",
+                  "test",
+                  "--config",
+                  "playwright.scheduling.config.ts",
+                  "--workers",
+                  "2"
+                ],
+                "startedAtEpoch": 1795911336.8593717,
+                "traceScreenshots": true,
+                "graphicsOverrides": {
+                  "LIBGL_ALWAYS_SOFTWARE": null,
+                  "GALLIUM_DRIVER": null,
+                  "WEBKIT_SKIA_ENABLE_CPU_RENDERING": null,
+                  "GALLIVM_DEBUG": "perf",
+                  "GALLIVM_PERF": null,
+                  "MESA_SHADER_CACHE_DIR": "/home/runner/work/_temp/zellij-compiler-cache-_3gy8y3w"
+                },
+                "clockTicksPerSecond": 100,
+                "cpuModel": "INTEL(R) XEON(R) PLATINUM 8573C",
+                "commandPid": 5361,
+                "exitCode": 1,
+                "capturedExecutables": [
+                  "MiniBrowser",
+                  "WPENetworkProcess",
+                  "WPEWebProcess"
+                ],
+                "capturedWebProcess": true,
+                "elapsedSeconds": 105.79006433486938
+              },
+              "failures": [
+                {
+                  "state": {
+                    "status": "failed",
+                    "title": "showcase-control / sequence 3",
+                    "worker": 0,
+                    "workerPid": 5414,
+                    "capturedAtEpochMs": 1795911364122,
+                    "pageErrors": [],
+                    "state": {
+                      "before": {
+                        "at": 9692,
+                        "url": "http://127.0.0.1:4317/",
+                        "readyState": "complete",
+                        "visibility": "visible",
+                        "documentFocus": true,
+                        "viewport": {
+                          "width": 1600,
+                          "height": 900
+                        },
+                        "scroll": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "fontStatus": "loaded",
+                        "active": {
+                          "tag": "BUTTON",
+                          "id": "",
+                          "class": "zellij-nav-link zellij-nav-trigger",
+                          "role": null,
+                          "label": null
+                        },
+                        "header": {
+                          "x": 0,
+                          "y": 0,
+                          "width": 1600,
+                          "height": 89
+                        },
+                        "navigation": {
+                          "box": {
+                            "x": 803.140625,
+                            "y": 40,
+                            "width": 91.953125,
+                            "height": 48
+                          },
+                          "measured": "true",
+                          "items": [
+                            "more"
+                          ],
+                          "probeWidths": [
+                            144.359375,
+                            91.40625,
+                            113.796875,
+                            83.359375,
+                            80.140625,
+                            91.953125
+                          ],
+                          "probeFonts": [
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            }
+                          ],
+                          "gap": "4px",
+                          "font": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif"
+                        },
+                        "themeControls": [
+                          {
+                            "tag": "BUTTON",
+                            "id": "",
+                            "class": "zellij-icon-button",
+                            "role": null,
+                            "label": "Change theme",
+                            "box": {
+                              "x": 1374.09375,
+                              "y": 46,
+                              "width": 36,
+                              "height": 36
+                            },
+                            "display": "grid",
+                            "visibility": "visible",
+                            "hiddenBy": null
+                          },
+                          {
+                            "tag": "BUTTON",
+                            "id": "",
+                            "class": "zellij-icon-button",
+                            "role": null,
+                            "label": "Switch to dark theme",
+                            "box": {
+                              "x": 1418.09375,
+                              "y": 46,
+                              "width": 36,
+                              "height": 36
+                            },
+                            "display": "grid",
+                            "visibility": "visible",
+                            "hiddenBy": null
+                          }
+                        ],
+                        "drawerCount": 0
+                      },
+                      "frameTimes": [],
+                      "after": {
+                        "at": 9997,
+                        "url": "http://127.0.0.1:4317/",
+                        "readyState": "complete",
+                        "visibility": "visible",
+                        "documentFocus": true,
+                        "viewport": {
+                          "width": 1600,
+                          "height": 900
+                        },
+                        "scroll": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "fontStatus": "loaded",
+                        "active": {
+                          "tag": "BUTTON",
+                          "id": "",
+                          "class": "zellij-nav-link zellij-nav-trigger",
+                          "role": null,
+                          "label": null
+                        },
+                        "header": {
+                          "x": 0,
+                          "y": 0,
+                          "width": 1600,
+                          "height": 89
+                        },
+                        "navigation": {
+                          "box": {
+                            "x": 803.140625,
+                            "y": 40,
+                            "width": 91.953125,
+                            "height": 48
+                          },
+                          "measured": "true",
+                          "items": [
+                            "more"
+                          ],
+                          "probeWidths": [
+                            144.359375,
+                            91.40625,
+                            113.796875,
+                            83.359375,
+                            80.140625,
+                            91.953125
+                          ],
+                          "probeFonts": [
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            }
+                          ],
+                          "gap": "4px",
+                          "font": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif"
+                        },
+                        "themeControls": [
+                          {
+                            "tag": "BUTTON",
+                            "id": "",
+                            "class": "zellij-icon-button",
+                            "role": null,
+                            "label": "Change theme",
+                            "box": {
+                              "x": 1374.09375,
+                              "y": 46,
+                              "width": 36,
+                              "height": 36
+                            },
+                            "display": "grid",
+                            "visibility": "visible",
+                            "hiddenBy": null
+                          },
+                          {
+                            "tag": "BUTTON",
+                            "id": "",
+                            "class": "zellij-icon-button",
+                            "role": null,
+                            "label": "Switch to dark theme",
+                            "box": {
+                              "x": 1418.09375,
+                              "y": 46,
+                              "width": 36,
+                              "height": 36
+                            },
+                            "display": "grid",
+                            "visibility": "visible",
+                            "hiddenBy": null
+                          }
+                        ],
+                        "drawerCount": 0
+                      }
+                    }
+                  },
+                  "error": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('navigation', { name: 'Main', exact: true }).locator('[data-nav-index=\"more\"] > button')\nExpected: 0\nReceived: 1\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveCount\" with timeout 5000ms\n  - waiting for getByRole('navigation', { name: 'Main', exact: true }).locator('[data-nav-index=\"more\"] > button')\n    14 \u00d7 locator resolved to 1 element\n       - unexpected value \"1\"\n",
+                  "nativeCaptures": [
+                    {
+                      "pid": 5595,
+                      "ppid": 5453,
+                      "startedTicks": 13931,
+                      "ownershipChain": [
+                        {
+                          "pid": 5595,
+                          "ppid": 5453,
+                          "startedTicks": 13931
+                        },
+                        {
+                          "pid": 5453,
+                          "ppid": 5441,
+                          "startedTicks": 12548
+                        },
+                        {
+                          "pid": 5441,
+                          "ppid": 5414,
+                          "startedTicks": 12545
+                        },
+                        {
+                          "pid": 5414,
+                          "ppid": 5374,
+                          "startedTicks": 12439
+                        }
+                      ],
+                      "workerPid": 5414,
+                      "startedAtEpoch": 1795911364.6708372,
+                      "elapsedSeconds": 2.7148215770721436,
+                      "exitCode": 0,
+                      "resumedAfterTimeoutOrError": false,
+                      "hasStackFrames": true
+                    }
+                  ],
+                  "preCaptureCpuWindow": {
+                    "startElapsedSeconds": 22.421852350234985,
+                    "endElapsedSeconds": 26.483904123306274,
+                    "durationSeconds": 4.062051773071289,
+                    "threads": [
+                      {
+                        "pid": 5595,
+                        "tid": 5615,
+                        "name": "eadedCompositor",
+                        "cpuPercent": 39.88
+                      },
+                      {
+                        "pid": 5595,
+                        "tid": 5595,
+                        "name": "WPEWebProcess",
+                        "cpuPercent": 0.25
+                      },
+                      {
+                        "pid": 5595,
+                        "tid": 5628,
+                        "name": "JITWorker",
+                        "cpuPercent": 0.25
+                      }
+                    ]
+                  },
+                  "selectedStacks": [
+                    {
+                      "pid": 5595,
+                      "tid": 5615,
+                      "name": "eadedCompositor",
+                      "frames": [
+                        "#0  0x0000752ba46ab5e0 in llvm::TargetLowering::SimplifyDemandedBits(llvm::SDValue, llvm::APInt const&, llvm::APInt const&, llvm::KnownBits&, llvm::TargetLowering::TargetLoweringOpt&, unsigned int, bool) const () from /usr/lib/x86_64-linux-gnu/libLLVM.so.21.1",
+                        "#1  0x0000752ba46b0614 in llvm::TargetLowering::SimplifyDemandedBits(llvm::SDValue, llvm::APInt const&, llvm::APInt const&, llvm::KnownBits&, llvm::TargetLowering::TargetLoweringOpt&, unsigned int, bool) const () from /usr/lib/x86_64-linux-gnu/libLLVM.so.21.1",
+                        "#2  0x0000752ba46b0614 in llvm::TargetLowering::SimplifyDemandedBits(llvm::SDValue, llvm::APInt const&, llvm::APInt const&, llvm::KnownBits&, llvm::TargetLowering::TargetLoweringOpt&, unsigned int, bool) const () from /usr/lib/x86_64-linux-gnu/libLLVM.so.21.1",
+                        "#3  0x0000752ba46b0614 in llvm::TargetLowering::SimplifyDemandedBits(llvm::SDValue, llvm::APInt const&, llvm::APInt const&, llvm::KnownBits&, llvm::TargetLowering::TargetLoweringOpt&, unsigned int, bool) const () from /usr/lib/x86_64-linux-gnu/libLLVM.so.21.1",
+                        "#4  0x0000752ba46b5379 in llvm::TargetLowering::SimplifyDemandedBits(llvm::SDValue, llvm::APInt const&, llvm::APInt const&, llvm::KnownBits&, llvm::TargetLowering::TargetLoweringOpt&, unsigned int, bool) const () from /usr/lib/x86_64-linux-gnu/libLLVM.so.21.1",
+                        "#5  0x0000752ba46b2c30 in llvm::TargetLowering::SimplifyDemandedBits(llvm::SDValue, llvm::APInt const&, llvm::APInt const&, llvm::KnownBits&, llvm::TargetLowering::TargetLoweringOpt&, unsigned int, bool) const () from /usr/lib/x86_64-linux-gnu/libLLVM.so.21.1",
+                        "#6  0x0000752ba46b055c in llvm::TargetLowering::SimplifyDemandedBits(llvm::SDValue, llvm::APInt const&, llvm::APInt const&, llvm::KnownBits&, llvm::TargetLowering::TargetLoweringOpt&, unsigned int, bool) const () from /usr/lib/x86_64-linux-gnu/libLLVM.so.21.1",
+                        "#7  0x0000752ba44a3a3d in ?? () from /usr/lib/x86_64-linux-gnu/libLLVM.so.21.1",
+                        "#8  0x0000752ba44a396c in ?? () from /usr/lib/x86_64-linux-gnu/libLLVM.so.21.1",
+                        "#9  0x0000752ba44a0ed8 in ?? () from /usr/lib/x86_64-linux-gnu/libLLVM.so.21.1",
+                        "#10 0x0000752ba449af5e in ?? () from /usr/lib/x86_64-linux-gnu/libLLVM.so.21.1",
+                        "#11 0x0000752ba44397ee in ?? () from /usr/lib/x86_64-linux-gnu/libLLVM.so.21.1",
+                        "#12 0x0000752ba4437ae8 in ?? () from /usr/lib/x86_64-linux-gnu/libLLVM.so.21.1",
+                        "#13 0x0000752ba4435539 in llvm::SelectionDAG::Combine(llvm::CombineLevel, llvm::BatchAAResults*, llvm::CodeGenOptLevel) () from /usr/lib/x86_64-linux-gnu/libLLVM.so.21.1",
+                        "#14 0x0000752ba468d95c in llvm::SelectionDAGISel::CodeGenAndEmitDAG() () from /usr/lib/x86_64-linux-gnu/libLLVM.so.21.1",
+                        "#15 0x0000752ba468d24e in llvm::SelectionDAGISel::SelectAllBasicBlocks(llvm::Function const&) () from /usr/lib/x86_64-linux-gnu/libLLVM.so.21.1",
+                        "#16 0x0000752ba468b38f in llvm::SelectionDAGISel::runOnMachineFunction(llvm::MachineFunction&) () from /usr/lib/x86_64-linux-gnu/libLLVM.so.21.1",
+                        "#17 0x0000752ba46899b1 in llvm::SelectionDAGISelLegacy::runOnMachineFunction(llvm::MachineFunction&) () from /usr/lib/x86_64-linux-gnu/libLLVM.so.21.1",
+                        "#18 0x0000752ba41430d2 in llvm::MachineFunctionPass::runOnFunction(llvm::Function&) () from /usr/lib/x86_64-linux-gnu/libLLVM.so.21.1",
+                        "#19 0x0000752ba3e6130f in llvm::FPPassManager::runOnFunction(llvm::Function&) () from /usr/lib/x86_64-linux-gnu/libLLVM.so.21.1",
+                        "#20 0x0000752ba3e6710d in llvm::FPPassManager::runOnModule(llvm::Module&) () from /usr/lib/x86_64-linux-gnu/libLLVM.so.21.1",
+                        "#21 0x0000752ba3e61a2d in llvm::legacy::PassManagerImpl::run(llvm::Module&) () from /usr/lib/x86_64-linux-gnu/libLLVM.so.21.1",
+                        "#22 0x0000752ba5da6964 in llvm::MCJIT::emitObject(llvm::Module*) () from /usr/lib/x86_64-linux-gnu/libLLVM.so.21.1",
+                        "#23 0x0000752ba5da6b7e in llvm::MCJIT::generateCodeForModule(llvm::Module*) () from /usr/lib/x86_64-linux-gnu/libLLVM.so.21.1",
+                        "#24 0x0000752ba5da74ee in llvm::MCJIT::finalizeObject() () from /usr/lib/x86_64-linux-gnu/libLLVM.so.21.1",
+                        "#25 0x0000752ba5d110f7 in LLVMGetPointerToGlobal () from /usr/lib/x86_64-linux-gnu/libLLVM.so.21.1",
+                        "#26 0x0000752badaf57d8 in ?? () from /usr/lib/x86_64-linux-gnu/libgallium-26.0.8-1ubuntu0.3.so",
+                        "#27 0x0000752badbeb1eb in ?? () from /usr/lib/x86_64-linux-gnu/libgallium-26.0.8-1ubuntu0.3.so",
+                        "#28 0x0000752badbd6868 in ?? () from /usr/lib/x86_64-linux-gnu/libgallium-26.0.8-1ubuntu0.3.so",
+                        "#29 0x0000752badbb8268 in ?? () from /usr/lib/x86_64-linux-gnu/libgallium-26.0.8-1ubuntu0.3.so",
+                        "#30 0x0000752bad5a0c38 in ?? () from /usr/lib/x86_64-linux-gnu/libgallium-26.0.8-1ubuntu0.3.so",
+                        "#31 0x0000752bad5a2238 in ?? () from /usr/lib/x86_64-linux-gnu/libgallium-26.0.8-1ubuntu0.3.so"
+                      ]
+                    },
+                    {
+                      "pid": 5595,
+                      "tid": 5595,
+                      "name": "WPEWebProcess",
+                      "frames": [
+                        "#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56",
+                        "#1  0x0000752c186a830c in __internal_syscall_cancel (a1=..., a2=..., a3=..., a4=..., a5=..., a6=..., nr=...) at ./nptl/cancellation.c:49",
+                        "#2  __syscall_cancel (a1=..., a2=..., a3=..., a4=..., a5=..., a6=..., nr=...) at ./nptl/cancellation.c:75",
+                        "#3  0x0000752c187300fe in __GI___poll (fds=..., nfds=..., timeout=...) at ../sysdeps/unix/sysv/linux/poll.c:29",
+                        "#4  0x0000752c1c0abf0f in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#5  0x0000752c1c0ac267 in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#6  0x0000752c1ab02880 in WebKit::WebProcessMain(int, char**) () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#7  0x0000752c1862a8c1 in __libc_start_call_main (main=..., argc=..., argv=...) at ../sysdeps/nptl/libc_start_call_main.h:59",
+                        "#8  0x0000752c1862a9d8 in __libc_start_main_impl (main=..., argc=..., argv=..., init=..., fini=..., rtld_fini=..., stack_end=...) at ../csu/libc-start.c:360",
+                        "#9  0x00005fe044564075 in ?? ()"
+                      ]
+                    }
+                  ],
+                  "stateArchivePath": "playwright/cases/resize-scheduling-showcase-control-sequence-3/resize-state.json"
+                }
+              ],
+              "compilerTimingLines": 0
+            },
+            {
+              "name": "no-optimization",
+              "stats": {
+                "startTime": "2026-11-29T00:17:23.555Z",
+                "duration": 112961.79100000001,
+                "expected": 16,
+                "skipped": 0,
+                "unexpected": 0,
+                "flaky": 0
+              },
+              "retries": 0,
+              "runnerErrors": [],
+              "scheduling": {
+                "profile": "one-cpu",
+                "allowedCpus": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "selectedCpus": [
+                  0
+                ],
+                "competitors": 0,
+                "command": [
+                  "npx",
+                  "playwright",
+                  "test",
+                  "--config",
+                  "playwright.scheduling.config.ts",
+                  "--workers",
+                  "2"
+                ],
+                "startedAtEpoch": 1795911442.714143,
+                "traceScreenshots": true,
+                "graphicsOverrides": {
+                  "LIBGL_ALWAYS_SOFTWARE": null,
+                  "GALLIUM_DRIVER": null,
+                  "WEBKIT_SKIA_ENABLE_CPU_RENDERING": null,
+                  "GALLIVM_DEBUG": "perf",
+                  "GALLIVM_PERF": "nopt",
+                  "MESA_SHADER_CACHE_DIR": "/home/runner/work/_temp/zellij-compiler-cache-4qxmxnkz"
+                },
+                "clockTicksPerSecond": 100,
+                "cpuModel": "INTEL(R) XEON(R) PLATINUM 8573C",
+                "commandPid": 6368,
+                "exitCode": 0,
+                "capturedExecutables": [
+                  "MiniBrowser",
+                  "WPENetworkProcess",
+                  "WPEWebProcess"
+                ],
+                "capturedWebProcess": true,
+                "elapsedSeconds": 115.66812300682068
+              },
+              "failures": [],
+              "compilerTimingLines": 0
+            },
+            {
+              "name": "header-instant-backdrop",
+              "stats": {
+                "startTime": "2026-11-29T00:19:19.274Z",
+                "duration": 98263.73199999999,
+                "expected": 16,
+                "skipped": 0,
+                "unexpected": 0,
+                "flaky": 0
+              },
+              "retries": 0,
+              "runnerErrors": [],
+              "scheduling": {
+                "profile": "one-cpu",
+                "allowedCpus": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "selectedCpus": [
+                  0
+                ],
+                "competitors": 0,
+                "command": [
+                  "npx",
+                  "playwright",
+                  "test",
+                  "--config",
+                  "playwright.scheduling.config.ts",
+                  "--workers",
+                  "2"
+                ],
+                "startedAtEpoch": 1795911558.4477131,
+                "traceScreenshots": true,
+                "graphicsOverrides": {
+                  "LIBGL_ALWAYS_SOFTWARE": null,
+                  "GALLIUM_DRIVER": null,
+                  "WEBKIT_SKIA_ENABLE_CPU_RENDERING": null,
+                  "GALLIVM_DEBUG": "perf",
+                  "GALLIVM_PERF": null,
+                  "MESA_SHADER_CACHE_DIR": "/home/runner/work/_temp/zellij-compiler-cache-hgif081g"
+                },
+                "clockTicksPerSecond": 100,
+                "cpuModel": "INTEL(R) XEON(R) PLATINUM 8573C",
+                "commandPid": 7339,
+                "exitCode": 0,
+                "capturedExecutables": [
+                  "MiniBrowser",
+                  "WPENetworkProcess",
+                  "WPEWebProcess"
+                ],
+                "capturedWebProcess": true,
+                "elapsedSeconds": 99.66256737709045
+              },
+              "failures": [],
+              "compilerTimingLines": 0
+            },
+            {
+              "name": "header-no-backdrop",
+              "stats": {
+                "startTime": "2026-11-29T00:20:59.010Z",
+                "duration": 97274.336,
+                "expected": 16,
+                "skipped": 0,
+                "unexpected": 0,
+                "flaky": 0
+              },
+              "retries": 0,
+              "runnerErrors": [],
+              "scheduling": {
+                "profile": "one-cpu",
+                "allowedCpus": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "selectedCpus": [
+                  0
+                ],
+                "competitors": 0,
+                "command": [
+                  "npx",
+                  "playwright",
+                  "test",
+                  "--config",
+                  "playwright.scheduling.config.ts",
+                  "--workers",
+                  "2"
+                ],
+                "startedAtEpoch": 1795911658.1751204,
+                "traceScreenshots": true,
+                "graphicsOverrides": {
+                  "LIBGL_ALWAYS_SOFTWARE": null,
+                  "GALLIUM_DRIVER": null,
+                  "WEBKIT_SKIA_ENABLE_CPU_RENDERING": null,
+                  "GALLIVM_DEBUG": "perf",
+                  "GALLIVM_PERF": null,
+                  "MESA_SHADER_CACHE_DIR": "/home/runner/work/_temp/zellij-compiler-cache-wufn76cj"
+                },
+                "clockTicksPerSecond": 100,
+                "cpuModel": "INTEL(R) XEON(R) PLATINUM 8573C",
+                "commandPid": 8282,
+                "exitCode": 0,
+                "capturedExecutables": [
+                  "MiniBrowser",
+                  "WPENetworkProcess",
+                  "WPEWebProcess"
+                ],
+                "capturedWebProcess": true,
+                "elapsedSeconds": 99.66000318527222
+              },
+              "failures": [],
+              "compilerTimingLines": 0
+            },
+            {
+              "name": "default-after",
+              "stats": {
+                "startTime": "2026-11-29T00:22:38.739Z",
+                "duration": 106595.66200000001,
+                "expected": 15,
+                "skipped": 0,
+                "unexpected": 1,
+                "flaky": 0
+              },
+              "retries": 0,
+              "runnerErrors": [],
+              "scheduling": {
+                "profile": "one-cpu",
+                "allowedCpus": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "selectedCpus": [
+                  0
+                ],
+                "competitors": 0,
+                "command": [
+                  "npx",
+                  "playwright",
+                  "test",
+                  "--config",
+                  "playwright.scheduling.config.ts",
+                  "--workers",
+                  "2"
+                ],
+                "startedAtEpoch": 1795911757.9008226,
+                "traceScreenshots": true,
+                "graphicsOverrides": {
+                  "LIBGL_ALWAYS_SOFTWARE": null,
+                  "GALLIUM_DRIVER": null,
+                  "WEBKIT_SKIA_ENABLE_CPU_RENDERING": null,
+                  "GALLIVM_DEBUG": "perf",
+                  "GALLIVM_PERF": null,
+                  "MESA_SHADER_CACHE_DIR": "/home/runner/work/_temp/zellij-compiler-cache-wjkad4r0"
+                },
+                "clockTicksPerSecond": 100,
+                "cpuModel": "INTEL(R) XEON(R) PLATINUM 8573C",
+                "commandPid": 9208,
+                "exitCode": 1,
+                "capturedExecutables": [
+                  "MiniBrowser",
+                  "WPENetworkProcess",
+                  "WPEWebProcess"
+                ],
+                "capturedWebProcess": true,
+                "elapsedSeconds": 107.77181649208069
+              },
+              "failures": [
+                {
+                  "state": {
+                    "status": "failed",
+                    "title": "showcase-control / sequence 1",
+                    "worker": 0,
+                    "workerPid": 9262,
+                    "capturedAtEpochMs": 1795911777583,
+                    "pageErrors": [],
+                    "state": {
+                      "before": {
+                        "at": 15933,
+                        "url": "http://127.0.0.1:4317/",
+                        "readyState": "complete",
+                        "visibility": "visible",
+                        "documentFocus": true,
+                        "viewport": {
+                          "width": 1600,
+                          "height": 900
+                        },
+                        "scroll": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "fontStatus": "loaded",
+                        "active": {
+                          "tag": "BUTTON",
+                          "id": "",
+                          "class": "zellij-nav-link zellij-nav-trigger",
+                          "role": null,
+                          "label": null
+                        },
+                        "header": {
+                          "x": 0,
+                          "y": 0,
+                          "width": 1600,
+                          "height": 89
+                        },
+                        "navigation": {
+                          "box": {
+                            "x": 803.140625,
+                            "y": 40,
+                            "width": 91.953125,
+                            "height": 48
+                          },
+                          "measured": "true",
+                          "items": [
+                            "more"
+                          ],
+                          "probeWidths": [
+                            144.359375,
+                            91.40625,
+                            113.796875,
+                            83.359375,
+                            80.140625,
+                            91.953125
+                          ],
+                          "probeFonts": [
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            }
+                          ],
+                          "gap": "4px",
+                          "font": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif"
+                        },
+                        "themeControls": [
+                          {
+                            "tag": "BUTTON",
+                            "id": "",
+                            "class": "zellij-icon-button",
+                            "role": null,
+                            "label": "Change theme",
+                            "box": {
+                              "x": 1374.09375,
+                              "y": 46,
+                              "width": 36,
+                              "height": 36
+                            },
+                            "display": "grid",
+                            "visibility": "visible",
+                            "hiddenBy": null
+                          },
+                          {
+                            "tag": "BUTTON",
+                            "id": "",
+                            "class": "zellij-icon-button",
+                            "role": null,
+                            "label": "Switch to dark theme",
+                            "box": {
+                              "x": 1418.09375,
+                              "y": 46,
+                              "width": 36,
+                              "height": 36
+                            },
+                            "display": "grid",
+                            "visibility": "visible",
+                            "hiddenBy": null
+                          }
+                        ],
+                        "drawerCount": 0
+                      },
+                      "frameTimes": [
+                        16114
+                      ],
+                      "after": {
+                        "at": 16294,
+                        "url": "http://127.0.0.1:4317/",
+                        "readyState": "complete",
+                        "visibility": "visible",
+                        "documentFocus": true,
+                        "viewport": {
+                          "width": 1600,
+                          "height": 900
+                        },
+                        "scroll": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "fontStatus": "loaded",
+                        "active": {
+                          "tag": "A",
+                          "id": "",
+                          "class": "zellij-nav-link",
+                          "role": null,
+                          "label": null
+                        },
+                        "header": {
+                          "x": 0,
+                          "y": 0,
+                          "width": 1600,
+                          "height": 89
+                        },
+                        "navigation": {
+                          "box": {
+                            "x": 657,
+                            "y": 40,
+                            "width": 384.25,
+                            "height": 48
+                          },
+                          "measured": "true",
+                          "items": [
+                            "0",
+                            "1",
+                            "2",
+                            "3",
+                            "4"
+                          ],
+                          "probeWidths": [
+                            144.359375,
+                            91.40625,
+                            113.796875,
+                            83.359375,
+                            80.140625,
+                            91.953125
+                          ],
+                          "probeFonts": [
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            }
+                          ],
+                          "gap": "4px",
+                          "font": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif"
+                        },
+                        "themeControls": [
+                          {
+                            "tag": "BUTTON",
+                            "id": "",
+                            "class": "zellij-icon-button",
+                            "role": null,
+                            "label": "Change theme",
+                            "box": {
+                              "x": 1374.09375,
+                              "y": 46,
+                              "width": 36,
+                              "height": 36
+                            },
+                            "display": "grid",
+                            "visibility": "visible",
+                            "hiddenBy": null
+                          },
+                          {
+                            "tag": "BUTTON",
+                            "id": "",
+                            "class": "zellij-icon-button",
+                            "role": null,
+                            "label": "Switch to dark theme",
+                            "box": {
+                              "x": 1418.09375,
+                              "y": 46,
+                              "width": 36,
+                              "height": 36
+                            },
+                            "display": "grid",
+                            "visibility": "visible",
+                            "hiddenBy": null
+                          }
+                        ],
+                        "drawerCount": 0
+                      }
+                    }
+                  },
+                  "error": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('navigation', { name: 'Main', exact: true }).locator('[data-nav-index=\"more\"] > button')\nExpected: 0\nReceived: 1\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveCount\" with timeout 5000ms\n  - waiting for getByRole('navigation', { name: 'Main', exact: true }).locator('[data-nav-index=\"more\"] > button')\n    14 \u00d7 locator resolved to 1 element\n       - unexpected value \"1\"\n",
+                  "nativeCaptures": [
+                    {
+                      "pid": 9327,
+                      "ppid": 9296,
+                      "startedTicks": 54653,
+                      "ownershipChain": [
+                        {
+                          "pid": 9327,
+                          "ppid": 9296,
+                          "startedTicks": 54653
+                        },
+                        {
+                          "pid": 9296,
+                          "ppid": 9286,
+                          "startedTicks": 54632
+                        },
+                        {
+                          "pid": 9286,
+                          "ppid": 9262,
+                          "startedTicks": 54628
+                        },
+                        {
+                          "pid": 9262,
+                          "ppid": 9222,
+                          "startedTicks": 54522
+                        }
+                      ],
+                      "workerPid": 9262,
+                      "startedAtEpoch": 1795911778.1917076,
+                      "elapsedSeconds": 2.2582364082336426,
+                      "exitCode": 0,
+                      "resumedAfterTimeoutOrError": false,
+                      "hasStackFrames": true
+                    }
+                  ],
+                  "preCaptureCpuWindow": {
+                    "startElapsedSeconds": 16.274418354034424,
+                    "endElapsedSeconds": 18.295403003692627,
+                    "durationSeconds": 2.020984649658203,
+                    "threads": [
+                      {
+                        "pid": 9327,
+                        "tid": 9366,
+                        "name": "eadedCompositor",
+                        "cpuPercent": 36.12
+                      },
+                      {
+                        "pid": 9326,
+                        "tid": 9367,
+                        "name": "eadedCompositor",
+                        "cpuPercent": 34.14
+                      },
+                      {
+                        "pid": 9326,
+                        "tid": 9326,
+                        "name": "WPEWebProcess",
+                        "cpuPercent": 5.94
+                      },
+                      {
+                        "pid": 9326,
+                        "tid": 9387,
+                        "name": "JITWorker",
+                        "cpuPercent": 5.94
+                      },
+                      {
+                        "pid": 9326,
+                        "tid": 9346,
+                        "name": "WPEWebProcess",
+                        "cpuPercent": 0.99
+                      },
+                      {
+                        "pid": 9326,
+                        "tid": 9394,
+                        "name": "JITWorker",
+                        "cpuPercent": 0.99
+                      },
+                      {
+                        "pid": 9326,
+                        "tid": 9350,
+                        "name": "ReceiveQueue",
+                        "cpuPercent": 0.49
+                      },
+                      {
+                        "pid": 9326,
+                        "tid": 9395,
+                        "name": "JITWorker",
+                        "cpuPercent": 0.49
+                      },
+                      {
+                        "pid": 9327,
+                        "tid": 9327,
+                        "name": "WPEWebProcess",
+                        "cpuPercent": 0.49
+                      },
+                      {
+                        "pid": 9327,
+                        "tid": 9386,
+                        "name": "JITWorker",
+                        "cpuPercent": 0.49
+                      }
+                    ]
+                  },
+                  "selectedStacks": [
+                    {
+                      "pid": 9327,
+                      "tid": 9366,
+                      "name": "eadedCompositor",
+                      "frames": [
+                        "#0  0x0000791494d057a6 in ?? ()",
+                        "#1  0xffffffffffffffff in ?? ()",
+                        "#2  0xffffffffffffffff in ?? ()",
+                        "#3  0xffffffffffffffff in ?? ()",
+                        "#4  0xffffffffffffffff in ?? ()",
+                        "#5  0xffffffffffffffff in ?? ()",
+                        "#6  0xffffffffffffffff in ?? ()",
+                        "#7  0xffffffffffffffff in ?? ()",
+                        "#8  0xffffffffffffffff in ?? ()",
+                        "#9  0x3f80000000000000 in ?? ()",
+                        "#10 0x3f80000000000000 in ?? ()",
+                        "#11 0x4040000040000000 in ?? ()",
+                        "#12 0x4040000040000000 in ?? ()",
+                        "#13 0x3f80000000000000 in ?? ()",
+                        "#14 0x3f80000000000000 in ?? ()",
+                        "#15 0x4040000040000000 in ?? ()",
+                        "#16 0x4040000040000000 in ?? ()",
+                        "#17 0x0000000000000000 in ?? ()"
+                      ]
+                    },
+                    {
+                      "pid": 9327,
+                      "tid": 9327,
+                      "name": "WPEWebProcess",
+                      "frames": [
+                        "#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56",
+                        "#1  0x00007914e84a830c in __internal_syscall_cancel (a1=..., a2=..., a3=..., a4=..., a5=..., a6=..., nr=...) at ./nptl/cancellation.c:49",
+                        "#2  __syscall_cancel (a1=..., a2=..., a3=..., a4=..., a5=..., a6=..., nr=...) at ./nptl/cancellation.c:75",
+                        "#3  0x00007914e85300fe in __GI___poll (fds=..., nfds=..., timeout=...) at ../sysdeps/unix/sysv/linux/poll.c:29",
+                        "#4  0x00007914ebeabf0f in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#5  0x00007914ebeac267 in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#6  0x00007914ea902880 in WebKit::WebProcessMain(int, char**) () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#7  0x00007914e842a8c1 in __libc_start_call_main (main=..., argc=..., argv=...) at ../sysdeps/nptl/libc_start_call_main.h:59",
+                        "#8  0x00007914e842a9d8 in __libc_start_main_impl (main=..., argc=..., argv=..., init=..., fini=..., rtld_fini=..., stack_end=...) at ../csu/libc-start.c:360",
+                        "#9  0x00005aa43f9e4075 in ?? ()"
+                      ]
+                    }
+                  ],
+                  "stateArchivePath": "playwright/cases/resize-scheduling-showcase-control-sequence-1/resize-state.json"
+                }
+              ],
+              "compilerTimingLines": 0
+            }
+          ],
+          "sequence": {
+            "order": "forward",
+            "casesPerArm": 16,
+            "arms": [
+              {
+                "name": "default-before",
+                "startedAtEpoch": 1795911336.8343093,
+                "elapsedSeconds": 105.82166838645935,
+                "exitCode": 1,
+                "cacheInitiallyEmpty": true,
+                "cachePath": "/home/runner/work/_temp/zellij-compiler-cache-_3gy8y3w"
+              },
+              {
+                "name": "no-optimization",
+                "startedAtEpoch": 1795911442.6892612,
+                "elapsedSeconds": 115.69952774047852,
+                "exitCode": 0,
+                "cacheInitiallyEmpty": true,
+                "cachePath": "/home/runner/work/_temp/zellij-compiler-cache-4qxmxnkz"
+              },
+              {
+                "name": "header-instant-backdrop",
+                "startedAtEpoch": 1795911558.4229352,
+                "elapsedSeconds": 99.69387125968933,
+                "exitCode": 0,
+                "cacheInitiallyEmpty": true,
+                "cachePath": "/home/runner/work/_temp/zellij-compiler-cache-hgif081g"
+              },
+              {
+                "name": "header-no-backdrop",
+                "startedAtEpoch": 1795911658.150561,
+                "elapsedSeconds": 99.69132590293884,
+                "exitCode": 0,
+                "cacheInitiallyEmpty": true,
+                "cachePath": "/home/runner/work/_temp/zellij-compiler-cache-wufn76cj"
+              },
+              {
+                "name": "default-after",
+                "startedAtEpoch": 1795911757.8754702,
+                "elapsedSeconds": 107.80346846580505,
+                "exitCode": 1,
+                "cacheInitiallyEmpty": true,
+                "cachePath": "/home/runner/work/_temp/zellij-compiler-cache-wjkad4r0"
+              }
+            ]
+          },
+          "networkAudit": {
+            "traceArchives": 2,
+            "networkEntries": 50,
+            "unexpectedHosts": [],
+            "credentialHeaders": []
+          },
+          "egl.txt": "GBM platform:\neglinfo: eglInitialize failed\n\nWayland platform:\neglinfo: eglInitialize failed\n\nX11 platform:\neglinfo: eglInitialize failed\n\nSurfaceless platform:\nEGL API version: 1.5\nEGL vendor string: Mesa Project\nEGL version string: 1.5\nEGL client APIs: OpenGL OpenGL_ES \nOpenGL core profile vendor: Mesa\nOpenGL core profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL core profile version: 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3\nOpenGL core profile shading language version: 4.50\nOpenGL compatibility profile vendor: Mesa\nOpenGL compatibility profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL compatibility profile version: 4.5 (Compatibility Profile) Mesa 26.0.8-1ubuntu0.3\nOpenGL compatibility profile shading language version: 4.50\nOpenGL ES profile vendor: Mesa\nOpenGL ES profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL ES profile version: OpenGL ES 3.2 Mesa 26.0.8-1ubuntu0.3\nOpenGL ES profile shading language version: OpenGL ES GLSL ES 3.20\n\nDevice platform:\nDevice #0:\n\nPlatform Device platform:\nEGL API version: 1.5\nEGL vendor string: Mesa Project\nEGL version string: 1.5\nEGL client APIs: OpenGL OpenGL_ES \nOpenGL core profile vendor: Mesa\nOpenGL core profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL core profile version: 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3\nOpenGL core profile shading language version: 4.50\nOpenGL compatibility profile vendor: Mesa\nOpenGL compatibility profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL compatibility profile version: 4.5 (Compatibility Profile) Mesa 26.0.8-1ubuntu0.3\nOpenGL compatibility profile shading language version: 4.50\nOpenGL ES profile vendor: Mesa\nOpenGL ES profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL ES profile version: OpenGL ES 3.2 Mesa 26.0.8-1ubuntu0.3\nOpenGL ES profile shading language version: OpenGL ES GLSL ES 3.20\n\neglinfo exit: 3\n",
+          "graphics-packages.txt": "libegl-mesa0:amd64\t26.0.8-1ubuntu0.3\nlibllvm20:amd64\t1:20.1.8-2ubuntu8\nlibllvm21:amd64\t1:21.1.8-6ubuntu1\nlibllvm22:amd64\t1:22.1.2-1ubuntu1\nmesa-libgallium:amd64\t26.0.8-1ubuntu0.3\n",
+          "os.txt": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"26.04\"\nVERSION=\"26.04.1 LTS (Resolute Raccoon)\"\nVERSION_CODENAME=resolute\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=resolute\nLOGO=ubuntu-logo\n"
+        },
+        {
+          "artifact": {
+            "id": 15287084855,
+            "name": "same-host-reverse",
+            "sha256": "eb80259a9c2af70e300932ef3c679ddcf32273423697b0c7559fe6abfc639c43",
+            "sizeBytes": 426643,
+            "path": "specs/evidence/browser-compiler-2026-11-28/same-host-reverse.zip"
+          },
+          "source": "405259f5c140111822b8cb28c10c68c4d0879085",
+          "arms": [
+            {
+              "name": "default-before",
+              "stats": {
+                "startTime": "2026-11-29T00:15:32.722Z",
+                "duration": 92167.989,
+                "expected": 15,
+                "skipped": 0,
+                "unexpected": 1,
+                "flaky": 0
+              },
+              "retries": 0,
+              "runnerErrors": [],
+              "scheduling": {
+                "profile": "one-cpu",
+                "allowedCpus": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "selectedCpus": [
+                  0
+                ],
+                "competitors": 0,
+                "command": [
+                  "npx",
+                  "playwright",
+                  "test",
+                  "--config",
+                  "playwright.scheduling.config.ts",
+                  "--workers",
+                  "2"
+                ],
+                "startedAtEpoch": 1795911331.9201446,
+                "traceScreenshots": true,
+                "graphicsOverrides": {
+                  "LIBGL_ALWAYS_SOFTWARE": null,
+                  "GALLIUM_DRIVER": null,
+                  "WEBKIT_SKIA_ENABLE_CPU_RENDERING": null,
+                  "GALLIVM_DEBUG": "perf",
+                  "GALLIVM_PERF": null,
+                  "MESA_SHADER_CACHE_DIR": "/home/runner/work/_temp/zellij-compiler-cache-8libmqp0"
+                },
+                "clockTicksPerSecond": 100,
+                "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+                "commandPid": 5159,
+                "exitCode": 1,
+                "capturedExecutables": [
+                  "MiniBrowser",
+                  "WPENetworkProcess",
+                  "WPEWebProcess"
+                ],
+                "capturedWebProcess": true,
+                "elapsedSeconds": 93.92568039894104
+              },
+              "failures": [
+                {
+                  "state": {
+                    "status": "failed",
+                    "title": "showcase-control / sequence 3",
+                    "worker": 1,
+                    "workerPid": 5213,
+                    "capturedAtEpochMs": 1795911359329,
+                    "pageErrors": [],
+                    "state": {
+                      "before": {
+                        "at": 11217,
+                        "url": "http://127.0.0.1:4317/",
+                        "readyState": "complete",
+                        "visibility": "visible",
+                        "documentFocus": true,
+                        "viewport": {
+                          "width": 1600,
+                          "height": 900
+                        },
+                        "scroll": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "fontStatus": "loaded",
+                        "active": {
+                          "tag": "BUTTON",
+                          "id": "",
+                          "class": "zellij-nav-link zellij-nav-trigger",
+                          "role": null,
+                          "label": null
+                        },
+                        "header": {
+                          "x": 0,
+                          "y": 0,
+                          "width": 1600,
+                          "height": 89
+                        },
+                        "navigation": {
+                          "box": {
+                            "x": 803.140625,
+                            "y": 40,
+                            "width": 91.953125,
+                            "height": 48
+                          },
+                          "measured": "true",
+                          "items": [
+                            "more"
+                          ],
+                          "probeWidths": [
+                            144.359375,
+                            91.40625,
+                            113.796875,
+                            83.359375,
+                            80.140625,
+                            91.953125
+                          ],
+                          "probeFonts": [
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            }
+                          ],
+                          "gap": "4px",
+                          "font": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif"
+                        },
+                        "themeControls": [
+                          {
+                            "tag": "BUTTON",
+                            "id": "",
+                            "class": "zellij-icon-button",
+                            "role": null,
+                            "label": "Change theme",
+                            "box": {
+                              "x": 1374.09375,
+                              "y": 46,
+                              "width": 36,
+                              "height": 36
+                            },
+                            "display": "grid",
+                            "visibility": "visible",
+                            "hiddenBy": null
+                          },
+                          {
+                            "tag": "BUTTON",
+                            "id": "",
+                            "class": "zellij-icon-button",
+                            "role": null,
+                            "label": "Switch to dark theme",
+                            "box": {
+                              "x": 1418.09375,
+                              "y": 46,
+                              "width": 36,
+                              "height": 36
+                            },
+                            "display": "grid",
+                            "visibility": "visible",
+                            "hiddenBy": null
+                          }
+                        ],
+                        "drawerCount": 0
+                      },
+                      "frameTimes": [],
+                      "after": {
+                        "at": 11512,
+                        "url": "http://127.0.0.1:4317/",
+                        "readyState": "complete",
+                        "visibility": "visible",
+                        "documentFocus": true,
+                        "viewport": {
+                          "width": 1600,
+                          "height": 900
+                        },
+                        "scroll": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "fontStatus": "loaded",
+                        "active": {
+                          "tag": "BUTTON",
+                          "id": "",
+                          "class": "zellij-nav-link zellij-nav-trigger",
+                          "role": null,
+                          "label": null
+                        },
+                        "header": {
+                          "x": 0,
+                          "y": 0,
+                          "width": 1600,
+                          "height": 89
+                        },
+                        "navigation": {
+                          "box": {
+                            "x": 803.140625,
+                            "y": 40,
+                            "width": 91.953125,
+                            "height": 48
+                          },
+                          "measured": "true",
+                          "items": [
+                            "more"
+                          ],
+                          "probeWidths": [
+                            144.359375,
+                            91.40625,
+                            113.796875,
+                            83.359375,
+                            80.140625,
+                            91.953125
+                          ],
+                          "probeFonts": [
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            }
+                          ],
+                          "gap": "4px",
+                          "font": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif"
+                        },
+                        "themeControls": [
+                          {
+                            "tag": "BUTTON",
+                            "id": "",
+                            "class": "zellij-icon-button",
+                            "role": null,
+                            "label": "Change theme",
+                            "box": {
+                              "x": 1374.09375,
+                              "y": 46,
+                              "width": 36,
+                              "height": 36
+                            },
+                            "display": "grid",
+                            "visibility": "visible",
+                            "hiddenBy": null
+                          },
+                          {
+                            "tag": "BUTTON",
+                            "id": "",
+                            "class": "zellij-icon-button",
+                            "role": null,
+                            "label": "Switch to dark theme",
+                            "box": {
+                              "x": 1418.09375,
+                              "y": 46,
+                              "width": 36,
+                              "height": 36
+                            },
+                            "display": "grid",
+                            "visibility": "visible",
+                            "hiddenBy": null
+                          }
+                        ],
+                        "drawerCount": 0
+                      }
+                    }
+                  },
+                  "error": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('navigation', { name: 'Main', exact: true }).locator('[data-nav-index=\"more\"] > button')\nExpected: 0\nReceived: 1\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveCount\" with timeout 5000ms\n  - waiting for getByRole('navigation', { name: 'Main', exact: true }).locator('[data-nav-index=\"more\"] > button')\n    14 \u00d7 locator resolved to 1 element\n       - unexpected value \"1\"\n",
+                  "nativeCaptures": [
+                    {
+                      "pid": 5390,
+                      "ppid": 5252,
+                      "startedTicks": 13092,
+                      "ownershipChain": [
+                        {
+                          "pid": 5390,
+                          "ppid": 5252,
+                          "startedTicks": 13092
+                        },
+                        {
+                          "pid": 5252,
+                          "ppid": 5240,
+                          "startedTicks": 11819
+                        },
+                        {
+                          "pid": 5240,
+                          "ppid": 5213,
+                          "startedTicks": 11817
+                        },
+                        {
+                          "pid": 5213,
+                          "ppid": 5172,
+                          "startedTicks": 11728
+                        }
+                      ],
+                      "workerPid": 5213,
+                      "startedAtEpoch": 1795911359.8262439,
+                      "elapsedSeconds": 3.056169271469116,
+                      "exitCode": 0,
+                      "resumedAfterTimeoutOrError": false,
+                      "hasStackFrames": true
+                    }
+                  ],
+                  "preCaptureCpuWindow": {
+                    "startElapsedSeconds": 22.448033809661865,
+                    "endElapsedSeconds": 26.52413249015808,
+                    "durationSeconds": 4.076098680496216,
+                    "threads": [
+                      {
+                        "pid": 5390,
+                        "tid": 5412,
+                        "name": "eadedCompositor",
+                        "cpuPercent": 32.14
+                      },
+                      {
+                        "pid": 5390,
+                        "tid": 5390,
+                        "name": "WPEWebProcess",
+                        "cpuPercent": 0.49
+                      },
+                      {
+                        "pid": 5390,
+                        "tid": 5398,
+                        "name": "WPEWebProcess",
+                        "cpuPercent": 0.25
+                      },
+                      {
+                        "pid": 5390,
+                        "tid": 5438,
+                        "name": "JITWorker",
+                        "cpuPercent": 0.25
+                      }
+                    ]
+                  },
+                  "selectedStacks": [
+                    {
+                      "pid": 5390,
+                      "tid": 5412,
+                      "name": "eadedCompositor",
+                      "frames": [
+                        "#0  0x00007c8835bbea64 in ?? () from /usr/lib/x86_64-linux-gnu/libgallium-26.0.8-1ubuntu0.3.so",
+                        "#1  0x00007c8835bbc0fc in ?? () from /usr/lib/x86_64-linux-gnu/libgallium-26.0.8-1ubuntu0.3.so",
+                        "#2  0x00007c8835bbc814 in ?? () from /usr/lib/x86_64-linux-gnu/libgallium-26.0.8-1ubuntu0.3.so",
+                        "#3  0x00007c8835bcbc24 in ?? () from /usr/lib/x86_64-linux-gnu/libgallium-26.0.8-1ubuntu0.3.so",
+                        "#4  0x00007c8835bb8b76 in ?? () from /usr/lib/x86_64-linux-gnu/libgallium-26.0.8-1ubuntu0.3.so",
+                        "#5  0x00007c8835425d35 in ?? () from /usr/lib/x86_64-linux-gnu/libgallium-26.0.8-1ubuntu0.3.so",
+                        "#6  0x00007c883538382d in ?? () from /usr/lib/x86_64-linux-gnu/libgallium-26.0.8-1ubuntu0.3.so",
+                        "#7  0x00007c889b885641 in ?? () from /usr/lib/x86_64-linux-gnu/libEGL_mesa.so.0",
+                        "#8  0x00007c889b885851 in ?? () from /usr/lib/x86_64-linux-gnu/libEGL_mesa.so.0",
+                        "#9  0x00007c889b87c4a9 in ?? () from /usr/lib/x86_64-linux-gnu/libEGL_mesa.so.0",
+                        "#10 0x00007c889b870d6b in ?? () from /usr/lib/x86_64-linux-gnu/libEGL_mesa.so.0",
+                        "#11 0x00007c88a6055e91 in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#12 0x00007c88a40f4aa4 in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#13 0x00007c88a40fafcb in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#14 0x00007c88a56ad2eb in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#15 0x00007c88a56ab916 in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#16 0x00007c88a263de9b in ?? () from /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0",
+                        "#17 0x00007c88a263e110 in g_main_context_dispatch () from /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0",
+                        "#18 0x00007c88a56abf41 in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#19 0x00007c88a56ac267 in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#20 0x00007c88a564c4f3 in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#21 0x00007c88a56b2296 in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#22 0x00007c88a1cabdeb in start_thread (arg=...) at ./nptl/pthread_create.c:454",
+                        "#23 0x00007c88a1d3f4dc in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78"
+                      ]
+                    },
+                    {
+                      "pid": 5390,
+                      "tid": 5390,
+                      "name": "WPEWebProcess",
+                      "frames": [
+                        "#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56",
+                        "#1  0x00007c88a1ca830c in __internal_syscall_cancel (a1=..., a2=..., a3=..., a4=..., a5=..., a6=..., nr=...) at ./nptl/cancellation.c:49",
+                        "#2  __syscall_cancel (a1=..., a2=..., a3=..., a4=..., a5=..., a6=..., nr=...) at ./nptl/cancellation.c:75",
+                        "#3  0x00007c88a1d300fe in __GI___poll (fds=..., nfds=..., timeout=...) at ../sysdeps/unix/sysv/linux/poll.c:29",
+                        "#4  0x00007c88a56abf0f in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#5  0x00007c88a56ac267 in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#6  0x00007c88a4102880 in WebKit::WebProcessMain(int, char**) () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#7  0x00007c88a1c2a8c1 in __libc_start_call_main (main=..., argc=..., argv=...) at ../sysdeps/nptl/libc_start_call_main.h:59",
+                        "#8  0x00007c88a1c2a9d8 in __libc_start_main_impl (main=..., argc=..., argv=..., init=..., fini=..., rtld_fini=..., stack_end=...) at ../csu/libc-start.c:360",
+                        "#9  0x00005b34afbce075 in ?? ()"
+                      ]
+                    }
+                  ],
+                  "stateArchivePath": "playwright/cases/resize-scheduling-showcase-control-sequence-3/resize-state.json"
+                }
+              ],
+              "compilerTimingLines": 0
+            },
+            {
+              "name": "header-no-backdrop",
+              "stats": {
+                "startTime": "2026-11-29T00:17:06.610Z",
+                "duration": 84074.80900000001,
+                "expected": 16,
+                "skipped": 0,
+                "unexpected": 0,
+                "flaky": 0
+              },
+              "retries": 0,
+              "runnerErrors": [],
+              "scheduling": {
+                "profile": "one-cpu",
+                "allowedCpus": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "selectedCpus": [
+                  0
+                ],
+                "competitors": 0,
+                "command": [
+                  "npx",
+                  "playwright",
+                  "test",
+                  "--config",
+                  "playwright.scheduling.config.ts",
+                  "--workers",
+                  "2"
+                ],
+                "startedAtEpoch": 1795911425.899693,
+                "traceScreenshots": true,
+                "graphicsOverrides": {
+                  "LIBGL_ALWAYS_SOFTWARE": null,
+                  "GALLIUM_DRIVER": null,
+                  "WEBKIT_SKIA_ENABLE_CPU_RENDERING": null,
+                  "GALLIVM_DEBUG": "perf",
+                  "GALLIVM_PERF": null,
+                  "MESA_SHADER_CACHE_DIR": "/home/runner/work/_temp/zellij-compiler-cache-jz_6_2ir"
+                },
+                "clockTicksPerSecond": 100,
+                "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+                "commandPid": 6175,
+                "exitCode": 0,
+                "capturedExecutables": [
+                  "MiniBrowser",
+                  "WPENetworkProcess",
+                  "WPEWebProcess"
+                ],
+                "capturedWebProcess": true,
+                "elapsedSeconds": 85.92782354354858
+              },
+              "failures": [],
+              "compilerTimingLines": 0
+            },
+            {
+              "name": "header-instant-backdrop",
+              "stats": {
+                "startTime": "2026-11-29T00:18:32.600Z",
+                "duration": 83663.876,
+                "expected": 16,
+                "skipped": 0,
+                "unexpected": 0,
+                "flaky": 0
+              },
+              "retries": 0,
+              "runnerErrors": [],
+              "scheduling": {
+                "profile": "one-cpu",
+                "allowedCpus": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "selectedCpus": [
+                  0
+                ],
+                "competitors": 0,
+                "command": [
+                  "npx",
+                  "playwright",
+                  "test",
+                  "--config",
+                  "playwright.scheduling.config.ts",
+                  "--workers",
+                  "2"
+                ],
+                "startedAtEpoch": 1795911511.8833165,
+                "traceScreenshots": true,
+                "graphicsOverrides": {
+                  "LIBGL_ALWAYS_SOFTWARE": null,
+                  "GALLIUM_DRIVER": null,
+                  "WEBKIT_SKIA_ENABLE_CPU_RENDERING": null,
+                  "GALLIVM_DEBUG": "perf",
+                  "GALLIVM_PERF": null,
+                  "MESA_SHADER_CACHE_DIR": "/home/runner/work/_temp/zellij-compiler-cache-3j454p5f"
+                },
+                "clockTicksPerSecond": 100,
+                "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+                "commandPid": 7116,
+                "exitCode": 0,
+                "capturedExecutables": [
+                  "MiniBrowser",
+                  "WPENetworkProcess",
+                  "WPEWebProcess"
+                ],
+                "capturedWebProcess": true,
+                "elapsedSeconds": 85.71060824394226
+              },
+              "failures": [],
+              "compilerTimingLines": 0
+            },
+            {
+              "name": "no-optimization",
+              "stats": {
+                "startTime": "2026-11-29T00:19:58.358Z",
+                "duration": 98224.382,
+                "expected": 16,
+                "skipped": 0,
+                "unexpected": 0,
+                "flaky": 0
+              },
+              "retries": 0,
+              "runnerErrors": [],
+              "scheduling": {
+                "profile": "one-cpu",
+                "allowedCpus": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "selectedCpus": [
+                  0
+                ],
+                "competitors": 0,
+                "command": [
+                  "npx",
+                  "playwright",
+                  "test",
+                  "--config",
+                  "playwright.scheduling.config.ts",
+                  "--workers",
+                  "2"
+                ],
+                "startedAtEpoch": 1795911597.6494036,
+                "traceScreenshots": true,
+                "graphicsOverrides": {
+                  "LIBGL_ALWAYS_SOFTWARE": null,
+                  "GALLIUM_DRIVER": null,
+                  "WEBKIT_SKIA_ENABLE_CPU_RENDERING": null,
+                  "GALLIVM_DEBUG": "perf",
+                  "GALLIVM_PERF": "nopt",
+                  "MESA_SHADER_CACHE_DIR": "/home/runner/work/_temp/zellij-compiler-cache-zla1ivmh"
+                },
+                "clockTicksPerSecond": 100,
+                "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+                "commandPid": 8088,
+                "exitCode": 0,
+                "capturedExecutables": [
+                  "MiniBrowser",
+                  "WPENetworkProcess",
+                  "WPEWebProcess"
+                ],
+                "capturedWebProcess": true,
+                "elapsedSeconds": 99.81623125076294
+              },
+              "failures": [],
+              "compilerTimingLines": 0
+            },
+            {
+              "name": "default-after",
+              "stats": {
+                "startTime": "2026-11-29T00:21:38.244Z",
+                "duration": 88685.682,
+                "expected": 16,
+                "skipped": 0,
+                "unexpected": 0,
+                "flaky": 0
+              },
+              "retries": 0,
+              "runnerErrors": [],
+              "scheduling": {
+                "profile": "one-cpu",
+                "allowedCpus": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "selectedCpus": [
+                  0
+                ],
+                "competitors": 0,
+                "command": [
+                  "npx",
+                  "playwright",
+                  "test",
+                  "--config",
+                  "playwright.scheduling.config.ts",
+                  "--workers",
+                  "2"
+                ],
+                "startedAtEpoch": 1795911697.522499,
+                "traceScreenshots": true,
+                "graphicsOverrides": {
+                  "LIBGL_ALWAYS_SOFTWARE": null,
+                  "GALLIUM_DRIVER": null,
+                  "WEBKIT_SKIA_ENABLE_CPU_RENDERING": null,
+                  "GALLIVM_DEBUG": "perf",
+                  "GALLIVM_PERF": null,
+                  "MESA_SHADER_CACHE_DIR": "/home/runner/work/_temp/zellij-compiler-cache-vptpqsr7"
+                },
+                "clockTicksPerSecond": 100,
+                "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+                "commandPid": 9029,
+                "exitCode": 0,
+                "capturedExecutables": [
+                  "MiniBrowser",
+                  "WPENetworkProcess",
+                  "WPEWebProcess"
+                ],
+                "capturedWebProcess": true,
+                "elapsedSeconds": 89.75305986404419
+              },
+              "failures": [],
+              "compilerTimingLines": 0
+            }
+          ],
+          "sequence": {
+            "order": "reverse",
+            "casesPerArm": 16,
+            "arms": [
+              {
+                "name": "default-before",
+                "startedAtEpoch": 1795911331.8972266,
+                "elapsedSeconds": 93.95388841629028,
+                "exitCode": 1,
+                "cacheInitiallyEmpty": true,
+                "cachePath": "/home/runner/work/_temp/zellij-compiler-cache-8libmqp0"
+              },
+              {
+                "name": "header-no-backdrop",
+                "startedAtEpoch": 1795911425.8785985,
+                "elapsedSeconds": 85.95446515083313,
+                "exitCode": 0,
+                "cacheInitiallyEmpty": true,
+                "cachePath": "/home/runner/work/_temp/zellij-compiler-cache-jz_6_2ir"
+              },
+              {
+                "name": "header-instant-backdrop",
+                "startedAtEpoch": 1795911511.8621821,
+                "elapsedSeconds": 85.73711013793945,
+                "exitCode": 0,
+                "cacheInitiallyEmpty": true,
+                "cachePath": "/home/runner/work/_temp/zellij-compiler-cache-3j454p5f"
+              },
+              {
+                "name": "no-optimization",
+                "startedAtEpoch": 1795911597.6280031,
+                "elapsedSeconds": 99.84300231933594,
+                "exitCode": 0,
+                "cacheInitiallyEmpty": true,
+                "cachePath": "/home/runner/work/_temp/zellij-compiler-cache-zla1ivmh"
+              },
+              {
+                "name": "default-after",
+                "startedAtEpoch": 1795911697.5012147,
+                "elapsedSeconds": 89.77967047691345,
+                "exitCode": 0,
+                "cacheInitiallyEmpty": true,
+                "cachePath": "/home/runner/work/_temp/zellij-compiler-cache-vptpqsr7"
+              }
+            ]
+          },
+          "networkAudit": {
+            "traceArchives": 1,
+            "networkEntries": 25,
+            "unexpectedHosts": [],
+            "credentialHeaders": []
+          },
+          "egl.txt": "GBM platform:\neglinfo: eglInitialize failed\n\nWayland platform:\neglinfo: eglInitialize failed\n\nX11 platform:\neglinfo: eglInitialize failed\n\nSurfaceless platform:\nEGL API version: 1.5\nEGL vendor string: Mesa Project\nEGL version string: 1.5\nEGL client APIs: OpenGL OpenGL_ES \nOpenGL core profile vendor: Mesa\nOpenGL core profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL core profile version: 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3\nOpenGL core profile shading language version: 4.50\nOpenGL compatibility profile vendor: Mesa\nOpenGL compatibility profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL compatibility profile version: 4.5 (Compatibility Profile) Mesa 26.0.8-1ubuntu0.3\nOpenGL compatibility profile shading language version: 4.50\nOpenGL ES profile vendor: Mesa\nOpenGL ES profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL ES profile version: OpenGL ES 3.2 Mesa 26.0.8-1ubuntu0.3\nOpenGL ES profile shading language version: OpenGL ES GLSL ES 3.20\n\nDevice platform:\nDevice #0:\n\nPlatform Device platform:\nEGL API version: 1.5\nEGL vendor string: Mesa Project\nEGL version string: 1.5\nEGL client APIs: OpenGL OpenGL_ES \nOpenGL core profile vendor: Mesa\nOpenGL core profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL core profile version: 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3\nOpenGL core profile shading language version: 4.50\nOpenGL compatibility profile vendor: Mesa\nOpenGL compatibility profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL compatibility profile version: 4.5 (Compatibility Profile) Mesa 26.0.8-1ubuntu0.3\nOpenGL compatibility profile shading language version: 4.50\nOpenGL ES profile vendor: Mesa\nOpenGL ES profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL ES profile version: OpenGL ES 3.2 Mesa 26.0.8-1ubuntu0.3\nOpenGL ES profile shading language version: OpenGL ES GLSL ES 3.20\n\neglinfo exit: 3\n",
+          "graphics-packages.txt": "libegl-mesa0:amd64\t26.0.8-1ubuntu0.3\nlibllvm20:amd64\t1:20.1.8-2ubuntu8\nlibllvm21:amd64\t1:21.1.8-6ubuntu1\nlibllvm22:amd64\t1:22.1.2-1ubuntu1\nmesa-libgallium:amd64\t26.0.8-1ubuntu0.3\n",
+          "os.txt": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"26.04\"\nVERSION=\"26.04.1 LTS (Resolute Raccoon)\"\nVERSION_CODENAME=resolute\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=resolute\nLOGO=ubuntu-logo\n"
+        }
+      ]
+    },
+    {
+      "id": 46206683867,
+      "url": "https://github.com/mylife-inc/Zellij/actions/runs/46206683867",
+      "attempt": 1,
+      "jobs": [
+        {
+          "artifact": {
+            "id": 15288177330,
+            "name": "compiled-header-forward",
+            "sha256": "ba200651e42d6770555baf68d65e9c9f081ccc086ff4b3ca541e071a56883cb9",
+            "sizeBytes": 475782,
+            "path": "specs/evidence/browser-compiler-2026-11-28/compiled-header-forward.zip"
+          },
+          "source": "2c32d385d08a2217116137cb6ceb513c59c6a96c",
+          "arms": [
+            {
+              "name": "baseline-before",
+              "stats": {
+                "startTime": "2026-11-29T00:33:09.035Z",
+                "duration": 212706.524,
+                "expected": 31,
+                "skipped": 0,
+                "unexpected": 1,
+                "flaky": 0
+              },
+              "retries": 0,
+              "runnerErrors": [],
+              "scheduling": {
+                "profile": "one-cpu",
+                "allowedCpus": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "selectedCpus": [
+                  0
+                ],
+                "competitors": 0,
+                "command": [
+                  "npx",
+                  "playwright",
+                  "test",
+                  "--config",
+                  "playwright.scheduling.config.ts",
+                  "--workers",
+                  "2"
+                ],
+                "startedAtEpoch": 1795912388.1051986,
+                "traceScreenshots": true,
+                "graphicsOverrides": {
+                  "LIBGL_ALWAYS_SOFTWARE": null,
+                  "GALLIUM_DRIVER": null,
+                  "WEBKIT_SKIA_ENABLE_CPU_RENDERING": null,
+                  "GALLIVM_DEBUG": null,
+                  "GALLIVM_PERF": null,
+                  "MESA_SHADER_CACHE_DIR": "/home/runner/work/_temp/zellij-source-cache-w9dt9akp"
+                },
+                "clockTicksPerSecond": 100,
+                "cpuModel": "INTEL(R) XEON(R) PLATINUM 8573C",
+                "commandPid": 5605,
+                "exitCode": 1,
+                "capturedExecutables": [
+                  "MiniBrowser",
+                  "WPENetworkProcess",
+                  "WPEWebProcess"
+                ],
+                "capturedWebProcess": true,
+                "elapsedSeconds": 213.92394161224365
+              },
+              "failures": [
+                {
+                  "state": {
+                    "status": "failed",
+                    "title": "showcase-control / sequence 4",
+                    "worker": 0,
+                    "workerPid": 5658,
+                    "capturedAtEpochMs": 1795912425789,
+                    "pageErrors": [],
+                    "state": {
+                      "before": {
+                        "at": 11329,
+                        "url": "http://127.0.0.1:4317/",
+                        "readyState": "complete",
+                        "visibility": "visible",
+                        "documentFocus": true,
+                        "viewport": {
+                          "width": 1600,
+                          "height": 900
+                        },
+                        "scroll": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "fontStatus": "loaded",
+                        "active": {
+                          "tag": "BUTTON",
+                          "id": "",
+                          "class": "zellij-nav-link zellij-nav-trigger",
+                          "role": null,
+                          "label": null
+                        },
+                        "header": {
+                          "x": 0,
+                          "y": 0,
+                          "width": 1600,
+                          "height": 89
+                        },
+                        "navigation": {
+                          "box": {
+                            "x": 803.140625,
+                            "y": 40,
+                            "width": 91.953125,
+                            "height": 48
+                          },
+                          "measured": "true",
+                          "items": [
+                            "more"
+                          ],
+                          "probeWidths": [
+                            144.359375,
+                            91.40625,
+                            113.796875,
+                            83.359375,
+                            80.140625,
+                            91.953125
+                          ],
+                          "probeFonts": [
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            }
+                          ],
+                          "gap": "4px",
+                          "font": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif"
+                        },
+                        "themeControls": [
+                          {
+                            "tag": "BUTTON",
+                            "id": "",
+                            "class": "zellij-icon-button",
+                            "role": null,
+                            "label": "Change theme",
+                            "box": {
+                              "x": 1374.09375,
+                              "y": 46,
+                              "width": 36,
+                              "height": 36
+                            },
+                            "display": "grid",
+                            "visibility": "visible",
+                            "hiddenBy": null
+                          },
+                          {
+                            "tag": "BUTTON",
+                            "id": "",
+                            "class": "zellij-icon-button",
+                            "role": null,
+                            "label": "Switch to dark theme",
+                            "box": {
+                              "x": 1418.09375,
+                              "y": 46,
+                              "width": 36,
+                              "height": 36
+                            },
+                            "display": "grid",
+                            "visibility": "visible",
+                            "hiddenBy": null
+                          }
+                        ],
+                        "drawerCount": 0
+                      },
+                      "frameTimes": [],
+                      "after": {
+                        "at": 11700,
+                        "url": "http://127.0.0.1:4317/",
+                        "readyState": "complete",
+                        "visibility": "visible",
+                        "documentFocus": true,
+                        "viewport": {
+                          "width": 1600,
+                          "height": 900
+                        },
+                        "scroll": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "fontStatus": "loaded",
+                        "active": {
+                          "tag": "BUTTON",
+                          "id": "",
+                          "class": "zellij-nav-link zellij-nav-trigger",
+                          "role": null,
+                          "label": null
+                        },
+                        "header": {
+                          "x": 0,
+                          "y": 0,
+                          "width": 1600,
+                          "height": 89
+                        },
+                        "navigation": {
+                          "box": {
+                            "x": 803.140625,
+                            "y": 40,
+                            "width": 91.953125,
+                            "height": 48
+                          },
+                          "measured": "true",
+                          "items": [
+                            "more"
+                          ],
+                          "probeWidths": [
+                            144.359375,
+                            91.40625,
+                            113.796875,
+                            83.359375,
+                            80.140625,
+                            91.953125
+                          ],
+                          "probeFonts": [
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            },
+                            {
+                              "family": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif",
+                              "size": "16px",
+                              "weight": "400"
+                            }
+                          ],
+                          "gap": "4px",
+                          "font": "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Zellij Inter, Zellij Inter Fallback, system-ui, sans-serif"
+                        },
+                        "themeControls": [
+                          {
+                            "tag": "BUTTON",
+                            "id": "",
+                            "class": "zellij-icon-button",
+                            "role": null,
+                            "label": "Change theme",
+                            "box": {
+                              "x": 1374.09375,
+                              "y": 46,
+                              "width": 36,
+                              "height": 36
+                            },
+                            "display": "grid",
+                            "visibility": "visible",
+                            "hiddenBy": null
+                          },
+                          {
+                            "tag": "BUTTON",
+                            "id": "",
+                            "class": "zellij-icon-button",
+                            "role": null,
+                            "label": "Switch to dark theme",
+                            "box": {
+                              "x": 1418.09375,
+                              "y": 46,
+                              "width": 36,
+                              "height": 36
+                            },
+                            "display": "grid",
+                            "visibility": "visible",
+                            "hiddenBy": null
+                          }
+                        ],
+                        "drawerCount": 0
+                      }
+                    }
+                  },
+                  "error": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('navigation', { name: 'Main', exact: true }).locator('[data-nav-index=\"more\"] > button')\nExpected: 0\nReceived: 1\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveCount\" with timeout 5000ms\n  - waiting for getByRole('navigation', { name: 'Main', exact: true }).locator('[data-nav-index=\"more\"] > button')\n    14 \u00d7 locator resolved to 1 element\n       - unexpected value \"1\"\n",
+                  "nativeCaptures": [
+                    {
+                      "pid": 5890,
+                      "ppid": 5693,
+                      "startedTicks": 21286,
+                      "ownershipChain": [
+                        {
+                          "pid": 5890,
+                          "ppid": 5693,
+                          "startedTicks": 21286
+                        },
+                        {
+                          "pid": 5693,
+                          "ppid": 5683,
+                          "startedTicks": 19011
+                        },
+                        {
+                          "pid": 5683,
+                          "ppid": 5658,
+                          "startedTicks": 19008
+                        },
+                        {
+                          "pid": 5658,
+                          "ppid": 5618,
+                          "startedTicks": 18899
+                        }
+                      ],
+                      "workerPid": 5658,
+                      "startedAtEpoch": 1795912426.5478559,
+                      "elapsedSeconds": 3.4967610836029053,
+                      "exitCode": 0,
+                      "resumedAfterTimeoutOrError": false,
+                      "hasStackFrames": true
+                    }
+                  ],
+                  "preCaptureCpuWindow": {
+                    "startElapsedSeconds": 34.575814723968506,
+                    "endElapsedSeconds": 36.60374689102173,
+                    "durationSeconds": 2.0279321670532227,
+                    "threads": [
+                      {
+                        "pid": 5890,
+                        "tid": 5910,
+                        "name": "eadedCompositor",
+                        "cpuPercent": 37.48
+                      },
+                      {
+                        "pid": 5890,
+                        "tid": 5890,
+                        "name": "WPEWebProcess",
+                        "cpuPercent": 0.49
+                      },
+                      {
+                        "pid": 5890,
+                        "tid": 5923,
+                        "name": "JITWorker",
+                        "cpuPercent": 0.49
+                      }
+                    ]
+                  },
+                  "selectedStacks": [
+                    {
+                      "pid": 5890,
+                      "tid": 5910,
+                      "name": "eadedCompositor",
+                      "frames": [
+                        "#0  0x0000734205bbb6d0 in ?? () from /usr/lib/x86_64-linux-gnu/libgallium-26.0.8-1ubuntu0.3.so",
+                        "#1  0x0000734205bbc0fc in ?? () from /usr/lib/x86_64-linux-gnu/libgallium-26.0.8-1ubuntu0.3.so",
+                        "#2  0x0000734205bbc814 in ?? () from /usr/lib/x86_64-linux-gnu/libgallium-26.0.8-1ubuntu0.3.so",
+                        "#3  0x0000734205bcbc24 in ?? () from /usr/lib/x86_64-linux-gnu/libgallium-26.0.8-1ubuntu0.3.so",
+                        "#4  0x0000734205bcbea5 in ?? () from /usr/lib/x86_64-linux-gnu/libgallium-26.0.8-1ubuntu0.3.so",
+                        "#5  0x0000734205bf1991 in ?? () from /usr/lib/x86_64-linux-gnu/libgallium-26.0.8-1ubuntu0.3.so",
+                        "#6  0x000073420568e4d4 in ?? () from /usr/lib/x86_64-linux-gnu/libgallium-26.0.8-1ubuntu0.3.so",
+                        "#7  0x0000734205415c23 in ?? () from /usr/lib/x86_64-linux-gnu/libgallium-26.0.8-1ubuntu0.3.so",
+                        "#8  0x00007342055a0230 in ?? () from /usr/lib/x86_64-linux-gnu/libgallium-26.0.8-1ubuntu0.3.so",
+                        "#9  0x000073427ac9772d in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#10 0x000073427acc9c7f in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#11 0x000073427acd9d56 in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#12 0x000073427ac4832b in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#13 0x000073427ac47ca2 in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#14 0x000073427ac48815 in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#15 0x000073427ac45d73 in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#16 0x000073427ac453c2 in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#17 0x0000734275af5788 in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#18 0x0000734275af47df in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#19 0x0000734275afafcb in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#20 0x00007342770ad2eb in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#21 0x00007342770ab916 in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#22 0x0000734273fe0e9b in ?? () from /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0",
+                        "#23 0x0000734273fe1110 in g_main_context_dispatch () from /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0",
+                        "#24 0x00007342770abf41 in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#25 0x00007342770ac267 in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#26 0x000073427704c4f3 in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#27 0x00007342770b2296 in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#28 0x00007342736abdeb in start_thread (arg=...) at ./nptl/pthread_create.c:454",
+                        "#29 0x000073427373f4dc in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78"
+                      ]
+                    },
+                    {
+                      "pid": 5890,
+                      "tid": 5890,
+                      "name": "WPEWebProcess",
+                      "frames": [
+                        "#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56",
+                        "#1  0x00007342736a830c in __internal_syscall_cancel (a1=..., a2=..., a3=..., a4=..., a5=..., a6=..., nr=...) at ./nptl/cancellation.c:49",
+                        "#2  __syscall_cancel (a1=..., a2=..., a3=..., a4=..., a5=..., a6=..., nr=...) at ./nptl/cancellation.c:75",
+                        "#3  0x00007342737300fe in __GI___poll (fds=..., nfds=..., timeout=...) at ../sysdeps/unix/sysv/linux/poll.c:29",
+                        "#4  0x00007342770abf0f in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#5  0x00007342770ac267 in ?? () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#6  0x0000734275b02880 in WebKit::WebProcessMain(int, char**) () from /home/runner/.cache/ms-playwright/webkit-2336/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1",
+                        "#7  0x000073427362a8c1 in __libc_start_call_main (main=..., argc=..., argv=...) at ../sysdeps/nptl/libc_start_call_main.h:59",
+                        "#8  0x000073427362a9d8 in __libc_start_main_impl (main=..., argc=..., argv=..., init=..., fini=..., rtld_fini=..., stack_end=...) at ../csu/libc-start.c:360",
+                        "#9  0x000064f75e5f1075 in ?? ()"
+                      ]
+                    }
+                  ],
+                  "stateArchivePath": "playwright/cases/resize-scheduling-showcase-control-sequence-4/resize-state.json"
+                }
+              ],
+              "compilerTimingLines": 0
+            },
+            {
+              "name": "candidate",
+              "stats": {
+                "startTime": "2026-11-29T00:36:43.286Z",
+                "duration": 209254.579,
+                "expected": 32,
+                "skipped": 0,
+                "unexpected": 0,
+                "flaky": 0
+              },
+              "retries": 0,
+              "runnerErrors": [],
+              "scheduling": {
+                "profile": "one-cpu",
+                "allowedCpus": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "selectedCpus": [
+                  0
+                ],
+                "competitors": 0,
+                "command": [
+                  "npx",
+                  "playwright",
+                  "test",
+                  "--config",
+                  "playwright.scheduling.config.ts",
+                  "--workers",
+                  "2"
+                ],
+                "startedAtEpoch": 1795912602.4096422,
+                "traceScreenshots": true,
+                "graphicsOverrides": {
+                  "LIBGL_ALWAYS_SOFTWARE": null,
+                  "GALLIUM_DRIVER": null,
+                  "WEBKIT_SKIA_ENABLE_CPU_RENDERING": null,
+                  "GALLIVM_DEBUG": null,
+                  "GALLIVM_PERF": null,
+                  "MESA_SHADER_CACHE_DIR": "/home/runner/work/_temp/zellij-source-cache-lg76kpxp"
+                },
+                "clockTicksPerSecond": 100,
+                "cpuModel": "INTEL(R) XEON(R) PLATINUM 8573C",
+                "commandPid": 7456,
+                "exitCode": 0,
+                "capturedExecutables": [
+                  "MiniBrowser",
+                  "WPENetworkProcess",
+                  "WPEWebProcess"
+                ],
+                "capturedWebProcess": true,
+                "elapsedSeconds": 211.86039543151855
+              },
+              "failures": [],
+              "compilerTimingLines": 0
+            },
+            {
+              "name": "baseline-after",
+              "stats": {
+                "startTime": "2026-11-29T00:40:15.493Z",
+                "duration": 204475.374,
+                "expected": 32,
+                "skipped": 0,
+                "unexpected": 0,
+                "flaky": 0
+              },
+              "retries": 0,
+              "runnerErrors": [],
+              "scheduling": {
+                "profile": "one-cpu",
+                "allowedCpus": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "selectedCpus": [
+                  0
+                ],
+                "competitors": 0,
+                "command": [
+                  "npx",
+                  "playwright",
+                  "test",
+                  "--config",
+                  "playwright.scheduling.config.ts",
+                  "--workers",
+                  "2"
+                ],
+                "startedAtEpoch": 1795912814.6395907,
+                "traceScreenshots": true,
+                "graphicsOverrides": {
+                  "LIBGL_ALWAYS_SOFTWARE": null,
+                  "GALLIUM_DRIVER": null,
+                  "WEBKIT_SKIA_ENABLE_CPU_RENDERING": null,
+                  "GALLIVM_DEBUG": null,
+                  "GALLIVM_PERF": null,
+                  "MESA_SHADER_CACHE_DIR": "/home/runner/work/_temp/zellij-source-cache-2rs2gj6a"
+                },
+                "clockTicksPerSecond": 100,
+                "cpuModel": "INTEL(R) XEON(R) PLATINUM 8573C",
+                "commandPid": 9300,
+                "exitCode": 0,
+                "capturedExecutables": [
+                  "MiniBrowser",
+                  "WPENetworkProcess",
+                  "WPEWebProcess"
+                ],
+                "capturedWebProcess": true,
+                "elapsedSeconds": 205.634863615036
+              },
+              "failures": [],
+              "compilerTimingLines": 0
+            }
+          ],
+          "sequence": {
+            "order": "forward",
+            "casesPerArm": 32,
+            "baseline": "95a387fb8272a789b4a4f906793d293b2098372e",
+            "candidate": "af1ecfabde10627b4da3baa8909fe7f15c2f0c2e",
+            "css": {
+              "path": "engine/packages/zellij/src/styles/chrome.css",
+              "baselineSha256": "4c6933707c91ecf732f872ed334c451bf8b5a5e34760096fce4daced03473828",
+              "candidateSha256": "938ba3becb15400eba017abcfad3d046a6a25e16461f33d405e058c25a420cb7"
+            },
+            "arms": [
+              {
+                "name": "baseline-before",
+                "build": "baseline",
+                "startedAtEpoch": 1795912388.0792382,
+                "elapsedSeconds": 213.95866465568542,
+                "exitCode": 1,
+                "cacheInitiallyEmpty": true,
+                "cachePath": "/home/runner/work/_temp/zellij-source-cache-w9dt9akp",
+                "cacheFilesAfter": 124,
+                "cacheBytesAfter": 2567965
+              },
+              {
+                "name": "candidate",
+                "build": "candidate",
+                "startedAtEpoch": 1795912602.3836827,
+                "elapsedSeconds": 211.8944170475006,
+                "exitCode": 0,
+                "cacheInitiallyEmpty": true,
+                "cachePath": "/home/runner/work/_temp/zellij-source-cache-lg76kpxp",
+                "cacheFilesAfter": 80,
+                "cacheBytesAfter": 2288093
+              },
+              {
+                "name": "baseline-after",
+                "build": "baseline",
+                "startedAtEpoch": 1795912814.6143434,
+                "elapsedSeconds": 205.66878700256348,
+                "exitCode": 0,
+                "cacheInitiallyEmpty": true,
+                "cachePath": "/home/runner/work/_temp/zellij-source-cache-2rs2gj6a",
+                "cacheFilesAfter": 127,
+                "cacheBytesAfter": 2596287
+              }
+            ]
+          },
+          "networkAudit": {
+            "traceArchives": 1,
+            "networkEntries": 25,
+            "unexpectedHosts": [],
+            "credentialHeaders": []
+          },
+          "egl.txt": "GBM platform:\neglinfo: eglInitialize failed\n\nWayland platform:\neglinfo: eglInitialize failed\n\nX11 platform:\neglinfo: eglInitialize failed\n\nSurfaceless platform:\nEGL API version: 1.5\nEGL vendor string: Mesa Project\nEGL version string: 1.5\nEGL client APIs: OpenGL OpenGL_ES \nOpenGL core profile vendor: Mesa\nOpenGL core profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL core profile version: 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3\nOpenGL core profile shading language version: 4.50\nOpenGL compatibility profile vendor: Mesa\nOpenGL compatibility profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL compatibility profile version: 4.5 (Compatibility Profile) Mesa 26.0.8-1ubuntu0.3\nOpenGL compatibility profile shading language version: 4.50\nOpenGL ES profile vendor: Mesa\nOpenGL ES profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL ES profile version: OpenGL ES 3.2 Mesa 26.0.8-1ubuntu0.3\nOpenGL ES profile shading language version: OpenGL ES GLSL ES 3.20\n\nDevice platform:\nDevice #0:\n\nPlatform Device platform:\nEGL API version: 1.5\nEGL vendor string: Mesa Project\nEGL version string: 1.5\nEGL client APIs: OpenGL OpenGL_ES \nOpenGL core profile vendor: Mesa\nOpenGL core profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL core profile version: 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3\nOpenGL core profile shading language version: 4.50\nOpenGL compatibility profile vendor: Mesa\nOpenGL compatibility profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL compatibility profile version: 4.5 (Compatibility Profile) Mesa 26.0.8-1ubuntu0.3\nOpenGL compatibility profile shading language version: 4.50\nOpenGL ES profile vendor: Mesa\nOpenGL ES profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL ES profile version: OpenGL ES 3.2 Mesa 26.0.8-1ubuntu0.3\nOpenGL ES profile shading language version: OpenGL ES GLSL ES 3.20\n\neglinfo exit: 3\n",
+          "graphics-packages.txt": "libegl-mesa0:amd64\t26.0.8-1ubuntu0.3\nlibllvm20:amd64\t1:20.1.8-2ubuntu8\nlibllvm21:amd64\t1:21.1.8-6ubuntu1\nlibllvm22:amd64\t1:22.1.2-1ubuntu1\nmesa-libgallium:amd64\t26.0.8-1ubuntu0.3\n",
+          "os.txt": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"26.04\"\nVERSION=\"26.04.1 LTS (Resolute Raccoon)\"\nVERSION_CODENAME=resolute\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=resolute\nLOGO=ubuntu-logo\n"
+        },
+        {
+          "artifact": {
+            "id": 15288098216,
+            "name": "compiled-header-reverse",
+            "sha256": "dbafcda3f6235b443fc23ee38598f07518295276a432c67e165696b12c8b3856",
+            "sizeBytes": 97070,
+            "path": "specs/evidence/browser-compiler-2026-11-28/compiled-header-reverse.zip"
+          },
+          "source": "2c32d385d08a2217116137cb6ceb513c59c6a96c",
+          "arms": [
+            {
+              "name": "candidate-before",
+              "stats": {
+                "startTime": "2026-11-29T00:32:14.118Z",
+                "duration": 138825.83899999998,
+                "expected": 32,
+                "skipped": 0,
+                "unexpected": 0,
+                "flaky": 0
+              },
+              "retries": 0,
+              "runnerErrors": [],
+              "scheduling": {
+                "profile": "one-cpu",
+                "allowedCpus": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "selectedCpus": [
+                  0
+                ],
+                "competitors": 0,
+                "command": [
+                  "npx",
+                  "playwright",
+                  "test",
+                  "--config",
+                  "playwright.scheduling.config.ts",
+                  "--workers",
+                  "2"
+                ],
+                "startedAtEpoch": 1795912333.496993,
+                "traceScreenshots": true,
+                "graphicsOverrides": {
+                  "LIBGL_ALWAYS_SOFTWARE": null,
+                  "GALLIUM_DRIVER": null,
+                  "WEBKIT_SKIA_ENABLE_CPU_RENDERING": null,
+                  "GALLIVM_DEBUG": null,
+                  "GALLIVM_PERF": null,
+                  "MESA_SHADER_CACHE_DIR": "/home/runner/work/_temp/zellij-source-cache-epz4jbnm"
+                },
+                "clockTicksPerSecond": 100,
+                "cpuModel": "AMD EPYC 9V45 96-Core Processor",
+                "commandPid": 5392,
+                "exitCode": 0,
+                "capturedExecutables": [
+                  "MiniBrowser",
+                  "WPENetworkProcess",
+                  "WPEWebProcess"
+                ],
+                "capturedWebProcess": true,
+                "elapsedSeconds": 140.13607501983643
+              },
+              "failures": [],
+              "compilerTimingLines": 0
+            },
+            {
+              "name": "baseline",
+              "stats": {
+                "startTime": "2026-11-29T00:34:34.515Z",
+                "duration": 142760.363,
+                "expected": 32,
+                "skipped": 0,
+                "unexpected": 0,
+                "flaky": 0
+              },
+              "retries": 0,
+              "runnerErrors": [],
+              "scheduling": {
+                "profile": "one-cpu",
+                "allowedCpus": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "selectedCpus": [
+                  0
+                ],
+                "competitors": 0,
+                "command": [
+                  "npx",
+                  "playwright",
+                  "test",
+                  "--config",
+                  "playwright.scheduling.config.ts",
+                  "--workers",
+                  "2"
+                ],
+                "startedAtEpoch": 1795912473.9350293,
+                "traceScreenshots": true,
+                "graphicsOverrides": {
+                  "LIBGL_ALWAYS_SOFTWARE": null,
+                  "GALLIUM_DRIVER": null,
+                  "WEBKIT_SKIA_ENABLE_CPU_RENDERING": null,
+                  "GALLIVM_DEBUG": null,
+                  "GALLIVM_PERF": null,
+                  "MESA_SHADER_CACHE_DIR": "/home/runner/work/_temp/zellij-source-cache-7yr09v2r"
+                },
+                "clockTicksPerSecond": 100,
+                "cpuModel": "AMD EPYC 9V45 96-Core Processor",
+                "commandPid": 7164,
+                "exitCode": 0,
+                "capturedExecutables": [
+                  "MiniBrowser",
+                  "WPENetworkProcess",
+                  "WPEWebProcess"
+                ],
+                "capturedWebProcess": true,
+                "elapsedSeconds": 144.16663074493408
+              },
+              "failures": [],
+              "compilerTimingLines": 0
+            },
+            {
+              "name": "candidate-after",
+              "stats": {
+                "startTime": "2026-11-29T00:36:58.972Z",
+                "duration": 138675.40099999998,
+                "expected": 32,
+                "skipped": 0,
+                "unexpected": 0,
+                "flaky": 0
+              },
+              "retries": 0,
+              "runnerErrors": [],
+              "scheduling": {
+                "profile": "one-cpu",
+                "allowedCpus": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "selectedCpus": [
+                  0
+                ],
+                "competitors": 0,
+                "command": [
+                  "npx",
+                  "playwright",
+                  "test",
+                  "--config",
+                  "playwright.scheduling.config.ts",
+                  "--workers",
+                  "2"
+                ],
+                "startedAtEpoch": 1795912618.405662,
+                "traceScreenshots": true,
+                "graphicsOverrides": {
+                  "LIBGL_ALWAYS_SOFTWARE": null,
+                  "GALLIUM_DRIVER": null,
+                  "WEBKIT_SKIA_ENABLE_CPU_RENDERING": null,
+                  "GALLIVM_DEBUG": null,
+                  "GALLIVM_PERF": null,
+                  "MESA_SHADER_CACHE_DIR": "/home/runner/work/_temp/zellij-source-cache-6ez0urzb"
+                },
+                "clockTicksPerSecond": 100,
+                "cpuModel": "AMD EPYC 9V45 96-Core Processor",
+                "commandPid": 8956,
+                "exitCode": 0,
+                "capturedExecutables": [
+                  "MiniBrowser",
+                  "WPENetworkProcess",
+                  "WPEWebProcess"
+                ],
+                "capturedWebProcess": true,
+                "elapsedSeconds": 140.1430311203003
+              },
+              "failures": [],
+              "compilerTimingLines": 0
+            }
+          ],
+          "sequence": {
+            "order": "reverse",
+            "casesPerArm": 32,
+            "baseline": "95a387fb8272a789b4a4f906793d293b2098372e",
+            "candidate": "af1ecfabde10627b4da3baa8909fe7f15c2f0c2e",
+            "css": {
+              "path": "engine/packages/zellij/src/styles/chrome.css",
+              "baselineSha256": "4c6933707c91ecf732f872ed334c451bf8b5a5e34760096fce4daced03473828",
+              "candidateSha256": "938ba3becb15400eba017abcfad3d046a6a25e16461f33d405e058c25a420cb7"
+            },
+            "arms": [
+              {
+                "name": "candidate-before",
+                "build": "candidate",
+                "startedAtEpoch": 1795912333.4789064,
+                "elapsedSeconds": 140.16077423095703,
+                "exitCode": 0,
+                "cacheInitiallyEmpty": true,
+                "cachePath": "/home/runner/work/_temp/zellij-source-cache-epz4jbnm",
+                "cacheFilesAfter": 80,
+                "cacheBytesAfter": 2295297
+              },
+              {
+                "name": "baseline",
+                "build": "baseline",
+                "startedAtEpoch": 1795912473.916858,
+                "elapsedSeconds": 144.1923770904541,
+                "exitCode": 0,
+                "cacheInitiallyEmpty": true,
+                "cachePath": "/home/runner/work/_temp/zellij-source-cache-7yr09v2r",
+                "cacheFilesAfter": 129,
+                "cacheBytesAfter": 2700750
+              },
+              {
+                "name": "candidate-after",
+                "build": "candidate",
+                "startedAtEpoch": 1795912618.3871014,
+                "elapsedSeconds": 140.16843390464783,
+                "exitCode": 0,
+                "cacheInitiallyEmpty": true,
+                "cachePath": "/home/runner/work/_temp/zellij-source-cache-6ez0urzb",
+                "cacheFilesAfter": 80,
+                "cacheBytesAfter": 2295296
+              }
+            ]
+          },
+          "networkAudit": {
+            "traceArchives": 0,
+            "networkEntries": 0,
+            "unexpectedHosts": [],
+            "credentialHeaders": []
+          },
+          "egl.txt": "GBM platform:\neglinfo: eglInitialize failed\n\nWayland platform:\neglinfo: eglInitialize failed\n\nX11 platform:\neglinfo: eglInitialize failed\n\nSurfaceless platform:\nEGL API version: 1.5\nEGL vendor string: Mesa Project\nEGL version string: 1.5\nEGL client APIs: OpenGL OpenGL_ES \nOpenGL core profile vendor: Mesa\nOpenGL core profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL core profile version: 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3\nOpenGL core profile shading language version: 4.50\nOpenGL compatibility profile vendor: Mesa\nOpenGL compatibility profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL compatibility profile version: 4.5 (Compatibility Profile) Mesa 26.0.8-1ubuntu0.3\nOpenGL compatibility profile shading language version: 4.50\nOpenGL ES profile vendor: Mesa\nOpenGL ES profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL ES profile version: OpenGL ES 3.2 Mesa 26.0.8-1ubuntu0.3\nOpenGL ES profile shading language version: OpenGL ES GLSL ES 3.20\n\nDevice platform:\nDevice #0:\n\nPlatform Device platform:\nEGL API version: 1.5\nEGL vendor string: Mesa Project\nEGL version string: 1.5\nEGL client APIs: OpenGL OpenGL_ES \nOpenGL core profile vendor: Mesa\nOpenGL core profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL core profile version: 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3\nOpenGL core profile shading language version: 4.50\nOpenGL compatibility profile vendor: Mesa\nOpenGL compatibility profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL compatibility profile version: 4.5 (Compatibility Profile) Mesa 26.0.8-1ubuntu0.3\nOpenGL compatibility profile shading language version: 4.50\nOpenGL ES profile vendor: Mesa\nOpenGL ES profile renderer: llvmpipe (LLVM 21.1.8, 256 bits)\nOpenGL ES profile version: OpenGL ES 3.2 Mesa 26.0.8-1ubuntu0.3\nOpenGL ES profile shading language version: OpenGL ES GLSL ES 3.20\n\neglinfo exit: 3\n",
+          "graphics-packages.txt": "libegl-mesa0:amd64\t26.0.8-1ubuntu0.3\nlibllvm20:amd64\t1:20.1.8-2ubuntu8\nlibllvm21:amd64\t1:21.1.8-6ubuntu1\nlibllvm22:amd64\t1:22.1.2-1ubuntu1\nmesa-libgallium:amd64\t26.0.8-1ubuntu0.3\n",
+          "os.txt": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"26.04\"\nVERSION=\"26.04.1 LTS (Resolute Raccoon)\"\nVERSION_CODENAME=resolute\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=resolute\nLOGO=ubuntu-logo\n"
+        }
+      ]
+    }
+  ],
+  "localAcceptance": {
+    "productSource": "af1ecfabde10627b4da3baa8909fe7f15c2f0c2e",
+    "platform": "macOS x86_64",
+    "engineBuild": "pass",
+    "showcaseBuild": "pass",
+    "showcaseExportBuild": "pass",
+    "navigation": {
+      "expected": 133,
+      "skipped": 95,
+      "unexpected": 0,
+      "flaky": 0,
+      "retries": 0,
+      "runnerErrors": []
+    },
+    "richFileExport": [
+      {
+        "browser": "Chromium",
+        "routes": 16,
+        "pageOrRequestErrors": [],
+        "httpRequests": []
+      },
+      {
+        "browser": "WebKit",
+        "routes": 16,
+        "pageOrRequestErrors": [],
+        "httpRequests": []
+      }
+    ]
+  },
+  "invalidSetupAttempt": {
+    "run": 46206453806,
+    "source": "a2964567f5e35b6696a3583dd3dfda925d9c1a92",
+    "browserCases": 0,
+    "reason": "Build snapshot copy dereferenced relative Next dependency links while moved away from their original location.",
+    "correction": "2c32d385d08a2217116137cb6ceb513c59c6a96c"
+  }
+}

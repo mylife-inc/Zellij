@@ -8,6 +8,24 @@ External test projects are not Zellij deliverables or product backlog.
 Last refreshed: **2026-11-28**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
 
+**2026-11-28: header filter interpolation mitigation qualified**
+
+The [compiler/filter comparison](specs/zellij-browser-scheduling-2026-11-28.md#compiler-and-header-filter-comparison)
+finds a hardware confound in earlier separate-runner contrasts and adds
+comparisons on the same host. Source `af1ecfa` removes only the header's
+`backdrop-filter` transition, preserving frosted endpoints and the other
+animations. Three compiled candidate arms pass 96 cases / 480 cycles, while
+their controls pass 95 and fail one, with original deadlines and zero retries.
+The earlier CSS ablation also has failing controls and passing interventions.
+Local navigation passes 133 cases (95 device-conditional skips); both browsers
+open all 16 rich offline routes without HTTP requests or captured errors.
+Seven new artifacts retain five failures across 448 cases, bringing the
+scheduling total to 25. The requested compiler timing logs are absent; upstream
+release builds compile that logging out. This is a bounded mitigation, not
+historical root-cause closure. Rc.25 remains published; the change needs a later
+candidate before installation channels include it. The Chromium hydration
+finding remains open. Refresh PR/main CI status before release preparation.
+
 **2026-11-28: native compositor work identified during resize delays**
 
 The [native thread comparisons](specs/zellij-browser-scheduling-2026-11-28.md#native-thread-profiles)
