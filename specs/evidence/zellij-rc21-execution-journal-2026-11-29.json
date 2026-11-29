@@ -1,0 +1,1406 @@
+{
+  "planSha256": "40413499164534443cf431fdbf01dc2da77a3455deb7baf01424e68dc9cd098b",
+  "sourceCommit": "8fd0f5876b553733646bad36e65294333f0053d7",
+  "mode": "apply",
+  "startedAt": "2026-11-29T21:22:48.859Z",
+  "complete": true,
+  "events": [
+    {
+      "time": "2026-11-29T21:24:27.304Z",
+      "action": "archiving-release",
+      "repository": "mylife-inc/Zellij",
+      "id": 458721769
+    },
+    {
+      "time": "2026-11-29T21:24:28.605Z",
+      "action": "archived-release",
+      "repository": "mylife-inc/Zellij",
+      "id": 458721769
+    },
+    {
+      "time": "2026-11-29T21:24:32.177Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399917,
+      "name": "zel.rb",
+      "size": 2388,
+      "digest": "sha256:e012cc43c069621a85ddaaa6730816519f85c4501a1d642a3b2c894cd61f500f"
+    },
+    {
+      "time": "2026-11-29T21:24:33.340Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399917,
+      "name": "zel.rb",
+      "size": 2388,
+      "digest": "sha256:e012cc43c069621a85ddaaa6730816519f85c4501a1d642a3b2c894cd61f500f"
+    },
+    {
+      "time": "2026-11-29T21:24:36.206Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399919,
+      "name": "zel-v0.2.0-rc.21-aarch64-apple-darwin.tar.gz",
+      "size": 10019713,
+      "digest": "sha256:fc3184794517eed9e38a56e1825c3ded947620731226fc69d951542a1b42049e"
+    },
+    {
+      "time": "2026-11-29T21:24:37.225Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399919,
+      "name": "zel-v0.2.0-rc.21-aarch64-apple-darwin.tar.gz",
+      "size": 10019713,
+      "digest": "sha256:fc3184794517eed9e38a56e1825c3ded947620731226fc69d951542a1b42049e"
+    },
+    {
+      "time": "2026-11-29T21:24:40.474Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399920,
+      "name": "zel-v0.2.0-rc.21-aarch64-unknown-linux-gnu.tar.gz",
+      "size": 10265035,
+      "digest": "sha256:ac53a9e7783abc017513e851897d5092e577039f9532647369ffeca22be700f5"
+    },
+    {
+      "time": "2026-11-29T21:24:41.544Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399920,
+      "name": "zel-v0.2.0-rc.21-aarch64-unknown-linux-gnu.tar.gz",
+      "size": 10265035,
+      "digest": "sha256:ac53a9e7783abc017513e851897d5092e577039f9532647369ffeca22be700f5"
+    },
+    {
+      "time": "2026-11-29T21:24:44.550Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399921,
+      "name": "zel-v0.2.0-rc.21-x86_64-unknown-linux-gnu.tar.gz",
+      "size": 10403386,
+      "digest": "sha256:c7ac50c9f6c09afa39d82f78d73bb909d12f1081d3fb5d02b9de1d3b307f4678"
+    },
+    {
+      "time": "2026-11-29T21:24:45.582Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399921,
+      "name": "zel-v0.2.0-rc.21-x86_64-unknown-linux-gnu.tar.gz",
+      "size": 10403386,
+      "digest": "sha256:c7ac50c9f6c09afa39d82f78d73bb909d12f1081d3fb5d02b9de1d3b307f4678"
+    },
+    {
+      "time": "2026-11-29T21:24:48.749Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399923,
+      "name": "zel-sources-v0.2.0-rc.21.tar.gz",
+      "size": 8183484,
+      "digest": "sha256:e10b8b36949cef73b7d07eebc4de5d2e4810a8833da1b73c0dc5bbd7ca79408f"
+    },
+    {
+      "time": "2026-11-29T21:24:49.780Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399923,
+      "name": "zel-sources-v0.2.0-rc.21.tar.gz",
+      "size": 8183484,
+      "digest": "sha256:e10b8b36949cef73b7d07eebc4de5d2e4810a8833da1b73c0dc5bbd7ca79408f"
+    },
+    {
+      "time": "2026-11-29T21:24:52.816Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399924,
+      "name": "zel-sources-v0.2.0-rc.21.tar.gz.sha256",
+      "size": 98,
+      "digest": "sha256:b31b462ee2cb735a262bdb6599fac210227e0b9ca8ee0f83824fcae4870c5dde"
+    },
+    {
+      "time": "2026-11-29T21:24:53.972Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399924,
+      "name": "zel-sources-v0.2.0-rc.21.tar.gz.sha256",
+      "size": 98,
+      "digest": "sha256:b31b462ee2cb735a262bdb6599fac210227e0b9ca8ee0f83824fcae4870c5dde"
+    },
+    {
+      "time": "2026-11-29T21:24:56.964Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399926,
+      "name": "zel-v0.2.0-rc.21-aarch64-unknown-linux-gnu.tar.gz.sha256",
+      "size": 116,
+      "digest": "sha256:d4a96318600f5fa928ba24c81b5b38040d9c2c6d643348581277eacc90e142f4"
+    },
+    {
+      "time": "2026-11-29T21:24:58.054Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399926,
+      "name": "zel-v0.2.0-rc.21-aarch64-unknown-linux-gnu.tar.gz.sha256",
+      "size": 116,
+      "digest": "sha256:d4a96318600f5fa928ba24c81b5b38040d9c2c6d643348581277eacc90e142f4"
+    },
+    {
+      "time": "2026-11-29T21:25:01.191Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399927,
+      "name": "zel-renderer-v0.2.0-rc.21-linux-x64.tar.gz",
+      "size": 52133666,
+      "digest": "sha256:6edc377954e755ec9f3b45b22e78d242e4bf5bebad4f224842f5b0c2fa22287f"
+    },
+    {
+      "time": "2026-11-29T21:25:02.205Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399927,
+      "name": "zel-renderer-v0.2.0-rc.21-linux-x64.tar.gz",
+      "size": 52133666,
+      "digest": "sha256:6edc377954e755ec9f3b45b22e78d242e4bf5bebad4f224842f5b0c2fa22287f"
+    },
+    {
+      "time": "2026-11-29T21:25:05.369Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399930,
+      "name": "zel-renderer-v0.2.0-rc.21-linux-arm64.tar.gz",
+      "size": 51819665,
+      "digest": "sha256:51adc589755948c791ea694c168ed1ad66c4bf5d3efc82b0b97942c0eda4d6a7"
+    },
+    {
+      "time": "2026-11-29T21:25:06.557Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399930,
+      "name": "zel-renderer-v0.2.0-rc.21-linux-arm64.tar.gz",
+      "size": 51819665,
+      "digest": "sha256:51adc589755948c791ea694c168ed1ad66c4bf5d3efc82b0b97942c0eda4d6a7"
+    },
+    {
+      "time": "2026-11-29T21:25:09.585Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399932,
+      "name": "zel-renderer-v0.2.0-rc.21-win-arm64.tar.gz.sha256",
+      "size": 109,
+      "digest": "sha256:fe7dd916197a77778848ab0ae14dcfbb5c23c2ca6e585741682ac8ebcae92a3c"
+    },
+    {
+      "time": "2026-11-29T21:25:10.590Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399932,
+      "name": "zel-renderer-v0.2.0-rc.21-win-arm64.tar.gz.sha256",
+      "size": 109,
+      "digest": "sha256:fe7dd916197a77778848ab0ae14dcfbb5c23c2ca6e585741682ac8ebcae92a3c"
+    },
+    {
+      "time": "2026-11-29T21:25:13.795Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399934,
+      "name": "zel-renderer-v0.2.0-rc.21-darwin-arm64.tar.gz.sha256",
+      "size": 112,
+      "digest": "sha256:68bf6337b816f736ff750a2cb69468a50661b0257bd7c36afb013984bd695030"
+    },
+    {
+      "time": "2026-11-29T21:25:14.837Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399934,
+      "name": "zel-renderer-v0.2.0-rc.21-darwin-arm64.tar.gz.sha256",
+      "size": 112,
+      "digest": "sha256:68bf6337b816f736ff750a2cb69468a50661b0257bd7c36afb013984bd695030"
+    },
+    {
+      "time": "2026-11-29T21:25:18.092Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399935,
+      "name": "zel-renderer-v0.2.0-rc.21-darwin-x64.tar.gz.sha256",
+      "size": 110,
+      "digest": "sha256:343678f319065a03b05230a437bae555770385a93d4f98efc4a4d61c4e427662"
+    },
+    {
+      "time": "2026-11-29T21:25:19.153Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399935,
+      "name": "zel-renderer-v0.2.0-rc.21-darwin-x64.tar.gz.sha256",
+      "size": 110,
+      "digest": "sha256:343678f319065a03b05230a437bae555770385a93d4f98efc4a4d61c4e427662"
+    },
+    {
+      "time": "2026-11-29T21:25:22.285Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399936,
+      "name": "zel-renderer-v0.2.0-rc.21-linux-x64.tar.gz.sha256",
+      "size": 109,
+      "digest": "sha256:cfc442f8a87355a429417fe090d9fdb4a02a4a28e0d6712d932014d96795caa8"
+    },
+    {
+      "time": "2026-11-29T21:25:23.340Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399936,
+      "name": "zel-renderer-v0.2.0-rc.21-linux-x64.tar.gz.sha256",
+      "size": 109,
+      "digest": "sha256:cfc442f8a87355a429417fe090d9fdb4a02a4a28e0d6712d932014d96795caa8"
+    },
+    {
+      "time": "2026-11-29T21:25:26.334Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399938,
+      "name": "zel-renderer-v0.2.0-rc.21-linux-arm64.tar.gz.sha256",
+      "size": 111,
+      "digest": "sha256:30426a2dc4c6825b10776ca6d7f621efb4db43c9d95a304d1aab4fc1cdaf8e56"
+    },
+    {
+      "time": "2026-11-29T21:25:27.412Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399938,
+      "name": "zel-renderer-v0.2.0-rc.21-linux-arm64.tar.gz.sha256",
+      "size": 111,
+      "digest": "sha256:30426a2dc4c6825b10776ca6d7f621efb4db43c9d95a304d1aab4fc1cdaf8e56"
+    },
+    {
+      "time": "2026-11-29T21:25:30.576Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399940,
+      "name": "zel-winget-v0.2.0-rc.21.zip",
+      "size": 1648,
+      "digest": "sha256:70d56f5d5881933aea812848bb4887240dcb7e44c044aeb3d4e799acace3fbd3"
+    },
+    {
+      "time": "2026-11-29T21:25:31.722Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399940,
+      "name": "zel-winget-v0.2.0-rc.21.zip",
+      "size": 1648,
+      "digest": "sha256:70d56f5d5881933aea812848bb4887240dcb7e44c044aeb3d4e799acace3fbd3"
+    },
+    {
+      "time": "2026-11-29T21:25:34.765Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399942,
+      "name": "zel.json",
+      "size": 1526,
+      "digest": "sha256:6c534a034dd105777b17171f957cf270020fecd713d2819e8916372510814b73"
+    },
+    {
+      "time": "2026-11-29T21:25:35.919Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399942,
+      "name": "zel.json",
+      "size": 1526,
+      "digest": "sha256:6c534a034dd105777b17171f957cf270020fecd713d2819e8916372510814b73"
+    },
+    {
+      "time": "2026-11-29T21:25:38.954Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399944,
+      "name": "zel-v0.2.0-rc.21-x86_64-unknown-linux-gnu.tar.gz.sha256",
+      "size": 115,
+      "digest": "sha256:717c380a51e1d70dcf7ac6f9fab10e73c994d85e2b04cf567581561908dcb612"
+    },
+    {
+      "time": "2026-11-29T21:25:40.111Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399944,
+      "name": "zel-v0.2.0-rc.21-x86_64-unknown-linux-gnu.tar.gz.sha256",
+      "size": 115,
+      "digest": "sha256:717c380a51e1d70dcf7ac6f9fab10e73c994d85e2b04cf567581561908dcb612"
+    },
+    {
+      "time": "2026-11-29T21:25:43.089Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399946,
+      "name": "zel-v0.2.0-rc.21-x86_64-apple-darwin.tar.gz",
+      "size": 10106187,
+      "digest": "sha256:fdf5bbd07e0b8db5d58eafcd99c2b4191306f736b1ded5a7be2bf6c61abb8492"
+    },
+    {
+      "time": "2026-11-29T21:25:44.166Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399946,
+      "name": "zel-v0.2.0-rc.21-x86_64-apple-darwin.tar.gz",
+      "size": 10106187,
+      "digest": "sha256:fdf5bbd07e0b8db5d58eafcd99c2b4191306f736b1ded5a7be2bf6c61abb8492"
+    },
+    {
+      "time": "2026-11-29T21:25:47.316Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399947,
+      "name": "zel-v0.2.0-rc.21-x86_64-pc-windows-msvc.zip.sha256",
+      "size": 110,
+      "digest": "sha256:b5154c124c79f35711e6ca2c4dbb667125ff39964e675e82423ba64d6f1f4123"
+    },
+    {
+      "time": "2026-11-29T21:25:48.316Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399947,
+      "name": "zel-v0.2.0-rc.21-x86_64-pc-windows-msvc.zip.sha256",
+      "size": 110,
+      "digest": "sha256:b5154c124c79f35711e6ca2c4dbb667125ff39964e675e82423ba64d6f1f4123"
+    },
+    {
+      "time": "2026-11-29T21:25:51.535Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399949,
+      "name": "install.ps1",
+      "size": 7573,
+      "digest": "sha256:f652f0ac06bf1794be6f48c32a22e8d0a78fece873f6b1d53102ed16069a07a1"
+    },
+    {
+      "time": "2026-11-29T21:25:52.727Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399949,
+      "name": "install.ps1",
+      "size": 7573,
+      "digest": "sha256:f652f0ac06bf1794be6f48c32a22e8d0a78fece873f6b1d53102ed16069a07a1"
+    },
+    {
+      "time": "2026-11-29T21:25:55.839Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399950,
+      "name": "zel-v0.2.0-rc.21-aarch64-pc-windows-msvc.zip.sha256",
+      "size": 111,
+      "digest": "sha256:af62f3f82bba8605524dac6126d712e7e3ef6ac06bb0f8799e9c3b3094892f50"
+    },
+    {
+      "time": "2026-11-29T21:25:56.890Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399950,
+      "name": "zel-v0.2.0-rc.21-aarch64-pc-windows-msvc.zip.sha256",
+      "size": 111,
+      "digest": "sha256:af62f3f82bba8605524dac6126d712e7e3ef6ac06bb0f8799e9c3b3094892f50"
+    },
+    {
+      "time": "2026-11-29T21:25:59.869Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399951,
+      "name": "zel-v0.2.0-rc.21-aarch64-apple-darwin.tar.gz.sha256",
+      "size": 111,
+      "digest": "sha256:15031e0c099ce97db1090df47044389c24e6cae0c4f8fe0463ebfbc27098fc64"
+    },
+    {
+      "time": "2026-11-29T21:26:01.105Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399951,
+      "name": "zel-v0.2.0-rc.21-aarch64-apple-darwin.tar.gz.sha256",
+      "size": 111,
+      "digest": "sha256:15031e0c099ce97db1090df47044389c24e6cae0c4f8fe0463ebfbc27098fc64"
+    },
+    {
+      "time": "2026-11-29T21:26:04.417Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399952,
+      "name": "install.sh",
+      "size": 13685,
+      "digest": "sha256:fdaea859ada3b454522a2413dc5d7e59908cf6d506e24457e93cd8925a3297a0"
+    },
+    {
+      "time": "2026-11-29T21:26:05.581Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399952,
+      "name": "install.sh",
+      "size": 13685,
+      "digest": "sha256:fdaea859ada3b454522a2413dc5d7e59908cf6d506e24457e93cd8925a3297a0"
+    },
+    {
+      "time": "2026-11-29T21:26:08.736Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399953,
+      "name": "zel-v0.2.0-rc.21-x86_64-apple-darwin.tar.gz.sha256",
+      "size": 110,
+      "digest": "sha256:3b4a748a04898a79a1797bec389d9cb0f8bd52ad942e7874aa9bc9a5f8e5885b"
+    },
+    {
+      "time": "2026-11-29T21:26:09.814Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399953,
+      "name": "zel-v0.2.0-rc.21-x86_64-apple-darwin.tar.gz.sha256",
+      "size": 110,
+      "digest": "sha256:3b4a748a04898a79a1797bec389d9cb0f8bd52ad942e7874aa9bc9a5f8e5885b"
+    },
+    {
+      "time": "2026-11-29T21:26:12.984Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399954,
+      "name": "zel-v0.2.0-rc.21-x86_64-pc-windows-msvc.zip",
+      "size": 10598787,
+      "digest": "sha256:8b13fe47fffcb09ac1360b2af196855be25121b6ca734d0bcb74e660c3d75837"
+    },
+    {
+      "time": "2026-11-29T21:26:13.953Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399954,
+      "name": "zel-v0.2.0-rc.21-x86_64-pc-windows-msvc.zip",
+      "size": 10598787,
+      "digest": "sha256:8b13fe47fffcb09ac1360b2af196855be25121b6ca734d0bcb74e660c3d75837"
+    },
+    {
+      "time": "2026-11-29T21:26:17.150Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399955,
+      "name": "zel-v0.2.0-rc.21-aarch64-pc-windows-msvc.zip",
+      "size": 10430024,
+      "digest": "sha256:38dfc6f453e83254717c5c664efdcb9b76978c4953052d7dfba8bbf1d41a0d86"
+    },
+    {
+      "time": "2026-11-29T21:26:18.168Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399955,
+      "name": "zel-v0.2.0-rc.21-aarch64-pc-windows-msvc.zip",
+      "size": 10430024,
+      "digest": "sha256:38dfc6f453e83254717c5c664efdcb9b76978c4953052d7dfba8bbf1d41a0d86"
+    },
+    {
+      "time": "2026-11-29T21:26:22.417Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399957,
+      "name": "zel-renderer-v0.2.0-rc.21-win-x64.tar.gz.sha256",
+      "size": 107,
+      "digest": "sha256:b0bf52ef02a0e5816b7eef90c1c21773230c77fddf0ec974b77f09697b1c088b"
+    },
+    {
+      "time": "2026-11-29T21:26:23.468Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399957,
+      "name": "zel-renderer-v0.2.0-rc.21-win-x64.tar.gz.sha256",
+      "size": 107,
+      "digest": "sha256:b0bf52ef02a0e5816b7eef90c1c21773230c77fddf0ec974b77f09697b1c088b"
+    },
+    {
+      "time": "2026-11-29T21:26:26.662Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399958,
+      "name": "zel-renderer-v0.2.0-rc.21-darwin-x64.tar.gz",
+      "size": 48103273,
+      "digest": "sha256:3ad12f52c14ea700931107a89383a6971475bb619dcf568067408fdcd806069e"
+    },
+    {
+      "time": "2026-11-29T21:26:27.815Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399958,
+      "name": "zel-renderer-v0.2.0-rc.21-darwin-x64.tar.gz",
+      "size": 48103273,
+      "digest": "sha256:3ad12f52c14ea700931107a89383a6971475bb619dcf568067408fdcd806069e"
+    },
+    {
+      "time": "2026-11-29T21:26:30.797Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399959,
+      "name": "zel-renderer-v0.2.0-rc.21-win-x64.tar.gz",
+      "size": 42326339,
+      "digest": "sha256:902192e6cc14802a939e0b51231ef6ffa047280cc54b0d95694a8842a564eadd"
+    },
+    {
+      "time": "2026-11-29T21:26:31.778Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399959,
+      "name": "zel-renderer-v0.2.0-rc.21-win-x64.tar.gz",
+      "size": 42326339,
+      "digest": "sha256:902192e6cc14802a939e0b51231ef6ffa047280cc54b0d95694a8842a564eadd"
+    },
+    {
+      "time": "2026-11-29T21:26:34.969Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399963,
+      "name": "zel-renderer-v0.2.0-rc.21-win-arm64.tar.gz",
+      "size": 38274079,
+      "digest": "sha256:81ace15d45a13db3e3ce1a82573e4c64ddb30c29b1e8e09c74c8872d4255c311"
+    },
+    {
+      "time": "2026-11-29T21:26:36.199Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399963,
+      "name": "zel-renderer-v0.2.0-rc.21-win-arm64.tar.gz",
+      "size": 38274079,
+      "digest": "sha256:81ace15d45a13db3e3ce1a82573e4c64ddb30c29b1e8e09c74c8872d4255c311"
+    },
+    {
+      "time": "2026-11-29T21:26:39.199Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399964,
+      "name": "zel-renderer-v0.2.0-rc.21-darwin-arm64.tar.gz",
+      "size": 46743986,
+      "digest": "sha256:befc53bf17805e7f88bb83692cdbd9267e20e95926e47e26e20627f9fdf08ecd"
+    },
+    {
+      "time": "2026-11-29T21:26:40.170Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/Zellij",
+      "id": 793399964,
+      "name": "zel-renderer-v0.2.0-rc.21-darwin-arm64.tar.gz",
+      "size": 46743986,
+      "digest": "sha256:befc53bf17805e7f88bb83692cdbd9267e20e95926e47e26e20627f9fdf08ecd"
+    },
+    {
+      "time": "2026-11-29T21:26:43.069Z",
+      "action": "archiving-release",
+      "repository": "mylife-inc/releases",
+      "id": 458721993
+    },
+    {
+      "time": "2026-11-29T21:26:44.120Z",
+      "action": "archived-release",
+      "repository": "mylife-inc/releases",
+      "id": 458721993
+    },
+    {
+      "time": "2026-11-29T21:26:47.110Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400804,
+      "name": "zel-v0.2.0-rc.21-x86_64-unknown-linux-gnu.tar.gz.sha256",
+      "size": 115,
+      "digest": "sha256:717c380a51e1d70dcf7ac6f9fab10e73c994d85e2b04cf567581561908dcb612"
+    },
+    {
+      "time": "2026-11-29T21:26:48.294Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400804,
+      "name": "zel-v0.2.0-rc.21-x86_64-unknown-linux-gnu.tar.gz.sha256",
+      "size": 115,
+      "digest": "sha256:717c380a51e1d70dcf7ac6f9fab10e73c994d85e2b04cf567581561908dcb612"
+    },
+    {
+      "time": "2026-11-29T21:26:51.188Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400805,
+      "name": "zel.json",
+      "size": 1526,
+      "digest": "sha256:6c534a034dd105777b17171f957cf270020fecd713d2819e8916372510814b73"
+    },
+    {
+      "time": "2026-11-29T21:26:52.310Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400805,
+      "name": "zel.json",
+      "size": 1526,
+      "digest": "sha256:6c534a034dd105777b17171f957cf270020fecd713d2819e8916372510814b73"
+    },
+    {
+      "time": "2026-11-29T21:26:55.454Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400807,
+      "name": "zel-v0.2.0-rc.21-aarch64-pc-windows-msvc.zip.sha256",
+      "size": 111,
+      "digest": "sha256:af62f3f82bba8605524dac6126d712e7e3ef6ac06bb0f8799e9c3b3094892f50"
+    },
+    {
+      "time": "2026-11-29T21:26:56.499Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400807,
+      "name": "zel-v0.2.0-rc.21-aarch64-pc-windows-msvc.zip.sha256",
+      "size": 111,
+      "digest": "sha256:af62f3f82bba8605524dac6126d712e7e3ef6ac06bb0f8799e9c3b3094892f50"
+    },
+    {
+      "time": "2026-11-29T21:26:59.648Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400808,
+      "name": "zel.rb",
+      "size": 2388,
+      "digest": "sha256:e012cc43c069621a85ddaaa6730816519f85c4501a1d642a3b2c894cd61f500f"
+    },
+    {
+      "time": "2026-11-29T21:27:00.876Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400808,
+      "name": "zel.rb",
+      "size": 2388,
+      "digest": "sha256:e012cc43c069621a85ddaaa6730816519f85c4501a1d642a3b2c894cd61f500f"
+    },
+    {
+      "time": "2026-11-29T21:27:03.879Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400809,
+      "name": "zel-v0.2.0-rc.21-x86_64-pc-windows-msvc.zip",
+      "size": 10598787,
+      "digest": "sha256:8b13fe47fffcb09ac1360b2af196855be25121b6ca734d0bcb74e660c3d75837"
+    },
+    {
+      "time": "2026-11-29T21:27:04.901Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400809,
+      "name": "zel-v0.2.0-rc.21-x86_64-pc-windows-msvc.zip",
+      "size": 10598787,
+      "digest": "sha256:8b13fe47fffcb09ac1360b2af196855be25121b6ca734d0bcb74e660c3d75837"
+    },
+    {
+      "time": "2026-11-29T21:27:08.206Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400810,
+      "name": "zel-renderer-v0.2.0-rc.21-win-x64.tar.gz.sha256",
+      "size": 107,
+      "digest": "sha256:b0bf52ef02a0e5816b7eef90c1c21773230c77fddf0ec974b77f09697b1c088b"
+    },
+    {
+      "time": "2026-11-29T21:27:09.111Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400810,
+      "name": "zel-renderer-v0.2.0-rc.21-win-x64.tar.gz.sha256",
+      "size": 107,
+      "digest": "sha256:b0bf52ef02a0e5816b7eef90c1c21773230c77fddf0ec974b77f09697b1c088b"
+    },
+    {
+      "time": "2026-11-29T21:27:12.387Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400811,
+      "name": "zel-v0.2.0-rc.21-x86_64-pc-windows-msvc.zip.sha256",
+      "size": 110,
+      "digest": "sha256:b5154c124c79f35711e6ca2c4dbb667125ff39964e675e82423ba64d6f1f4123"
+    },
+    {
+      "time": "2026-11-29T21:27:13.436Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400811,
+      "name": "zel-v0.2.0-rc.21-x86_64-pc-windows-msvc.zip.sha256",
+      "size": 110,
+      "digest": "sha256:b5154c124c79f35711e6ca2c4dbb667125ff39964e675e82423ba64d6f1f4123"
+    },
+    {
+      "time": "2026-11-29T21:27:16.455Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400812,
+      "name": "zel-renderer-v0.2.0-rc.21-linux-x64.tar.gz.sha256",
+      "size": 109,
+      "digest": "sha256:cfc442f8a87355a429417fe090d9fdb4a02a4a28e0d6712d932014d96795caa8"
+    },
+    {
+      "time": "2026-11-29T21:27:17.519Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400812,
+      "name": "zel-renderer-v0.2.0-rc.21-linux-x64.tar.gz.sha256",
+      "size": 109,
+      "digest": "sha256:cfc442f8a87355a429417fe090d9fdb4a02a4a28e0d6712d932014d96795caa8"
+    },
+    {
+      "time": "2026-11-29T21:27:20.776Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400813,
+      "name": "zel-v0.2.0-rc.21-x86_64-apple-darwin.tar.gz",
+      "size": 10106187,
+      "digest": "sha256:fdf5bbd07e0b8db5d58eafcd99c2b4191306f736b1ded5a7be2bf6c61abb8492"
+    },
+    {
+      "time": "2026-11-29T21:27:21.827Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400813,
+      "name": "zel-v0.2.0-rc.21-x86_64-apple-darwin.tar.gz",
+      "size": 10106187,
+      "digest": "sha256:fdf5bbd07e0b8db5d58eafcd99c2b4191306f736b1ded5a7be2bf6c61abb8492"
+    },
+    {
+      "time": "2026-11-29T21:27:24.668Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400818,
+      "name": "zel-sources-v0.2.0-rc.21.tar.gz.sha256",
+      "size": 98,
+      "digest": "sha256:b31b462ee2cb735a262bdb6599fac210227e0b9ca8ee0f83824fcae4870c5dde"
+    },
+    {
+      "time": "2026-11-29T21:27:25.632Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400818,
+      "name": "zel-sources-v0.2.0-rc.21.tar.gz.sha256",
+      "size": 98,
+      "digest": "sha256:b31b462ee2cb735a262bdb6599fac210227e0b9ca8ee0f83824fcae4870c5dde"
+    },
+    {
+      "time": "2026-11-29T21:27:28.616Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400822,
+      "name": "zel-renderer-v0.2.0-rc.21-darwin-x64.tar.gz",
+      "size": 48103273,
+      "digest": "sha256:3ad12f52c14ea700931107a89383a6971475bb619dcf568067408fdcd806069e"
+    },
+    {
+      "time": "2026-11-29T21:27:29.632Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400822,
+      "name": "zel-renderer-v0.2.0-rc.21-darwin-x64.tar.gz",
+      "size": 48103273,
+      "digest": "sha256:3ad12f52c14ea700931107a89383a6971475bb619dcf568067408fdcd806069e"
+    },
+    {
+      "time": "2026-11-29T21:27:32.707Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400824,
+      "name": "zel-renderer-v0.2.0-rc.21-darwin-x64.tar.gz.sha256",
+      "size": 110,
+      "digest": "sha256:343678f319065a03b05230a437bae555770385a93d4f98efc4a4d61c4e427662"
+    },
+    {
+      "time": "2026-11-29T21:27:33.714Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400824,
+      "name": "zel-renderer-v0.2.0-rc.21-darwin-x64.tar.gz.sha256",
+      "size": 110,
+      "digest": "sha256:343678f319065a03b05230a437bae555770385a93d4f98efc4a4d61c4e427662"
+    },
+    {
+      "time": "2026-11-29T21:27:36.846Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400827,
+      "name": "zel-v0.2.0-rc.21-aarch64-apple-darwin.tar.gz",
+      "size": 10019713,
+      "digest": "sha256:fc3184794517eed9e38a56e1825c3ded947620731226fc69d951542a1b42049e"
+    },
+    {
+      "time": "2026-11-29T21:27:37.842Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400827,
+      "name": "zel-v0.2.0-rc.21-aarch64-apple-darwin.tar.gz",
+      "size": 10019713,
+      "digest": "sha256:fc3184794517eed9e38a56e1825c3ded947620731226fc69d951542a1b42049e"
+    },
+    {
+      "time": "2026-11-29T21:27:40.714Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400829,
+      "name": "zel-renderer-v0.2.0-rc.21-linux-x64.tar.gz",
+      "size": 52133666,
+      "digest": "sha256:6edc377954e755ec9f3b45b22e78d242e4bf5bebad4f224842f5b0c2fa22287f"
+    },
+    {
+      "time": "2026-11-29T21:27:41.747Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400829,
+      "name": "zel-renderer-v0.2.0-rc.21-linux-x64.tar.gz",
+      "size": 52133666,
+      "digest": "sha256:6edc377954e755ec9f3b45b22e78d242e4bf5bebad4f224842f5b0c2fa22287f"
+    },
+    {
+      "time": "2026-11-29T21:27:44.676Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400835,
+      "name": "install.sh",
+      "size": 13685,
+      "digest": "sha256:fdaea859ada3b454522a2413dc5d7e59908cf6d506e24457e93cd8925a3297a0"
+    },
+    {
+      "time": "2026-11-29T21:27:45.834Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400835,
+      "name": "install.sh",
+      "size": 13685,
+      "digest": "sha256:fdaea859ada3b454522a2413dc5d7e59908cf6d506e24457e93cd8925a3297a0"
+    },
+    {
+      "time": "2026-11-29T21:27:48.960Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400840,
+      "name": "zel-winget-v0.2.0-rc.21.zip",
+      "size": 1648,
+      "digest": "sha256:70d56f5d5881933aea812848bb4887240dcb7e44c044aeb3d4e799acace3fbd3"
+    },
+    {
+      "time": "2026-11-29T21:27:49.959Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400840,
+      "name": "zel-winget-v0.2.0-rc.21.zip",
+      "size": 1648,
+      "digest": "sha256:70d56f5d5881933aea812848bb4887240dcb7e44c044aeb3d4e799acace3fbd3"
+    },
+    {
+      "time": "2026-11-29T21:27:53.177Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400842,
+      "name": "zel-v0.2.0-rc.21-x86_64-unknown-linux-gnu.tar.gz",
+      "size": 10403386,
+      "digest": "sha256:c7ac50c9f6c09afa39d82f78d73bb909d12f1081d3fb5d02b9de1d3b307f4678"
+    },
+    {
+      "time": "2026-11-29T21:27:54.178Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400842,
+      "name": "zel-v0.2.0-rc.21-x86_64-unknown-linux-gnu.tar.gz",
+      "size": 10403386,
+      "digest": "sha256:c7ac50c9f6c09afa39d82f78d73bb909d12f1081d3fb5d02b9de1d3b307f4678"
+    },
+    {
+      "time": "2026-11-29T21:27:57.281Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400844,
+      "name": "zel-v0.2.0-rc.21-x86_64-apple-darwin.tar.gz.sha256",
+      "size": 110,
+      "digest": "sha256:3b4a748a04898a79a1797bec389d9cb0f8bd52ad942e7874aa9bc9a5f8e5885b"
+    },
+    {
+      "time": "2026-11-29T21:27:58.428Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400844,
+      "name": "zel-v0.2.0-rc.21-x86_64-apple-darwin.tar.gz.sha256",
+      "size": 110,
+      "digest": "sha256:3b4a748a04898a79a1797bec389d9cb0f8bd52ad942e7874aa9bc9a5f8e5885b"
+    },
+    {
+      "time": "2026-11-29T21:28:01.504Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400847,
+      "name": "zel-v0.2.0-rc.21-aarch64-apple-darwin.tar.gz.sha256",
+      "size": 111,
+      "digest": "sha256:15031e0c099ce97db1090df47044389c24e6cae0c4f8fe0463ebfbc27098fc64"
+    },
+    {
+      "time": "2026-11-29T21:28:02.557Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400847,
+      "name": "zel-v0.2.0-rc.21-aarch64-apple-darwin.tar.gz.sha256",
+      "size": 111,
+      "digest": "sha256:15031e0c099ce97db1090df47044389c24e6cae0c4f8fe0463ebfbc27098fc64"
+    },
+    {
+      "time": "2026-11-29T21:28:05.547Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400848,
+      "name": "zel-v0.2.0-rc.21-aarch64-unknown-linux-gnu.tar.gz",
+      "size": 10265035,
+      "digest": "sha256:ac53a9e7783abc017513e851897d5092e577039f9532647369ffeca22be700f5"
+    },
+    {
+      "time": "2026-11-29T21:28:06.523Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400848,
+      "name": "zel-v0.2.0-rc.21-aarch64-unknown-linux-gnu.tar.gz",
+      "size": 10265035,
+      "digest": "sha256:ac53a9e7783abc017513e851897d5092e577039f9532647369ffeca22be700f5"
+    },
+    {
+      "time": "2026-11-29T21:28:09.439Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400849,
+      "name": "zel-renderer-v0.2.0-rc.21-win-arm64.tar.gz.sha256",
+      "size": 109,
+      "digest": "sha256:fe7dd916197a77778848ab0ae14dcfbb5c23c2ca6e585741682ac8ebcae92a3c"
+    },
+    {
+      "time": "2026-11-29T21:28:10.723Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400849,
+      "name": "zel-renderer-v0.2.0-rc.21-win-arm64.tar.gz.sha256",
+      "size": 109,
+      "digest": "sha256:fe7dd916197a77778848ab0ae14dcfbb5c23c2ca6e585741682ac8ebcae92a3c"
+    },
+    {
+      "time": "2026-11-29T21:28:13.554Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400850,
+      "name": "zel-v0.2.0-rc.21-aarch64-pc-windows-msvc.zip",
+      "size": 10430024,
+      "digest": "sha256:38dfc6f453e83254717c5c664efdcb9b76978c4953052d7dfba8bbf1d41a0d86"
+    },
+    {
+      "time": "2026-11-29T21:28:14.559Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400850,
+      "name": "zel-v0.2.0-rc.21-aarch64-pc-windows-msvc.zip",
+      "size": 10430024,
+      "digest": "sha256:38dfc6f453e83254717c5c664efdcb9b76978c4953052d7dfba8bbf1d41a0d86"
+    },
+    {
+      "time": "2026-11-29T21:28:17.739Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400851,
+      "name": "zel-renderer-v0.2.0-rc.21-win-arm64.tar.gz",
+      "size": 38274079,
+      "digest": "sha256:81ace15d45a13db3e3ce1a82573e4c64ddb30c29b1e8e09c74c8872d4255c311"
+    },
+    {
+      "time": "2026-11-29T21:28:18.752Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400851,
+      "name": "zel-renderer-v0.2.0-rc.21-win-arm64.tar.gz",
+      "size": 38274079,
+      "digest": "sha256:81ace15d45a13db3e3ce1a82573e4c64ddb30c29b1e8e09c74c8872d4255c311"
+    },
+    {
+      "time": "2026-11-29T21:28:21.626Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400852,
+      "name": "zel-renderer-v0.2.0-rc.21-linux-arm64.tar.gz.sha256",
+      "size": 111,
+      "digest": "sha256:30426a2dc4c6825b10776ca6d7f621efb4db43c9d95a304d1aab4fc1cdaf8e56"
+    },
+    {
+      "time": "2026-11-29T21:28:22.646Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400852,
+      "name": "zel-renderer-v0.2.0-rc.21-linux-arm64.tar.gz.sha256",
+      "size": 111,
+      "digest": "sha256:30426a2dc4c6825b10776ca6d7f621efb4db43c9d95a304d1aab4fc1cdaf8e56"
+    },
+    {
+      "time": "2026-11-29T21:28:25.593Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400853,
+      "name": "zel-renderer-v0.2.0-rc.21-win-x64.tar.gz",
+      "size": 42326339,
+      "digest": "sha256:902192e6cc14802a939e0b51231ef6ffa047280cc54b0d95694a8842a564eadd"
+    },
+    {
+      "time": "2026-11-29T21:28:26.689Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400853,
+      "name": "zel-renderer-v0.2.0-rc.21-win-x64.tar.gz",
+      "size": 42326339,
+      "digest": "sha256:902192e6cc14802a939e0b51231ef6ffa047280cc54b0d95694a8842a564eadd"
+    },
+    {
+      "time": "2026-11-29T21:28:29.984Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400854,
+      "name": "zel-v0.2.0-rc.21-aarch64-unknown-linux-gnu.tar.gz.sha256",
+      "size": 116,
+      "digest": "sha256:d4a96318600f5fa928ba24c81b5b38040d9c2c6d643348581277eacc90e142f4"
+    },
+    {
+      "time": "2026-11-29T21:28:31.034Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400854,
+      "name": "zel-v0.2.0-rc.21-aarch64-unknown-linux-gnu.tar.gz.sha256",
+      "size": 116,
+      "digest": "sha256:d4a96318600f5fa928ba24c81b5b38040d9c2c6d643348581277eacc90e142f4"
+    },
+    {
+      "time": "2026-11-29T21:28:34.009Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400855,
+      "name": "zel-sources-v0.2.0-rc.21.tar.gz",
+      "size": 8183484,
+      "digest": "sha256:e10b8b36949cef73b7d07eebc4de5d2e4810a8833da1b73c0dc5bbd7ca79408f"
+    },
+    {
+      "time": "2026-11-29T21:28:35.055Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400855,
+      "name": "zel-sources-v0.2.0-rc.21.tar.gz",
+      "size": 8183484,
+      "digest": "sha256:e10b8b36949cef73b7d07eebc4de5d2e4810a8833da1b73c0dc5bbd7ca79408f"
+    },
+    {
+      "time": "2026-11-29T21:28:38.207Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400858,
+      "name": "zel-renderer-v0.2.0-rc.21-darwin-arm64.tar.gz",
+      "size": 46743986,
+      "digest": "sha256:befc53bf17805e7f88bb83692cdbd9267e20e95926e47e26e20627f9fdf08ecd"
+    },
+    {
+      "time": "2026-11-29T21:28:39.422Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400858,
+      "name": "zel-renderer-v0.2.0-rc.21-darwin-arm64.tar.gz",
+      "size": 46743986,
+      "digest": "sha256:befc53bf17805e7f88bb83692cdbd9267e20e95926e47e26e20627f9fdf08ecd"
+    },
+    {
+      "time": "2026-11-29T21:28:42.391Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400859,
+      "name": "zel-renderer-v0.2.0-rc.21-linux-arm64.tar.gz",
+      "size": 51819665,
+      "digest": "sha256:51adc589755948c791ea694c168ed1ad66c4bf5d3efc82b0b97942c0eda4d6a7"
+    },
+    {
+      "time": "2026-11-29T21:28:43.618Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400859,
+      "name": "zel-renderer-v0.2.0-rc.21-linux-arm64.tar.gz",
+      "size": 51819665,
+      "digest": "sha256:51adc589755948c791ea694c168ed1ad66c4bf5d3efc82b0b97942c0eda4d6a7"
+    },
+    {
+      "time": "2026-11-29T21:28:46.575Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400860,
+      "name": "zel-renderer-v0.2.0-rc.21-darwin-arm64.tar.gz.sha256",
+      "size": 112,
+      "digest": "sha256:68bf6337b816f736ff750a2cb69468a50661b0257bd7c36afb013984bd695030"
+    },
+    {
+      "time": "2026-11-29T21:28:47.811Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400860,
+      "name": "zel-renderer-v0.2.0-rc.21-darwin-arm64.tar.gz.sha256",
+      "size": 112,
+      "digest": "sha256:68bf6337b816f736ff750a2cb69468a50661b0257bd7c36afb013984bd695030"
+    },
+    {
+      "time": "2026-11-29T21:28:50.955Z",
+      "action": "deleting-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400864,
+      "name": "install.ps1",
+      "size": 7573,
+      "digest": "sha256:f652f0ac06bf1794be6f48c32a22e8d0a78fece873f6b1d53102ed16069a07a1"
+    },
+    {
+      "time": "2026-11-29T21:28:52.138Z",
+      "action": "deleted-asset",
+      "repository": "mylife-inc/releases",
+      "id": 793400864,
+      "name": "install.ps1",
+      "size": 7573,
+      "digest": "sha256:f652f0ac06bf1794be6f48c32a22e8d0a78fece873f6b1d53102ed16069a07a1"
+    },
+    {
+      "time": "2026-11-29T21:28:55.338Z",
+      "action": "deleting-image",
+      "package": "zellij-base",
+      "id": 1638037646,
+      "digest": "sha256:c33d5308c68faa94c3a032f7efa581ba1ac91f072c406715bcbff1a2f248bb58",
+      "tags": [
+        "0.2.0-rc.21-maths"
+      ]
+    },
+    {
+      "time": "2026-11-29T21:28:57.248Z",
+      "action": "deleted-image",
+      "package": "zellij-base",
+      "id": 1638037646,
+      "digest": "sha256:c33d5308c68faa94c3a032f7efa581ba1ac91f072c406715bcbff1a2f248bb58",
+      "tags": [
+        "0.2.0-rc.21-maths"
+      ]
+    },
+    {
+      "time": "2026-11-29T21:28:58.062Z",
+      "action": "deleting-image",
+      "package": "zellij-base",
+      "id": 1638037495,
+      "digest": "sha256:0912b851bb6e4dd4b7b176cb987c9bb54fbfc820bf9dcf5803f6b24da2dca70a",
+      "tags": [
+        "0.2.0-rc.21"
+      ]
+    },
+    {
+      "time": "2026-11-29T21:29:00.018Z",
+      "action": "deleted-image",
+      "package": "zellij-base",
+      "id": 1638037495,
+      "digest": "sha256:0912b851bb6e4dd4b7b176cb987c9bb54fbfc820bf9dcf5803f6b24da2dca70a",
+      "tags": [
+        "0.2.0-rc.21"
+      ]
+    },
+    {
+      "time": "2026-11-29T21:29:00.720Z",
+      "action": "deleting-image",
+      "package": "zellij-base",
+      "id": 1638037139,
+      "digest": "sha256:a5b0edbbacdc47dbe5cbae39addcb3ba3bd02bd6a7165c1956d1488af8485336",
+      "tags": [
+        "0.2.0-rc.21-diagrams"
+      ]
+    },
+    {
+      "time": "2026-11-29T21:29:02.492Z",
+      "action": "deleted-image",
+      "package": "zellij-base",
+      "id": 1638037139,
+      "digest": "sha256:a5b0edbbacdc47dbe5cbae39addcb3ba3bd02bd6a7165c1956d1488af8485336",
+      "tags": [
+        "0.2.0-rc.21-diagrams"
+      ]
+    },
+    {
+      "time": "2026-11-29T21:29:03.284Z",
+      "action": "deleting-image",
+      "package": "zellij-base",
+      "id": 1638037038,
+      "digest": "sha256:61395a1e922aa6df28c38f75ee1fa9399ab14ce1acadcfbcc60de10883e877b4",
+      "tags": [
+        "0.2.0-rc.21-all"
+      ]
+    },
+    {
+      "time": "2026-11-29T21:29:04.932Z",
+      "action": "deleted-image",
+      "package": "zellij-base",
+      "id": 1638037038,
+      "digest": "sha256:61395a1e922aa6df28c38f75ee1fa9399ab14ce1acadcfbcc60de10883e877b4",
+      "tags": [
+        "0.2.0-rc.21-all"
+      ]
+    },
+    {
+      "time": "2026-11-29T21:29:05.768Z",
+      "action": "deleting-image",
+      "package": "zellij-base",
+      "id": 1638035450,
+      "digest": "sha256:461ff24bbecc7899df1f7c9f72817800d85c76cb9a3046a21dc63d38878cf698",
+      "tags": []
+    },
+    {
+      "time": "2026-11-29T21:29:07.395Z",
+      "action": "deleted-image",
+      "package": "zellij-base",
+      "id": 1638035450,
+      "digest": "sha256:461ff24bbecc7899df1f7c9f72817800d85c76cb9a3046a21dc63d38878cf698",
+      "tags": []
+    },
+    {
+      "time": "2026-11-29T21:29:08.109Z",
+      "action": "deleting-image",
+      "package": "zellij-base",
+      "id": 1638035315,
+      "digest": "sha256:10de0819e8171390a85db89d18b0a73168460880e7762074cf38f5c439a38eca",
+      "tags": []
+    },
+    {
+      "time": "2026-11-29T21:29:09.830Z",
+      "action": "deleted-image",
+      "package": "zellij-base",
+      "id": 1638035315,
+      "digest": "sha256:10de0819e8171390a85db89d18b0a73168460880e7762074cf38f5c439a38eca",
+      "tags": []
+    },
+    {
+      "time": "2026-11-29T21:29:10.547Z",
+      "action": "deleting-image",
+      "package": "zellij-base",
+      "id": 1638035135,
+      "digest": "sha256:0788cd366a7fcbc67e5f9d1b114122c90427dd467cc184f661dcc35cb348cc1c",
+      "tags": []
+    },
+    {
+      "time": "2026-11-29T21:29:12.425Z",
+      "action": "deleted-image",
+      "package": "zellij-base",
+      "id": 1638035135,
+      "digest": "sha256:0788cd366a7fcbc67e5f9d1b114122c90427dd467cc184f661dcc35cb348cc1c",
+      "tags": []
+    },
+    {
+      "time": "2026-11-29T21:29:13.234Z",
+      "action": "deleting-image",
+      "package": "zellij-base",
+      "id": 1638033539,
+      "digest": "sha256:ab40b03ba7d654d8878259bfa25689988a580f5b78e89ca27a0c4bb459e32a62",
+      "tags": []
+    },
+    {
+      "time": "2026-11-29T21:29:15.102Z",
+      "action": "deleted-image",
+      "package": "zellij-base",
+      "id": 1638033539,
+      "digest": "sha256:ab40b03ba7d654d8878259bfa25689988a580f5b78e89ca27a0c4bb459e32a62",
+      "tags": []
+    },
+    {
+      "time": "2026-11-29T21:29:15.884Z",
+      "action": "deleting-image",
+      "package": "zellij-base",
+      "id": 1638033513,
+      "digest": "sha256:ca5f8b1022295fa2c2d0601668ab19be89b40eb16d22b80ad9d386b5f35d6764",
+      "tags": []
+    },
+    {
+      "time": "2026-11-29T21:29:17.868Z",
+      "action": "deleted-image",
+      "package": "zellij-base",
+      "id": 1638033513,
+      "digest": "sha256:ca5f8b1022295fa2c2d0601668ab19be89b40eb16d22b80ad9d386b5f35d6764",
+      "tags": []
+    },
+    {
+      "time": "2026-11-29T21:29:18.590Z",
+      "action": "deleting-image",
+      "package": "zellij-base",
+      "id": 1638033380,
+      "digest": "sha256:da8c9ce2c721c9331dbf76f435d1ad5f7155a6cfc016cf3b354ab24a54f559db",
+      "tags": []
+    },
+    {
+      "time": "2026-11-29T21:29:20.167Z",
+      "action": "deleted-image",
+      "package": "zellij-base",
+      "id": 1638033380,
+      "digest": "sha256:da8c9ce2c721c9331dbf76f435d1ad5f7155a6cfc016cf3b354ab24a54f559db",
+      "tags": []
+    },
+    {
+      "time": "2026-11-29T21:29:20.999Z",
+      "action": "deleting-image",
+      "package": "zellij-base",
+      "id": 1638033314,
+      "digest": "sha256:68ee5d8d7737595d46770b69c77065ac9823b4825c6fba8a8eea304121e39d9b",
+      "tags": []
+    },
+    {
+      "time": "2026-11-29T21:29:22.738Z",
+      "action": "deleted-image",
+      "package": "zellij-base",
+      "id": 1638033314,
+      "digest": "sha256:68ee5d8d7737595d46770b69c77065ac9823b4825c6fba8a8eea304121e39d9b",
+      "tags": []
+    },
+    {
+      "time": "2026-11-29T21:29:23.599Z",
+      "action": "deleting-image",
+      "package": "zellij-base",
+      "id": 1638033207,
+      "digest": "sha256:eed410aed6716e65d7e97c7ec6d0713ff6f19d7e36d70ccef65bf005273de7cf",
+      "tags": []
+    },
+    {
+      "time": "2026-11-29T21:29:25.270Z",
+      "action": "deleted-image",
+      "package": "zellij-base",
+      "id": 1638033207,
+      "digest": "sha256:eed410aed6716e65d7e97c7ec6d0713ff6f19d7e36d70ccef65bf005273de7cf",
+      "tags": []
+    },
+    {
+      "time": "2026-11-29T21:29:26.007Z",
+      "action": "deleting-image",
+      "package": "zellij-base",
+      "id": 1637999636,
+      "digest": "sha256:58872e0d51d7b703e18eb79639ebaa38514c3526a484e896c11f3005aec2bdd8",
+      "tags": []
+    },
+    {
+      "time": "2026-11-29T21:29:27.817Z",
+      "action": "deleted-image",
+      "package": "zellij-base",
+      "id": 1637999636,
+      "digest": "sha256:58872e0d51d7b703e18eb79639ebaa38514c3526a484e896c11f3005aec2bdd8",
+      "tags": []
+    },
+    {
+      "time": "2026-11-29T21:29:28.519Z",
+      "action": "deleting-image",
+      "package": "zellij-base",
+      "id": 1637998836,
+      "digest": "sha256:33df59ade6ef6d89711cb5f53c4643036e29dd3be9e2c36b8daf13a7d54172c5",
+      "tags": []
+    },
+    {
+      "time": "2026-11-29T21:29:30.448Z",
+      "action": "deleted-image",
+      "package": "zellij-base",
+      "id": 1637998836,
+      "digest": "sha256:33df59ade6ef6d89711cb5f53c4643036e29dd3be9e2c36b8daf13a7d54172c5",
+      "tags": []
+    }
+  ],
+  "owner": "mylife-inc",
+  "qualificationRun": 46249046475,
+  "sourceCiRun": 46249048525,
+  "preflightPassed": true,
+  "finishedAt": "2026-11-29T21:30:50.332Z",
+  "assetsPerArchivedRelease": [
+    {
+      "repository": "mylife-inc/Zellij",
+      "kept": 15,
+      "removed": 31
+    },
+    {
+      "repository": "mylife-inc/releases",
+      "kept": 15,
+      "removed": 31
+    }
+  ]
+}

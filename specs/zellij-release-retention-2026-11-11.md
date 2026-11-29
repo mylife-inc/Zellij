@@ -2,15 +2,16 @@
 
 Date: 2026-11-11. This records the user's explicit follow-up to the
 [product expansion design](zellij-product-expansion-2026-11-11.md).
-Refreshed 2026-11-26 with [completed rc.16–rc.18 retirement](zellij-rc16-rc18-retirement-2026-11-26.md).
+Refreshed 2026-11-29 with [completed scoped rc.21 retirement](zellij-rc21-retirement-2026-11-29.md).
+The [completed rc.16–rc.18 retirement](zellij-rc16-rc18-retirement-2026-11-26.md) remains historical evidence.
 The preceding [read-only review](zellij-retention-review-2026-11-26.md) records
 the scope and corrected image-inspection target. The rc.15/rc.12 execution below is history.
 Earlier records and failed attempts remain historical.
 
 The [28 November dependency review](zellij-retention-dependencies-2026-11-28.md)
-identifies rc.21 for a later cleanup after PDF runtime/source preservation is
-settled. It verifies retained template copies and records manifest dependencies;
-it is read-only and does not supersede the completed execution records.
+identified rc.21 for the separately executed 29 November cleanup. Its PDF
+runtime/source URLs and template archives are preserved in place. That earlier
+review remains read-only evidence and does not supersede execution records.
 
 ## User decision
 
@@ -33,7 +34,21 @@ dated release records remain valid historical evidence; add retirement records
 rather than silently rewrite them. The user has authorized this cleanup policy;
 do not repeatedly request approval for a reviewed cleanup within its scope.
 
-## Current rc.16–rc.18 retirement result — 2026-11-26
+## Current rc.21 retirement result — 2026-11-29
+
+PR #283 (`3b79802`) merges the exact qualified source `8fd0f58`. Following
+successful source CI, hosted preflight and the owner's exact-scope approval,
+62 obsolete installation assets and 14 exclusive base-image versions are removed.
+Both release records, their Git tags and 15 original PDF/template/checksum assets
+per mirror remain. Archival release notices link the current rc.26 candidate.
+Independent verification preserves all 32 refs, 20 other releases, 260 protected
+manifest dependencies and 4,800 unreferenced versions. Fresh retained downloads,
+removed-URL checks, current native downloads and image pulls pass. No new CLI
+release or provider deployment occurs. The exact plan is spent; preserve its
+journal and original inventory artifacts. See the
+[completed record](zellij-rc21-retirement-2026-11-29.md).
+
+## Previous rc.16–rc.18 retirement result — 2026-11-26
 
 Exactly six releases, six tags, 240 assets and 72 image versions were removed
 at `4699f11` after hosted guard/preflight qualification. Independent inventory
