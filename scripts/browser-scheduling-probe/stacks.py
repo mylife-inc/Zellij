@@ -15,23 +15,27 @@ parents = {}
 for entry in Path('/proc').iterdir():
     if not entry.name.isdigit(): continue
     try:
-        parents[int(entry.name)] = int((entry / 'stat').read_text().rsplit(')', 1)[1].split()[1])
+        stat = (entry / 'stat').read_text().rsplit(')', 1)[1].split()
+        parents[int(entry.name)] = {'pid': int(entry.name), 'ppid': int(stat[1]), 'startedTicks': int(stat[19])}
     except (FileNotFoundError, ProcessLookupError, PermissionError): pass
 
-def belongs_to_worker(pid):
-    seen = set()
-    while pid > 1 and pid not in seen:
-        if pid == worker_pid: return True
-        seen.add(pid); pid = parents.get(pid, 0)
-    return False
+def ownership_chain(pid):
+    seen = set(); chain = []
+    while pid > 1 and pid not in seen and pid in parents:
+        process = parents[pid]
+        chain.append(process)
+        if pid == worker_pid: return chain
+        seen.add(pid); pid = process['ppid']
+    return []
 
 processes = []
 for entry in Path('/proc').iterdir():
     if not entry.name.isdigit(): continue
     try:
-        if not belongs_to_worker(int(entry.name)) or Path(os.readlink(entry / 'exe')).name != 'WPEWebProcess': continue
+        chain = ownership_chain(int(entry.name))
+        if not chain or Path(os.readlink(entry / 'exe')).name != 'WPEWebProcess': continue
         stat = (entry / 'stat').read_text().rsplit(')', 1)[1].split()
-        processes.append({'pid': int(entry.name), 'ppid': int(stat[1]), 'startedTicks': int(stat[19])})
+        processes.append({'pid': int(entry.name), 'ppid': int(stat[1]), 'startedTicks': int(stat[19]), 'ownershipChain': chain})
     except (FileNotFoundError, ProcessLookupError, PermissionError):
         pass
 

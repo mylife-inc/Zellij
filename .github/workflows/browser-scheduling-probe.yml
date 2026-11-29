@@ -1,4 +1,4 @@
-name: Browser trace frame comparison
+name: Browser compiler reduction
 on:
   push:
     branches: [codex/browser-scheduling-probe]
@@ -6,15 +6,16 @@ permissions:
   contents: read
 jobs:
   probe:
-    name: trace frames / ${{ matrix.case }}
+    name: compiler / ${{ matrix.case }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { case: default, profile: one-cpu, workers: 2, screenshots: 'true' }
-          - { case: dom-only, profile: one-cpu, workers: 2, screenshots: 'false' }
+          - { case: default, profile: one-cpu, workers: 2, variant: showcase-control }
+          - { case: no-optimization, profile: one-cpu, workers: 2, variant: showcase-control }
+          - { case: header-no-backdrop, profile: one-cpu, workers: 2, variant: header-no-backdrop }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -44,14 +45,19 @@ jobs:
       - name: Natural resize sequence with zero retries
         working-directory: examples/showcase
         env:
-          PROBE_VARIANT: showcase-control
+          PROBE_VARIANT: ${{ matrix.variant }}
           PROBE_PROFILE: ${{ matrix.profile }}
           PROBE_WORKERS: ${{ matrix.workers }}
-          PROBE_SCREENSHOTS: ${{ matrix.screenshots }}
+          PROBE_SCREENSHOTS: 'true'
+          PROBE_COMPILER: ${{ matrix.case }}
+          GALLIVM_DEBUG: perf
           DEBUG: pw:browser
         shell: bash
         run: |
           set -euo pipefail
+          if [[ "$PROBE_COMPILER" == no-optimization ]]; then
+            export GALLIVM_PERF=nopt
+          fi
           # This diagnostic initializes EGL before the test in both arms; it
           # does not open a Playwright page or change the resize sequence.
           eglinfo -B > ../../scheduling-results/egl.txt 2>&1 || echo "eglinfo exit: $?" >> ../../scheduling-results/egl.txt
@@ -62,7 +68,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: trace-frames-${{ matrix.case }}
+          name: compiler-${{ matrix.case }}
           path: |
             scheduling-results/
             examples/showcase/scheduling-results/
