@@ -8,6 +8,17 @@ External test projects are not Zellij deliverables or product backlog.
 Last refreshed: **2026-11-28**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
 
+**2026-11-28: rc.26 generated delivery migration prepared**
+
+The [delivery migration](specs/zellij-rc26-delivery-acceptance-2026-11-28.md)
+updates all six generated GitHub workflows, their configurations and both
+hash-bound inspection targets from rc.24 to the published rc.26. Public and
+source executables reproduce the generated files; local HTTP/metadata guards
+and workflow lint pass. Remote qualification, image publication and independent
+pulls remain pending. The current readiness table now reflects rc.26 guides and
+installation evidence. Deferred provider workflows retain rc.19; no provider
+publication or retirement is part of this migration.
+
 **2026-11-28: full historical hydration sequence replay complete**
 
 The [hydration sequence investigation](specs/zellij-hydration-sequence-2026-11-28.md)

@@ -1,7 +1,7 @@
 # Generated delivery acceptance
 
 These sites exercise complete GitHub workflows from the current CLI generator,
-using the **selected 0.2.0-rc.24 executable and exact engine image** at execution
+using the **selected 0.2.0-rc.26 executable and exact engine image** at execution
 time. Rich validation and HTTP exports use its verified renderer cache; explicit
 image operations use the matching base image.
 Run only after the selected release publication succeeds. Previous rc.1/rc.2 verification
@@ -11,8 +11,8 @@ records remain evidence for those versions; retargeting does not rerun live deli
 | --- | --- | --- |
 | acceptance-portable.yml | Native validation and portable build | Same |
 | acceptance-hosted.yml | Hosted validation and static export | Same |
-| acceptance-static.yml | Build portable static image | Publish ghcr.io/mylife-inc/zellij/acceptance-static:0.2.0-rc.24 |
-| acceptance-next.yml | Build portable Next.js image | Publish ghcr.io/mylife-inc/zellij/acceptance-next:0.2.0-rc.24 |
+| acceptance-static.yml | Build portable static image | Publish ghcr.io/mylife-inc/zellij/acceptance-static:0.2.0-rc.26 |
+| acceptance-next.yml | Build portable Next.js image | Publish ghcr.io/mylife-inc/zellij/acceptance-next:0.2.0-rc.26 |
 | acceptance-netlify-portable.yml | Native validation and portable build | Create a Netlify draft preview |
 | acceptance-netlify-hosted.yml | Hosted validation and static export | Create a Netlify draft preview |
 
@@ -94,3 +94,8 @@ the pulled digests. See the [migration record](../../../specs/zellij-rc24-delive
 The separate deferred provider workflows still pin rc.19; retain that release
 and its images. Do not dispatch Netlify or other provider deployments as part
 of this migration.
+
+Rc.26 migration (28 November): the six configurations and generated workflows
+now select the published rc.26 executable and matching engine. Both inspector
+targets are regenerated from those configurations. Qualification and publication
+are tracked in [the migration record](../../../specs/zellij-rc26-delivery-acceptance-2026-11-28.md).
