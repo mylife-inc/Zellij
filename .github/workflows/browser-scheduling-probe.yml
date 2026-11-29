@@ -1,4 +1,4 @@
-name: Same-host compiler comparison
+name: Compiled header comparison
 on:
   push:
     branches: [codex/browser-scheduling-probe]
@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   probe:
-    name: same host / ${{ matrix.order }}
+    name: compiled header / ${{ matrix.order }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     strategy:
@@ -15,6 +15,8 @@ jobs:
         order: [forward, reverse]
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -47,11 +49,11 @@ jobs:
         run: |
           set -euo pipefail
           eglinfo -B > scheduling-results/egl.txt 2>&1 || echo "eglinfo exit: $?" >> scheduling-results/egl.txt
-          python3 scripts/browser-scheduling-probe/sequence.py "$PROBE_ORDER" scheduling-results
+          python3 scripts/browser-scheduling-probe/source-sequence.py "$PROBE_ORDER" scheduling-results
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: same-host-${{ matrix.order }}
+          name: compiled-header-${{ matrix.order }}
           path: |
             scheduling-results/
           retention-days: 14
