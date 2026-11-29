@@ -8,6 +8,22 @@ External test projects are not Zellij deliverables or product backlog.
 Last refreshed: **2026-11-28**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
 
+**2026-11-28: full historical hydration sequence replay complete**
+
+The [hydration sequence investigation](specs/zellij-hydration-sequence-2026-11-28.md)
+adds review of 110 documentation workflows and 18 recent source CI workflows;
+no additional hydration recurrence is found in that scope. Probe `8fa2364` /
+`46226148629` rebuilds historical `3d3b426`, then interleaves its full browser
+sequence with positive-only cases on normal and single-CPU runners. All 48
+integration cases and six ordinary preservation checks pass without retries.
+Both hash-verified artifacts are retained; historical checker/test/capture/lock
+hashes match, while Next regenerates its type declaration. This is no root-cause
+fix: the original hydration finding and historical rendering boundary stay open.
+Do not repeat the same passing conditions without a new hypothesis or recurrence.
+Use current failure-only DOM/request evidence to classify any next failure before
+changing runtime or deadlines. Rc.26, owned channels and production docs remain
+unchanged; no provider/catalog work or retirement is included.
+
 **2026-11-28: rc.26 release and documentation delivery complete**
 
 PR #277 merged as `9a4c47e`, tree-identical to qualified `46ebb84`. All 37

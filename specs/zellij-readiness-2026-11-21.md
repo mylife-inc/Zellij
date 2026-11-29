@@ -1,5 +1,13 @@
 # Zellij readiness — 21 November 2026
 
+Updated 28 November: [the full historical hydration replay](zellij-hydration-sequence-2026-11-28.md)
+passes 48 integration cases plus six ordinary preservation checks, with the
+original source, assertions and deadlines. The additional review of 110 docs
+workflows and 18 source CI workflows finds no new hydration recurrence in scope.
+Artifacts and source hashes are retained. This does not establish a fix; the
+hydration finding remains open. Further identical repetition needs a new
+hypothesis or recurrence. Rc.26 and published guides remain unchanged.
+
 Updated 28 November: **v0.2.0-rc.26** is published and independently verified.
 All 37 source CI and nine PDF jobs pass. GitHub interrupts six tagged verification
 jobs after publication; independent acceptance `46218983489` passes all 18 jobs
