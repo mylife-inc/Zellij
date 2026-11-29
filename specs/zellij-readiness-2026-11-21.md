@@ -6,7 +6,10 @@ jobs after publication; independent acceptance `46218983489` passes all 18 jobs
 against the same immutable tag. The original failed run is retained. Both
 repositories contain 58 matching assets; public Mac and local default-home
 cold/offline checks pass. Owned channel recipes are published; all eight actual rc.25-to-rc.26
-upgrades pass. The validated guides in PR #278 are ready for publication. See the
+upgrades pass. Guides from PR #278 (`699978b`) are published by `46220955686`;
+ten live Quickstart/CLI pages verify the expected instructions and hydration
+without captured browser errors. Release notes link to that exact guide revision;
+all assets and release tags remain unchanged. See the
 [rc.26 release record](zellij-rc26-release-2026-11-28.md). Historical rendering and
 hydration investigations remain open; provider/catalog checks and retirement
 remain separate.
