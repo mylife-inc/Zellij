@@ -1,5 +1,14 @@
 # Zellij readiness — 21 November 2026
 
+Updated 29 November: [scoped rc.21 cleanup](zellij-rc21-retirement-2026-11-29.md)
+is complete. PR #283 (`3b79802`) preserves the qualified source tree; all 37 CI
+jobs and hosted preflight pass. Exactly 62 obsolete installation assets and 14
+exclusive base-image versions are removed. Both release records/tags and the 30
+original PDF/template/checksum assets remain, with archival notices linking rc.26.
+Independent hosted preservation, fresh archival/current native downloads,
+removed-URL checks and current static/Next image pulls pass. No provider or
+catalog verification, new CLI release or production deployment is included.
+
 Updated 28 November: [rc.26 generated delivery acceptance](zellij-rc26-delivery-acceptance-2026-11-28.md)
 is complete. PR #281 (`46b4f90`) passes all six generated workflows and 37 source
 CI jobs. Both image publications and independent fresh pulls pass; anonymous
@@ -161,7 +170,7 @@ and [HTTP export](zellij-cached-http-export-2026-11-21.md) cache migrations now 
 | Composer and templates | Responsive nested layouts, supported media/semantic/interactive nodes, bounded scroll effects, eight inline built-in section types, nine editable presets and nine website/book starters are implemented. | Five website starters ship new immutable versions in rc.24 with cached-development instructions; previous template archive bytes remain unchanged. The composer is bounded; arbitrary executable components, arbitrary section embedding and unrestricted animation timelines are not promised. |
 | Books and PDF | Shared publication model, technical/study editions, references, citations, glossary/index, print styling and supported Latin/Arabic print are implemented. Rc.20 adds a verified optional compiler under `ZELLIJ_HOME/cache/pdf`, reusing private Node. Public acceptance verifies complete matching sources and offline PDF/rich builds on six targets. | Rc.21 selects cached PDF by default, updates generated CI and publishes new book-template versions. Explicit container selection remains available. Arbitrary citation styles/BibTeX, unrestricted font inventories and broader format fidelity remain expansion requests. |
 | Installation | Public rc.26 packages pass independent acceptance on all six native targets after GitHub interrupts the original tagged verification. Independent Mac and local default-home cold/offline checks pass. Owned Homebrew/Scoop recipes are exact release attachments, and all eight actual rc.25-to-rc.26 upgrades pass. | Ownership protection and native WinGet manifests remain included; Microsoft catalog approval stays separate. |
-| Retention | The [26 November cleanup](zellij-rc16-rc18-retirement-2026-11-26.md) removed six rc.16–rc.18 releases, six tags, 240 assets and 72 image versions. Independent inventory and fresh rc.19 image pulls pass; public rc.24 downloads remain valid. The earlier inspector-version mismatch is fixed. The [28 November dependency review](zellij-retention-dependencies-2026-11-28.md) identifies rc.21 as a later cleanup candidate and verifies 18 retained template downloads. | Settle PDF runtime/source preservation before a new exact-scope plan. Preserve current, compatibility/catalog/upgrade/provider inputs, failure tags and unreferenced history. Completed plans must not be reused. |
+| Retention | The [29 November cleanup](zellij-rc21-retirement-2026-11-29.md) removes 62 obsolete rc.21 installation assets and 14 exclusive base-image versions. Both archival releases/tags and original PDF/template/checksum assets survive. Independent inventory, all 30 retained public downloads, 66 removed-URL checks, current native downloads and current image pulls pass. Earlier rc.16–rc.18 retirement remains recorded separately. | Preserve current, compatibility/catalog/upgrade/provider inputs, PDF archives, failure tags and unreferenced history. No further distribution is approved by this spent plan; any later cleanup requires a fresh dependency review. |
 | Live providers and generated runners | Adapters and build/protocol harnesses exist. The six generated GitHub workflows pass with rc.26, including static/Next image publication and fresh pulls. Anonymous manifest digests match the pulled images. Earlier live Netlify, Cloudflare, GitHub Pages and Railway checks have their recorded evidence. | Fly, S3 and actual GitLab/CircleCI runner acceptance stay at the end by user instruction. Vercel remains explicitly deferred after payment was required. Deferred provider workflows still consume rc.19; retain those inputs. |
 
 The cached-renderer current-page defect found during rc.18 is corrected

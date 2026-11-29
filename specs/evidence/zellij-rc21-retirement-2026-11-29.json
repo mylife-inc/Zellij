@@ -1,0 +1,1165 @@
+{
+  "schema": 1,
+  "date": "2026-11-29",
+  "status": "complete",
+  "sourceCommit": "8fd0f5876b553733646bad36e65294333f0053d7",
+  "implementationPullRequest": 283,
+  "implementationMergeCommit": "3b79802f666dc649cc7a1976152b9931cce6c49d",
+  "mergeTreeMatchesQualifiedSource": true,
+  "plan": {
+    "path": "zellij-rc21-execution-plan-2026-11-29.json",
+    "sha256": "40413499164534443cf431fdbf01dc2da77a3455deb7baf01424e68dc9cd098b",
+    "spent": true,
+    "repositoryHeadsAtExecution": {
+      "mylife-inc/Zellij": "f7e67c1c31b21f8d71fc9d4dc39f00482df033b2",
+      "mylife-inc/releases": "3f03c9ef49ac2e715fe8ae7a48fc0b6b450922da",
+      "mylife-inc/homebrew-tap": "5f7be48948ba484b965f834e9ca290bfe76d4ac2",
+      "mylife-inc/scoop-bucket": "43ad977a9cf8b160030238450dcdc1aa439fc417"
+    }
+  },
+  "execution": {
+    "journal": "zellij-rc21-execution-journal-2026-11-29.json",
+    "startedAt": "2026-11-29T21:22:48.859Z",
+    "finishedAt": "2026-11-29T21:30:50.332Z",
+    "actionCounts": {
+      "archiving-release": 2,
+      "archived-release": 2,
+      "deleting-asset": 62,
+      "deleted-asset": 62,
+      "deleting-image": 14,
+      "deleted-image": 14
+    },
+    "error": null
+  },
+  "removed": {
+    "releaseAssets": 62,
+    "releasePayloadBytes": 698871746,
+    "imageVersions": 14,
+    "imageTags": 4,
+    "releaseRecords": 0,
+    "gitTags": 0,
+    "physicalStorageReclaimedMeasured": false
+  },
+  "preserved": {
+    "archivalReleases": [
+      {
+        "repository": "mylife-inc/Zellij",
+        "releaseId": 458721769,
+        "tag": "v0.2.0-rc.21",
+        "assets": 15,
+        "name": "rc.21 archival PDF and templates \u2014 CLI retired"
+      },
+      {
+        "repository": "mylife-inc/releases",
+        "releaseId": 458721993,
+        "tag": "zellij-v0.2.0-rc.21",
+        "assets": 15,
+        "name": "rc.21 archival PDF and templates \u2014 CLI retired"
+      }
+    ],
+    "allTagRefs": 32,
+    "otherReleaseRecords": 20,
+    "protectedManifestDependencies": 260,
+    "unreferencedImageVersions": 4800,
+    "remainingPackageVersionCounts": {
+      "zellij-base": 5023,
+      "zellij/acceptance-static": 19,
+      "zellij/acceptance-next": 18
+    },
+    "pdfSourceRuntimeUrlsAndLicensesUnchanged": true
+  },
+  "validation": {
+    "localRetirementTests": 60,
+    "newGuardTests": 24,
+    "workflowLint": "pass",
+    "diffCheck": "pass",
+    "sourceCiJobsPassed": 37,
+    "sourceCiConditionalPlaceholderSkipped": 1,
+    "showcase": {
+      "jobId": 141302798260,
+      "lines": [
+        "2026-11-29T09:53:29.3510281Z   173 skipped",
+        "2026-11-29T09:53:29.3510649Z   556 passed (5.2m)",
+        "2026-11-29T09:53:29.5349344Z | 556 | 0 | 0 | 173 | 0 |",
+        "2026-11-29T09:54:50.9588842Z chromium: automatic dev reload, edits/additions/deletions, search, image-only updates and invalid-edit recovery passed.",
+        "2026-11-29T09:55:05.0746251Z webkit: automatic dev reload, edits/additions/deletions, search, image-only updates and invalid-edit recovery passed."
+      ]
+    },
+    "hostedPostVerification": {
+      "planSha256": "40413499164534443cf431fdbf01dc2da77a3455deb7baf01424e68dc9cd098b",
+      "sourceCommit": "8fd0f5876b553733646bad36e65294333f0053d7",
+      "mode": "verify",
+      "startedAt": "2026-11-29T21:31:24.240Z",
+      "complete": true,
+      "events": [],
+      "preflightPassed": true,
+      "finishedAt": "2026-11-29T21:32:14.278Z",
+      "assetsPerArchivedRelease": [
+        {
+          "repository": "mylife-inc/Zellij",
+          "kept": 15,
+          "removed": 31
+        },
+        {
+          "repository": "mylife-inc/releases",
+          "kept": 15,
+          "removed": 31
+        }
+      ]
+    },
+    "freshArchivalDownloadsBeforeAndAfter": {
+      "beforePassed": 30,
+      "afterPassed": 30,
+      "identitiesMatch": true,
+      "assets": [
+        {
+          "repository": "mylife-inc/Zellij",
+          "releaseId": 458721769,
+          "assetId": 793399931,
+          "name": "zel-pdf-v0.2.0-rc.21.tar.gz.sha256",
+          "size": 94,
+          "digest": "sha256:998b5f7a3574b9925e2f70daeb621b9f89c85990a1a9bca5cc11f555baa72b98",
+          "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-pdf-v0.2.0-rc.21.tar.gz.sha256",
+          "freshDownload": "pass",
+          "checksumTargetVerified": true
+        },
+        {
+          "repository": "mylife-inc/Zellij",
+          "releaseId": 458721769,
+          "assetId": 793399933,
+          "name": "zel-pdf-sources-v0.2.0-rc.21.tar.gz.sha256",
+          "size": 102,
+          "digest": "sha256:114cc526ae102f3b0f961597da7b42a367f3b1164608ad9a172b5384d3ae8431",
+          "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-pdf-sources-v0.2.0-rc.21.tar.gz.sha256",
+          "freshDownload": "pass",
+          "checksumTargetVerified": true
+        },
+        {
+          "repository": "mylife-inc/Zellij",
+          "releaseId": 458721769,
+          "assetId": 793399937,
+          "name": "template-software-platform-0.1.3.tar.gz",
+          "size": 6282,
+          "digest": "sha256:5412e9735419813ee519b68d3e5c8fdd314f0cb49c88472a9de8fdb8ac6a16ba",
+          "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/template-software-platform-0.1.3.tar.gz",
+          "freshDownload": "pass"
+        },
+        {
+          "repository": "mylife-inc/Zellij",
+          "releaseId": 458721769,
+          "assetId": 793399939,
+          "name": "template-product-launch-0.1.3.tar.gz",
+          "size": 6396,
+          "digest": "sha256:f7d446e59fb21bb8f5bce71382d666a2c7ee2d982b3027c265de73109b4fce40",
+          "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/template-product-launch-0.1.3.tar.gz",
+          "freshDownload": "pass"
+        },
+        {
+          "repository": "mylife-inc/Zellij",
+          "releaseId": 458721769,
+          "assetId": 793399941,
+          "name": "zel-pdf-sources-v0.2.0-rc.21.tar.gz",
+          "size": 430327877,
+          "digest": "sha256:bc5d7a03e36095ada010ff3998d7387007b9a473254147b32e0e91a9f39fa147",
+          "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-pdf-sources-v0.2.0-rc.21.tar.gz",
+          "freshDownload": "pass"
+        },
+        {
+          "repository": "mylife-inc/Zellij",
+          "releaseId": 458721769,
+          "assetId": 793399943,
+          "name": "template-creative-studio-0.1.3.tar.gz",
+          "size": 6191,
+          "digest": "sha256:e54f2905adc90a58ad8a9b725101a78cfdf06ca2b668075d0a242ab27a4ee4dd",
+          "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/template-creative-studio-0.1.3.tar.gz",
+          "freshDownload": "pass"
+        },
+        {
+          "repository": "mylife-inc/Zellij",
+          "releaseId": 458721769,
+          "assetId": 793399945,
+          "name": "template-book-classic-0.3.0.tar.gz",
+          "size": 4544,
+          "digest": "sha256:78b2643a7dc7bd386e8b3459c09738a0131b8690856096b7fa87fc73f9612e54",
+          "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/template-book-classic-0.3.0.tar.gz",
+          "freshDownload": "pass"
+        },
+        {
+          "repository": "mylife-inc/Zellij",
+          "releaseId": 458721769,
+          "assetId": 793399948,
+          "name": "template-book-technical-0.2.0.tar.gz",
+          "size": 4086,
+          "digest": "sha256:803a4a00e749dd8138781d6a46487b31addacbd6a7567626e0cd9c5aaed61e43",
+          "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/template-book-technical-0.2.0.tar.gz",
+          "freshDownload": "pass"
+        },
+        {
+          "repository": "mylife-inc/Zellij",
+          "releaseId": 458721769,
+          "assetId": 793399956,
+          "name": "template-api-platform-0.1.2.tar.gz",
+          "size": 6135,
+          "digest": "sha256:15121abc9fe6f4c11230d17b9d02bc7f4250b31d1692e975da19b140664c0504",
+          "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/template-api-platform-0.1.2.tar.gz",
+          "freshDownload": "pass"
+        },
+        {
+          "repository": "mylife-inc/Zellij",
+          "releaseId": 458721769,
+          "assetId": 793399960,
+          "name": "zel-pdf-v0.2.0-rc.21.tar.gz",
+          "size": 11792863,
+          "digest": "sha256:1c00d7d3dd7faad5824ed4123c11da12d53046a2a22c978b6333d26c26db2d3d",
+          "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-pdf-v0.2.0-rc.21.tar.gz",
+          "freshDownload": "pass",
+          "matchingSourceReferenceVerified": true,
+          "sourceManifestSha256": "a41c419ebbf145726a2c27124eb0e9a16947772bf1994ca610c2390682f8f4bc"
+        },
+        {
+          "repository": "mylife-inc/Zellij",
+          "releaseId": 458721769,
+          "assetId": 793399961,
+          "name": "templates-catalog.json",
+          "size": 9540,
+          "digest": "sha256:a2ec924c3fc3fb4f6ad06a38999a929c4074558fd90f2bfa85a5ba689cde8f57",
+          "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/templates-catalog.json",
+          "freshDownload": "pass"
+        },
+        {
+          "repository": "mylife-inc/Zellij",
+          "releaseId": 458721769,
+          "assetId": 793399962,
+          "name": "template-product-docs-0.1.0.tar.gz",
+          "size": 1297,
+          "digest": "sha256:f183fc035b1300dc8799592d008341162b5a1361d2b0f7402fb11f5e3dfdfd9f",
+          "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/template-product-docs-0.1.0.tar.gz",
+          "freshDownload": "pass"
+        },
+        {
+          "repository": "mylife-inc/Zellij",
+          "releaseId": 458721769,
+          "assetId": 793399965,
+          "name": "template-product-studio-0.1.2.tar.gz",
+          "size": 2792,
+          "digest": "sha256:bad023420061d2f3bc051dcfc732d6aec3120af297544cb58d82631ab12393a1",
+          "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/template-product-studio-0.1.2.tar.gz",
+          "freshDownload": "pass"
+        },
+        {
+          "repository": "mylife-inc/Zellij",
+          "releaseId": 458721769,
+          "assetId": 793399966,
+          "name": "template-book-study-0.2.0.tar.gz",
+          "size": 3995,
+          "digest": "sha256:c7eccf296906314f77bcfcddcbcc0cc70e24691820e95ceaa0ae96aaccb1be15",
+          "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/template-book-study-0.2.0.tar.gz",
+          "freshDownload": "pass"
+        },
+        {
+          "repository": "mylife-inc/Zellij",
+          "releaseId": 458721769,
+          "assetId": 793399967,
+          "name": "SHA256SUMS",
+          "size": 2690,
+          "digest": "sha256:78cd21a9a5a0bf49ab87db1722d1376cb3900bb904ec77d32c99ce1592cb2a6e",
+          "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/SHA256SUMS",
+          "freshDownload": "pass",
+          "pdfEntriesVerified": true
+        },
+        {
+          "repository": "mylife-inc/releases",
+          "releaseId": 458721993,
+          "assetId": 793400821,
+          "name": "zel-pdf-v0.2.0-rc.21.tar.gz.sha256",
+          "size": 94,
+          "digest": "sha256:998b5f7a3574b9925e2f70daeb621b9f89c85990a1a9bca5cc11f555baa72b98",
+          "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-pdf-v0.2.0-rc.21.tar.gz.sha256",
+          "freshDownload": "pass",
+          "checksumTargetVerified": true
+        },
+        {
+          "repository": "mylife-inc/releases",
+          "releaseId": 458721993,
+          "assetId": 793400825,
+          "name": "zel-pdf-v0.2.0-rc.21.tar.gz",
+          "size": 11792863,
+          "digest": "sha256:1c00d7d3dd7faad5824ed4123c11da12d53046a2a22c978b6333d26c26db2d3d",
+          "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-pdf-v0.2.0-rc.21.tar.gz",
+          "freshDownload": "pass",
+          "matchingSourceReferenceVerified": true,
+          "sourceManifestSha256": "a41c419ebbf145726a2c27124eb0e9a16947772bf1994ca610c2390682f8f4bc"
+        },
+        {
+          "repository": "mylife-inc/releases",
+          "releaseId": 458721993,
+          "assetId": 793400826,
+          "name": "zel-pdf-sources-v0.2.0-rc.21.tar.gz",
+          "size": 430327877,
+          "digest": "sha256:bc5d7a03e36095ada010ff3998d7387007b9a473254147b32e0e91a9f39fa147",
+          "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-pdf-sources-v0.2.0-rc.21.tar.gz",
+          "freshDownload": "pass"
+        },
+        {
+          "repository": "mylife-inc/releases",
+          "releaseId": 458721993,
+          "assetId": 793400828,
+          "name": "template-product-launch-0.1.3.tar.gz",
+          "size": 6396,
+          "digest": "sha256:f7d446e59fb21bb8f5bce71382d666a2c7ee2d982b3027c265de73109b4fce40",
+          "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/template-product-launch-0.1.3.tar.gz",
+          "freshDownload": "pass"
+        },
+        {
+          "repository": "mylife-inc/releases",
+          "releaseId": 458721993,
+          "assetId": 793400830,
+          "name": "template-creative-studio-0.1.3.tar.gz",
+          "size": 6191,
+          "digest": "sha256:e54f2905adc90a58ad8a9b725101a78cfdf06ca2b668075d0a242ab27a4ee4dd",
+          "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/template-creative-studio-0.1.3.tar.gz",
+          "freshDownload": "pass"
+        },
+        {
+          "repository": "mylife-inc/releases",
+          "releaseId": 458721993,
+          "assetId": 793400832,
+          "name": "template-product-studio-0.1.2.tar.gz",
+          "size": 2792,
+          "digest": "sha256:bad023420061d2f3bc051dcfc732d6aec3120af297544cb58d82631ab12393a1",
+          "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/template-product-studio-0.1.2.tar.gz",
+          "freshDownload": "pass"
+        },
+        {
+          "repository": "mylife-inc/releases",
+          "releaseId": 458721993,
+          "assetId": 793400833,
+          "name": "template-book-technical-0.2.0.tar.gz",
+          "size": 4086,
+          "digest": "sha256:803a4a00e749dd8138781d6a46487b31addacbd6a7567626e0cd9c5aaed61e43",
+          "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/template-book-technical-0.2.0.tar.gz",
+          "freshDownload": "pass"
+        },
+        {
+          "repository": "mylife-inc/releases",
+          "releaseId": 458721993,
+          "assetId": 793400834,
+          "name": "zel-pdf-sources-v0.2.0-rc.21.tar.gz.sha256",
+          "size": 102,
+          "digest": "sha256:114cc526ae102f3b0f961597da7b42a367f3b1164608ad9a172b5384d3ae8431",
+          "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-pdf-sources-v0.2.0-rc.21.tar.gz.sha256",
+          "freshDownload": "pass",
+          "checksumTargetVerified": true
+        },
+        {
+          "repository": "mylife-inc/releases",
+          "releaseId": 458721993,
+          "assetId": 793400836,
+          "name": "template-software-platform-0.1.3.tar.gz",
+          "size": 6282,
+          "digest": "sha256:5412e9735419813ee519b68d3e5c8fdd314f0cb49c88472a9de8fdb8ac6a16ba",
+          "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/template-software-platform-0.1.3.tar.gz",
+          "freshDownload": "pass"
+        },
+        {
+          "repository": "mylife-inc/releases",
+          "releaseId": 458721993,
+          "assetId": 793400843,
+          "name": "template-api-platform-0.1.2.tar.gz",
+          "size": 6135,
+          "digest": "sha256:15121abc9fe6f4c11230d17b9d02bc7f4250b31d1692e975da19b140664c0504",
+          "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/template-api-platform-0.1.2.tar.gz",
+          "freshDownload": "pass"
+        },
+        {
+          "repository": "mylife-inc/releases",
+          "releaseId": 458721993,
+          "assetId": 793400845,
+          "name": "template-book-classic-0.3.0.tar.gz",
+          "size": 4544,
+          "digest": "sha256:78b2643a7dc7bd386e8b3459c09738a0131b8690856096b7fa87fc73f9612e54",
+          "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/template-book-classic-0.3.0.tar.gz",
+          "freshDownload": "pass"
+        },
+        {
+          "repository": "mylife-inc/releases",
+          "releaseId": 458721993,
+          "assetId": 793400846,
+          "name": "template-product-docs-0.1.0.tar.gz",
+          "size": 1297,
+          "digest": "sha256:f183fc035b1300dc8799592d008341162b5a1361d2b0f7402fb11f5e3dfdfd9f",
+          "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/template-product-docs-0.1.0.tar.gz",
+          "freshDownload": "pass"
+        },
+        {
+          "repository": "mylife-inc/releases",
+          "releaseId": 458721993,
+          "assetId": 793400856,
+          "name": "templates-catalog.json",
+          "size": 9540,
+          "digest": "sha256:a2ec924c3fc3fb4f6ad06a38999a929c4074558fd90f2bfa85a5ba689cde8f57",
+          "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/templates-catalog.json",
+          "freshDownload": "pass"
+        },
+        {
+          "repository": "mylife-inc/releases",
+          "releaseId": 458721993,
+          "assetId": 793400861,
+          "name": "template-book-study-0.2.0.tar.gz",
+          "size": 3995,
+          "digest": "sha256:c7eccf296906314f77bcfcddcbcc0cc70e24691820e95ceaa0ae96aaccb1be15",
+          "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/template-book-study-0.2.0.tar.gz",
+          "freshDownload": "pass"
+        },
+        {
+          "repository": "mylife-inc/releases",
+          "releaseId": 458721993,
+          "assetId": 793400862,
+          "name": "SHA256SUMS",
+          "size": 2690,
+          "digest": "sha256:78cd21a9a5a0bf49ab87db1722d1376cb3900bb904ec77d32c99ce1592cb2a6e",
+          "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/SHA256SUMS",
+          "freshDownload": "pass",
+          "pdfEntriesVerified": true
+        }
+      ]
+    },
+    "anonymousRemovedUrls": [
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel.rb",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-v0.2.0-rc.21-aarch64-apple-darwin.tar.gz",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-v0.2.0-rc.21-aarch64-unknown-linux-gnu.tar.gz",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-v0.2.0-rc.21-x86_64-unknown-linux-gnu.tar.gz",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-sources-v0.2.0-rc.21.tar.gz",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-sources-v0.2.0-rc.21.tar.gz.sha256",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-v0.2.0-rc.21-aarch64-unknown-linux-gnu.tar.gz.sha256",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-renderer-v0.2.0-rc.21-linux-x64.tar.gz",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-renderer-v0.2.0-rc.21-linux-arm64.tar.gz",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-renderer-v0.2.0-rc.21-win-arm64.tar.gz.sha256",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-renderer-v0.2.0-rc.21-darwin-arm64.tar.gz.sha256",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-renderer-v0.2.0-rc.21-darwin-x64.tar.gz.sha256",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-renderer-v0.2.0-rc.21-linux-x64.tar.gz.sha256",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-renderer-v0.2.0-rc.21-linux-arm64.tar.gz.sha256",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-winget-v0.2.0-rc.21.zip",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel.json",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-v0.2.0-rc.21-x86_64-unknown-linux-gnu.tar.gz.sha256",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-v0.2.0-rc.21-x86_64-apple-darwin.tar.gz",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-v0.2.0-rc.21-x86_64-pc-windows-msvc.zip.sha256",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/install.ps1",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-v0.2.0-rc.21-aarch64-pc-windows-msvc.zip.sha256",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-v0.2.0-rc.21-aarch64-apple-darwin.tar.gz.sha256",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/install.sh",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-v0.2.0-rc.21-x86_64-apple-darwin.tar.gz.sha256",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-v0.2.0-rc.21-x86_64-pc-windows-msvc.zip",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-v0.2.0-rc.21-aarch64-pc-windows-msvc.zip",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-renderer-v0.2.0-rc.21-win-x64.tar.gz.sha256",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-renderer-v0.2.0-rc.21-darwin-x64.tar.gz",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-renderer-v0.2.0-rc.21-win-x64.tar.gz",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-renderer-v0.2.0-rc.21-win-arm64.tar.gz",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.21/zel-renderer-v0.2.0-rc.21-darwin-arm64.tar.gz",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-v0.2.0-rc.21-x86_64-unknown-linux-gnu.tar.gz.sha256",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel.json",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-v0.2.0-rc.21-aarch64-pc-windows-msvc.zip.sha256",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel.rb",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-v0.2.0-rc.21-x86_64-pc-windows-msvc.zip",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-renderer-v0.2.0-rc.21-win-x64.tar.gz.sha256",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-v0.2.0-rc.21-x86_64-pc-windows-msvc.zip.sha256",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-renderer-v0.2.0-rc.21-linux-x64.tar.gz.sha256",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-v0.2.0-rc.21-x86_64-apple-darwin.tar.gz",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-sources-v0.2.0-rc.21.tar.gz.sha256",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-renderer-v0.2.0-rc.21-darwin-x64.tar.gz",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-renderer-v0.2.0-rc.21-darwin-x64.tar.gz.sha256",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-v0.2.0-rc.21-aarch64-apple-darwin.tar.gz",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-renderer-v0.2.0-rc.21-linux-x64.tar.gz",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/install.sh",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-winget-v0.2.0-rc.21.zip",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-v0.2.0-rc.21-x86_64-unknown-linux-gnu.tar.gz",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-v0.2.0-rc.21-x86_64-apple-darwin.tar.gz.sha256",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-v0.2.0-rc.21-aarch64-apple-darwin.tar.gz.sha256",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-v0.2.0-rc.21-aarch64-unknown-linux-gnu.tar.gz",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-renderer-v0.2.0-rc.21-win-arm64.tar.gz.sha256",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-v0.2.0-rc.21-aarch64-pc-windows-msvc.zip",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-renderer-v0.2.0-rc.21-win-arm64.tar.gz",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-renderer-v0.2.0-rc.21-linux-arm64.tar.gz.sha256",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-renderer-v0.2.0-rc.21-win-x64.tar.gz",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-v0.2.0-rc.21-aarch64-unknown-linux-gnu.tar.gz.sha256",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-sources-v0.2.0-rc.21.tar.gz",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-renderer-v0.2.0-rc.21-darwin-arm64.tar.gz",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-renderer-v0.2.0-rc.21-linux-arm64.tar.gz",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/zel-renderer-v0.2.0-rc.21-darwin-arm64.tar.gz.sha256",
+        "status": 404
+      },
+      {
+        "url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.21/install.ps1",
+        "status": 404
+      },
+      {
+        "url": "https://ghcr.io/v2/mylife-inc/zellij-base/manifests/0.2.0-rc.21",
+        "status": 404
+      },
+      {
+        "url": "https://ghcr.io/v2/mylife-inc/zellij-base/manifests/0.2.0-rc.21-all",
+        "status": 404
+      },
+      {
+        "url": "https://ghcr.io/v2/mylife-inc/zellij-base/manifests/0.2.0-rc.21-diagrams",
+        "status": 404
+      },
+      {
+        "url": "https://ghcr.io/v2/mylife-inc/zellij-base/manifests/0.2.0-rc.21-maths",
+        "status": 404
+      }
+    ],
+    "currentPublicNativeDownloads": {
+      "host": "x86_64-apple-darwin",
+      "results": [
+        {
+          "repository": "mylife-inc/Zellij",
+          "scope": "",
+          "archive": "zel-v0.2.0-rc.26-x86_64-apple-darwin.tar.gz",
+          "sha256": "6ef94ed0bf9731cf8e8e4778cc9595f0aab37f9a579078367a7c58564bc81222",
+          "taggedInstallersMatch": true,
+          "binarySha256": "30acba4cef9656bce89b2a08498e7969f5944ba6228f6757e932f8ddbc156327",
+          "version": "zel 0.2.0-rc.26"
+        },
+        {
+          "repository": "mylife-inc/releases",
+          "scope": "zellij",
+          "archive": "zel-v0.2.0-rc.26-x86_64-apple-darwin.tar.gz",
+          "sha256": "6ef94ed0bf9731cf8e8e4778cc9595f0aab37f9a579078367a7c58564bc81222",
+          "taggedInstallersMatch": true,
+          "binarySha256": "30acba4cef9656bce89b2a08498e7969f5944ba6228f6757e932f8ddbc156327",
+          "version": "zel 0.2.0-rc.26"
+        }
+      ]
+    },
+    "currentImagePulls": [
+      {
+        "jobId": 141502129350,
+        "runId": 46312583536,
+        "observations": [
+          "2026-11-29T21:31:19.8242691Z Inspecting configured publication: ghcr.io/mylife-inc/zellij/acceptance-static:0.2.0-rc.26",
+          "2026-11-29T21:31:21.2022644Z ghcr.io/mylife-inc/zellij/acceptance-static:0.2.0-rc.26: fresh pull and HTTP acceptance passed (ghcr.io/mylife-inc/zellij/acceptance-static@sha256:50e7023e401078f88ade53cf60bf5e104b37480c250041289e4c84f7799cab18)"
+        ]
+      },
+      {
+        "jobId": 141502129561,
+        "runId": 46312583536,
+        "observations": [
+          "2026-11-29T21:31:18.9048754Z Inspecting configured publication: ghcr.io/mylife-inc/zellij/acceptance-next:0.2.0-rc.26",
+          "2026-11-29T21:31:27.2156312Z ghcr.io/mylife-inc/zellij/acceptance-next:0.2.0-rc.26: fresh pull and HTTP acceptance passed (ghcr.io/mylife-inc/zellij/acceptance-next@sha256:810ede02598ee3b2f0b0f31dd256c956cafef86955ee73558487f9d8703bfb43)"
+        ]
+      }
+    ]
+  },
+  "workflowRuns": [
+    {
+      "id": 46248064387,
+      "name": "Zellij distribution inventory and retirement",
+      "head_sha": "f7e67c1c31b21f8d71fc9d4dc39f00482df033b2",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46248064387",
+      "created_at": "2026-11-29T09:34:20Z",
+      "updated_at": "2026-11-29T09:35:22Z",
+      "jobs": [
+        {
+          "id": 141299660312,
+          "name": "inventory",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46248064387/job/141299660312"
+        },
+        {
+          "id": 141299661576,
+          "name": "retire-images",
+          "status": "completed",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46248064387/job/141299661576"
+        }
+      ]
+    },
+    {
+      "id": 46249046475,
+      "name": "Zellij distribution inventory and retirement",
+      "head_sha": "8fd0f5876b553733646bad36e65294333f0053d7",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249046475",
+      "created_at": "2026-11-29T09:46:29Z",
+      "updated_at": "2026-11-29T09:48:39Z",
+      "jobs": [
+        {
+          "id": 141302795540,
+          "name": "inventory",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249046475/job/141302795540"
+        },
+        {
+          "id": 141302796718,
+          "name": "retire-images",
+          "status": "completed",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249046475/job/141302796718"
+        }
+      ]
+    },
+    {
+      "id": 46249048525,
+      "name": "CI",
+      "head_sha": "8fd0f5876b553733646bad36e65294333f0053d7",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525",
+      "created_at": "2026-11-29T09:46:30Z",
+      "updated_at": "2026-11-29T10:20:16Z",
+      "jobs": [
+        {
+          "id": 141302797961,
+          "name": "Engine",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141302797961"
+        },
+        {
+          "id": 141302798153,
+          "name": "Embedded schema is current",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141302798153"
+        },
+        {
+          "id": 141302798200,
+          "name": "Native images (arm64)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141302798200"
+        },
+        {
+          "id": 141302798213,
+          "name": "Website and book templates",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141302798213"
+        },
+        {
+          "id": 141302798260,
+          "name": "Showcase end to end",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141302798260"
+        },
+        {
+          "id": 141302798261,
+          "name": "websites / Websites (ubuntu-24.04-arm)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141302798261"
+        },
+        {
+          "id": 141302798264,
+          "name": "Native images (amd64)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141302798264"
+        },
+        {
+          "id": 141302798269,
+          "name": "websites / Websites (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141302798269"
+        },
+        {
+          "id": 141302798281,
+          "name": "book-pdf / LuaLaTeX (ubuntu-24.04-arm, docker)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141302798281"
+        },
+        {
+          "id": 141302798289,
+          "name": "Portable docs (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141302798289"
+        },
+        {
+          "id": 141302798299,
+          "name": "Rich website without HTTP",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141302798299"
+        },
+        {
+          "id": 141302798306,
+          "name": "native-packages / Compile shared rich renderer",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141302798306"
+        },
+        {
+          "id": 141302798308,
+          "name": "CLI",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141302798308"
+        },
+        {
+          "id": 141302798313,
+          "name": "book-pdf / LuaLaTeX (ubuntu-latest, docker)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141302798313"
+        },
+        {
+          "id": 141302798349,
+          "name": "Portable docs (windows-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141302798349"
+        },
+        {
+          "id": 141302798396,
+          "name": "next-pdf / Next PDF (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141302798396"
+        },
+        {
+          "id": 141302798411,
+          "name": "book-pdf / LuaLaTeX (ubuntu-latest, podman)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141302798411"
+        },
+        {
+          "id": 141302798413,
+          "name": "next-pdf / Next PDF (ubuntu-24.04-arm)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141302798413"
+        },
+        {
+          "id": 141302798482,
+          "name": "Portable docs (macos-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141302798482"
+        },
+        {
+          "id": 141303030513,
+          "name": "native-packages / Package and install (aarch64-apple-darwin)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141303030513"
+        },
+        {
+          "id": 141303030534,
+          "name": "native-packages / Package and install (x86_64-unknown-linux-gnu)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141303030534"
+        },
+        {
+          "id": 141303030547,
+          "name": "native-packages / Package and install (x86_64-pc-windows-msvc)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141303030547"
+        },
+        {
+          "id": 141303030565,
+          "name": "native-packages / Package and install (aarch64-pc-windows-msvc)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141303030565"
+        },
+        {
+          "id": 141303030569,
+          "name": "native-packages / Package and install (x86_64-apple-darwin)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141303030569"
+        },
+        {
+          "id": 141303030611,
+          "name": "native-packages / Package and install (aarch64-unknown-linux-gnu)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141303030611"
+        },
+        {
+          "id": 141303837926,
+          "name": "Combined image manifests",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141303837926"
+        },
+        {
+          "id": 141310268962,
+          "name": "Rich standalone file website",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141310268962"
+        },
+        {
+          "id": 141310269042,
+          "name": "scoop / Scoop (aarch64-pc-windows-msvc, powershell.exe)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141310269042"
+        },
+        {
+          "id": 141310269080,
+          "name": "homebrew / Homebrew (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141310269080"
+        },
+        {
+          "id": 141310269088,
+          "name": "scoop / Scoop (x86_64-pc-windows-msvc, pwsh)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141310269088"
+        },
+        {
+          "id": 141310269115,
+          "name": "homebrew / Homebrew (macos-15-intel)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141310269115"
+        },
+        {
+          "id": 141310269121,
+          "name": "homebrew / Homebrew (macos-15)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141310269121"
+        },
+        {
+          "id": 141310269124,
+          "name": "scoop / Scoop (aarch64-pc-windows-msvc, pwsh)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141310269124"
+        },
+        {
+          "id": 141310269137,
+          "name": "homebrew / Homebrew (ubuntu-24.04-arm)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141310269137"
+        },
+        {
+          "id": 141310269175,
+          "name": "scoop / Scoop (x86_64-pc-windows-msvc, powershell.exe)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141310269175"
+        },
+        {
+          "id": 141310269282,
+          "name": "winget / WinGet lifecycle (x86_64-pc-windows-msvc)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141310269282"
+        },
+        {
+          "id": 141310269289,
+          "name": "winget / WinGet lifecycle (aarch64-pc-windows-msvc)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141310269289"
+        },
+        {
+          "id": 141310270090,
+          "name": "winget / WinGet binary (${{ matrix.target }})",
+          "status": "completed",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46249048525/job/141310270090"
+        }
+      ]
+    },
+    {
+      "id": 46312577528,
+      "name": "Zellij distribution inventory and retirement",
+      "head_sha": "8fd0f5876b553733646bad36e65294333f0053d7",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46312577528",
+      "created_at": "2026-11-29T21:31:07Z",
+      "updated_at": "2026-11-29T21:32:57Z",
+      "jobs": [
+        {
+          "id": 141502112926,
+          "name": "inventory",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46312577528/job/141502112926"
+        },
+        {
+          "id": 141502114534,
+          "name": "retire-images",
+          "status": "completed",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46312577528/job/141502114534"
+        }
+      ]
+    },
+    {
+      "id": 46312583536,
+      "name": "Inspect published images and live providers",
+      "head_sha": "f7e67c1c31b21f8d71fc9d4dc39f00482df033b2",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46312583536",
+      "created_at": "2026-11-29T21:31:10Z",
+      "updated_at": "2026-11-29T21:31:30Z",
+      "jobs": [
+        {
+          "id": 141502129350,
+          "name": "inspect (static)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46312583536/job/141502129350"
+        },
+        {
+          "id": 141502129561,
+          "name": "inspect (next)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46312583536/job/141502129561"
+        },
+        {
+          "id": 141502130475,
+          "name": "live-providers",
+          "status": "completed",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46312583536/job/141502130475"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "zellij-rc21-inventory-before-2026-11-29.zip",
+      "runId": 46248064387,
+      "artifactId": 15305062012,
+      "sha256": "a8037502d9d92fd4127fa66d0f6b6fa3901bd804cf2dfaa580c970b8e5a54cee",
+      "bytes": 284871
+    },
+    {
+      "path": "zellij-rc21-inventory-qualification-2026-11-29.zip",
+      "runId": 46249046475,
+      "artifactId": 15304803438,
+      "sha256": "bcb50c82576ef0ed2c829b08d262180b614a11fbd13eaf64b3348cd52db2bb34",
+      "bytes": 285297
+    },
+    {
+      "path": "zellij-rc21-inventory-after-2026-11-29.zip",
+      "runId": 46312577528,
+      "artifactId": 15330468087,
+      "sha256": "6acb35e82d79fd043fea7e7afa985e83d9e02f9cf8614ad796c318769d096eec",
+      "bytes": 281821
+    }
+  ],
+  "boundaries": [
+    "Current v0.2.0-rc.26, owned installation channels and production guides remain unchanged.",
+    "No provider deployment or catalog approval is performed.",
+    "Historical rendering and hydration findings remain open.",
+    "This completed plan must not be reused after repository heads change."
+  ]
+}

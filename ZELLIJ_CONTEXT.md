@@ -8,7 +8,22 @@ External test projects are not Zellij deliverables or product backlog.
 Last refreshed: **2026-11-29**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
 
-**2026-11-29: scoped rc.21 retirement prepared**
+**2026-11-29: scoped rc.21 retirement complete**
+
+PR #283 merges as `3b79802`, tree-identical to qualified `8fd0f58`. The
+[completed record](specs/zellij-rc21-retirement-2026-11-29.md) retains the exact
+plan, execution journal and three hash-verified original inventory artifacts.
+All 37 source CI jobs and hosted preflight pass on attempt 1. Owner-approved
+execution removes 62 obsolete installation assets and 14 exclusive base-image
+versions, preserving both release records/tags and all 30 PDF/template/checksum
+assets at their original URLs. The pages now carry archival notices linking rc.26.
+Independent verification `46312577528` preserves all 32 refs, 20 other releases,
+260 protected manifest dependencies and 4,800 unreferenced versions. Fresh retained
+downloads, 66 removed-URL checks, both current Mac download mirrors and current
+static/Next image pulls (`46312583536`) pass. No provider deployment or new CLI
+release occurs. The plan is spent; do not rerun it after the bound heads change.
+
+**Earlier 2026-11-29 checkpoint: scoped rc.21 retirement prepared**
 
 The [rc.21 plan](specs/zellij-rc21-retirement-2026-11-29.md) preserves both
 release pages/tags and 15 original PDF/template/checksum assets per mirror.
@@ -16,8 +31,9 @@ It selects exactly 62 obsolete installation/renderer assets and 14 exclusive
 base-image versions. The release pages will be marked archival and point to
 rc.26. The new executor and 24 guard tests keep all unrelated releases, protected
 refs, shared manifests and unreferenced history intact; apply requires exact
-source CI and hosted read-only qualification. Preparation is not execution:
-no assets/images are deleted yet. Source/runtime URLs and licensing stay intact.
+source CI and hosted read-only qualification. At that preparation checkpoint,
+no assets/images had been deleted. The completed result is recorded above;
+source/runtime URLs and licensing stay intact.
 
 **2026-11-28: rc.26 generated delivery qualification complete**
 

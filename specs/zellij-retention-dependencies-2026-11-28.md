@@ -3,6 +3,12 @@
 Status: read-only review complete. This is not an executable deletion plan.
 No release, tag, asset or image version was removed.
 
+Follow-up on 29 November: the separately qualified
+[rc.21 cleanup](zellij-rc21-retirement-2026-11-29.md) is complete. It preserves
+the original PDF runtime/source and template assets in place, and removes only
+the reviewed installation assets and exclusive base-image versions. The counts
+and candidate decisions below remain the original 28 November observations.
+
 ## Observed inventory
 
 Hosted inventory [46233590919](https://github.com/mylife-inc/Zellij/actions/runs/46233590919)
