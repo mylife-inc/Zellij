@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "fixtureCorrection": "1fe44b847c878f15a2e234459b65cb37382603d7",
+  "productionRuntimeChanged": false,
+  "assertionsOrDeadlinesRelaxed": false,
+  "original": {
+    "source": "98ae4777ee4f0cdfbc2567c29c494d891130ac68",
+    "runId": 46507017600,
+    "attempts": [
+      {
+        "attempt": 1,
+        "jobId": 142160091237,
+        "conclusion": "cancelled",
+        "startedAt": "2026-11-30T20:31:44Z",
+        "completedAt": "2026-11-30T20:46:45Z",
+        "classification": "runner-capacity-before-assignment",
+        "executedSteps": 0,
+        "annotations": [
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/mylife-inc/Zellij/blob/98ae4777ee4f0cdfbc2567c29c494d891130ac68/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "failure",
+            "title": "",
+            "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+            "raw_details": ""
+          },
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/mylife-inc/Zellij/blob/98ae4777ee4f0cdfbc2567c29c494d891130ac68/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "notice",
+            "title": "",
+            "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+            "raw_details": ""
+          }
+        ]
+      },
+      {
+        "attempt": 2,
+        "jobId": 142178750626,
+        "conclusion": "cancelled",
+        "startedAt": "2026-11-30T21:01:53Z",
+        "completedAt": "2026-11-30T21:16:53Z",
+        "classification": "runner-capacity-before-assignment",
+        "executedSteps": 0,
+        "annotations": [
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/mylife-inc/Zellij/blob/98ae4777ee4f0cdfbc2567c29c494d891130ac68/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "failure",
+            "title": "",
+            "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+            "raw_details": ""
+          },
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/mylife-inc/Zellij/blob/98ae4777ee4f0cdfbc2567c29c494d891130ac68/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "notice",
+            "title": "",
+            "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+            "raw_details": ""
+          }
+        ]
+      },
+      {
+        "attempt": 3,
+        "jobId": 142239780011,
+        "conclusion": "failure",
+        "startedAt": "2026-11-30T22:41:51Z",
+        "completedAt": "2026-11-30T22:43:11Z",
+        "classification": "copied-test-executable-returned-failed",
+        "engineTestsPassed": 26,
+        "engineTestsFailed": 1,
+        "os": "macOS 26.7.2 ARM",
+        "imageVersion": "20261123.0526.1",
+        "exitCodeOrSignalCaptured": false,
+        "originalFailure": "zellij-runtime-probe-2026-11-30.txt"
+      }
+    ]
+  },
+  "isolatedDiagnostic": {
+    "source": "95c3de870e612c7ca9a12de96659509dac4b3200",
+    "runId": 46530712536,
+    "macos15Job": 142243562345,
+    "macos26Job": 142243561736,
+    "result": "original copied fixture exited zero on both; signature checks passed"
+  },
+  "boundedComparison": {
+    "source": "ad351d6c9c11caad86eac628a61b879d4ee7a549",
+    "runId": 46532050823,
+    "attempt": 1,
+    "conclusion": "success",
+    "platforms": [
+      {
+        "runnerLabel": "macos-15",
+        "artifactId": 15433080656,
+        "artifactSha256": "c7ec598bea9c6448ef176bf246df24da8abf500d9836ddc0628e0997ba5e1bcb",
+        "artifactBytes": 53902,
+        "artifactFile": "runtime-probe-2026-11-30/runtime-probe-macos-15.zip",
+        "baseline": {
+          "fullCrateRuns": 16,
+          "testsPerRun": 27,
+          "failures": 0
+        },
+        "candidate": {
+          "fullCrateRuns": 16,
+          "testsPerRun": 27,
+          "failures": 0
+        },
+        "releasedRc28Copies": {
+          "ready": 16,
+          "failed": 0
+        },
+        "jobId": 142248233748
+      },
+      {
+        "runnerLabel": "macos-26",
+        "artifactId": 15432842409,
+        "artifactSha256": "3d01fea89ce80889cc9bbb5bc6ace0acfe3b1933770648c06e680ad5053dff23",
+        "artifactBytes": 53973,
+        "artifactFile": "runtime-probe-2026-11-30/runtime-probe-macos-26.zip",
+        "baseline": {
+          "fullCrateRuns": 16,
+          "testsPerRun": 27,
+          "failures": 0
+        },
+        "candidate": {
+          "fullCrateRuns": 16,
+          "testsPerRun": 27,
+          "failures": 0
+        },
+        "releasedRc28Copies": {
+          "ready": 16,
+          "failed": 0
+        },
+        "jobId": 142248234215
+      }
+    ],
+    "originalFailureReproduced": false,
+    "originalTerminationCauseEstablished": false,
+    "diagnosticCodeMerged": false
+  },
+  "localVerification": {
+    "engineTestsPassed": 27,
+    "formatting": "passed",
+    "clippyWarningsDenied": "passed"
+  },
+  "sourceQualification": {
+    "source": "1fe44b847c878f15a2e234459b65cb37382603d7",
+    "ciRun": 46532521217,
+    "jobsPassed": 38,
+    "merge": "54c11d57bd13f48b18be40938255ce6838c96109",
+    "mergedTreeIdentical": true,
+    "fullRecord": "zellij-release-resumption-2026-11-30.json"
+  }
+}

@@ -78,9 +78,14 @@ command or a replacement for upstream source, native and PDF qualification.
 
 ## Verification
 
-Implementation commit `47939b7` is reviewed in
-[PR #291](https://github.com/mylife-inc/Zellij/pull/291), which also records
-source CI and the resulting integration commit. Local verification passes all
+Implementation commit `47939b7` lands through
+[PR #291](https://github.com/mylife-inc/Zellij/pull/291) as `54c11d5`, tree-identical
+to qualified source `1fe44b8`.
+[Source CI 46532521217](https://github.com/mylife-inc/Zellij/actions/runs/46532521217)
+passes all 38 executable jobs on attempt 1, with one conditional job skipped.
+All six native packages and installer lifecycle checks pass. The hash-verified
+browser report records 556 expected cases, 173 conditional skips, zero retries
+and zero runner errors. Local verification passes all
 30 publisher/archive cases, all 79 release-tool cases and all 212 tests in the
 workflow's tooling gate. `actionlint` passes for both changed workflows.
 
@@ -104,4 +109,8 @@ read-only rc.28 checks do not claim an actual new release has been published.
 Qualification also exposes a [Mac executable-fixture failure](zellij-runtime-probe-fixture-2026-11-30.md)
 after two separate runner-capacity cancellations. The fixture correction keeps
 its original assertions and deadlines and changes no production runtime code.
-Fresh source qualification is required before integration.
+Fresh source qualification passes as recorded above. The separate macOS 15/26
+comparison passes all 16 full-crate runs per fixture and all 16 fresh released
+CLI copies per platform. It does not reproduce or explain the original failure;
+the original attempts and both hash-verified diagnostic artifacts remain retained.
+No diagnostic runtime instrumentation ships from that investigation.
