@@ -39,6 +39,18 @@ is also rejected for that session. Restore the configuration to recover, or
 stop and restart to intentionally select another layout or renderer. Replaced
 symlinks/junctions are rejected rather than followed.
 
+When converting a plain Markdown folder to the `version: 1` / `content/`
+layout, stop the watcher first, move the documents and create `zel.yaml`, then
+restart `zel watch`. Adding or editing a legacy, unversioned `zel.yaml` for
+presentation settings does not change the folder layout.
+
+<Callout type="info" title="Layout guard corrected after rc.26">
+The source now rejects a flat-to-versioned layout change during a running
+session and resumes checking when the original layout is restored. Published
+rc.26 can silently switch to `content/` in this case; stop and restart it before
+converting the layout. The correction will be included in a later CLI candidate.
+</Callout>
+
 Legacy `.` discovery pins the resolved content folder for the session. Sibling
 output and unrelated repository files do not trigger validation or rebuilding.
 

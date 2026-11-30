@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-29",
+  "status": "source-corrected-hosted-qualification-pending",
+  "baselineCommit": "817354dd09bf96121e138f4596e8636f217e3ee5",
+  "fixCommit": "1c083bbbae087d532a1fd6385cbd1dca3e1dbca5",
+  "releasedReproduction": {
+    "candidate": "v0.2.0-rc.26",
+    "scenario": "flat portable preview gains a versioned zel.yaml while watching",
+    "initialOriginalHeading": true,
+    "afterOriginalHeading": false,
+    "afterNestedHeading": true,
+    "layoutErrorReported": false
+  },
+  "before": {
+    "newSnapshotTestsFailed": 2,
+    "realCliFailure": "watch/bare silently selected the newly configured nested content instead of reporting a layout change"
+  },
+  "after": {
+    "rust": {
+      "suites": 64,
+      "passed": 865,
+      "failed": 0,
+      "ignored": 5
+    },
+    "snapshotTestsPassed": 6,
+    "realCliScenarios": [
+      "watch/bare: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+      "watch/legacy: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+      "watch/explicit: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+      "view/bare: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+      "view/legacy: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+      "view/explicit: rejects flat-to-versioned changes, preserves the session and recovers without restart."
+    ],
+    "clippy": "pass with -D warnings",
+    "formatting": "pass",
+    "workflowLint": "pass",
+    "diffCheck": "pass"
+  },
+  "hostedQualification": {
+    "status": "pending",
+    "requiredNativeWatchPlatforms": [
+      "ubuntu-latest",
+      "macos-latest",
+      "windows-latest"
+    ]
+  },
+  "distribution": {
+    "publishedCandidate": "v0.2.0-rc.26",
+    "fixPublishedInCandidate": false
+  }
+}

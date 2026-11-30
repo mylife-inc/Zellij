@@ -8,6 +8,19 @@ External test projects are not Zellij deliverables or product backlog.
 Last refreshed: **2026-11-29**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
 
+**2026-11-29: flat-folder watch layout correction**
+
+The [watch layout record](specs/zellij-watch-layout-2026-11-29.md) reproduces
+released rc.26 silently switching a running flat-folder preview/validator to
+`content/` when a versioned `zel.yaml` is introduced. Source `1c083bb` moves
+layout validation ahead of the flat snapshot path, retaining the previous
+preview and allowing recovery after restoring the original layout. Both new
+snapshot tests fail before the fix; all six snapshot tests, 865 workspace tests
+and six real CLI scenarios pass afterward. CI now runs those scenarios on
+Linux/macOS/Windows. Hosted qualification and merge remain pending. The guides
+document the rc.26 stop/restart workaround; this fix needs a later CLI candidate.
+It is separate from the historical browser timing findings and provider checks.
+
 **2026-11-29: scoped rc.21 retirement complete**
 
 PR #283 merges as `3b79802`, tree-identical to qualified `8fd0f58`. The
