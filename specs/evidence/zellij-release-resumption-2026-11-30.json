@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "implementation": "47939b7f74dbf8a67bff77b7ecaef42b5694f8fc",
+  "pullRequest": "https://github.com/mylife-inc/Zellij/pull/291",
+  "localTests": {
+    "publisherAndArchive": 30,
+    "releaseTools": 79,
+    "workflowTools": 212,
+    "failures": 0,
+    "workflowLint": "passed"
+  },
+  "publishedChecks": [
+    {
+      "repository": "mylife-inc/Zellij",
+      "releaseId": 463520521,
+      "tag": "v0.2.0-rc.28",
+      "mode": "read-only",
+      "assetCount": 58,
+      "bytes": 1533193859,
+      "uploaded": 0,
+      "priorAssetIdsAndDigestsPreserved": true,
+      "inventorySha256": "0fb4805171d83589f413bad218f127cb7ea6579ff35d80d1e515a212c0d511b0"
+    },
+    {
+      "repository": "mylife-inc/releases",
+      "releaseId": 463526384,
+      "tag": "zellij-v0.2.0-rc.28",
+      "mode": "read-only",
+      "assetCount": 58,
+      "bytes": 1533193859,
+      "uploaded": 0,
+      "priorAssetIdsAndDigestsPreserved": true,
+      "inventorySha256": "cfe3dcca1401c930f802b65e58ca3374d7b9a7253b33a41813ca4e2ec3db1d27"
+    }
+  ],
+  "newCandidatePublished": false
+}

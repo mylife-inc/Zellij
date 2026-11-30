@@ -78,7 +78,13 @@ command or a replacement for upstream source, native and PDF qualification.
 
 ## Verification
 
-Local release-tool tests cover partial-publication resumption across processes,
+Implementation commit `47939b7` is reviewed in
+[PR #291](https://github.com/mylife-inc/Zellij/pull/291), which also records
+source CI and the resulting integration commit. Local verification passes all
+30 publisher/archive cases, all 79 release-tool cases and all 212 tests in the
+workflow's tooling gate. `actionlint` passes for both changed workflows.
+
+These tests cover partial-publication resumption across processes,
 no-op reruns, lost and truncated responses, a real socket disconnected after the
 server commits an upload, bounded failures, credentials/endpoint handling,
 paginated drafts/assets, metadata preservation, immutable releases, conflicts,
@@ -90,6 +96,7 @@ per repository, matching 1,533,193,859 local bytes, with zero uploaded files.
 The receipt IDs are development release `463520521` and shared release
 `463526384`. No release page, asset, tag, image or installer channel is modified.
 
-Source CI and the fixing merge will be recorded after qualification. A future
-candidate still needs real publication acceptance; synthetic recovery tests and
+The [compact evidence](evidence/zellij-release-resumption-2026-11-30.json)
+records those read-only checks, including comparison with the prior published
+asset IDs and digests. A future candidate still needs real publication acceptance; synthetic recovery tests and
 read-only rc.28 checks do not claim an actual new release has been published.

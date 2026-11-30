@@ -15,9 +15,12 @@ both tagged release upload steps with an append-only publisher. It checks the
 whole inventory, preserves completed asset IDs/digests and metadata, reconciles
 uncertain responses and publishes new drafts only after complete verification.
 WinGet ZIP generation now normalizes timestamps and modes for reproducible
-publication retries. Synthetic recovery tests and read-only checks of all 58
-rc.28 assets in each repository pass. Source CI/merge remain pending. This is
-release tooling only; rc.28 remains the current CLI and no distribution changes.
+publication retries. All 212 workflow-tool tests (including 30 publisher/archive
+cases), workflow lint and read-only checks of all 58 rc.28 assets in each
+repository pass. Implementation `47939b7` and source qualification/integration
+are tracked in [PR #291](https://github.com/mylife-inc/Zellij/pull/291). This is
+release tooling only; rc.28 remains the current CLI. Actual publication with the
+new workflow belongs to the next candidate.
 
 **2026-11-30: rc.28 release and documentation delivery complete**
 
