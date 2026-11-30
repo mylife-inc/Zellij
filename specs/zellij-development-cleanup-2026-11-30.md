@@ -14,13 +14,13 @@ not establish that every descendant's OS resources have already settled.
 
 The correction explicitly removes the owned session after stopping its process
 tree. Directory-not-empty, permission-denied and would-block failures are
-retried at 20 ms intervals for up to two seconds. Missing directories count as
-already removed. Other errors return immediately; persistent failures retain
+retried at 20 ms intervals for up to two seconds. A missing root counts as already removed; a missing child while the root still
+exists remains retryable. Other errors return immediately; persistent failures retain
 the session and identify its path in the CLI error. Unwinding uses the same
 bounded cleanup and reports a warning. Verified caches and sibling sessions
 are outside the removal scope. Existing acceptance deadlines are unchanged.
 
-Three deterministic fault tests cover transient recovery for all three error
+Three deterministic fault tests cover transient recovery for the retryable error
 classes, retained shared cache targets (including directory links on Unix),
 already removed output, bounded persistent failure and immediate propagation
 of other errors. These test the correction's behavior; they do not prove which

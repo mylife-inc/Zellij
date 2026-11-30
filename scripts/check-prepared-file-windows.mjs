@@ -85,7 +85,15 @@ $handle = [DirectoryLock]::CreateFileW($args[0], 0, 3, [IntPtr]::Zero, 3, 0x0200
 if ($handle.IsInvalid) { throw [System.ComponentModel.Win32Exception]::new([System.Runtime.InteropServices.Marshal]::GetLastWin32Error()) }
 try { [Console]::WriteLine('LOCKED'); [Console]::ReadLine() | Out-Null } finally { $handle.Dispose() }
 `);
-  const { watchPreparation } = await import(pathToFileURL(path.resolve('engine/packages/zellij/dist/cli/watch-preparation.js')).href);
+  // The unbundled engine graph is for Next's compiler, not Node's ESM loader.
+  // Bundle this test entry with the same dependency boundary as the CLI.
+  const watchModule = path.join(root, 'watch.mjs');
+  await build({ entryPoints: ['engine/packages/zellij/src/cli/watch-preparation.ts'], bundle: true,
+    platform: 'node', format: 'esm', outfile: watchModule,
+    external: ['react', 'react-dom', 'next', 'next/*', 'remark-math', 'rehype-mathjax', 'mermaid'],
+    banner: { js: "import { createRequire as __createRequire } from 'node:module'; const require = __createRequire(import.meta.url);" },
+  });
+  const { watchPreparation } = await import(pathToFileURL(watchModule).href);
   const app = path.join(root, 'app');
   const content = path.join(app, 'content');
   await mkdir(path.join(content, 'assets'), { recursive: true });

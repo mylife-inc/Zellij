@@ -43,3 +43,10 @@ messages makes four cases fail at warning deduplication. The correction ignores
 only generated asset-staging names for comparison and still reports the original
 error. Initial draft CI/PDF/docs runs were cancelled for this source correction;
 only fresh qualification of the corrected head establishes acceptance.
+
+The first hosted fixture attempt (`46420123675` / `141853205485`) passes the
+existing prepared-file checks, then fails before opening a directory handle:
+Node cannot execute the unbundled engine graph's extensionless ESM imports.
+The fixture now bundles its watch entry with the same dependency boundary as
+the CLI. This fixture import error is separate from the original product lock
+recovery defect; it does not constitute successful real-handle acceptance.
