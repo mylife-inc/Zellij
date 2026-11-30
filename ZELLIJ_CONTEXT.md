@@ -8,6 +8,36 @@ External test projects are not Zellij deliverables or product backlog.
 Last refreshed: **2026-11-30**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
 
+**2026-11-30: rc.28 published and installed; delivery checks finishing**
+
+Rc.28 is published in both repositories with 58 matching assets. PR #288 merges
+as `25d649e`, matching qualified `e8cb853`; source CI passes 38 executable jobs
+and PDF qualification passes nine. Tagged release `46432779975` retains a
+runner-capacity cancellation and a later interrupted upload. Recovery adds only
+the missing original Intel Mac archive, preserving 57 existing asset IDs/digests,
+and publishes the exact-byte mirror. Independent public acceptance `46445819318`
+passes all 18 jobs without rebuilding or replacing artifacts. Both-mirror Mac
+checks and installed default-home cold/offline operations with an empty PATH pass.
+The owned channel PRs #3 are merged after four lifecycle checks each; actual
+rc.26-to-rc.28 upgrades are running. Production guides remain pending. See the
+[release record](specs/zellij-rc28-release-2026-11-30.md). The upload path needs
+resumption hardening; historical timing findings and deferred providers remain
+separate. Rc.27's failed tag and partial images remain unchanged.
+
+**Earlier 2026-11-30: rc.28 final source qualification and tagged release**
+
+PR #288 merges as `25d649e`, tree-identical to qualified `e8cb853`. All 38
+executable source CI jobs and nine cached-PDF jobs pass on attempt 1; the browser
+artifact records 556 expected cases with no retries or captured runner errors.
+All six native packages pass, including 36 installed watch-layout checks, cached
+development recovery and shutdown. The real Windows handle gate proves rename
+denial, preservation and recovery without another edit. Its earlier fixture
+import and metadata-handle failures remain recorded. Tag `v0.2.0-rc.28` points
+to that merge, and release `46432779975` is running. Public downloads, owned
+channels, local installation and production guides still need acceptance.
+See the [release record](specs/zellij-rc28-release-2026-11-30.md). Rc.27 is not a
+published native candidate; its failed run and partial images remain intact.
+
 **2026-11-30: rc.27 blocked; rc.28 Windows recovery preparation**
 
 Rc.27 source qualification passes 37 CI jobs; PDF qualification passes after

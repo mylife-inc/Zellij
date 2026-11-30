@@ -26,3 +26,11 @@ already removed output, bounded persistent failure and immediate propagation
 of other errors. These test the correction's behavior; they do not prove which
 OS error occurred in the original hosted run. Fresh native acceptance must
 verify clean shutdown on all six targets.
+
+## Qualified native behavior
+
+Final source `e8cb853`, run `46425609572`, passes all six native package jobs.
+Each log confirms cold, offline and quiet cached-development shutdown. The
+unchanged Linux ARM session-removal assertion passes after the correction.
+This verifies the bounded cleanup behavior without inventing the original
+unrecorded OS error.

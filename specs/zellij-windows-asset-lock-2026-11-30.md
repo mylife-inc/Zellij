@@ -60,3 +60,12 @@ A dedicated Windows preparation job gates native compilation in both source and
 release workflows; the equivalent late package-step invocation is removed.
 The real denial assertion remains mandatory, and this gate must pass before
 any native package is qualified.
+
+## Real-handle acceptance
+
+Source `e8cb853` passes dedicated Windows job `141871808071` in run
+`46425609572`. The [original success lines](evidence/zellij-windows-lock-acceptance-2026-11-30.txt)
+confirm file and directory one-shot rename denial, preserved output while held,
+and recovery after release without another edit. The fixture additionally
+checks unchanged manifest/revision during denial, duplicate-error suppression
+and removal of temporary stages. Full native/release qualification is separate.
