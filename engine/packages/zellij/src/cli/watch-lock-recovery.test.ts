@@ -39,7 +39,9 @@ async function fixture(target: string, code: string) {
   vi.mocked(rename).mockImplementation(async (from, to) => {
     if (from === path.join(output, 'assets')) {
       attempts++;
-      if (locked) throw Object.assign(new Error('asset directory locked'), { code });
+      if (locked) throw Object.assign(new Error(`${code}: permission denied, rename '${from}' -> '${to}'`), {
+        code, syscall: 'rename', path: from, dest: to,
+      });
     }
     await native.rename(from, to);
   });
