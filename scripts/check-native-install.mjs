@@ -161,6 +161,10 @@ try {
     assert.equal((await run(executable, ['ns', '-p', name], env)).stdout, preset.yaml, `Installed preset ${name}`);
   }
   console.log(`Installed authoring model and all ${presets.length} editable presets match the tagged source without external tools.`);
+  // Exercise the layout guard in the installed archive, including public downloads.
+  execFileSync(process.execPath, ['scripts/check-watch-layout.mjs', executable], {
+    env: process.env, stdio: 'inherit', timeout: 180000,
+  });
   const templates = JSON.parse((await run(executable, ['templates', '--json', '--offline'], env)).stdout);
   assert.deepEqual(templates.templates.map(t => t.id).sort(), [
     'api-platform', 'book-classic', 'book-study', 'book-technical', 'creative-studio',

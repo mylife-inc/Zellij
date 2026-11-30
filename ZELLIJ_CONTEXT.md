@@ -5,8 +5,17 @@ tests only. Keep third-party project identities, local case studies and delivery
 details out of tracked files, pull requests, release notes, logs and artifacts.
 External test projects are not Zellij deliverables or product backlog.
 
-Last refreshed: **2026-11-29**. Initial review baseline: local `main` at
+Last refreshed: **2026-11-30**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
+
+**2026-11-30: rc.27 watch-layout candidate preparation**
+
+The [rc.27 record](specs/zellij-rc27-release-2026-11-30.md) packages PR #285's
+flat-folder watch correction. Installed-archive acceptance now exercises all
+six layout scenarios, including the public downloads on six native targets.
+Source preparation is not publication; rc.26 remains the installation target
+until fresh qualification and release acceptance pass. Template identities,
+PDF licensing, provider/catalog boundaries and old distributions are unchanged.
 
 **2026-11-29: flat-folder watch layout correction**
 
