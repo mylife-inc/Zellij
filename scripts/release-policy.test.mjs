@@ -232,11 +232,21 @@ test('workflow effects are gated by the checked release policy', () => {
   assert.ok(step(jobs.docs, 'Documentation publishes independently'));
   assert.doesNotMatch(JSON.stringify(jobs.docs), /NETLIFY_AUTH_TOKEN|NETLIFY_SITE_ID|DEPLOY_DOCS/);
   assert.equal(step(jobs.publish, 'Keep the installer current in the releases repository').if, "needs.verify.outputs.stable == 'true' && env.HAS_RELEASES_TOKEN == 'true'");
-  for (const release of jobs.publish.steps.filter(s => s.uses?.startsWith('softprops/action-gh-release'))) {
-    assert.equal(release.with.prerelease, '${{ needs.verify.outputs.prerelease }}');
-    assert.equal(release.with.make_latest, '${{ needs.verify.outputs.stable }}');
-    assert.ok(release.with.body_path.endsWith('release-notes.md'));
+  const publishers = jobs.publish.steps.filter(s => s.run?.includes('node scripts/publish-release.mjs'));
+  assert.equal(publishers.length, 2);
+  assert(!jobs.publish.steps.some(s => s.uses?.startsWith('softprops/action-gh-release')));
+  for (const release of publishers) {
+    assert.equal(release.env.VERSION, '${{ github.ref_name }}');
+    assert.match(release.run, /release-notes\.md/);
+    assert.match(release.run, /--receipt=/);
   }
+  assert.equal(publishers[0].env.GH_TOKEN, '${{ github.token }}');
+  assert.match(publishers[0].run, /--target="\$GITHUB_SHA" --generate-notes/);
+  assert.equal(publishers[1].env.GH_TOKEN, '${{ secrets.RELEASES_GITHUB_TOKEN }}');
+  assert.equal(publishers[1].if, "env.HAS_RELEASES_TOKEN == 'true'");
+  assert.match(publishers[1].run, /--scope=zellij/);
+  assert.match(step(jobs.publish, 'Write pinned release installation instructions').run, /package-winget\.mjs/);
+  assert.equal(step(jobs.publish, 'Retain publication receipts even after interruption').if, 'always()');
   const base = workflow('base-image');
   assert.equal(base.jobs.build.if, "github.ref == 'refs/heads/main'");
   for (const job of Object.values(base.jobs)) {

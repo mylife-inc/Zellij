@@ -65,7 +65,7 @@ jobs:
           node scripts/package-native.mjs "$VERSION" --check-version
           node scripts/release-policy.mjs outputs "$VERSION" >> "$GITHUB_OUTPUT"
       - run: npm ci
-      - run: node --test scripts/homebrew-formula.test.mjs scripts/scoop-manifest.test.mjs scripts/winget-manifest.test.mjs scripts/release-policy.test.mjs scripts/download-release.test.mjs
+      - run: node --test scripts/publish-release.test.mjs scripts/homebrew-formula.test.mjs scripts/scoop-manifest.test.mjs scripts/winget-manifest.test.mjs scripts/release-policy.test.mjs scripts/download-release.test.mjs
       - run: npm run typecheck
       - run: npm test
       - run: npm run build --workspace @shebka/zellij
@@ -332,7 +332,7 @@ jobs:
       # image build to the manifest merge, which is finished by the time this
       # job starts.
       #
-      # It was also wrong on success. `files: artifacts/*` below attaches what
+      # It was also wrong on success. The publisher below attaches what
       # this downloads, so every one of those digest files would have been
       # published as a release asset beside the binaries.
       #
@@ -391,19 +391,18 @@ jobs:
           node scripts/homebrew-formula.mjs "$VERSION" artifacts/SHA256SUMS > artifacts/zel.rb
           node scripts/scoop-manifest.mjs "$VERSION" artifacts/SHA256SUMS > artifacts/zel.json
           node scripts/winget-manifest.mjs "$VERSION" artifacts/SHA256SUMS "$RUNNER_TEMP/winget-manifests"
-          (cd "$RUNNER_TEMP/winget-manifests" && zip -X "$GITHUB_WORKSPACE/artifacts/zel-winget-${VERSION}.zip" ./*.yaml)
+          node scripts/package-winget.mjs "$RUNNER_TEMP/winget-manifests" "artifacts/zel-winget-${VERSION}.zip"
           scripts/publish.sh checksums artifacts
           node scripts/release-policy.mjs notes "$VERSION" "$GITHUB_REPOSITORY" '' "$REGISTRY/$IMAGE" > "$RUNNER_TEMP/release-notes.md"
           node scripts/release-policy.mjs notes "$VERSION" "$RELEASES_REPO" zellij "$REGISTRY/$IMAGE" > "$RUNNER_TEMP/shared-release-notes.md"
 
-      - uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ github.ref_name }}
-          prerelease: ${{ needs.verify.outputs.prerelease }}
-          make_latest: ${{ needs.verify.outputs.stable }}
-          generate_release_notes: true
-          files: artifacts/*
-          body_path: ${{ runner.temp }}/release-notes.md
+      - name: Resume verified development release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ github.ref_name }}
+        run: |
+          node scripts/publish-release.mjs "$GITHUB_REPOSITORY" "$VERSION" artifacts "$RUNNER_TEMP/release-notes.md" \
+            --target="$GITHUB_SHA" --generate-notes --receipt="$RUNNER_TEMP/release-primary.json"
 
       # Shared releases use `zellij-<version>` because the repository holds
       # artifacts for several projects. Installers also live on its main branch
@@ -459,16 +458,20 @@ jobs:
       # installer resolves the newest tag carrying this scope.
       - name: Publish to the public releases repository
         if: env.HAS_RELEASES_TOKEN == 'true'
-        uses: softprops/action-gh-release@v2
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_GITHUB_TOKEN }}
+          VERSION: ${{ github.ref_name }}
+        run: |
+          node scripts/publish-release.mjs "$RELEASES_REPO" "$VERSION" artifacts "$RUNNER_TEMP/shared-release-notes.md" \
+            --scope=zellij --receipt="$RUNNER_TEMP/release-shared.json"
+
+      - name: Retain publication receipts even after interruption
+        if: always()
+        uses: actions/upload-artifact@v7
         with:
-          repository: ${{ env.RELEASES_REPO }}
-          token: ${{ secrets.RELEASES_GITHUB_TOKEN }}
-          tag_name: zellij-${{ github.ref_name }}
-          name: Zellij ${{ github.ref_name }}
-          prerelease: ${{ needs.verify.outputs.prerelease }}
-          make_latest: ${{ needs.verify.outputs.stable }}
-          files: artifacts/*
-          body_path: ${{ runner.temp }}/shared-release-notes.md
+          name: release-publication-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/release-*.json
+          if-no-files-found: ignore
 
       - name: Say why the public release was skipped
         if: env.HAS_RELEASES_TOKEN != 'true'

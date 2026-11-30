@@ -8,6 +8,17 @@ External test projects are not Zellij deliverables or product backlog.
 Last refreshed: **2026-11-30**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
 
+**2026-11-30: release upload resumption hardening**
+
+The [resumption record](specs/zellij-release-resumption-2026-11-30.md) replaces
+both tagged release upload steps with an append-only publisher. It checks the
+whole inventory, preserves completed asset IDs/digests and metadata, reconciles
+uncertain responses and publishes new drafts only after complete verification.
+WinGet ZIP generation now normalizes timestamps and modes for reproducible
+publication retries. Synthetic recovery tests and read-only checks of all 58
+rc.28 assets in each repository pass. Source CI/merge remain pending. This is
+release tooling only; rc.28 remains the current CLI and no distribution changes.
+
 **2026-11-30: rc.28 release and documentation delivery complete**
 
 Rc.28 is published in both repositories with 58 matching assets. PR #288 merges
