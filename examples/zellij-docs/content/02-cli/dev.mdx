@@ -28,12 +28,11 @@ The selected site's renderer determines the editing workflow. A configured site
 reads `content/`; the folder containing `zel.yaml` can have any name.
 `--port` overrides `preview.port`, which defaults to 3000.
 
-
-On Windows, rc.28 retries pending preparation when an asset-directory or
-prepared-file sharing lock clears. The previous assets and reload marker remain
-in place until preparation succeeds; no extra save or restart is required.
-Repeated identical lock errors are reported once. Invalid content still needs
-a corrected edit, and other filesystem errors remain visible.
+On Windows, rc.28 retries pending preparation after sharing errors. When a lock
+prevents replacing the asset directory, the previous assets and reload marker
+remain in place. Once the lock clears, the pending edit recovers without another
+save or restart. Repeated identical lock errors are reported once. Invalid
+content still needs a corrected edit, and other filesystem errors remain visible.
 
 ## Portable Markdown
 
