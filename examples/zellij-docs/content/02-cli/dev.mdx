@@ -97,7 +97,9 @@ Initial preparation must succeed before startup.
 Development polling uses a preparation signal created by the watcher; production
 pages do not poll. Restart after changing `basePath`, wrapper configuration or
 features. Ctrl-C stops Next and its child processes and removes the disposable
-session directory; verified downloads remain for reuse. The container backend
+session directory; verified downloads remain for reuse. Temporary removal
+failures receive bounded retries. If cleanup still fails, the command reports
+the remaining folder instead of silently ignoring it. The container backend
 removes its session container and retains its dependency volume.
 
 ### Looking at it on a phone

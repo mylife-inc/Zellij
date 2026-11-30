@@ -131,7 +131,9 @@ a running flat-folder watch or preview rejects a change to the versioned
 `content/` layout, keeps its last good preview and recovers when the original
 layout is restored. Intentional conversion requires stop/restart.
 Windows development also retries pending preparation after a sharing lock
-clears, without another authored edit. The frosted header improvement remains included.
+clears, without another authored edit. Cached development also retries transient
+session-cleanup errors and reports any folder it cannot remove.
+The frosted header improvement remains included.
 The earlier keyboard-focus correction, cached Next development, offline reuse
 and the isolated PDF runtime workaround remain included.
 The short workflows, cached PDF default and matching compiler sources remain available. Cached editable sources
