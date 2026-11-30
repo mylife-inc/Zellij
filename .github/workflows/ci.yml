@@ -313,6 +313,7 @@ jobs:
         run: |
           node scripts/check-validation-watch.mjs
           node scripts/check-validation-watch.mjs --config
+          node scripts/check-watch-layout.mjs
       - name: Quiet preview retains rebuilds, failures and Ctrl-C cleanup
         run: node scripts/check-output-controls.mjs
       - name: Native editable wrapper installs and builds outside the workspace

@@ -3,6 +3,54 @@ use std::fs;
 use zellij_docs::watch::Snapshot;
 
 #[test]
+fn flat_directory_snapshots_reject_new_versioned_layouts_and_recover() {
+    use zellij_core::site::Renderer;
+    for renderer in [Renderer::Portable, Renderer::Hosted] {
+        for initial_config in [None, Some("name: Flat documentation\n")] {
+            let temp = tempfile::tempdir().unwrap();
+            let root = Utf8Path::from_path(temp.path()).unwrap();
+            fs::write(root.join("index.md"), "# Original flat home\n").unwrap();
+            fs::create_dir(root.join("content")).unwrap();
+            fs::write(root.join("content/index.md"), "# Nested home\n").unwrap();
+            let config = root.join("zel.yaml");
+            if let Some(value) = initial_config {
+                fs::write(&config, value).unwrap();
+            }
+            let initial = Snapshot::site_for(root, false, renderer).unwrap();
+            let name = match renderer {
+                Renderer::Portable => "portable",
+                Renderer::Hosted => "hosted",
+            };
+            fs::write(&config, format!("version: 1\nrenderer: {name}\n")).unwrap();
+            let error = Snapshot::site_for(root, false, renderer).unwrap_err();
+            assert!(error.to_string().contains("site layout changed"));
+            assert!(error.to_string().contains("restart watching"));
+            if let Some(value) = initial_config {
+                fs::write(&config, value).unwrap();
+            } else {
+                fs::remove_file(&config).unwrap();
+            }
+            assert_eq!(Snapshot::site_for(root, false, renderer).unwrap(), initial);
+        }
+    }
+}
+
+#[test]
+fn flat_directory_snapshots_validate_new_config_without_requiring_one() {
+    let temp = tempfile::tempdir().unwrap();
+    let root = Utf8Path::from_path(temp.path()).unwrap();
+    fs::write(root.join("index.md"), "# Flat home\n").unwrap();
+    let initial = Snapshot::site(root, false).unwrap();
+    let config = root.join("zel.yaml");
+    fs::write(&config, "name: [").unwrap();
+    assert!(Snapshot::site(root, false).is_err());
+    fs::write(&config, "name: New title\n").unwrap();
+    assert_ne!(Snapshot::site(root, false).unwrap(), initial);
+    fs::remove_file(&config).unwrap();
+    assert_eq!(Snapshot::site(root, false).unwrap(), initial);
+}
+
+#[test]
 fn configured_snapshots_watch_content_and_config_but_ignore_output_and_other_files() {
     let temp = tempfile::tempdir().unwrap();
     let root = Utf8Path::from_path(temp.path()).unwrap();

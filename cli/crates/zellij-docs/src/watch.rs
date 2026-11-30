@@ -91,9 +91,6 @@ impl Snapshot {
     ) -> Result<Self> {
         let input = root.into();
         let root = input.root();
-        if !configured && !input.explicit_config() {
-            return Self::read(root);
-        }
         if is_link(&fs::symlink_metadata(root)?) {
             return Err(files::unsafe_path(root, "site root was replaced by a link"));
         }
@@ -117,6 +114,12 @@ impl Snapshot {
             ));
         }
         site.require(renderer)?;
+        // A flat directory may gain zel.yaml while the session is running.
+        // Check the layout before taking its raw snapshot, just as for named
+        // configs, so validation and previews cannot silently switch to content/.
+        if !configured && !input.explicit_config() {
+            return Self::read(root);
+        }
         let mut snapshot = Self::read(&site.content)?;
         let config = site.config_path;
         let bytes = fs::read(&config)?;

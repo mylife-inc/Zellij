@@ -170,6 +170,14 @@ A versioned preview watches only `content/` and the sibling `zel.yaml`, ignoring
 `site/` and other files in the site root. Missing/invalid config and renderer or
 layout changes retain the last successful preview and show an error. Restore the
 config or restart preview. Port/output settings are fixed until restart.
+
+Stop preview before converting a plain Markdown folder to the versioned
+`zel.yaml` and `content/` layout, then restart it after moving the documents.
+The source correction after rc.26 rejects that transition while watching and
+retains the previous export; restoring the original layout resumes rebuilding.
+Published rc.26 can silently switch to the nested content, so use the explicit
+stop/restart sequence until a later candidate includes the correction.
+
 `--name` and `--theme` are refused for hosted previews. Set hosted presentation
 fields in `content/site.yaml`. To serve a retained hosted export later, use
 `zel serve --base-path /your/prefix` when its `basePath` is nonempty.
