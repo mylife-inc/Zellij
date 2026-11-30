@@ -3,9 +3,12 @@
 Updated 29 November: a [flat-folder watch layout defect](zellij-watch-layout-2026-11-29.md)
 is reproduced in rc.26 and corrected in source `1c083bb`. A running preview or
 validator now rejects introduction of a versioned layout instead of silently
-switching to `content/`. Local workspace and six actual CLI cases pass; hosted
-qualification and merge remain pending. Published rc.26 requires the documented
-stop/restart workaround until a later candidate includes the correction.
+switching to `content/`. PR #285 merges as `c577075`; all 37 hosted CI jobs pass
+on attempt 1, including the new scenarios on Linux/macOS/Windows. All 865 local
+workspace tests and four additional cached rich checks pass. Production docs
+run `46369110436` passes; both live guides show the workaround and source-fix
+distinction. Published rc.26 requires the documented stop/restart workaround
+until a later candidate includes the correction.
 
 Updated 29 November: [scoped rc.21 cleanup](zellij-rc21-retirement-2026-11-29.md)
 is complete. PR #283 (`3b79802`) preserves the qualified source tree; all 37 CI
