@@ -1,12 +1,20 @@
 use super::{DevReady, process::Tree};
 use camino::Utf8Path;
-use std::{fs, net::IpAddr, process::Command, sync::atomic::AtomicBool};
+use std::{
+    fs, io,
+    net::IpAddr,
+    path::Path,
+    process::Command,
+    sync::atomic::AtomicBool,
+    thread,
+    time::{Duration, Instant},
+};
 use zellij_core::{Error, Result, features::Features, files};
 
 pub(super) struct Session {
     // Drop the entire process tree before deleting its working directory.
     process: Tree,
-    work: tempfile::TempDir,
+    work: Option<tempfile::TempDir>,
     identity: String,
 }
 impl Session {
@@ -99,12 +107,16 @@ impl Session {
         let process = Tree::spawn(&mut command)?;
         Ok(Self {
             process,
-            work,
+            work: Some(work),
             identity,
         })
     }
     pub fn ready(&self) -> Option<DevReady> {
-        let path = self.work.path().join("public/_zellij/dev-revision.json");
+        let path = self
+            .work
+            .as_ref()?
+            .path()
+            .join("public/_zellij/dev-revision.json");
         if fs::metadata(&path).ok()?.len() > 4096 {
             return None;
         }
@@ -113,8 +125,11 @@ impl Session {
             .then_some(ready)
     }
     pub fn try_wait(&mut self) -> Result<Option<()>> {
-        self.process
-            .try_wait()?
+        let status = self.process.try_wait()?;
+        if status.is_some() {
+            self.cleanup()?;
+        }
+        status
             .map(|s| {
                 if s.success() || s.code() == Some(130) || s.code() == Some(143) {
                     Ok(())
@@ -124,8 +139,65 @@ impl Session {
             })
             .transpose()
     }
-    pub fn stop(&mut self) {
+    pub fn stop(&mut self) -> Result<()> {
         self.process.stop();
+        self.cleanup()
+    }
+    fn cleanup(&mut self) -> Result<()> {
+        let Some(work) = self.work.take() else {
+            return Ok(());
+        };
+        // TempDir's destructor ignores errors. Own this removal explicitly so
+        // shutdown cannot silently leave a session behind after one failed try.
+        let root = work.keep();
+        remove_session(&root, Duration::from_secs(2), |path| {
+            fs::remove_dir_all(path)
+        })
+        .map_err(|error| {
+            io::Error::new(
+                error.kind(),
+                format!(
+                    "Could not remove development session {}: {error}",
+                    root.display()
+                ),
+            )
+        })?;
+        Ok(())
+    }
+}
+impl Drop for Session {
+    fn drop(&mut self) {
+        self.process.stop();
+        if let Err(error) = self.cleanup() {
+            zellij_core::diagnosticln!("warning: {error}");
+        }
+    }
+}
+fn remove_session(
+    root: &Path,
+    timeout: Duration,
+    mut remove: impl FnMut(&Path) -> io::Result<()>,
+) -> io::Result<()> {
+    // Process-tree termination has been requested before this call. OS handles
+    // and concurrent directory writes can take a moment to settle. Keep retry
+    // scope to this owned session, and retain/report persistent failures.
+    let deadline = Instant::now() + timeout;
+    loop {
+        match remove(root) {
+            Ok(()) => return Ok(()),
+            Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(()),
+            Err(error)
+                if matches!(
+                    error.kind(),
+                    io::ErrorKind::DirectoryNotEmpty
+                        | io::ErrorKind::PermissionDenied
+                        | io::ErrorKind::WouldBlock
+                ) && Instant::now() < deadline =>
+            {
+                thread::sleep(Duration::from_millis(20))
+            }
+            Err(error) => return Err(error),
+        }
     }
 }
 fn ordinary_path(value: &str) -> String {
@@ -138,4 +210,72 @@ fn ordinary_path(value: &str) -> String {
         }
     }
     value.into()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn transient_session_cleanup_recovers_without_touching_shared_cache() {
+        for kind in [
+            io::ErrorKind::DirectoryNotEmpty,
+            io::ErrorKind::PermissionDenied,
+            io::ErrorKind::WouldBlock,
+        ] {
+            let parent = tempfile::tempdir().unwrap();
+            let root = parent.path().join("session");
+            let cache = parent.path().join("verified-cache");
+            fs::create_dir(&root).unwrap();
+            fs::create_dir(&cache).unwrap();
+            fs::write(cache.join("keep"), b"verified").unwrap();
+            fs::write(root.join("pending"), b"session").unwrap();
+            #[cfg(unix)]
+            std::os::unix::fs::symlink(&cache, root.join("dependencies")).unwrap();
+            let mut attempts = 0;
+            remove_session(&root, Duration::from_secs(1), |path| {
+                attempts += 1;
+                if attempts == 1 {
+                    return Err(io::Error::from(kind));
+                }
+                fs::remove_dir_all(path)
+            })
+            .unwrap();
+            assert_eq!(attempts, 2);
+            assert!(!root.exists());
+            assert_eq!(fs::read(cache.join("keep")).unwrap(), b"verified");
+            remove_session(&root, Duration::ZERO, |path| fs::remove_dir_all(path)).unwrap();
+        }
+    }
+
+    #[test]
+    fn persistent_session_cleanup_error_is_bounded_and_reported() {
+        let root = tempfile::tempdir().unwrap();
+        fs::write(root.path().join("pending"), b"retain").unwrap();
+        let started = Instant::now();
+        let mut attempts = 0;
+        let error = remove_session(root.path(), Duration::from_millis(40), |_| {
+            attempts += 1;
+            Err(io::Error::from(io::ErrorKind::PermissionDenied))
+        })
+        .unwrap_err();
+        assert_eq!(error.kind(), io::ErrorKind::PermissionDenied);
+        assert!(attempts >= 2);
+        assert!(started.elapsed() < Duration::from_secs(1));
+        assert_eq!(fs::read(root.path().join("pending")).unwrap(), b"retain");
+    }
+
+    #[test]
+    fn other_session_cleanup_errors_are_not_retried_or_hidden() {
+        let root = tempfile::tempdir().unwrap();
+        let mut attempts = 0;
+        let error = remove_session(root.path(), Duration::from_secs(1), |_| {
+            attempts += 1;
+            Err(io::Error::other("disk failure"))
+        })
+        .unwrap_err();
+        assert_eq!(attempts, 1);
+        assert_eq!(error.to_string(), "disk failure");
+        assert!(root.path().is_dir());
+    }
 }

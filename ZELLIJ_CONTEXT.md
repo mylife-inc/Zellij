@@ -17,7 +17,10 @@ is never retried for the unchanged source snapshot. Native publication is
 blocked and both release pages are absent; the tag/partial images remain.
 The [Windows record](specs/zellij-windows-asset-lock-2026-11-30.md) retains the
 failure and before/after unit evidence. Rc.28 prepares the correction and real
-Windows handle acceptance. Rc.26 remains the published installation target.
+Windows handle acceptance. Its initial source qualification also finds a retained
+Linux ARM development session; [explicit bounded cleanup](specs/zellij-development-cleanup-2026-11-30.md)
+replaces silent destructor-only removal. The original OS cause is unrecorded;
+fresh final-source acceptance is required. Rc.26 remains the published installation target.
 See the [rc.27 record](specs/zellij-rc27-release-2026-11-30.md) and
 [rc.28 preparation](specs/zellij-rc28-release-2026-11-30.md).
 
