@@ -185,11 +185,14 @@ fn remove_session(
     loop {
         match remove(root) {
             Ok(()) => return Ok(()),
-            Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(()),
+            Err(error) if error.kind() == io::ErrorKind::NotFound && !root.try_exists()? => {
+                return Ok(());
+            }
             Err(error)
                 if matches!(
                     error.kind(),
                     io::ErrorKind::DirectoryNotEmpty
+                        | io::ErrorKind::NotFound
                         | io::ErrorKind::PermissionDenied
                         | io::ErrorKind::WouldBlock
                 ) && Instant::now() < deadline =>
@@ -220,6 +223,7 @@ mod tests {
     fn transient_session_cleanup_recovers_without_touching_shared_cache() {
         for kind in [
             io::ErrorKind::DirectoryNotEmpty,
+            io::ErrorKind::NotFound,
             io::ErrorKind::PermissionDenied,
             io::ErrorKind::WouldBlock,
         ] {
