@@ -1,5 +1,12 @@
 # Zellij readiness — 21 November 2026
 
+Updated 29 November: a [flat-folder watch layout defect](zellij-watch-layout-2026-11-29.md)
+is reproduced in rc.26 and corrected in source `1c083bb`. A running preview or
+validator now rejects introduction of a versioned layout instead of silently
+switching to `content/`. Local workspace and six actual CLI cases pass; hosted
+qualification and merge remain pending. Published rc.26 requires the documented
+stop/restart workaround until a later candidate includes the correction.
+
 Updated 29 November: [scoped rc.21 cleanup](zellij-rc21-retirement-2026-11-29.md)
 is complete. PR #283 (`3b79802`) preserves the qualified source tree; all 37 CI
 jobs and hosted preflight pass. Exactly 62 obsolete installation assets and 14
