@@ -547,9 +547,19 @@ mod tests {
             "docker"
         };
         let program = temp.path().join(name);
+        // Test Unix executable lookup and permissions without relocating the
+        // test executable, which also depends on the host's loader policies.
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            std::fs::write(&program, b"#!/bin/sh\nexit 0\n").unwrap();
+            std::fs::set_permissions(&program, std::fs::Permissions::from_mode(0o755)).unwrap();
+        }
+        #[cfg(windows)]
         std::fs::copy(std::env::current_exe().unwrap(), &program).unwrap();
         // Omit .exe on Windows, just as real runtime invocations do.
         let mut command = Command::new(temp.path().join("docker"));
+        #[cfg(windows)]
         command.args(["--exact", "runtime::tests::probe_child"]);
         assert_eq!(
             probe_status(&mut command, Duration::from_secs(5)),

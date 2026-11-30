@@ -1,0 +1,20 @@
+Source: 98ae4777ee4f0cdfbc2567c29c494d891130ac68
+CI run: 46507017600, attempt 3, job 142239780011
+Runner: macos-26-arm64, macOS 26.7.2, image 20261123.0526.1
+
+Portable docs (macos-latest)	Run cargo test --locked -p zellij-engine	2026-11-30T22:43:06.7940280Z ---- runtime::tests::the_os_resolves_executables_and_reports_missing_files stdout ----
+Portable docs (macos-latest)	Run cargo test --locked -p zellij-engine	2026-11-30T22:43:06.7940870Z
+Portable docs (macos-latest)	Run cargo test --locked -p zellij-engine	2026-11-30T22:43:06.7941300Z thread 'runtime::tests::the_os_resolves_executables_and_reports_missing_files' (16033) panicked at crates/zellij-engine/src/runtime.rs:554:9:
+Portable docs (macos-latest)	Run cargo test --locked -p zellij-engine	2026-11-30T22:43:06.7941870Z assertion `left == right` failed
+Portable docs (macos-latest)	Run cargo test --locked -p zellij-engine	2026-11-30T22:43:06.7942200Z   left: Failed
+Portable docs (macos-latest)	Run cargo test --locked -p zellij-engine	2026-11-30T22:43:06.7943040Z  right: Ready
+Portable docs (macos-latest)	Run cargo test --locked -p zellij-engine	2026-11-30T22:43:06.7943510Z note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Portable docs (macos-latest)	Run cargo test --locked -p zellij-engine	2026-11-30T22:43:06.7943930Z
+Portable docs (macos-latest)	Run cargo test --locked -p zellij-engine	2026-11-30T22:43:06.7943930Z
+Portable docs (macos-latest)	Run cargo test --locked -p zellij-engine	2026-11-30T22:43:06.7944050Z failures:
+Portable docs (macos-latest)	Run cargo test --locked -p zellij-engine	2026-11-30T22:43:06.7944670Z     runtime::tests::the_os_resolves_executables_and_reports_missing_files
+Portable docs (macos-latest)	Run cargo test --locked -p zellij-engine	2026-11-30T22:43:06.7945070Z
+Portable docs (macos-latest)	Run cargo test --locked -p zellij-engine	2026-11-30T22:43:06.7945390Z test result: FAILED. 26 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
+Portable docs (macos-latest)	Run cargo test --locked -p zellij-engine	2026-11-30T22:43:06.7945790Z
+Portable docs (macos-latest)	Run cargo test --locked -p zellij-engine	2026-11-30T22:43:06.7946460Z ^[[1m^[[91merror^[[0m: test failed, to rerun pass `-p zellij-engine --lib`
+Portable docs (macos-latest)	Run cargo test --locked -p zellij-engine	2026-11-30T22:43:06.7981910Z ##[error]Process completed with exit code 101.

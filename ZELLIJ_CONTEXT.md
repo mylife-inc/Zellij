@@ -8,6 +8,28 @@ External test projects are not Zellij deliverables or product backlog.
 Last refreshed: **2026-11-30**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
 
+**2026-11-30: release upload resumption hardening**
+
+The [resumption record](specs/zellij-release-resumption-2026-11-30.md) replaces
+both tagged release upload steps with an append-only publisher. It checks the
+whole inventory, preserves completed asset IDs/digests and metadata, reconciles
+uncertain responses and publishes new drafts only after complete verification.
+WinGet ZIP generation now normalizes timestamps and modes for reproducible
+publication retries. All 212 workflow-tool tests (including 30 publisher/archive
+cases), workflow lint and read-only checks of all 58 rc.28 assets in each
+repository pass. Implementation `47939b7` and source qualification/integration
+are tracked in [PR #291](https://github.com/mylife-inc/Zellij/pull/291). This is
+release tooling only; rc.28 remains the current CLI. Actual publication with the
+new workflow belongs to the next candidate.
+
+PR qualification retains two unassigned Mac runner cancellations. Its third
+attempt reaches macOS 26 and finds an [executable-fixture failure](specs/zellij-runtime-probe-fixture-2026-11-30.md).
+The Unix test now uses a minimal executable instead of relocating its Rust
+test harness, retaining the same assertions/deadlines and Windows `.exe` check.
+All 27 engine tests and Clippy pass locally. Original termination details were
+not captured; passing isolated diagnostics do not establish that cause. Fresh
+source CI and the bounded fixture comparison are required before merge.
+
 **2026-11-30: rc.28 release and documentation delivery complete**
 
 Rc.28 is published in both repositories with 58 matching assets. PR #288 merges
