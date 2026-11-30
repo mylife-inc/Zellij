@@ -8,7 +8,7 @@ External test projects are not Zellij deliverables or product backlog.
 Last refreshed: **2026-11-30**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
 
-**2026-11-30: rc.28 published and installed; delivery checks finishing**
+**2026-11-30: rc.28 release and documentation delivery complete**
 
 Rc.28 is published in both repositories with 58 matching assets. PR #288 merges
 as `25d649e`, matching qualified `e8cb853`; source CI passes 38 executable jobs
@@ -16,13 +16,24 @@ and PDF qualification passes nine. Tagged release `46432779975` retains a
 runner-capacity cancellation and a later interrupted upload. Recovery adds only
 the missing original Intel Mac archive, preserving 57 existing asset IDs/digests,
 and publishes the exact-byte mirror. Independent public acceptance `46445819318`
-passes all 18 jobs without rebuilding or replacing artifacts. Both-mirror Mac
-checks and installed default-home cold/offline operations with an empty PATH pass.
-The owned channel PRs #3 are merged after four lifecycle checks each; actual
-rc.26-to-rc.28 upgrades are running. Production guides remain pending. See the
-[release record](specs/zellij-rc28-release-2026-11-30.md). The upload path needs
-resumption hardening; historical timing findings and deferred providers remain
-separate. Rc.27's failed tag and partial images remain unchanged.
+passes all 18 jobs. Both-mirror Mac checks and installed default-home cold/offline
+operations with an empty PATH pass. Both channel PRs #3 are merged after four
+lifecycle checks each; all eight actual rc.26-to-rc.28 upgrades pass. Homebrew's
+unassigned Apple Silicon job needs a targeted capacity retry; its original
+cancellation remains recorded. The source/public native logs verify all six
+watch-layout cases on every target, plus cached development recovery and shutdown.
+
+Guide PR #289 merges as `5f18977`; production run `46450402968` passes both jobs.
+The hash-verified receipt binds that source to the deployment. Twelve live pages
+verify instructions and working theme controls. Early HTTP 403 probes are
+retained; later capture identifies Netlify's JavaScript connection verification.
+The final browser check lets its ordinary script complete, records one 403-to-200
+challenge and captures no application errors. No security settings are changed.
+Release pages link the exact guide revision, and fresh inventories preserve all
+assets and tags. See the [release record](specs/zellij-rc28-release-2026-11-30.md).
+Next: harden release uploads to resume only missing assets while preserving
+completed uploads. Historical timing findings and deferred provider/catalog
+checks remain separate. Rc.27's failed tag and partial images remain unchanged.
 
 **Earlier 2026-11-30: rc.28 final source qualification and tagged release**
 

@@ -2,10 +2,11 @@
 
 Status: rc.28 is published and installed locally. Both repositories contain
 58 matching assets; all 18 independent public acceptance jobs and both-mirror
-Mac verification pass. Owned channel recipes are published; actual upgrade
-qualification is running. Revised guides are qualified but production publication
-is pending. The original release workflow's two infrastructure interruptions
-remain recorded below.
+Mac verification pass. Owned channel recipes are published and all eight actual
+rc.26-to-rc.28 upgrades pass. Revised guides are published and twelve live pages
+pass final-response, instruction and hydration checks. Original infrastructure
+interruptions and Netlify challenge responses remain recorded below and in the
+[release evidence](evidence/zellij-rc28-release-2026-11-30.json).
 
 ## Qualified source
 
@@ -96,7 +97,9 @@ combined checksum manifest before publishing an exact-byte mirror. Independent
 then passes all 18 jobs on attempt 1 against the existing immutable tag and
 artifacts: six native installs, six cached-PDF checks, both image architectures,
 both Next-PDF architectures and both website-template checks. The failed release
-workflow is not reclassified as a successful first attempt.
+workflow is not reclassified as a successful first attempt. The six public native
+logs contain 36 watch-layout receipts and 12 cached-development receipts across
+both repositories.
 
 Independent Intel Mac public acceptance passes against both repositories,
 including browser-backed cached development and all six watch-layout scenarios.
@@ -109,14 +112,41 @@ the optional runtimes remain separate downloads.
 Both channel PRs #3 pass all four lifecycle jobs each. The Homebrew recipe merges
 as `c79ebfe` and the Scoop recipe as `d9c45ce`, each matching the qualified tree
 and exact release attachment. Explicit actual rc.26-to-rc.28 upgrade workflows
-`46449470814` (Homebrew) and `46449490669` (Scoop) are running.
+`46449470814` (Homebrew) and `46449490669` (Scoop) pass all four jobs each.
+Every job log confirms the actual old and new executable versions. Scoop passes
+on attempt 1. Homebrew's first attempt has three successful jobs and an Apple
+Silicon job cancelled before receiving a runner; GitHub reports capacity failure.
+A targeted retry of only that unstarted job passes, preserving the first attempt.
 
 The revised guide inputs pass documentation qualification `46422267174` at
 `5aaafed`: 46 original routes plus 15 additions, 282 original heading IDs,
 82 compatibility mappings, 29 byte-identical images and no captured browser
 errors after hydration. Later guide merges change only Rust, acceptance fixtures,
 workflows and evidence, preserving the validated site/engine inputs.
-Production guide publication and final upgrade receipts remain pending.
+PR #289 merges as `5f18977`, tree-identical to guide head `de6bc77`. Runtime
+inputs match the release tag, and site inputs match qualified `5aaafed`.
+Production [run `46450402968`](https://github.com/mylife-inc/Zellij/actions/runs/46450402968)
+passes both jobs on attempt 1. Its hash-verified receipt binds source `5f18977`
+to deploy `6b0d96750828aa38c69229cc`, published at 15:30:09 UTC on 30 November.
+
+Early local live checks stop at HTTP 403: the first probe did not record its
+route, the second captures `/cli/watch` after ten successful pages, and the third
+captures `/cli/view` after eleven. The latter response contains Netlify's own
+JavaScript connection-verification page. Direct HTTP and fresh-browser probes
+return 200; these do not erase the earlier responses. The checker now lets only
+a positively identified Netlify challenge complete through its ordinary browser
+JavaScript and reload. It does not solve a challenge itself, inject cookies or
+change site security. Only the confirmed navigation's 403 console message is
+classified separately; application errors still fail the check.
+
+The final twelve-page run verifies expected rc.28 instructions, HTTP 200 and a
+working hydrated theme toggle on every route. One Netlify challenge is retained
+with its initial 403 and final 200; no application errors are captured. Public
+evidence excludes the transient challenge token and network identity. This is
+separate from the historical rendering/hydration findings and does not resolve
+them. Both release pages now link the exact published guide source. A fresh
+inventory confirms all 116 asset identities/digests and both release tag objects
+remain unchanged.
 
 Command syntax, template identities and PDF licensing are unchanged. Historical
 browser rendering and documentation hydration findings remain open. Live provider
