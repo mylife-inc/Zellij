@@ -3,7 +3,7 @@ title: zel view
 description: Build portable or hosted content, serve the static site locally, and open a browser.
 ---
 
-<Callout type="tip" title="Available in candidate 0.2.0-rc.26">
+<Callout type="tip" title="Available in candidate 0.2.0-rc.27">
 `view` / `v` builds portable Markdown natively or rich YAML/MDX with the cached
 renderer, serves it with the native HTTP server and opens a browser. Rich
 previews no longer require separately installed Docker, Node.js or Python.
@@ -173,10 +173,10 @@ config or restart preview. Port/output settings are fixed until restart.
 
 Stop preview before converting a plain Markdown folder to the versioned
 `zel.yaml` and `content/` layout, then restart it after moving the documents.
-The source correction after rc.26 rejects that transition while watching and
-retains the previous export; restoring the original layout resumes rebuilding.
-Published rc.26 can silently switch to the nested content, so use the explicit
-stop/restart sequence until a later candidate includes the correction.
+Rc.27 rejects that transition while watching and retains the previous export;
+restoring the original layout resumes rebuilding. Rc.26 could silently switch
+to the nested content. Use the explicit stop/restart sequence for an intentional
+layout conversion.
 
 `--name` and `--theme` are refused for hosted previews. Set hosted presentation
 fields in `content/site.yaml`. To serve a retained hosted export later, use
