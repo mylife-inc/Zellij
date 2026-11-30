@@ -102,7 +102,7 @@ export async function watchPreparation(
   console.log('[zellij] Watching content; browsers reload after successful preparation.');
   const done = (async () => {
     let pending: string | undefined;
-    let attempted = JSON.stringify(applied);
+    let attempted: string | undefined = JSON.stringify(applied);
     let lastError = '';
     while (!controller.signal.aborted) {
       try {
@@ -125,6 +125,14 @@ export async function watchPreparation(
         lastError = '';
       } catch (error) {
         if (controller.signal.aborted) break;
+        // Windows readers may temporarily deny an asset-directory rename or
+        // prepared-file replacement. The edit is still pending after failure:
+        // retry it on later debounced scans without requiring another save.
+        // Invalid content and other I/O failures still wait for an authored edit.
+        if (process.platform === 'win32'
+          && ['EPERM', 'EACCES', 'EBUSY'].includes((error as NodeJS.ErrnoException)?.code ?? '')) {
+          attempted = undefined;
+        }
         const message = error instanceof Error ? error.message : String(error);
         if (message !== lastError) {
           lastError = message;

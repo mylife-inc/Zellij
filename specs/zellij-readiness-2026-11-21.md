@@ -1,5 +1,11 @@
 # Zellij readiness — 21 November 2026
 
+**30 November follow-up:** rc.27 was blocked before native publication by a
+Windows asset-lock recovery defect during tagged acceptance. Its tag remains
+immutable. Rc.28 prepares the correction and a real Windows handle regression;
+rc.26 is still the published candidate. See the
+[rc.28 record](zellij-rc28-release-2026-11-30.md).
+
 **30 November preparation:** rc.27 packages the watch-layout correction and
 adds its six real CLI scenarios to installed-archive/public acceptance.
 Rc.26 remains published until the new release is verified. See the

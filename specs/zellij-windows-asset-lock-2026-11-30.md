@@ -1,0 +1,37 @@
+# Windows asset-directory recovery — 30 November 2026
+
+The rc.27 release fails Windows x64 cached development in run `46414144399`,
+job `141835427473`, source `cde887b`. While the browser test removes the authored
+assets directory, Node reports `EPERM` renaming the served directory into its
+staging backup. `watchPreparation` sets `attempted` before preparing and then
+suppresses the unchanged snapshot after failure. An externally released lock
+cannot trigger recovery; another authored edit is required. The test times out
+waiting for the removed image to stop being served. See the
+[unaltered failure lines](evidence/zellij-windows-asset-lock-2026-11-30.txt).
+
+The actual lock holder and duration in that hosted failure are not known.
+The stale-attempt mechanism is independently reproduced: four new unit scenarios
+fail before the correction and all six pass afterward. They exercise the real
+asset synchronizer with denied directory renames, retain the previous assets,
+manifest and revision while locked, release the denial without an authored
+edit, and require automatic recovery. They also cover persistent-lock shutdown
+and refusal to retry Linux permission errors or Windows disk-full errors.
+
+The correction resets only the failed-attempt marker for Windows `EPERM`,
+`EACCES` and `EBUSY`. Later polling/debounce cycles retry the pending edit.
+Preparation remains serial; identical errors are logged once. The applied
+snapshot and reload marker advance only after successful preparation. Invalid
+content and other I/O errors still wait for an authored change. Cancellation
+continues to stop the polling loop. No error is converted into a successful build.
+
+The Windows acceptance fixture additionally holds a real deny-delete handle on
+the served directory, proves a one-shot rename is rejected, checks preserved
+output, then releases the handle and requires recovery without another edit.
+It runs in native Windows x64 packaging alongside cached browser acceptance.
+Its hosted result is required before this change is considered qualified.
+
+Local focused verification passes 25 tests and engine typechecking. Full source,
+real Windows and release qualification remain pending. Rc.27 stays an immutable
+failed candidate, with no native release pages; its partial versioned images
+are retained. Rc.28 packages this correction with the prior flat-folder watch
+fix. This does not close the separate historical browser timing findings.

@@ -1,0 +1,26 @@
+Unmodified relevant lines from source PDF job 141789373259, run 46401517632 attempt 1.
+Source: 5345298b0c1a46aa8d7337ecaab4b90ee69ae485
+The failure occurred in artifact upload after all manuscript checks passed.
+
+2026-11-30T11:08:27.0745770Z Real PDF/renderer pair passed on darwin-x64; full source verified; offline PDF and rich builds passed.
+2026-11-30T11:09:02.6320120Z pdf-book: three offline passes, verified PDF/log
+2026-11-30T11:09:35.6842210Z equations: three offline passes, verified PDF/log
+2026-11-30T11:10:11.0877500Z statements: three offline passes, verified PDF/log
+2026-11-30T11:10:43.8872090Z bibliography: three offline passes, verified PDF/log
+2026-11-30T11:11:19.8222540Z terms: three offline passes, verified PDF/log
+2026-11-30T11:11:49.0139700Z link-layout: three offline passes, verified PDF/log
+2026-11-30T11:12:23.4437880Z book-10pt-a4: three offline passes, verified PDF/log
+2026-11-30T11:12:48.0290300Z book-12pt-letter: three offline passes, verified PDF/log
+2026-11-30T11:13:14.7048620Z book-technical: three offline passes, verified PDF/log
+2026-11-30T11:13:41.7829540Z book-technical-custom: three offline passes, verified PDF/log
+2026-11-30T11:14:07.6457090Z book-study: three offline passes, verified PDF/log
+2026-11-30T11:14:37.3522270Z book-study-custom: three offline passes, verified PDF/log
+2026-11-30T11:15:10.9886550Z ar-classic: three offline passes, verified PDF/log
+2026-11-30T11:15:43.2175110Z ar-technical: three offline passes, verified PDF/log
+2026-11-30T11:16:11.1834310Z ar-study: three offline passes, verified PDF/log
+2026-11-30T11:16:51.6179550Z fr-study: three offline passes, verified PDF/log
+2026-11-30T11:17:24.9254390Z de-classic: three offline passes, verified PDF/log
+2026-11-30T11:17:57.1073930Z es-classic: three offline passes, verified PDF/log
+2026-11-30T11:18:28.4826470Z ar-default-fonts: three offline passes, verified PDF/log
+2026-11-30T11:18:54.8079920Z long-book: three offline passes, verified PDF/log
+2026-11-30T11:19:25.8488410Z ##[error]Failed to CreateArtifact: Unable to make request: ENOTFOUND

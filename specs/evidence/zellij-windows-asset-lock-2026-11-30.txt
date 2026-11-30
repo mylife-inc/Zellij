@@ -1,0 +1,11 @@
+Release v0.2.0-rc.27 at cde887b929d06da578fda2ab54797b687fcb0e43
+Run 46414144399; failed Windows x64 job 141835427473.
+Relevant unchanged log lines:
+
+2026-11-30T12:18:23.9365959Z EPERM: operation not permitted, rename 'C:\Users\runneradmin\AppData\Local\Temp\zel dev 日本 hRdaVN\resources café\cache\development-sessions\zel-dev-Ll35Wqbr83oThyLH\public\_zellij\assets' -> 'C:\Users\runneradmin\AppData\Local\Temp\zel dev 日本 hRdaVN\resources café\cache\development-sessions\zel-dev-Ll35Wqbr83oThyLH\public\_zellij\.assets-bzSHeJ\previous'
+2026-11-30T12:18:25.0078550Z Error: entire assets directory removed
+2026-11-30T12:18:25.0122835Z EPERM: operation not permitted, rename 'C:\Users\runneradmin\AppData\Local\Temp\zel dev 日本 hRdaVN\resources café\cache\development-sessions\zel-dev-Ll35Wqbr83oThyLH\public\_zellij\assets' -> 'C:\Users\runneradmin\AppData\Local\Temp\zel dev 日本 hRdaVN\resources café\cache\development-sessions\zel-dev-Ll35Wqbr83oThyLH\public\_zellij\.assets-bzSHeJ\previous'
+2026-11-30T12:18:25.0124658Z     at until (file:///D:/a/Zellij/Zellij/scripts/check-dev-site.mjs:42:9)
+2026-11-30T12:18:25.0125355Z     at async file:///D:/a/Zellij/Zellij/scripts/check-dev-site.mjs:223:5
+2026-11-30T12:18:37.6885342Z AssertionError [ERR_ASSERTION]: cached development browser acceptance
+2026-11-30T12:18:37.7086349Z ##[error]Process completed with exit code 1.
