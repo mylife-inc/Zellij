@@ -1,15 +1,16 @@
 # Zellij readiness — 21 November 2026
 
-Updated 30 November: rc.28 is published and installed locally. After the retained
-runner-capacity and upload interruptions, exact-byte recovery preserves completed
-uploads and independent public acceptance `46445819318` passes all 18 jobs.
-Both mirrors contain 58 matching assets. Local public checks and installed
-cold/offline rich operations pass. Owned channel recipes are merged; all eight
-actual upgrades and production guide delivery are being completed. See the
-[release record](zellij-rc28-release-2026-11-30.md).
+Updated 30 November: rc.28 delivery is complete. Both repositories contain
+58 matching assets, all 18 independent public acceptance jobs pass, both owned
+channels are updated and all eight actual rc.26-to-rc.28 upgrades pass. Local
+cold/offline rich operations pass with an empty PATH. Guide PR #289 (`5f18977`)
+and production `46450402968` are verified; twelve live guides pass, with one
+ordinary Netlify JavaScript challenge recorded separately from application
+errors. Original runner/upload interruptions and the Homebrew capacity retry
+remain retained. See the [release record](zellij-rc28-release-2026-11-30.md).
 
 
-Updated 30 November: rc.28 final source qualification passes all 38 executable
+Earlier 30 November: rc.28 final source qualification passes all 38 executable
 CI jobs, nine cached-PDF jobs and 556 browser cases without retries. PR #288
 merges as `25d649e`, matching the qualified tree. The immutable tag is created
 and release `46432779975` is running. Publication, owned channels, local
@@ -203,11 +204,11 @@ and [HTTP export](zellij-cached-http-export-2026-11-21.md) cache migrations now 
 | --- | --- | --- |
 | Documented CLI command families | Implemented; the [26 November source/help/test audit](zellij-cli-completion-audit-2026-11-26.md) reconciles handlers, options, aliases and verification. | Provider-specific live behavior and external runners require separate acceptance. The audit does not prove every option combination or zero bugs. |
 | Rich websites and development | File/HTTP static build, check, watch and view share the verified renderer cache. Static deployment builds and optional import validation reuse it. Rc.24 adds cached `zel dev`, reusing private Node and matching sources; cold/offline acceptance passes on six targets. These operations need no separately installed Docker, Node/npm or Python. | Custom Next apps, explicit image extraction and container image operations retain their documented prerequisites. Development has its own optional dependency download. PDF remains opt-in and uses the separate cached compiler by default. |
-| Documentation and publishing | Rc.26 installation guides retain the book/website-template Quickstarts and document the menu focus correction and header mitigation. The qualified guide build preserves 61 routes, 282 original heading IDs, 82 compatibility mappings and 29 original images. | Guides from PR #278 (`699978b`) pass production run `46220955686` and ten live guide checks. Keep prerequisites and version pins current. Historical browser timing findings remain unresolved. |
+| Documentation and publishing | Rc.28 guides retain book/website-template Quickstarts and document watch-layout guards, Windows lock recovery and session cleanup. The qualified build preserves 61 routes, 282 original heading IDs, 82 compatibility mappings and 29 original images. | PR #289 (`5f18977`) passes production `46450402968` and twelve live guide checks. Netlify connection challenges are recorded and allowed to finish through ordinary browser JavaScript. Keep prerequisites/version pins current; historical timing findings remain unresolved. |
 | Branding, menus and themes | Separate company/product branding, centered navigation, full-width desktop panels, mobile drilldown, responsive theme colors and the Kie theme are implemented. | Kie is an inspected design interpretation; blocked live reference access did not establish a 100% pixel-identical clone. |
 | Composer and templates | Responsive nested layouts, supported media/semantic/interactive nodes, bounded scroll effects, eight inline built-in section types, nine editable presets and nine website/book starters are implemented. | Five website starters ship new immutable versions in rc.24 with cached-development instructions; previous template archive bytes remain unchanged. The composer is bounded; arbitrary executable components, arbitrary section embedding and unrestricted animation timelines are not promised. |
 | Books and PDF | Shared publication model, technical/study editions, references, citations, glossary/index, print styling and supported Latin/Arabic print are implemented. Rc.20 adds a verified optional compiler under `ZELLIJ_HOME/cache/pdf`, reusing private Node. Public acceptance verifies complete matching sources and offline PDF/rich builds on six targets. | Rc.21 selects cached PDF by default, updates generated CI and publishes new book-template versions. Explicit container selection remains available. Arbitrary citation styles/BibTeX, unrestricted font inventories and broader format fidelity remain expansion requests. |
-| Installation | Public rc.28 packages pass independent acceptance on all six native targets after scoped recovery of release infrastructure failures. Independent Mac and local default-home cold/offline checks pass. Owned Homebrew/Scoop recipes are exact release attachments; actual rc.26-to-rc.28 upgrade checks are running. | Ownership protection and native WinGet manifests remain included; Microsoft catalog approval stays separate. |
+| Installation | Public rc.28 packages pass independent acceptance on all six native targets after scoped recovery of release infrastructure failures. Independent Mac and local default-home cold/offline checks pass. Owned Homebrew/Scoop recipes are exact release attachments; all eight actual rc.26-to-rc.28 upgrades pass. The Homebrew Apple Silicon job succeeds after an unassigned-runner capacity retry. | Ownership protection and native WinGet manifests remain included; Microsoft catalog approval stays separate. |
 | Release publication | Rc.28 preserves the original runner-capacity cancellation and partial-upload failure, with verified recovery from original artifacts and all public acceptance gates passing. | Harden publication to resume only missing uploads while verifying and preserving completed assets. |
 | Retention | The [29 November cleanup](zellij-rc21-retirement-2026-11-29.md) removes 62 obsolete rc.21 installation assets and 14 exclusive base-image versions. Both archival releases/tags and original PDF/template/checksum assets survive. Independent inventory, all 30 retained public downloads, 66 removed-URL checks, current native downloads and current image pulls pass. Earlier rc.16–rc.18 retirement remains recorded separately. | Preserve current, compatibility/catalog/upgrade/provider inputs, PDF archives, failure tags and unreferenced history. No further distribution is approved by this spent plan; any later cleanup requires a fresh dependency review. |
 | Live providers and generated runners | Adapters and build/protocol harnesses exist. The six generated GitHub workflows pass with rc.26, including static/Next image publication and fresh pulls. Anonymous manifest digests match the pulled images. Earlier live Netlify, Cloudflare, GitHub Pages and Railway checks have their recorded evidence. | Fly, S3 and actual GitLab/CircleCI runner acceptance stay at the end by user instruction. Vercel remains explicitly deferred after payment was required. Deferred provider workflows still consume rc.19; retain those inputs. |

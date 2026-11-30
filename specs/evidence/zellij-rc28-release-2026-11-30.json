@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "version": "v0.2.0-rc.28",
-  "status": "published-installed-channel-recipes-verified-upgrades-and-production-guides-pending",
+  "status": "published-installed-channels-and-production-guides-verified",
   "source": {
     "pr": 288,
     "head": "e8cb8538dc870c1e7c254c16422ba2c63b7a15e1",
@@ -1091,7 +1091,7 @@
     }
   },
   "guides": {
-    "status": "qualified-production-pending",
+    "status": "published-and-live-verified",
     "qualification": {
       "id": 46422267174,
       "name": "Deploy documentation",
@@ -1122,7 +1122,272 @@
       ]
     },
     "sourceInputs": "5aaafeda311d9f3c9f21a1818b0acbc62cb81f94",
-    "runtimeInputs": "25d649e2de2ee904e49c8b914778aa0bf309e265"
+    "runtimeInputs": "25d649e2de2ee904e49c8b914778aa0bf309e265",
+    "merge": {
+      "headRefOid": "de6bc774d4811d7f40bbb7677b737d575797abe4",
+      "mergeCommit": {
+        "oid": "5f18977e0d9b032a93bb30d927d09b562eff0843"
+      },
+      "number": 289,
+      "state": "MERGED",
+      "url": "https://github.com/mylife-inc/Zellij/pull/289"
+    },
+    "production": {
+      "id": 46450402968,
+      "name": "Deploy documentation",
+      "head": "5f18977e0d9b032a93bb30d927d09b562eff0843",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/mylife-inc/Zellij/actions/runs/46450402968",
+      "jobs": [
+        {
+          "id": 141959034072,
+          "name": "Validate and build documentation",
+          "conclusion": "success"
+        },
+        {
+          "id": 141960710195,
+          "name": "Publish production documentation",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15394695788,
+          "name": "documentation-site",
+          "size_in_bytes": 29217974,
+          "digest": "sha256:7ede7c6322fee71eeb6b0c6acc4f62f67a3e891b3e8e8bceb35b319b81ea5d34"
+        },
+        {
+          "id": 15392964867,
+          "name": "documentation-publication",
+          "size_in_bytes": 416,
+          "digest": "sha256:53769fdc5b409c40923a159d91b2b029fb152a408e0ffd148485b20c14e1000c"
+        }
+      ],
+      "publication": {
+        "source": "5f18977e0d9b032a93bb30d927d09b562eff0843",
+        "site_id": "91774174-d4c2-41b5-aa4b-ac61eeadbf51",
+        "domain": "zellij.shebka.net",
+        "deploy_id": "6b0d96750828aa38c69229cc",
+        "previous_deploy_id": "6b0d1d0d262563dce9f1d814",
+        "preview": "https://6b0d96750828aa38c69229cc--zellij-docs.netlify.app",
+        "state": "verified",
+        "published_at": "2026-11-30T15:30:09.359Z"
+      },
+      "publicationArtifactDigestVerified": true
+    },
+    "live": {
+      "verifiedAt": "2026-11-30T15:39:44.868Z",
+      "documentationCommit": "5f18977e0d9b032a93bb30d927d09b562eff0843",
+      "version": "v0.2.0-rc.28",
+      "routes": [
+        {
+          "route": "/guide/quickstart",
+          "matched": [
+            "zel 0.2.0-rc.28",
+            "Hosted Next dev",
+            "zel bp"
+          ],
+          "status": 200,
+          "hydrated": true,
+          "themeToggle": "dark"
+        },
+        {
+          "route": "/guide/quickstart/books",
+          "matched": [
+            "Use candidate rc.21 or later",
+            "zel pdf",
+            "site/_zellij/pdf/book.pdf"
+          ],
+          "status": 200,
+          "hydrated": true,
+          "themeToggle": "light"
+        },
+        {
+          "route": "/guide/quickstart/website-templates",
+          "matched": [
+            "Use candidate rc.24 or later",
+            "zel dev --open",
+            "zel dev --offline --open"
+          ],
+          "status": 200,
+          "hydrated": true,
+          "themeToggle": "dark"
+        },
+        {
+          "route": "/cli/shortcuts",
+          "matched": [
+            "Common workflows in rc.21",
+            "zel lint",
+            "zel bp",
+            "zel bs",
+            "zel vw"
+          ],
+          "status": 200,
+          "hydrated": true,
+          "themeToggle": "light"
+        },
+        {
+          "route": "/cli/books",
+          "matched": [
+            "Cached PDF default (rc.21)",
+            "book-classic@0.3.0",
+            "book-technical@0.2.0"
+          ],
+          "status": 200,
+          "hydrated": true,
+          "themeToggle": "dark"
+        },
+        {
+          "route": "/cli/templates",
+          "matched": [
+            "version 0.1.4",
+            "version 0.1.3",
+            "require CLI rc.24 or later"
+          ],
+          "status": 200,
+          "hydrated": true,
+          "themeToggle": "light"
+        },
+        {
+          "route": "/cli/doctor",
+          "matched": [
+            "Hosted Next dev",
+            "No with the default cached backend"
+          ],
+          "status": 200,
+          "hydrated": true,
+          "themeToggle": "dark"
+        },
+        {
+          "route": "/cli",
+          "matched": [
+            "0.2.0-rc.28",
+            "Next development downloads a separate verified development package",
+            "Candidate rc.28 rejects layout-changing edits during flat-folder watch and preview sessions, preserving the last working preview and allowing recovery."
+          ],
+          "status": 200,
+          "hydrated": true,
+          "themeToggle": "light"
+        },
+        {
+          "route": "/cli/dev",
+          "matched": [
+            "Cached development in rc.28",
+            "cache/development/",
+            "--dev-backend container",
+            "On Windows, rc.28 retries pending preparation after sharing errors."
+          ],
+          "status": 200,
+          "hydrated": true,
+          "themeToggle": "dark"
+        },
+        {
+          "route": "/cli/config",
+          "matched": [
+            "Cached Next development",
+            "cache/development-sessions/"
+          ],
+          "status": 200,
+          "hydrated": true,
+          "themeToggle": "light"
+        },
+        {
+          "route": "/cli/watch",
+          "matched": [
+            "Layout guard included in rc.28",
+            "Rc.26 could silently switch to content/ in this case."
+          ],
+          "status": 200,
+          "hydrated": true,
+          "themeToggle": "dark"
+        },
+        {
+          "route": "/cli/view",
+          "matched": [
+            "Rc.28 rejects that transition while watching and retains the previous export",
+            "Rc.26 could silently switch to the nested content."
+          ],
+          "status": 200,
+          "hydrated": true,
+          "themeToggle": "light"
+        }
+      ],
+      "hostingChallenges": [
+        {
+          "route": "/cli/view",
+          "initialStatus": 403,
+          "finalStatus": 200,
+          "requestId": "01M8PHSGB84ZSB2DTMG0SK0CTE",
+          "completion": "provider JavaScript and ordinary browser reload",
+          "consoleMessages": [
+            {
+              "kind": "console.error",
+              "message": "Failed to load resource: the server responded with a status of 403 ()",
+              "route": "/cli/view",
+              "url": "https://zellij.shebka.net/cli/view"
+            }
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "browser": "157.0.8103.39"
+    },
+    "initialLiveChecks": [
+      {
+        "expectedStatus": 200,
+        "actualStatus": 403,
+        "route": "not recorded by the original scratch harness",
+        "assertion": "check-live-docs.mjs:14:77",
+        "productionCommit": "5f18977e0d9b032a93bb30d927d09b562eff0843",
+        "cause": "not established",
+        "followup": "Direct production/deployment HTTP requests and Chrome/bundled Chromium quickstart requests return 200; capture each response before repeating the complete unchanged assertions."
+      },
+      {
+        "route": "/cli/watch",
+        "url": "https://zellij.shebka.net/cli/watch",
+        "status": 403,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "date": "Mon, 30 Nov 2026 15:33:37 GMT",
+          "server": "Netlify",
+          "x-nf-request-id": "01M8PHE55GN7426Y89ZNNHP6YQ"
+        }
+      },
+      {
+        "route": "/cli/view",
+        "url": "https://zellij.shebka.net/cli/view",
+        "status": 403,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "date": "Mon, 30 Nov 2026 15:36:40 GMT",
+          "server": "Netlify",
+          "x-nf-request-id": "01M8PHKQZWD4JVS5X4123QH2J6"
+        },
+        "bodyClassification": {
+          "title": "We are verifying your connection.",
+          "provider": "Netlify",
+          "automaticJavaScriptChallenge": true
+        },
+        "sequentialPagesAlreadyVerified": 11
+      }
+    ],
+    "releaseGuideLinks": [
+      {
+        "repository": "mylife-inc/Zellij",
+        "releaseId": 463520521,
+        "documentationCommit": "5f18977e0d9b032a93bb30d927d09b562eff0843",
+        "previousBodyPreserved": true
+      },
+      {
+        "repository": "mylife-inc/releases",
+        "releaseId": 463526384,
+        "documentationCommit": "5f18977e0d9b032a93bb30d927d09b562eff0843",
+        "previousBodyPreserved": true
+      }
+    ]
   },
   "deferred": [
     "Historical browser rendering and documentation hydration root causes",
@@ -1677,7 +1942,7 @@
     ]
   },
   "releaseRun": 46432779975,
-  "updatedAt": "2026-11-30T15:25:49.841105+00:00",
+  "updatedAt": "2026-11-30T15:42:38.771828+00:00",
   "release": {
     "run": 46432779975,
     "originalConclusion": "failure",
@@ -3888,6 +4153,847 @@
       "build": true,
       "offlineRebuild": true,
       "offlineCheck": true
+    },
+    "afterGuideInventory": {
+      "checkedAt": "2026-11-30T15:41:09.676201+00:00",
+      "repositories": [
+        {
+          "repository": "mylife-inc/Zellij",
+          "releaseId": 463520521,
+          "tag": "v0.2.0-rc.28",
+          "ref": {
+            "sha": "4e7657943cd0fc5ddf0292a9adcc2e6b08bf9aa1",
+            "type": "tag",
+            "url": "https://api.github.com/repos/mylife-inc/Zellij/git/tags/4e7657943cd0fc5ddf0292a9adcc2e6b08bf9aa1"
+          },
+          "assets": [
+            {
+              "id": 813131638,
+              "name": "install.ps1",
+              "size": 7573,
+              "digest": "sha256:f652f0ac06bf1794be6f48c32a22e8d0a78fece873f6b1d53102ed16069a07a1",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/install.ps1"
+            },
+            {
+              "id": 813131641,
+              "name": "install.sh",
+              "size": 13685,
+              "digest": "sha256:fdaea859ada3b454522a2413dc5d7e59908cf6d506e24457e93cd8925a3297a0",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/install.sh"
+            },
+            {
+              "id": 813131624,
+              "name": "SHA256SUMS",
+              "size": 3378,
+              "digest": "sha256:bb3cf488f7506de8649c1df64d513eef12107087e91e1a31149ed3903d5017ec",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/SHA256SUMS"
+            },
+            {
+              "id": 813131637,
+              "name": "template-api-platform-0.1.3.tar.gz",
+              "size": 6378,
+              "digest": "sha256:61407682a63600d07320a8df7584671136e4d2d1103008bc798164feb3bfdedb",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/template-api-platform-0.1.3.tar.gz"
+            },
+            {
+              "id": 813131615,
+              "name": "template-book-classic-0.3.0.tar.gz",
+              "size": 4544,
+              "digest": "sha256:78b2643a7dc7bd386e8b3459c09738a0131b8690856096b7fa87fc73f9612e54",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/template-book-classic-0.3.0.tar.gz"
+            },
+            {
+              "id": 813131623,
+              "name": "template-book-study-0.2.0.tar.gz",
+              "size": 3995,
+              "digest": "sha256:c7eccf296906314f77bcfcddcbcc0cc70e24691820e95ceaa0ae96aaccb1be15",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/template-book-study-0.2.0.tar.gz"
+            },
+            {
+              "id": 813131613,
+              "name": "template-book-technical-0.2.0.tar.gz",
+              "size": 4086,
+              "digest": "sha256:803a4a00e749dd8138781d6a46487b31addacbd6a7567626e0cd9c5aaed61e43",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/template-book-technical-0.2.0.tar.gz"
+            },
+            {
+              "id": 813131616,
+              "name": "template-creative-studio-0.1.4.tar.gz",
+              "size": 6393,
+              "digest": "sha256:97a2009e4d9e43091852ad87cecf8bb37ac7f6d955c884c0ad75ce2beb6fb781",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/template-creative-studio-0.1.4.tar.gz"
+            },
+            {
+              "id": 813131605,
+              "name": "template-product-docs-0.1.0.tar.gz",
+              "size": 1297,
+              "digest": "sha256:f183fc035b1300dc8799592d008341162b5a1361d2b0f7402fb11f5e3dfdfd9f",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/template-product-docs-0.1.0.tar.gz"
+            },
+            {
+              "id": 813131633,
+              "name": "template-product-launch-0.1.4.tar.gz",
+              "size": 6613,
+              "digest": "sha256:b7f2d12a38466332812ada0efed4359cca3af9d7708791a37ab52cac42d33c9f",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/template-product-launch-0.1.4.tar.gz"
+            },
+            {
+              "id": 813131606,
+              "name": "template-product-studio-0.1.3.tar.gz",
+              "size": 3148,
+              "digest": "sha256:db431725b2be6d8668eb64fd4f110f330278378313a1b02bf50596957524f62b",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/template-product-studio-0.1.3.tar.gz"
+            },
+            {
+              "id": 813131631,
+              "name": "template-software-platform-0.1.4.tar.gz",
+              "size": 6505,
+              "digest": "sha256:d261693c60c5425ecb34697f201868489d1ba6fc224a1e1ec76e33994126b1d1",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/template-software-platform-0.1.4.tar.gz"
+            },
+            {
+              "id": 813131611,
+              "name": "templates-catalog.json",
+              "size": 9540,
+              "digest": "sha256:6ae08f1269f4391e9ec903148dd868761f46bacce020331c41af120148d9fd91",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/templates-catalog.json"
+            },
+            {
+              "id": 813131622,
+              "name": "zel-development-v0.2.0-rc.28-darwin-arm64.tar.gz",
+              "size": 121938265,
+              "digest": "sha256:c91b9b9fb513907df3fb55c1c2009b71d41a7d2d389c6db1f69a525f4e494cc9",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-development-v0.2.0-rc.28-darwin-arm64.tar.gz"
+            },
+            {
+              "id": 813131591,
+              "name": "zel-development-v0.2.0-rc.28-darwin-arm64.tar.gz.sha256",
+              "size": 115,
+              "digest": "sha256:560d99096509df25619b9baeb97bef19d066b7fbd863fabb11c70305ac85b570",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-development-v0.2.0-rc.28-darwin-arm64.tar.gz.sha256"
+            },
+            {
+              "id": 813131609,
+              "name": "zel-development-v0.2.0-rc.28-darwin-x64.tar.gz",
+              "size": 123895316,
+              "digest": "sha256:4af55f0fab4d53071f7385948d98fca41b7e50252dadf7d5c46cddb0fb3997b0",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-development-v0.2.0-rc.28-darwin-x64.tar.gz"
+            },
+            {
+              "id": 813131597,
+              "name": "zel-development-v0.2.0-rc.28-darwin-x64.tar.gz.sha256",
+              "size": 113,
+              "digest": "sha256:d04c8d4b569173f316073389bcff1f8e4aed17124bb27369fff9c596d7f8af9c",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-development-v0.2.0-rc.28-darwin-x64.tar.gz.sha256"
+            },
+            {
+              "id": 813131603,
+              "name": "zel-development-v0.2.0-rc.28-linux-arm64.tar.gz",
+              "size": 122430599,
+              "digest": "sha256:e105511e7c93f2473285f49c3190db251e5120b7b16eef19fad605b427dddb47",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-development-v0.2.0-rc.28-linux-arm64.tar.gz"
+            },
+            {
+              "id": 813131635,
+              "name": "zel-development-v0.2.0-rc.28-linux-arm64.tar.gz.sha256",
+              "size": 114,
+              "digest": "sha256:d04824a3c428ed0a6a3f71abfedf4b3b9aa5a8689fe10affff161672e889d22d",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-development-v0.2.0-rc.28-linux-arm64.tar.gz.sha256"
+            },
+            {
+              "id": 813131602,
+              "name": "zel-development-v0.2.0-rc.28-linux-x64.tar.gz",
+              "size": 125613145,
+              "digest": "sha256:a51134af4dd2ad3359d79a3b4b4fa9e4bd794e7da0dcfbc3c71cb880fd7715bb",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-development-v0.2.0-rc.28-linux-x64.tar.gz"
+            },
+            {
+              "id": 813131598,
+              "name": "zel-development-v0.2.0-rc.28-linux-x64.tar.gz.sha256",
+              "size": 112,
+              "digest": "sha256:681ab92ab7ab60a5b18cde0f85c807a11e736d9fac3e24747c596ca211e90751",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-development-v0.2.0-rc.28-linux-x64.tar.gz.sha256"
+            },
+            {
+              "id": 813131595,
+              "name": "zel-development-v0.2.0-rc.28-win-arm64.tar.gz",
+              "size": 122250211,
+              "digest": "sha256:81c0901bea5c2f11ab61b05bb3f12ed706ca680016a1890f57abb96d1ed580e9",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-development-v0.2.0-rc.28-win-arm64.tar.gz"
+            },
+            {
+              "id": 813131634,
+              "name": "zel-development-v0.2.0-rc.28-win-arm64.tar.gz.sha256",
+              "size": 112,
+              "digest": "sha256:6a0d3490684f41799af77e0e35b3a01b3d0328d53f4cdce4e660bdcdcace327a",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-development-v0.2.0-rc.28-win-arm64.tar.gz.sha256"
+            },
+            {
+              "id": 813131639,
+              "name": "zel-development-v0.2.0-rc.28-win-x64.tar.gz",
+              "size": 125322724,
+              "digest": "sha256:1e0487540f80222f37b14e79b532566ccacd18991a8ddd16c60319ae936c5ee3",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-development-v0.2.0-rc.28-win-x64.tar.gz"
+            },
+            {
+              "id": 813131629,
+              "name": "zel-development-v0.2.0-rc.28-win-x64.tar.gz.sha256",
+              "size": 110,
+              "digest": "sha256:ca115ca9fd47a2fd9cfacb809c13ccccd9576c0db433b071b97f331a4878e715",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-development-v0.2.0-rc.28-win-x64.tar.gz.sha256"
+            },
+            {
+              "id": 813131600,
+              "name": "zel-pdf-sources-v0.2.0-rc.28.tar.gz",
+              "size": 430328430,
+              "digest": "sha256:753989837d61b671c803952c47e4690d741b9afc6c077f0e31380ba25d1421e0",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-pdf-sources-v0.2.0-rc.28.tar.gz"
+            },
+            {
+              "id": 813131593,
+              "name": "zel-pdf-sources-v0.2.0-rc.28.tar.gz.sha256",
+              "size": 102,
+              "digest": "sha256:b315ecf5273b70a509040a9fa719c2fd7471fdd9c49454fd46fd6441cfe06b6e",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-pdf-sources-v0.2.0-rc.28.tar.gz.sha256"
+            },
+            {
+              "id": 813131632,
+              "name": "zel-pdf-v0.2.0-rc.28.tar.gz",
+              "size": 11793110,
+              "digest": "sha256:fe74c70c99d000513b2167e3ce38c71f4f5786132bbccd7fcc735da871a42728",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-pdf-v0.2.0-rc.28.tar.gz"
+            },
+            {
+              "id": 813131619,
+              "name": "zel-pdf-v0.2.0-rc.28.tar.gz.sha256",
+              "size": 94,
+              "digest": "sha256:5296fb325a3ad7b93fcc6a9cde61d1430798e91f659b3128dbea638759018365",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-pdf-v0.2.0-rc.28.tar.gz.sha256"
+            },
+            {
+              "id": 813131626,
+              "name": "zel-renderer-v0.2.0-rc.28-darwin-arm64.tar.gz",
+              "size": 46743759,
+              "digest": "sha256:5c5f1a11e78f28676e58cc56ab4fc501e5894d705ca7ecf72bd61db513475fe1",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-renderer-v0.2.0-rc.28-darwin-arm64.tar.gz"
+            },
+            {
+              "id": 813131580,
+              "name": "zel-renderer-v0.2.0-rc.28-darwin-arm64.tar.gz.sha256",
+              "size": 112,
+              "digest": "sha256:72f0df96138408451716570004cbcf5e8ae17f031697138acc9dfe21285dc159",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-renderer-v0.2.0-rc.28-darwin-arm64.tar.gz.sha256"
+            },
+            {
+              "id": 813131589,
+              "name": "zel-renderer-v0.2.0-rc.28-darwin-x64.tar.gz",
+              "size": 48103379,
+              "digest": "sha256:cfec01b129bf0553ba75b618348976ef15e41aed601fba8c702d11e2a0c93c01",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-renderer-v0.2.0-rc.28-darwin-x64.tar.gz"
+            },
+            {
+              "id": 813131585,
+              "name": "zel-renderer-v0.2.0-rc.28-darwin-x64.tar.gz.sha256",
+              "size": 110,
+              "digest": "sha256:d28c847b608b55b3a33c9531a1ed22cfa4b26b8872a30c5bf47cea8327131664",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-renderer-v0.2.0-rc.28-darwin-x64.tar.gz.sha256"
+            },
+            {
+              "id": 813131601,
+              "name": "zel-renderer-v0.2.0-rc.28-linux-arm64.tar.gz",
+              "size": 51819677,
+              "digest": "sha256:d141b5a6fe2c80c7a0a72207c69ffff2cad6a8fdaa2faad1422c2ce717507d10",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-renderer-v0.2.0-rc.28-linux-arm64.tar.gz"
+            },
+            {
+              "id": 813131628,
+              "name": "zel-renderer-v0.2.0-rc.28-linux-arm64.tar.gz.sha256",
+              "size": 111,
+              "digest": "sha256:f249ca37afe3ad57dfe782c2f90401bb67b0be11ab867c90b6d28355f3ef501c",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-renderer-v0.2.0-rc.28-linux-arm64.tar.gz.sha256"
+            },
+            {
+              "id": 813131636,
+              "name": "zel-renderer-v0.2.0-rc.28-linux-x64.tar.gz",
+              "size": 52135371,
+              "digest": "sha256:8d8c7fe5de53f5e8f15cbad16dde47a51ebe1a7e6128f47d5399617b11511ea1",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-renderer-v0.2.0-rc.28-linux-x64.tar.gz"
+            },
+            {
+              "id": 813131583,
+              "name": "zel-renderer-v0.2.0-rc.28-linux-x64.tar.gz.sha256",
+              "size": 109,
+              "digest": "sha256:e1e90e78190a520b13edf176a161b5aa8e951fbd18eca358982df06debe2cc3b",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-renderer-v0.2.0-rc.28-linux-x64.tar.gz.sha256"
+            },
+            {
+              "id": 813131582,
+              "name": "zel-renderer-v0.2.0-rc.28-win-arm64.tar.gz",
+              "size": 38273891,
+              "digest": "sha256:1411ee7b1ef4f83f598f40f158f9dbd158eb85bfbac68d39d6e492e4410cc8b4",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-renderer-v0.2.0-rc.28-win-arm64.tar.gz"
+            },
+            {
+              "id": 813131574,
+              "name": "zel-renderer-v0.2.0-rc.28-win-arm64.tar.gz.sha256",
+              "size": 109,
+              "digest": "sha256:3a6b9d111d8382cfc3611ad58f9bba8d1baecfe92b732ae2f36fa2811b01a56a",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-renderer-v0.2.0-rc.28-win-arm64.tar.gz.sha256"
+            },
+            {
+              "id": 813131618,
+              "name": "zel-renderer-v0.2.0-rc.28-win-x64.tar.gz",
+              "size": 42326593,
+              "digest": "sha256:5e377146a626467965f7751a010cdcb2b8eccb6933308015c649e379ef3a76d0",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-renderer-v0.2.0-rc.28-win-x64.tar.gz"
+            },
+            {
+              "id": 813131581,
+              "name": "zel-renderer-v0.2.0-rc.28-win-x64.tar.gz.sha256",
+              "size": 107,
+              "digest": "sha256:a85615e62fb1934f3d800a2fe9d71e13d689ff19c0c68aecd7b62c257b2e585e",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-renderer-v0.2.0-rc.28-win-x64.tar.gz.sha256"
+            },
+            {
+              "id": 813131573,
+              "name": "zel-sources-v0.2.0-rc.28.tar.gz",
+              "size": 8189326,
+              "digest": "sha256:2d66b7413c0dccb3977a98acc8309635c25d83d35527ae7210172b8155b236e4",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-sources-v0.2.0-rc.28.tar.gz"
+            },
+            {
+              "id": 813131570,
+              "name": "zel-sources-v0.2.0-rc.28.tar.gz.sha256",
+              "size": 98,
+              "digest": "sha256:c4231e149909e96278c14d2c418b341822f8cd6d732913cdcd44a8eaf31cb261",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-sources-v0.2.0-rc.28.tar.gz.sha256"
+            },
+            {
+              "id": 813131620,
+              "name": "zel-v0.2.0-rc.28-aarch64-apple-darwin.tar.gz",
+              "size": 10029906,
+              "digest": "sha256:1fbf791c2b29ec370ac48960d1598de4e610bde3ec606fc3d252f5ae97ffabf1",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-v0.2.0-rc.28-aarch64-apple-darwin.tar.gz"
+            },
+            {
+              "id": 813131610,
+              "name": "zel-v0.2.0-rc.28-aarch64-apple-darwin.tar.gz.sha256",
+              "size": 111,
+              "digest": "sha256:196ce3e2583c35343b5f4d7100a21fd8231f84ff3b1a847fc39e65ee3cfce7c1",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-v0.2.0-rc.28-aarch64-apple-darwin.tar.gz.sha256"
+            },
+            {
+              "id": 813131617,
+              "name": "zel-v0.2.0-rc.28-aarch64-pc-windows-msvc.zip",
+              "size": 10445561,
+              "digest": "sha256:426d1536456dcc48e48d914b49355822185f5f9381cc1a2a586165e22839bd48",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-v0.2.0-rc.28-aarch64-pc-windows-msvc.zip"
+            },
+            {
+              "id": 813131584,
+              "name": "zel-v0.2.0-rc.28-aarch64-pc-windows-msvc.zip.sha256",
+              "size": 111,
+              "digest": "sha256:e0254e3170e0cf11e35673f56f92cfbd67b2884654e56e6de6ce74d7dfa543ea",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-v0.2.0-rc.28-aarch64-pc-windows-msvc.zip.sha256"
+            },
+            {
+              "id": 813131576,
+              "name": "zel-v0.2.0-rc.28-aarch64-unknown-linux-gnu.tar.gz",
+              "size": 10290461,
+              "digest": "sha256:29300fc1d4b7a3d641bdd75cbf6da294af2476b0d92ec14b20e9c90edaaa0235",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-v0.2.0-rc.28-aarch64-unknown-linux-gnu.tar.gz"
+            },
+            {
+              "id": 813131579,
+              "name": "zel-v0.2.0-rc.28-aarch64-unknown-linux-gnu.tar.gz.sha256",
+              "size": 116,
+              "digest": "sha256:5511cf7d7d24ebfed67858eac3c90e398601bce61a8284e8323fb75282987ab0",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-v0.2.0-rc.28-aarch64-unknown-linux-gnu.tar.gz.sha256"
+            },
+            {
+              "id": 813144087,
+              "name": "zel-v0.2.0-rc.28-x86_64-apple-darwin.tar.gz",
+              "size": 10133254,
+              "digest": "sha256:816996ed0727a60cac04c4d16445760729cd90ed6f86532b2f2f22d1ba3b9f87",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-v0.2.0-rc.28-x86_64-apple-darwin.tar.gz"
+            },
+            {
+              "id": 813131625,
+              "name": "zel-v0.2.0-rc.28-x86_64-apple-darwin.tar.gz.sha256",
+              "size": 110,
+              "digest": "sha256:92740b4ae6f7adff4c4cbb8a556ceac7ee6fc546ec563d2c86d33e278c9498e8",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-v0.2.0-rc.28-x86_64-apple-darwin.tar.gz.sha256"
+            },
+            {
+              "id": 813131577,
+              "name": "zel-v0.2.0-rc.28-x86_64-pc-windows-msvc.zip",
+              "size": 10621594,
+              "digest": "sha256:f40a746106a807ee17f058b9e8003bd380cf14ae8b19302ad967c1f863823aaa",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-v0.2.0-rc.28-x86_64-pc-windows-msvc.zip"
+            },
+            {
+              "id": 813131614,
+              "name": "zel-v0.2.0-rc.28-x86_64-pc-windows-msvc.zip.sha256",
+              "size": 110,
+              "digest": "sha256:a4282b4d905fa72e65b4a35b24f96b3a676d03716ff84e6eae4aa2afeb6cb93b",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-v0.2.0-rc.28-x86_64-pc-windows-msvc.zip.sha256"
+            },
+            {
+              "id": 813131575,
+              "name": "zel-v0.2.0-rc.28-x86_64-unknown-linux-gnu.tar.gz",
+              "size": 10424305,
+              "digest": "sha256:63d9cdf430831505c4edc0f6d848d6b283a074a2769eb4a62bed4f8dc3350669",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-v0.2.0-rc.28-x86_64-unknown-linux-gnu.tar.gz"
+            },
+            {
+              "id": 813131627,
+              "name": "zel-v0.2.0-rc.28-x86_64-unknown-linux-gnu.tar.gz.sha256",
+              "size": 115,
+              "digest": "sha256:68ab96fc6857f178264e8f8d905449035a9f368c8450d47ffc1839decf191961",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-v0.2.0-rc.28-x86_64-unknown-linux-gnu.tar.gz.sha256"
+            },
+            {
+              "id": 813131578,
+              "name": "zel-winget-v0.2.0-rc.28.zip",
+              "size": 1632,
+              "digest": "sha256:4044d4c82cca900d8a5c27a1252975e3f06a330fb73713b47467a5566d173a8c",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel-winget-v0.2.0-rc.28.zip"
+            },
+            {
+              "id": 813131572,
+              "name": "zel.json",
+              "size": 1526,
+              "digest": "sha256:a4163ada806457fe97e548ad756b88c715a19a38c32b3a2a0e7d41683c69a762",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel.json"
+            },
+            {
+              "id": 813131571,
+              "name": "zel.rb",
+              "size": 2388,
+              "digest": "sha256:c677b129d0e16518401a8bd74d62c499fddbb1a0a28059c4f0907cfe9965e909",
+              "browser_download_url": "https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28/zel.rb"
+            }
+          ]
+        },
+        {
+          "repository": "mylife-inc/releases",
+          "releaseId": 463526384,
+          "tag": "zellij-v0.2.0-rc.28",
+          "ref": {
+            "sha": "3f03c9ef49ac2e715fe8ae7a48fc0b6b450922da",
+            "type": "commit",
+            "url": "https://api.github.com/repos/mylife-inc/releases/git/commits/3f03c9ef49ac2e715fe8ae7a48fc0b6b450922da"
+          },
+          "assets": [
+            {
+              "id": 813153584,
+              "name": "install.ps1",
+              "size": 7573,
+              "digest": "sha256:f652f0ac06bf1794be6f48c32a22e8d0a78fece873f6b1d53102ed16069a07a1",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/install.ps1"
+            },
+            {
+              "id": 813153582,
+              "name": "install.sh",
+              "size": 13685,
+              "digest": "sha256:fdaea859ada3b454522a2413dc5d7e59908cf6d506e24457e93cd8925a3297a0",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/install.sh"
+            },
+            {
+              "id": 813153688,
+              "name": "SHA256SUMS",
+              "size": 3378,
+              "digest": "sha256:bb3cf488f7506de8649c1df64d513eef12107087e91e1a31149ed3903d5017ec",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/SHA256SUMS"
+            },
+            {
+              "id": 813153674,
+              "name": "template-api-platform-0.1.3.tar.gz",
+              "size": 6378,
+              "digest": "sha256:61407682a63600d07320a8df7584671136e4d2d1103008bc798164feb3bfdedb",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/template-api-platform-0.1.3.tar.gz"
+            },
+            {
+              "id": 813153799,
+              "name": "template-book-classic-0.3.0.tar.gz",
+              "size": 4544,
+              "digest": "sha256:78b2643a7dc7bd386e8b3459c09738a0131b8690856096b7fa87fc73f9612e54",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/template-book-classic-0.3.0.tar.gz"
+            },
+            {
+              "id": 813153781,
+              "name": "template-book-study-0.2.0.tar.gz",
+              "size": 3995,
+              "digest": "sha256:c7eccf296906314f77bcfcddcbcc0cc70e24691820e95ceaa0ae96aaccb1be15",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/template-book-study-0.2.0.tar.gz"
+            },
+            {
+              "id": 813153929,
+              "name": "template-book-technical-0.2.0.tar.gz",
+              "size": 4086,
+              "digest": "sha256:803a4a00e749dd8138781d6a46487b31addacbd6a7567626e0cd9c5aaed61e43",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/template-book-technical-0.2.0.tar.gz"
+            },
+            {
+              "id": 813153928,
+              "name": "template-creative-studio-0.1.4.tar.gz",
+              "size": 6393,
+              "digest": "sha256:97a2009e4d9e43091852ad87cecf8bb37ac7f6d955c884c0ad75ce2beb6fb781",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/template-creative-studio-0.1.4.tar.gz"
+            },
+            {
+              "id": 813154009,
+              "name": "template-product-docs-0.1.0.tar.gz",
+              "size": 1297,
+              "digest": "sha256:f183fc035b1300dc8799592d008341162b5a1361d2b0f7402fb11f5e3dfdfd9f",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/template-product-docs-0.1.0.tar.gz"
+            },
+            {
+              "id": 813154011,
+              "name": "template-product-launch-0.1.4.tar.gz",
+              "size": 6613,
+              "digest": "sha256:b7f2d12a38466332812ada0efed4359cca3af9d7708791a37ab52cac42d33c9f",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/template-product-launch-0.1.4.tar.gz"
+            },
+            {
+              "id": 813154088,
+              "name": "template-product-studio-0.1.3.tar.gz",
+              "size": 3148,
+              "digest": "sha256:db431725b2be6d8668eb64fd4f110f330278378313a1b02bf50596957524f62b",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/template-product-studio-0.1.3.tar.gz"
+            },
+            {
+              "id": 813154090,
+              "name": "template-software-platform-0.1.4.tar.gz",
+              "size": 6505,
+              "digest": "sha256:d261693c60c5425ecb34697f201868489d1ba6fc224a1e1ec76e33994126b1d1",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/template-software-platform-0.1.4.tar.gz"
+            },
+            {
+              "id": 813154178,
+              "name": "templates-catalog.json",
+              "size": 9540,
+              "digest": "sha256:6ae08f1269f4391e9ec903148dd868761f46bacce020331c41af120148d9fd91",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/templates-catalog.json"
+            },
+            {
+              "id": 813154171,
+              "name": "zel-development-v0.2.0-rc.28-darwin-arm64.tar.gz",
+              "size": 121938265,
+              "digest": "sha256:c91b9b9fb513907df3fb55c1c2009b71d41a7d2d389c6db1f69a525f4e494cc9",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-development-v0.2.0-rc.28-darwin-arm64.tar.gz"
+            },
+            {
+              "id": 813154275,
+              "name": "zel-development-v0.2.0-rc.28-darwin-arm64.tar.gz.sha256",
+              "size": 115,
+              "digest": "sha256:560d99096509df25619b9baeb97bef19d066b7fbd863fabb11c70305ac85b570",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-development-v0.2.0-rc.28-darwin-arm64.tar.gz.sha256"
+            },
+            {
+              "id": 813154369,
+              "name": "zel-development-v0.2.0-rc.28-darwin-x64.tar.gz",
+              "size": 123895316,
+              "digest": "sha256:4af55f0fab4d53071f7385948d98fca41b7e50252dadf7d5c46cddb0fb3997b0",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-development-v0.2.0-rc.28-darwin-x64.tar.gz"
+            },
+            {
+              "id": 813154873,
+              "name": "zel-development-v0.2.0-rc.28-darwin-x64.tar.gz.sha256",
+              "size": 113,
+              "digest": "sha256:d04c8d4b569173f316073389bcff1f8e4aed17124bb27369fff9c596d7f8af9c",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-development-v0.2.0-rc.28-darwin-x64.tar.gz.sha256"
+            },
+            {
+              "id": 813154949,
+              "name": "zel-development-v0.2.0-rc.28-linux-arm64.tar.gz",
+              "size": 122430599,
+              "digest": "sha256:e105511e7c93f2473285f49c3190db251e5120b7b16eef19fad605b427dddb47",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-development-v0.2.0-rc.28-linux-arm64.tar.gz"
+            },
+            {
+              "id": 813155494,
+              "name": "zel-development-v0.2.0-rc.28-linux-arm64.tar.gz.sha256",
+              "size": 114,
+              "digest": "sha256:d04824a3c428ed0a6a3f71abfedf4b3b9aa5a8689fe10affff161672e889d22d",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-development-v0.2.0-rc.28-linux-arm64.tar.gz.sha256"
+            },
+            {
+              "id": 813155545,
+              "name": "zel-development-v0.2.0-rc.28-linux-x64.tar.gz",
+              "size": 125613145,
+              "digest": "sha256:a51134af4dd2ad3359d79a3b4b4fa9e4bd794e7da0dcfbc3c71cb880fd7715bb",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-development-v0.2.0-rc.28-linux-x64.tar.gz"
+            },
+            {
+              "id": 813155585,
+              "name": "zel-development-v0.2.0-rc.28-linux-x64.tar.gz.sha256",
+              "size": 112,
+              "digest": "sha256:681ab92ab7ab60a5b18cde0f85c807a11e736d9fac3e24747c596ca211e90751",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-development-v0.2.0-rc.28-linux-x64.tar.gz.sha256"
+            },
+            {
+              "id": 813155674,
+              "name": "zel-development-v0.2.0-rc.28-win-arm64.tar.gz",
+              "size": 122250211,
+              "digest": "sha256:81c0901bea5c2f11ab61b05bb3f12ed706ca680016a1890f57abb96d1ed580e9",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-development-v0.2.0-rc.28-win-arm64.tar.gz"
+            },
+            {
+              "id": 813156548,
+              "name": "zel-development-v0.2.0-rc.28-win-arm64.tar.gz.sha256",
+              "size": 112,
+              "digest": "sha256:6a0d3490684f41799af77e0e35b3a01b3d0328d53f4cdce4e660bdcdcace327a",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-development-v0.2.0-rc.28-win-arm64.tar.gz.sha256"
+            },
+            {
+              "id": 813156634,
+              "name": "zel-development-v0.2.0-rc.28-win-x64.tar.gz",
+              "size": 125322724,
+              "digest": "sha256:1e0487540f80222f37b14e79b532566ccacd18991a8ddd16c60319ae936c5ee3",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-development-v0.2.0-rc.28-win-x64.tar.gz"
+            },
+            {
+              "id": 813156665,
+              "name": "zel-development-v0.2.0-rc.28-win-x64.tar.gz.sha256",
+              "size": 110,
+              "digest": "sha256:ca115ca9fd47a2fd9cfacb809c13ccccd9576c0db433b071b97f331a4878e715",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-development-v0.2.0-rc.28-win-x64.tar.gz.sha256"
+            },
+            {
+              "id": 813156724,
+              "name": "zel-pdf-sources-v0.2.0-rc.28.tar.gz",
+              "size": 430328430,
+              "digest": "sha256:753989837d61b671c803952c47e4690d741b9afc6c077f0e31380ba25d1421e0",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-pdf-sources-v0.2.0-rc.28.tar.gz"
+            },
+            {
+              "id": 813157460,
+              "name": "zel-pdf-sources-v0.2.0-rc.28.tar.gz.sha256",
+              "size": 102,
+              "digest": "sha256:b315ecf5273b70a509040a9fa719c2fd7471fdd9c49454fd46fd6441cfe06b6e",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-pdf-sources-v0.2.0-rc.28.tar.gz.sha256"
+            },
+            {
+              "id": 813157539,
+              "name": "zel-pdf-v0.2.0-rc.28.tar.gz",
+              "size": 11793110,
+              "digest": "sha256:fe74c70c99d000513b2167e3ce38c71f4f5786132bbccd7fcc735da871a42728",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-pdf-v0.2.0-rc.28.tar.gz"
+            },
+            {
+              "id": 813157660,
+              "name": "zel-pdf-v0.2.0-rc.28.tar.gz.sha256",
+              "size": 94,
+              "digest": "sha256:5296fb325a3ad7b93fcc6a9cde61d1430798e91f659b3128dbea638759018365",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-pdf-v0.2.0-rc.28.tar.gz.sha256"
+            },
+            {
+              "id": 813157718,
+              "name": "zel-renderer-v0.2.0-rc.28-darwin-arm64.tar.gz",
+              "size": 46743759,
+              "digest": "sha256:5c5f1a11e78f28676e58cc56ab4fc501e5894d705ca7ecf72bd61db513475fe1",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-renderer-v0.2.0-rc.28-darwin-arm64.tar.gz"
+            },
+            {
+              "id": 813157922,
+              "name": "zel-renderer-v0.2.0-rc.28-darwin-arm64.tar.gz.sha256",
+              "size": 112,
+              "digest": "sha256:72f0df96138408451716570004cbcf5e8ae17f031697138acc9dfe21285dc159",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-renderer-v0.2.0-rc.28-darwin-arm64.tar.gz.sha256"
+            },
+            {
+              "id": 813157997,
+              "name": "zel-renderer-v0.2.0-rc.28-darwin-x64.tar.gz",
+              "size": 48103379,
+              "digest": "sha256:cfec01b129bf0553ba75b618348976ef15e41aed601fba8c702d11e2a0c93c01",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-renderer-v0.2.0-rc.28-darwin-x64.tar.gz"
+            },
+            {
+              "id": 813158249,
+              "name": "zel-renderer-v0.2.0-rc.28-darwin-x64.tar.gz.sha256",
+              "size": 110,
+              "digest": "sha256:d28c847b608b55b3a33c9531a1ed22cfa4b26b8872a30c5bf47cea8327131664",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-renderer-v0.2.0-rc.28-darwin-x64.tar.gz.sha256"
+            },
+            {
+              "id": 813158327,
+              "name": "zel-renderer-v0.2.0-rc.28-linux-arm64.tar.gz",
+              "size": 51819677,
+              "digest": "sha256:d141b5a6fe2c80c7a0a72207c69ffff2cad6a8fdaa2faad1422c2ce717507d10",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-renderer-v0.2.0-rc.28-linux-arm64.tar.gz"
+            },
+            {
+              "id": 813158791,
+              "name": "zel-renderer-v0.2.0-rc.28-linux-arm64.tar.gz.sha256",
+              "size": 111,
+              "digest": "sha256:f249ca37afe3ad57dfe782c2f90401bb67b0be11ab867c90b6d28355f3ef501c",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-renderer-v0.2.0-rc.28-linux-arm64.tar.gz.sha256"
+            },
+            {
+              "id": 813158911,
+              "name": "zel-renderer-v0.2.0-rc.28-linux-x64.tar.gz",
+              "size": 52135371,
+              "digest": "sha256:8d8c7fe5de53f5e8f15cbad16dde47a51ebe1a7e6128f47d5399617b11511ea1",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-renderer-v0.2.0-rc.28-linux-x64.tar.gz"
+            },
+            {
+              "id": 813159190,
+              "name": "zel-renderer-v0.2.0-rc.28-linux-x64.tar.gz.sha256",
+              "size": 109,
+              "digest": "sha256:e1e90e78190a520b13edf176a161b5aa8e951fbd18eca358982df06debe2cc3b",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-renderer-v0.2.0-rc.28-linux-x64.tar.gz.sha256"
+            },
+            {
+              "id": 813159271,
+              "name": "zel-renderer-v0.2.0-rc.28-win-arm64.tar.gz",
+              "size": 38273891,
+              "digest": "sha256:1411ee7b1ef4f83f598f40f158f9dbd158eb85bfbac68d39d6e492e4410cc8b4",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-renderer-v0.2.0-rc.28-win-arm64.tar.gz"
+            },
+            {
+              "id": 813159467,
+              "name": "zel-renderer-v0.2.0-rc.28-win-arm64.tar.gz.sha256",
+              "size": 109,
+              "digest": "sha256:3a6b9d111d8382cfc3611ad58f9bba8d1baecfe92b732ae2f36fa2811b01a56a",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-renderer-v0.2.0-rc.28-win-arm64.tar.gz.sha256"
+            },
+            {
+              "id": 813159619,
+              "name": "zel-renderer-v0.2.0-rc.28-win-x64.tar.gz",
+              "size": 42326593,
+              "digest": "sha256:5e377146a626467965f7751a010cdcb2b8eccb6933308015c649e379ef3a76d0",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-renderer-v0.2.0-rc.28-win-x64.tar.gz"
+            },
+            {
+              "id": 813159766,
+              "name": "zel-renderer-v0.2.0-rc.28-win-x64.tar.gz.sha256",
+              "size": 107,
+              "digest": "sha256:a85615e62fb1934f3d800a2fe9d71e13d689ff19c0c68aecd7b62c257b2e585e",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-renderer-v0.2.0-rc.28-win-x64.tar.gz.sha256"
+            },
+            {
+              "id": 813159861,
+              "name": "zel-sources-v0.2.0-rc.28.tar.gz",
+              "size": 8189326,
+              "digest": "sha256:2d66b7413c0dccb3977a98acc8309635c25d83d35527ae7210172b8155b236e4",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-sources-v0.2.0-rc.28.tar.gz"
+            },
+            {
+              "id": 813159946,
+              "name": "zel-sources-v0.2.0-rc.28.tar.gz.sha256",
+              "size": 98,
+              "digest": "sha256:c4231e149909e96278c14d2c418b341822f8cd6d732913cdcd44a8eaf31cb261",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-sources-v0.2.0-rc.28.tar.gz.sha256"
+            },
+            {
+              "id": 813160005,
+              "name": "zel-v0.2.0-rc.28-aarch64-apple-darwin.tar.gz",
+              "size": 10029906,
+              "digest": "sha256:1fbf791c2b29ec370ac48960d1598de4e610bde3ec606fc3d252f5ae97ffabf1",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-v0.2.0-rc.28-aarch64-apple-darwin.tar.gz"
+            },
+            {
+              "id": 813160057,
+              "name": "zel-v0.2.0-rc.28-aarch64-apple-darwin.tar.gz.sha256",
+              "size": 111,
+              "digest": "sha256:196ce3e2583c35343b5f4d7100a21fd8231f84ff3b1a847fc39e65ee3cfce7c1",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-v0.2.0-rc.28-aarch64-apple-darwin.tar.gz.sha256"
+            },
+            {
+              "id": 813160178,
+              "name": "zel-v0.2.0-rc.28-aarch64-pc-windows-msvc.zip",
+              "size": 10445561,
+              "digest": "sha256:426d1536456dcc48e48d914b49355822185f5f9381cc1a2a586165e22839bd48",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-v0.2.0-rc.28-aarch64-pc-windows-msvc.zip"
+            },
+            {
+              "id": 813160182,
+              "name": "zel-v0.2.0-rc.28-aarch64-pc-windows-msvc.zip.sha256",
+              "size": 111,
+              "digest": "sha256:e0254e3170e0cf11e35673f56f92cfbd67b2884654e56e6de6ce74d7dfa543ea",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-v0.2.0-rc.28-aarch64-pc-windows-msvc.zip.sha256"
+            },
+            {
+              "id": 813160288,
+              "name": "zel-v0.2.0-rc.28-aarch64-unknown-linux-gnu.tar.gz",
+              "size": 10290461,
+              "digest": "sha256:29300fc1d4b7a3d641bdd75cbf6da294af2476b0d92ec14b20e9c90edaaa0235",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-v0.2.0-rc.28-aarch64-unknown-linux-gnu.tar.gz"
+            },
+            {
+              "id": 813160365,
+              "name": "zel-v0.2.0-rc.28-aarch64-unknown-linux-gnu.tar.gz.sha256",
+              "size": 116,
+              "digest": "sha256:5511cf7d7d24ebfed67858eac3c90e398601bce61a8284e8323fb75282987ab0",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-v0.2.0-rc.28-aarch64-unknown-linux-gnu.tar.gz.sha256"
+            },
+            {
+              "id": 813160483,
+              "name": "zel-v0.2.0-rc.28-x86_64-apple-darwin.tar.gz",
+              "size": 10133254,
+              "digest": "sha256:816996ed0727a60cac04c4d16445760729cd90ed6f86532b2f2f22d1ba3b9f87",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-v0.2.0-rc.28-x86_64-apple-darwin.tar.gz"
+            },
+            {
+              "id": 813160477,
+              "name": "zel-v0.2.0-rc.28-x86_64-apple-darwin.tar.gz.sha256",
+              "size": 110,
+              "digest": "sha256:92740b4ae6f7adff4c4cbb8a556ceac7ee6fc546ec563d2c86d33e278c9498e8",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-v0.2.0-rc.28-x86_64-apple-darwin.tar.gz.sha256"
+            },
+            {
+              "id": 813160579,
+              "name": "zel-v0.2.0-rc.28-x86_64-pc-windows-msvc.zip",
+              "size": 10621594,
+              "digest": "sha256:f40a746106a807ee17f058b9e8003bd380cf14ae8b19302ad967c1f863823aaa",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-v0.2.0-rc.28-x86_64-pc-windows-msvc.zip"
+            },
+            {
+              "id": 813160611,
+              "name": "zel-v0.2.0-rc.28-x86_64-pc-windows-msvc.zip.sha256",
+              "size": 110,
+              "digest": "sha256:a4282b4d905fa72e65b4a35b24f96b3a676d03716ff84e6eae4aa2afeb6cb93b",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-v0.2.0-rc.28-x86_64-pc-windows-msvc.zip.sha256"
+            },
+            {
+              "id": 813160679,
+              "name": "zel-v0.2.0-rc.28-x86_64-unknown-linux-gnu.tar.gz",
+              "size": 10424305,
+              "digest": "sha256:63d9cdf430831505c4edc0f6d848d6b283a074a2769eb4a62bed4f8dc3350669",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-v0.2.0-rc.28-x86_64-unknown-linux-gnu.tar.gz"
+            },
+            {
+              "id": 813160735,
+              "name": "zel-v0.2.0-rc.28-x86_64-unknown-linux-gnu.tar.gz.sha256",
+              "size": 115,
+              "digest": "sha256:68ab96fc6857f178264e8f8d905449035a9f368c8450d47ffc1839decf191961",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-v0.2.0-rc.28-x86_64-unknown-linux-gnu.tar.gz.sha256"
+            },
+            {
+              "id": 813160807,
+              "name": "zel-winget-v0.2.0-rc.28.zip",
+              "size": 1632,
+              "digest": "sha256:4044d4c82cca900d8a5c27a1252975e3f06a330fb73713b47467a5566d173a8c",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel-winget-v0.2.0-rc.28.zip"
+            },
+            {
+              "id": 813160825,
+              "name": "zel.json",
+              "size": 1526,
+              "digest": "sha256:a4163ada806457fe97e548ad756b88c715a19a38c32b3a2a0e7d41683c69a762",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel.json"
+            },
+            {
+              "id": 813160910,
+              "name": "zel.rb",
+              "size": 2388,
+              "digest": "sha256:c677b129d0e16518401a8bd74d62c499fddbb1a0a28059c4f0907cfe9965e909",
+              "browser_download_url": "https://github.com/mylife-inc/releases/releases/download/zellij-v0.2.0-rc.28/zel.rb"
+            }
+          ]
+        }
+      ]
     }
   },
   "channels": {
@@ -4216,8 +5322,606 @@
         "state": "MERGED",
         "url": "https://github.com/mylife-inc/homebrew-tap/pull/3"
       },
-      "upgradeRun": 46449470814,
-      "upgradeStatus": "pending"
+      "upgrade": {
+        "attempt": 2,
+        "conclusion": "success",
+        "createdAt": "2026-11-30T15:22:00Z",
+        "databaseId": 46449470814,
+        "headSha": "c79ebfe6263275685cc3e53b4a5d2c17ba5caf59",
+        "jobs": [
+          {
+            "completedAt": "2026-11-30T15:39:53Z",
+            "conclusion": "success",
+            "databaseId": 141967349791,
+            "name": "Install, upgrade and uninstall (macos-15)",
+            "startedAt": "2026-11-30T15:38:59Z",
+            "status": "completed",
+            "steps": [
+              {
+                "completedAt": "2026-11-30T15:39:01Z",
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "startedAt": "2026-11-30T15:38:59Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:39:12Z",
+                "conclusion": "success",
+                "name": "Run Homebrew/actions/setup-homebrew@1f8e202ffddf94def7f42f6fa3a482e821489f9c",
+                "number": 2,
+                "startedAt": "2026-11-30T15:39:01Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:39:39Z",
+                "conclusion": "success",
+                "name": "Upgrade an actual previous CLI release",
+                "number": 3,
+                "startedAt": "2026-11-30T15:39:12Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:39:42Z",
+                "conclusion": "success",
+                "name": "Install the public archive and verify the formula",
+                "number": 4,
+                "startedAt": "2026-11-30T15:39:39Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:39:48Z",
+                "conclusion": "success",
+                "name": "Exercise a formula revision upgrade",
+                "number": 5,
+                "startedAt": "2026-11-30T15:39:42Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:39:49Z",
+                "conclusion": "success",
+                "name": "Uninstall",
+                "number": 6,
+                "startedAt": "2026-11-30T15:39:48Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:39:49Z",
+                "conclusion": "success",
+                "name": "Post Run Homebrew/actions/setup-homebrew@1f8e202ffddf94def7f42f6fa3a482e821489f9c",
+                "number": 12,
+                "startedAt": "2026-11-30T15:39:49Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:39:50Z",
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 13,
+                "startedAt": "2026-11-30T15:39:49Z",
+                "status": "completed"
+              }
+            ],
+            "url": "https://github.com/mylife-inc/homebrew-tap/actions/runs/46449470814/job/141967349791"
+          },
+          {
+            "completedAt": "2026-11-30T15:25:39Z",
+            "conclusion": "success",
+            "databaseId": 141967352998,
+            "name": "Install, upgrade and uninstall (macos-15-intel)",
+            "startedAt": "2026-11-30T15:22:04Z",
+            "status": "completed",
+            "steps": [
+              {
+                "completedAt": "2026-11-30T15:21:17Z",
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "startedAt": "2026-11-30T15:21:13Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:06Z",
+                "conclusion": "success",
+                "name": "Run Homebrew/actions/setup-homebrew@1f8e202ffddf94def7f42f6fa3a482e821489f9c",
+                "number": 2,
+                "startedAt": "2026-11-30T15:21:17Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:24:02Z",
+                "conclusion": "success",
+                "name": "Upgrade an actual previous CLI release",
+                "number": 3,
+                "startedAt": "2026-11-30T15:22:06Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:24:14Z",
+                "conclusion": "success",
+                "name": "Install the public archive and verify the formula",
+                "number": 4,
+                "startedAt": "2026-11-30T15:24:02Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:24:39Z",
+                "conclusion": "success",
+                "name": "Exercise a formula revision upgrade",
+                "number": 5,
+                "startedAt": "2026-11-30T15:24:14Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:24:43Z",
+                "conclusion": "success",
+                "name": "Uninstall",
+                "number": 6,
+                "startedAt": "2026-11-30T15:24:39Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:24:44Z",
+                "conclusion": "success",
+                "name": "Post Run Homebrew/actions/setup-homebrew@1f8e202ffddf94def7f42f6fa3a482e821489f9c",
+                "number": 12,
+                "startedAt": "2026-11-30T15:24:43Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:24:45Z",
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 13,
+                "startedAt": "2026-11-30T15:24:44Z",
+                "status": "completed"
+              }
+            ],
+            "url": "https://github.com/mylife-inc/homebrew-tap/actions/runs/46449470814/job/141967352998"
+          },
+          {
+            "completedAt": "2026-11-30T15:23:05Z",
+            "conclusion": "success",
+            "databaseId": 141967353654,
+            "name": "Install, upgrade and uninstall (ubuntu-latest)",
+            "startedAt": "2026-11-30T15:22:03Z",
+            "status": "completed",
+            "steps": [
+              {
+                "completedAt": "2026-11-30T15:22:05Z",
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "startedAt": "2026-11-30T15:22:04Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:26Z",
+                "conclusion": "success",
+                "name": "Run Homebrew/actions/setup-homebrew@1f8e202ffddf94def7f42f6fa3a482e821489f9c",
+                "number": 2,
+                "startedAt": "2026-11-30T15:22:05Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:56Z",
+                "conclusion": "success",
+                "name": "Upgrade an actual previous CLI release",
+                "number": 3,
+                "startedAt": "2026-11-30T15:22:26Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:59Z",
+                "conclusion": "success",
+                "name": "Install the public archive and verify the formula",
+                "number": 4,
+                "startedAt": "2026-11-30T15:22:56Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:23:03Z",
+                "conclusion": "success",
+                "name": "Exercise a formula revision upgrade",
+                "number": 5,
+                "startedAt": "2026-11-30T15:22:59Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:23:04Z",
+                "conclusion": "success",
+                "name": "Uninstall",
+                "number": 6,
+                "startedAt": "2026-11-30T15:23:03Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:23:04Z",
+                "conclusion": "success",
+                "name": "Post Run Homebrew/actions/setup-homebrew@1f8e202ffddf94def7f42f6fa3a482e821489f9c",
+                "number": 12,
+                "startedAt": "2026-11-30T15:23:04Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:23:04Z",
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 13,
+                "startedAt": "2026-11-30T15:23:04Z",
+                "status": "completed"
+              }
+            ],
+            "url": "https://github.com/mylife-inc/homebrew-tap/actions/runs/46449470814/job/141967353654"
+          },
+          {
+            "completedAt": "2026-11-30T15:23:02Z",
+            "conclusion": "success",
+            "databaseId": 141967443702,
+            "name": "Install, upgrade and uninstall (ubuntu-24.04-arm)",
+            "startedAt": "2026-11-30T15:22:06Z",
+            "status": "completed",
+            "steps": [
+              {
+                "completedAt": "2026-11-30T15:22:08Z",
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "startedAt": "2026-11-30T15:22:07Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:22Z",
+                "conclusion": "success",
+                "name": "Run Homebrew/actions/setup-homebrew@1f8e202ffddf94def7f42f6fa3a482e821489f9c",
+                "number": 2,
+                "startedAt": "2026-11-30T15:22:08Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:52Z",
+                "conclusion": "success",
+                "name": "Upgrade an actual previous CLI release",
+                "number": 3,
+                "startedAt": "2026-11-30T15:22:22Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:55Z",
+                "conclusion": "success",
+                "name": "Install the public archive and verify the formula",
+                "number": 4,
+                "startedAt": "2026-11-30T15:22:52Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:59Z",
+                "conclusion": "success",
+                "name": "Exercise a formula revision upgrade",
+                "number": 5,
+                "startedAt": "2026-11-30T15:22:55Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:59Z",
+                "conclusion": "success",
+                "name": "Uninstall",
+                "number": 6,
+                "startedAt": "2026-11-30T15:22:59Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:23:00Z",
+                "conclusion": "success",
+                "name": "Post Run Homebrew/actions/setup-homebrew@1f8e202ffddf94def7f42f6fa3a482e821489f9c",
+                "number": 12,
+                "startedAt": "2026-11-30T15:22:59Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:23:00Z",
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 13,
+                "startedAt": "2026-11-30T15:23:00Z",
+                "status": "completed"
+              }
+            ],
+            "url": "https://github.com/mylife-inc/homebrew-tap/actions/runs/46449470814/job/141967443702"
+          }
+        ],
+        "name": "Public Homebrew acceptance",
+        "status": "completed",
+        "updatedAt": "2026-11-30T15:39:53Z",
+        "url": "https://github.com/mylife-inc/homebrew-tap/actions/runs/46449470814"
+      },
+      "priorUpgradeAttempt": {
+        "attempt": 1,
+        "conclusion": "failure",
+        "createdAt": "2026-11-30T15:22:00Z",
+        "databaseId": 46449470814,
+        "headSha": "c79ebfe6263275685cc3e53b4a5d2c17ba5caf59",
+        "jobs": [
+          {
+            "completedAt": "2026-11-30T15:23:05Z",
+            "conclusion": "success",
+            "databaseId": 141955721817,
+            "name": "Install, upgrade and uninstall (ubuntu-latest)",
+            "startedAt": "2026-11-30T15:22:03Z",
+            "status": "completed",
+            "steps": [
+              {
+                "completedAt": "2026-11-30T15:22:05Z",
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "startedAt": "2026-11-30T15:22:04Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:26Z",
+                "conclusion": "success",
+                "name": "Run Homebrew/actions/setup-homebrew@1f8e202ffddf94def7f42f6fa3a482e821489f9c",
+                "number": 2,
+                "startedAt": "2026-11-30T15:22:05Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:56Z",
+                "conclusion": "success",
+                "name": "Upgrade an actual previous CLI release",
+                "number": 3,
+                "startedAt": "2026-11-30T15:22:26Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:59Z",
+                "conclusion": "success",
+                "name": "Install the public archive and verify the formula",
+                "number": 4,
+                "startedAt": "2026-11-30T15:22:56Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:23:03Z",
+                "conclusion": "success",
+                "name": "Exercise a formula revision upgrade",
+                "number": 5,
+                "startedAt": "2026-11-30T15:22:59Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:23:04Z",
+                "conclusion": "success",
+                "name": "Uninstall",
+                "number": 6,
+                "startedAt": "2026-11-30T15:23:03Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:23:04Z",
+                "conclusion": "success",
+                "name": "Post Run Homebrew/actions/setup-homebrew@1f8e202ffddf94def7f42f6fa3a482e821489f9c",
+                "number": 12,
+                "startedAt": "2026-11-30T15:23:04Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:23:04Z",
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 13,
+                "startedAt": "2026-11-30T15:23:04Z",
+                "status": "completed"
+              }
+            ],
+            "url": "https://github.com/mylife-inc/homebrew-tap/actions/runs/46449470814/job/141955721817"
+          },
+          {
+            "completedAt": "2026-11-30T15:25:39Z",
+            "conclusion": "success",
+            "databaseId": 141955722573,
+            "name": "Install, upgrade and uninstall (macos-15-intel)",
+            "startedAt": "2026-11-30T15:22:04Z",
+            "status": "completed",
+            "steps": [
+              {
+                "completedAt": "2026-11-30T15:21:17Z",
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "startedAt": "2026-11-30T15:21:13Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:06Z",
+                "conclusion": "success",
+                "name": "Run Homebrew/actions/setup-homebrew@1f8e202ffddf94def7f42f6fa3a482e821489f9c",
+                "number": 2,
+                "startedAt": "2026-11-30T15:21:17Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:24:02Z",
+                "conclusion": "success",
+                "name": "Upgrade an actual previous CLI release",
+                "number": 3,
+                "startedAt": "2026-11-30T15:22:06Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:24:14Z",
+                "conclusion": "success",
+                "name": "Install the public archive and verify the formula",
+                "number": 4,
+                "startedAt": "2026-11-30T15:24:02Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:24:39Z",
+                "conclusion": "success",
+                "name": "Exercise a formula revision upgrade",
+                "number": 5,
+                "startedAt": "2026-11-30T15:24:14Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:24:43Z",
+                "conclusion": "success",
+                "name": "Uninstall",
+                "number": 6,
+                "startedAt": "2026-11-30T15:24:39Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:24:44Z",
+                "conclusion": "success",
+                "name": "Post Run Homebrew/actions/setup-homebrew@1f8e202ffddf94def7f42f6fa3a482e821489f9c",
+                "number": 12,
+                "startedAt": "2026-11-30T15:24:43Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:24:45Z",
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 13,
+                "startedAt": "2026-11-30T15:24:44Z",
+                "status": "completed"
+              }
+            ],
+            "url": "https://github.com/mylife-inc/homebrew-tap/actions/runs/46449470814/job/141955722573"
+          },
+          {
+            "completedAt": "2026-11-30T15:37:03Z",
+            "conclusion": "cancelled",
+            "databaseId": 141955722595,
+            "name": "Install, upgrade and uninstall (macos-15)",
+            "startedAt": "2026-11-30T15:22:02Z",
+            "status": "completed",
+            "steps": [],
+            "url": "https://github.com/mylife-inc/homebrew-tap/actions/runs/46449470814/job/141955722595"
+          },
+          {
+            "completedAt": "2026-11-30T15:23:02Z",
+            "conclusion": "success",
+            "databaseId": 141955722661,
+            "name": "Install, upgrade and uninstall (ubuntu-24.04-arm)",
+            "startedAt": "2026-11-30T15:22:06Z",
+            "status": "completed",
+            "steps": [
+              {
+                "completedAt": "2026-11-30T15:22:08Z",
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "startedAt": "2026-11-30T15:22:07Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:22Z",
+                "conclusion": "success",
+                "name": "Run Homebrew/actions/setup-homebrew@1f8e202ffddf94def7f42f6fa3a482e821489f9c",
+                "number": 2,
+                "startedAt": "2026-11-30T15:22:08Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:52Z",
+                "conclusion": "success",
+                "name": "Upgrade an actual previous CLI release",
+                "number": 3,
+                "startedAt": "2026-11-30T15:22:22Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:55Z",
+                "conclusion": "success",
+                "name": "Install the public archive and verify the formula",
+                "number": 4,
+                "startedAt": "2026-11-30T15:22:52Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:59Z",
+                "conclusion": "success",
+                "name": "Exercise a formula revision upgrade",
+                "number": 5,
+                "startedAt": "2026-11-30T15:22:55Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:59Z",
+                "conclusion": "success",
+                "name": "Uninstall",
+                "number": 6,
+                "startedAt": "2026-11-30T15:22:59Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:23:00Z",
+                "conclusion": "success",
+                "name": "Post Run Homebrew/actions/setup-homebrew@1f8e202ffddf94def7f42f6fa3a482e821489f9c",
+                "number": 12,
+                "startedAt": "2026-11-30T15:22:59Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:23:00Z",
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 13,
+                "startedAt": "2026-11-30T15:23:00Z",
+                "status": "completed"
+              }
+            ],
+            "url": "https://github.com/mylife-inc/homebrew-tap/actions/runs/46449470814/job/141955722661"
+          }
+        ],
+        "name": "Public Homebrew acceptance",
+        "status": "completed",
+        "updatedAt": "2026-11-30T15:37:04Z",
+        "url": "https://github.com/mylife-inc/homebrew-tap/actions/runs/46449470814"
+      },
+      "runnerCancellation": {
+        "run": 46449470814,
+        "job": {
+          "completedAt": "2026-11-30T15:37:03Z",
+          "conclusion": "cancelled",
+          "databaseId": 141955722595,
+          "name": "Install, upgrade and uninstall (macos-15)",
+          "startedAt": "2026-11-30T15:22:02Z",
+          "status": "completed",
+          "steps": [],
+          "url": "https://github.com/mylife-inc/homebrew-tap/actions/runs/46449470814/job/141955722595"
+        },
+        "annotations": [
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/mylife-inc/homebrew-tap/blob/c79ebfe6263275685cc3e53b4a5d2c17ba5caf59/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "failure",
+            "title": "",
+            "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+            "raw_details": ""
+          },
+          {
+            "path": ".github",
+            "blob_href": "https://github.com/mylife-inc/homebrew-tap/blob/c79ebfe6263275685cc3e53b4a5d2c17ba5caf59/.github",
+            "start_line": 1,
+            "start_column": null,
+            "end_line": 1,
+            "end_column": null,
+            "annotation_level": "notice",
+            "title": "",
+            "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+            "raw_details": ""
+          }
+        ]
+      }
     },
     "scoop-bucket": {
       "pr": 3,
@@ -4704,9 +6408,554 @@
         "state": "MERGED",
         "url": "https://github.com/mylife-inc/scoop-bucket/pull/3"
       },
-      "upgradeRun": 46449490669,
-      "upgradeStatus": "pending"
+      "upgrade": {
+        "attempt": 1,
+        "conclusion": "success",
+        "createdAt": "2026-11-30T15:22:06Z",
+        "databaseId": 46449490669,
+        "headSha": "d9c45cee9f17eb5fc234a2c8c8dc0fd201726115",
+        "jobs": [
+          {
+            "completedAt": "2026-11-30T15:23:18Z",
+            "conclusion": "success",
+            "databaseId": 141955788617,
+            "name": "Scoop (x86_64-pc-windows-msvc, pwsh)",
+            "startedAt": "2026-11-30T15:22:10Z",
+            "status": "completed",
+            "steps": [
+              {
+                "completedAt": "2026-11-30T15:22:12Z",
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "startedAt": "2026-11-30T15:22:11Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:18Z",
+                "conclusion": "success",
+                "name": "Run actions/checkout@v7",
+                "number": 2,
+                "startedAt": "2026-11-30T15:22:12Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:24Z",
+                "conclusion": "success",
+                "name": "Run actions/checkout@v7",
+                "number": 3,
+                "startedAt": "2026-11-30T15:22:18Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:28Z",
+                "conclusion": "success",
+                "name": "Run actions/checkout@v7",
+                "number": 4,
+                "startedAt": "2026-11-30T15:22:24Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:33Z",
+                "conclusion": "success",
+                "name": "Run actions/setup-node@v7",
+                "number": 5,
+                "startedAt": "2026-11-30T15:22:28Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:35Z",
+                "conclusion": "success",
+                "name": "Verify public archives and installers",
+                "number": 6,
+                "startedAt": "2026-11-30T15:22:33Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:36Z",
+                "conclusion": "success",
+                "name": "Verify the checked-out bucket recipe",
+                "number": 7,
+                "startedAt": "2026-11-30T15:22:35Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:23:12Z",
+                "conclusion": "success",
+                "name": "Scoop lifecycle and public install",
+                "number": 8,
+                "startedAt": "2026-11-30T15:22:36Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:23:12Z",
+                "conclusion": "success",
+                "name": "Post Run actions/setup-node@v7",
+                "number": 13,
+                "startedAt": "2026-11-30T15:23:12Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:23:13Z",
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@v7",
+                "number": 14,
+                "startedAt": "2026-11-30T15:23:12Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:23:15Z",
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@v7",
+                "number": 15,
+                "startedAt": "2026-11-30T15:23:13Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:23:16Z",
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@v7",
+                "number": 16,
+                "startedAt": "2026-11-30T15:23:15Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:23:16Z",
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 17,
+                "startedAt": "2026-11-30T15:23:16Z",
+                "status": "completed"
+              }
+            ],
+            "url": "https://github.com/mylife-inc/scoop-bucket/actions/runs/46449490669/job/141955788617"
+          },
+          {
+            "completedAt": "2026-11-30T15:24:15Z",
+            "conclusion": "success",
+            "databaseId": 141955789003,
+            "name": "Scoop (aarch64-pc-windows-msvc, pwsh)",
+            "startedAt": "2026-11-30T15:22:09Z",
+            "status": "completed",
+            "steps": [
+              {
+                "completedAt": "2026-11-30T15:22:11Z",
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "startedAt": "2026-11-30T15:22:10Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:25Z",
+                "conclusion": "success",
+                "name": "Run actions/checkout@v7",
+                "number": 2,
+                "startedAt": "2026-11-30T15:22:11Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:43Z",
+                "conclusion": "success",
+                "name": "Run actions/checkout@v7",
+                "number": 3,
+                "startedAt": "2026-11-30T15:22:25Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:55Z",
+                "conclusion": "success",
+                "name": "Run actions/checkout@v7",
+                "number": 4,
+                "startedAt": "2026-11-30T15:22:43Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:59Z",
+                "conclusion": "success",
+                "name": "Run actions/setup-node@v7",
+                "number": 5,
+                "startedAt": "2026-11-30T15:22:55Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:23:02Z",
+                "conclusion": "success",
+                "name": "Verify public archives and installers",
+                "number": 6,
+                "startedAt": "2026-11-30T15:22:59Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:23:02Z",
+                "conclusion": "success",
+                "name": "Verify the checked-out bucket recipe",
+                "number": 7,
+                "startedAt": "2026-11-30T15:23:02Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:24:00Z",
+                "conclusion": "success",
+                "name": "Scoop lifecycle and public install",
+                "number": 8,
+                "startedAt": "2026-11-30T15:23:02Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:24:00Z",
+                "conclusion": "success",
+                "name": "Post Run actions/setup-node@v7",
+                "number": 13,
+                "startedAt": "2026-11-30T15:24:00Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:24:05Z",
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@v7",
+                "number": 14,
+                "startedAt": "2026-11-30T15:24:00Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:24:10Z",
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@v7",
+                "number": 15,
+                "startedAt": "2026-11-30T15:24:05Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:24:14Z",
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@v7",
+                "number": 16,
+                "startedAt": "2026-11-30T15:24:10Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:24:14Z",
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 17,
+                "startedAt": "2026-11-30T15:24:14Z",
+                "status": "completed"
+              }
+            ],
+            "url": "https://github.com/mylife-inc/scoop-bucket/actions/runs/46449490669/job/141955789003"
+          },
+          {
+            "completedAt": "2026-11-30T15:31:08Z",
+            "conclusion": "success",
+            "databaseId": 141955789063,
+            "name": "Scoop (aarch64-pc-windows-msvc, powershell.exe)",
+            "startedAt": "2026-11-30T15:22:09Z",
+            "status": "completed",
+            "steps": [
+              {
+                "completedAt": "2026-11-30T15:22:11Z",
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "startedAt": "2026-11-30T15:22:10Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:24Z",
+                "conclusion": "success",
+                "name": "Run actions/checkout@v7",
+                "number": 2,
+                "startedAt": "2026-11-30T15:22:11Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:37Z",
+                "conclusion": "success",
+                "name": "Run actions/checkout@v7",
+                "number": 3,
+                "startedAt": "2026-11-30T15:22:24Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:48Z",
+                "conclusion": "success",
+                "name": "Run actions/checkout@v7",
+                "number": 4,
+                "startedAt": "2026-11-30T15:22:37Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:52Z",
+                "conclusion": "success",
+                "name": "Run actions/setup-node@v7",
+                "number": 5,
+                "startedAt": "2026-11-30T15:22:48Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:55Z",
+                "conclusion": "success",
+                "name": "Verify public archives and installers",
+                "number": 6,
+                "startedAt": "2026-11-30T15:22:52Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:55Z",
+                "conclusion": "success",
+                "name": "Verify the checked-out bucket recipe",
+                "number": 7,
+                "startedAt": "2026-11-30T15:22:55Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:30:53Z",
+                "conclusion": "success",
+                "name": "Scoop lifecycle and public install",
+                "number": 8,
+                "startedAt": "2026-11-30T15:22:55Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:30:53Z",
+                "conclusion": "success",
+                "name": "Post Run actions/setup-node@v7",
+                "number": 13,
+                "startedAt": "2026-11-30T15:30:53Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:30:58Z",
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@v7",
+                "number": 14,
+                "startedAt": "2026-11-30T15:30:53Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:31:02Z",
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@v7",
+                "number": 15,
+                "startedAt": "2026-11-30T15:30:58Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:31:06Z",
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@v7",
+                "number": 16,
+                "startedAt": "2026-11-30T15:31:02Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:31:06Z",
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 17,
+                "startedAt": "2026-11-30T15:31:06Z",
+                "status": "completed"
+              }
+            ],
+            "url": "https://github.com/mylife-inc/scoop-bucket/actions/runs/46449490669/job/141955789063"
+          },
+          {
+            "completedAt": "2026-11-30T15:23:25Z",
+            "conclusion": "success",
+            "databaseId": 141955789135,
+            "name": "Scoop (x86_64-pc-windows-msvc, powershell.exe)",
+            "startedAt": "2026-11-30T15:22:10Z",
+            "status": "completed",
+            "steps": [
+              {
+                "completedAt": "2026-11-30T15:22:12Z",
+                "conclusion": "success",
+                "name": "Set up job",
+                "number": 1,
+                "startedAt": "2026-11-30T15:22:11Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:20Z",
+                "conclusion": "success",
+                "name": "Run actions/checkout@v7",
+                "number": 2,
+                "startedAt": "2026-11-30T15:22:12Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:26Z",
+                "conclusion": "success",
+                "name": "Run actions/checkout@v7",
+                "number": 3,
+                "startedAt": "2026-11-30T15:22:20Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:31Z",
+                "conclusion": "success",
+                "name": "Run actions/checkout@v7",
+                "number": 4,
+                "startedAt": "2026-11-30T15:22:26Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:35Z",
+                "conclusion": "success",
+                "name": "Run actions/setup-node@v7",
+                "number": 5,
+                "startedAt": "2026-11-30T15:22:31Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:38Z",
+                "conclusion": "success",
+                "name": "Verify public archives and installers",
+                "number": 6,
+                "startedAt": "2026-11-30T15:22:35Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:22:38Z",
+                "conclusion": "success",
+                "name": "Verify the checked-out bucket recipe",
+                "number": 7,
+                "startedAt": "2026-11-30T15:22:38Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:23:18Z",
+                "conclusion": "success",
+                "name": "Scoop lifecycle and public install",
+                "number": 8,
+                "startedAt": "2026-11-30T15:22:38Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:23:18Z",
+                "conclusion": "success",
+                "name": "Post Run actions/setup-node@v7",
+                "number": 13,
+                "startedAt": "2026-11-30T15:23:18Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:23:20Z",
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@v7",
+                "number": 14,
+                "startedAt": "2026-11-30T15:23:18Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:23:21Z",
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@v7",
+                "number": 15,
+                "startedAt": "2026-11-30T15:23:20Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:23:23Z",
+                "conclusion": "success",
+                "name": "Post Run actions/checkout@v7",
+                "number": 16,
+                "startedAt": "2026-11-30T15:23:21Z",
+                "status": "completed"
+              },
+              {
+                "completedAt": "2026-11-30T15:23:23Z",
+                "conclusion": "success",
+                "name": "Complete job",
+                "number": 17,
+                "startedAt": "2026-11-30T15:23:23Z",
+                "status": "completed"
+              }
+            ],
+            "url": "https://github.com/mylife-inc/scoop-bucket/actions/runs/46449490669/job/141955789135"
+          }
+        ],
+        "name": "Public Scoop acceptance",
+        "status": "completed",
+        "updatedAt": "2026-11-30T15:31:08Z",
+        "url": "https://github.com/mylife-inc/scoop-bucket/actions/runs/46449490669"
+      }
     }
   },
+  "channelUpgradeConfirmations": [
+    {
+      "channel": "homebrew-tap",
+      "job": 141967349791,
+      "name": "Install, upgrade and uninstall (macos-15)",
+      "confirmation": [
+        "2026-11-30T15:39:39.5411170Z Verified actual CLI upgrade: 0.2.0-rc.26 to 0.2.0-rc.28"
+      ],
+      "logSha256": "e2b947d93da3ff0b41691d976a564d52ee0a22480e77ed201137d291c4397af1"
+    },
+    {
+      "channel": "homebrew-tap",
+      "job": 141967352998,
+      "name": "Install, upgrade and uninstall (macos-15-intel)",
+      "confirmation": [
+        "2026-11-30T15:24:02.9396920Z Verified actual CLI upgrade: 0.2.0-rc.26 to 0.2.0-rc.28"
+      ],
+      "logSha256": "f4304f6b516fa3254c4c6f8245d73810d36d815d6f4dc6b23c95aba114eb4f23"
+    },
+    {
+      "channel": "homebrew-tap",
+      "job": 141967353654,
+      "name": "Install, upgrade and uninstall (ubuntu-latest)",
+      "confirmation": [
+        "2026-11-30T15:22:56.3158591Z Verified actual CLI upgrade: 0.2.0-rc.26 to 0.2.0-rc.28"
+      ],
+      "logSha256": "76d4fb8532726feba14abefbe055d3c0cf008d16ab5527e61a4a729fa488f865"
+    },
+    {
+      "channel": "homebrew-tap",
+      "job": 141967443702,
+      "name": "Install, upgrade and uninstall (ubuntu-24.04-arm)",
+      "confirmation": [
+        "2026-11-30T15:22:52.4909132Z Verified actual CLI upgrade: 0.2.0-rc.26 to 0.2.0-rc.28"
+      ],
+      "logSha256": "e931bdd63d84e92002019b342a454487430bb3c186a342839161a58bdbbef037"
+    },
+    {
+      "channel": "scoop-bucket",
+      "job": 141955788617,
+      "name": "Scoop (x86_64-pc-windows-msvc, pwsh)",
+      "confirmation": [
+        "2026-11-30T15:23:07.0808807Z Verified actual CLI upgrade: 0.2.0-rc.26 to 0.2.0-rc.28"
+      ],
+      "logSha256": "6cf251489cb3a08ee51eab006b4c0ffbc703770ffe0147bdee3365df04030099"
+    },
+    {
+      "channel": "scoop-bucket",
+      "job": 141955789003,
+      "name": "Scoop (aarch64-pc-windows-msvc, pwsh)",
+      "confirmation": [
+        "2026-11-30T15:23:51.8416797Z Verified actual CLI upgrade: 0.2.0-rc.26 to 0.2.0-rc.28"
+      ],
+      "logSha256": "aeab3eccb852afa4203f1e14d350cabb0849ada5ee5d1b44dc816f34364446f4"
+    },
+    {
+      "channel": "scoop-bucket",
+      "job": 141955789063,
+      "name": "Scoop (aarch64-pc-windows-msvc, powershell.exe)",
+      "confirmation": [
+        "2026-11-30T15:29:17.6275819Z Verified actual CLI upgrade: 0.2.0-rc.26 to 0.2.0-rc.28"
+      ],
+      "logSha256": "caec1bd1a9b29057aa18fb8ec24e5da6d4cb41f4d8fd335cd1e1979fcd2257b0"
+    },
+    {
+      "channel": "scoop-bucket",
+      "job": 141955789135,
+      "name": "Scoop (x86_64-pc-windows-msvc, powershell.exe)",
+      "confirmation": [
+        "2026-11-30T15:23:12.4274988Z Verified actual CLI upgrade: 0.2.0-rc.26 to 0.2.0-rc.28"
+      ],
+      "logSha256": "b1ab56815baa5669f1ee8278084ccae18cfe16011e26aa95af527514d7fbf50f"
+    }
+  ],
   "remainingReleaseAutomation": "Make asset publication resumable by verifying existing uploads and adding only missing assets; preserve completed asset IDs and bytes."
 }
