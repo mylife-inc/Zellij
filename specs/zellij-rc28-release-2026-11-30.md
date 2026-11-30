@@ -15,3 +15,9 @@ Windows and tagged/public acceptance are required. Owned channels, local
 installation and public guides update only after verified native publication.
 The [rc.27 record](zellij-rc27-release-2026-11-30.md) preserves the failed attempt;
 it must not be presented as a successfully published native release.
+
+Initial qualification also exposes a retained Linux ARM development session
+(`46420123675` / `141853205467`). The [cleanup record](zellij-development-cleanup-2026-11-30.md)
+retains the original failure, limits of its diagnostics and the bounded explicit
+cleanup correction. The earlier Windows warning-deduplication draft is superseded
+by native-shaped error coverage. Fresh qualification of the final source is required.
