@@ -24,15 +24,74 @@ jobs:
           sw_vers
           rustc -Vv
           cargo -V
-      - name: Capture copied executable status and loader diagnostics
+      - name: Observe the original copied fixture with concurrent engine tests
+        working-directory: cli
+        shell: bash
+        run: |
+          failures=0
+          for iteration in $(seq 1 16); do
+            if cargo test --locked -p zellij-engine --lib -- --nocapture > "$RUNNER_TEMP/runtime-probe-baseline-${iteration}.log" 2>&1; then
+              echo "baseline $iteration passed"
+            else
+              failures=$((failures + 1))
+              echo "baseline $iteration failed; original log retained"
+            fi
+          done
+          echo "Observed baseline failures: $failures of 16"
+      - name: Select the minimal Unix executable fixture
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          file=Path('cli/crates/zellij-engine/src/runtime.rs')
+          source=file.read_text()
+          old='        std::fs::copy(std::env::current_exe().unwrap(), &program).unwrap();'
+          assert source.count(old)==1
+          new='''        #[cfg(unix)]
+                  {
+                      use std::os::unix::fs::PermissionsExt;
+                      std::fs::write(&program, b"#!/bin/sh\\nexit 0\\n").unwrap();
+                      std::fs::set_permissions(&program, std::fs::Permissions::from_mode(0o755)).unwrap();
+                  }
+                  #[cfg(windows)]
+          '''+old
+          source=source.replace(old,new)
+          old='        command.args(["--exact", "runtime::tests::probe_child"]);'
+          assert source.count(old)==1
+          source=source.replace(old,'        #[cfg(windows)]\n'+old)
+          file.write_text(source)
+          PY
+      - name: Verify the replacement with the same tests and deadlines
+        working-directory: cli
+        shell: bash
+        run: |
+          failures=0
+          for iteration in $(seq 1 16); do
+            if cargo test --locked -p zellij-engine --lib -- --nocapture > "$RUNNER_TEMP/runtime-probe-candidate-${iteration}.log" 2>&1; then
+              echo "candidate $iteration passed"
+            else
+              failures=$((failures + 1))
+              echo "candidate $iteration failed; original log retained"
+            fi
+          done
+          echo "Observed candidate failures: $failures of 16"
+          test "$failures" -eq 0
+      - name: Install and launch the checksum-verified public CLI
+        if: always()
+        env:
+          ZEL_VERSION: v0.2.0-rc.28
+          ZEL_RELEASE_BASE_URL: https://github.com/mylife-inc/Zellij/releases/download/v0.2.0-rc.28
+        run: ZEL_INSTALL_DIR="$RUNNER_TEMP/published-cli" sh scripts/install.sh
+      - name: Verify fresh Rust copies of the published executable
+        if: always()
         working-directory: cli
         shell: bash
         run: |
           set -o pipefail
-          cargo test --locked -p zellij-engine runtime::tests::the_os_resolves_executables_and_reports_missing_files -- --exact --nocapture 2>&1 | tee "$RUNNER_TEMP/runtime-probe.log"
+          ZEL_PROBE_RELEASED_EXECUTABLE="$RUNNER_TEMP/published-cli/zel" \
+            cargo test --locked -p zellij-engine runtime::tests::released_executable_copies_run -- --exact --ignored --nocapture 2>&1 | tee "$RUNNER_TEMP/runtime-probe-released.log"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: runtime-probe-${{ matrix.os }}
-          path: ${{ runner.temp }}/runtime-probe.log
+          path: ${{ runner.temp }}/runtime-probe-*.log
           if-no-files-found: error

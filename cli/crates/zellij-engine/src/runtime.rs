@@ -599,4 +599,22 @@ mod tests {
             );
         }
     }
+
+    #[test]
+    #[ignore = "diagnostic workflow supplies the verified published binary"]
+    fn released_executable_copies_run() {
+        let source = std::env::var_os("ZEL_PROBE_RELEASED_EXECUTABLE").unwrap();
+        let temp = tempfile::tempdir().unwrap();
+        for index in 0..16 {
+            let copy = temp.path().join(format!("zel-copy-{index}"));
+            std::fs::copy(&source, &copy).unwrap();
+            let text = probe_output(Command::new(&copy).arg("--version"), Duration::from_secs(5));
+            assert_eq!(
+                text.as_deref(),
+                Some("zel 0.2.0-rc.28"),
+                "published copy {index}"
+            );
+            eprintln!("DIAGNOSTIC released copy {index}: ready");
+        }
+    }
 }
