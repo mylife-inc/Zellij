@@ -1,6 +1,6 @@
 {
   "date": "2026-11-29",
-  "status": "source-corrected-hosted-qualification-pending",
+  "status": "merged-qualified-and-documented",
   "baselineCommit": "817354dd09bf96121e138f4596e8636f217e3ee5",
   "fixCommit": "1c083bbbae087d532a1fd6385cbd1dca3e1dbca5",
   "releasedReproduction": {
@@ -34,18 +34,426 @@
     "clippy": "pass with -D warnings",
     "formatting": "pass",
     "workflowLint": "pass",
-    "diffCheck": "pass"
+    "diffCheck": "pass",
+    "cachedRichScenarios": [
+      {
+        "command": "watch",
+        "target": "file",
+        "offline": true,
+        "externalToolsOnPath": false,
+        "rejectedTransition": true,
+        "recovered": true,
+        "preservedPreviewBytes": null
+      },
+      {
+        "command": "watch",
+        "target": "static",
+        "offline": true,
+        "externalToolsOnPath": false,
+        "rejectedTransition": true,
+        "recovered": true,
+        "preservedPreviewBytes": null
+      },
+      {
+        "command": "view",
+        "target": "file",
+        "offline": true,
+        "externalToolsOnPath": false,
+        "rejectedTransition": true,
+        "recovered": true,
+        "preservedPreviewBytes": true
+      },
+      {
+        "command": "view",
+        "target": "static",
+        "offline": true,
+        "externalToolsOnPath": false,
+        "rejectedTransition": true,
+        "recovered": true,
+        "preservedPreviewBytes": true
+      }
+    ]
   },
   "hostedQualification": {
-    "status": "pending",
-    "requiredNativeWatchPlatforms": [
-      "ubuntu-latest",
-      "macos-latest",
-      "windows-latest"
-    ]
+    "id": 46364964347,
+    "name": "CI",
+    "head_sha": "8c22aa5ec8383658a03f5e36518bccb55f7d5676",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 1,
+    "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46364964347",
+    "created_at": "2026-11-30T06:14:45Z",
+    "updated_at": "2026-11-30T06:47:28Z",
+    "jobs": [
+      {
+        "id": 141668434913,
+        "name": "Portable docs (ubuntu-latest)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141668435192,
+        "name": "Portable docs (windows-latest)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141668435227,
+        "name": "Engine",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141668435253,
+        "name": "native-packages / Compile shared rich renderer",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141668435258,
+        "name": "Embedded schema is current",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141668435352,
+        "name": "Showcase end to end",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141668435354,
+        "name": "Native images (amd64)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141668435368,
+        "name": "Portable docs (macos-latest)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141668435399,
+        "name": "book-pdf / LuaLaTeX (ubuntu-latest, podman)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141668435406,
+        "name": "CLI",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141668435411,
+        "name": "Native images (arm64)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141668435446,
+        "name": "next-pdf / Next PDF (ubuntu-latest)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141668435496,
+        "name": "Rich website without HTTP",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141668435533,
+        "name": "websites / Websites (ubuntu-24.04-arm)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141668435554,
+        "name": "next-pdf / Next PDF (ubuntu-24.04-arm)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141668435591,
+        "name": "book-pdf / LuaLaTeX (ubuntu-latest, docker)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141668435606,
+        "name": "websites / Websites (ubuntu-latest)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141668435614,
+        "name": "Website and book templates",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141668435632,
+        "name": "book-pdf / LuaLaTeX (ubuntu-24.04-arm, docker)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141668722057,
+        "name": "native-packages / Package and install (aarch64-unknown-linux-gnu)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141668722066,
+        "name": "native-packages / Package and install (x86_64-unknown-linux-gnu)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141668722085,
+        "name": "native-packages / Package and install (x86_64-pc-windows-msvc)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141668722087,
+        "name": "native-packages / Package and install (aarch64-pc-windows-msvc)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141668722116,
+        "name": "native-packages / Package and install (x86_64-apple-darwin)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141668722119,
+        "name": "native-packages / Package and install (aarch64-apple-darwin)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141669718309,
+        "name": "Combined image manifests",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141678935346,
+        "name": "Rich standalone file website",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141678935435,
+        "name": "scoop / Scoop (x86_64-pc-windows-msvc, pwsh)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141678935473,
+        "name": "scoop / Scoop (aarch64-pc-windows-msvc, powershell.exe)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141678935499,
+        "name": "homebrew / Homebrew (macos-15-intel)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141678935507,
+        "name": "homebrew / Homebrew (ubuntu-latest)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141678935510,
+        "name": "homebrew / Homebrew (macos-15)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141678935524,
+        "name": "scoop / Scoop (x86_64-pc-windows-msvc, powershell.exe)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141678935623,
+        "name": "scoop / Scoop (aarch64-pc-windows-msvc, pwsh)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141678935640,
+        "name": "homebrew / Homebrew (ubuntu-24.04-arm)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141678935960,
+        "name": "winget / WinGet lifecycle (x86_64-pc-windows-msvc)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141678935981,
+        "name": "winget / WinGet lifecycle (aarch64-pc-windows-msvc)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141678937708,
+        "name": "winget / WinGet binary (${{ matrix.target }})",
+        "status": "completed",
+        "conclusion": "skipped"
+      }
+    ],
+    "counts": {
+      "success": 37,
+      "skipped": 1
+    },
+    "nativeWatchObservations": {
+      "linux": {
+        "jobId": 141668434913,
+        "lines": [
+          "2026-11-30T06:20:36.6237619Z watch/bare: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+          "2026-11-30T06:20:38.1554590Z watch/legacy: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+          "2026-11-30T06:20:39.6885615Z watch/explicit: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+          "2026-11-30T06:20:41.2389864Z view/bare: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+          "2026-11-30T06:20:42.7977429Z view/legacy: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+          "2026-11-30T06:20:44.3605304Z view/explicit: rejects flat-to-versioned changes, preserves the session and recovers without restart."
+        ]
+      },
+      "macos": {
+        "jobId": 141668435368,
+        "lines": [
+          "2026-11-30T06:23:56.6281760Z watch/bare: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+          "2026-11-30T06:23:58.6098040Z watch/legacy: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+          "2026-11-30T06:24:00.5799740Z watch/explicit: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+          "2026-11-30T06:24:02.8536230Z view/bare: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+          "2026-11-30T06:24:05.1127070Z view/legacy: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+          "2026-11-30T06:24:07.2817530Z view/explicit: rejects flat-to-versioned changes, preserves the session and recovers without restart."
+        ]
+      },
+      "windows": {
+        "jobId": 141668435192,
+        "lines": [
+          "2026-11-30T06:28:19.7960242Z watch/bare: rejects flat-to-versioned changes, preserves the session and recovers without restart.\r",
+          "2026-11-30T06:28:21.5347734Z watch/legacy: rejects flat-to-versioned changes, preserves the session and recovers without restart.\r",
+          "2026-11-30T06:28:23.3049826Z watch/explicit: rejects flat-to-versioned changes, preserves the session and recovers without restart.\r",
+          "2026-11-30T06:28:25.4034733Z view/bare: rejects flat-to-versioned changes, preserves the session and recovers without restart.\r",
+          "2026-11-30T06:28:27.5717677Z view/legacy: rejects flat-to-versioned changes, preserves the session and recovers without restart.\r",
+          "2026-11-30T06:28:29.6877372Z view/explicit: rejects flat-to-versioned changes, preserves the session and recovers without restart.\r"
+        ]
+      }
+    },
+    "showcase": {
+      "jobId": 141668435352,
+      "lines": [
+        "2026-11-30T06:21:35.7696327Z   173 skipped",
+        "2026-11-30T06:21:35.7696638Z   556 passed (5.2m)",
+        "2026-11-30T06:21:35.9159113Z | 556 | 0 | 0 | 173 | 0 |",
+        "2026-11-30T06:22:50.5439792Z chromium: automatic dev reload, edits/additions/deletions, search, image-only updates and invalid-edit recovery passed.",
+        "2026-11-30T06:23:04.9965551Z webkit: automatic dev reload, edits/additions/deletions, search, image-only updates and invalid-edit recovery passed."
+      ]
+    }
   },
   "distribution": {
     "publishedCandidate": "v0.2.0-rc.26",
     "fixPublishedInCandidate": false
+  },
+  "pullRequest": 285,
+  "mergeCommit": "c5770758a205e6ab921e9d1aeb3781879fe7d7af",
+  "qualifiedSourceCommit": "8c22aa5ec8383658a03f5e36518bccb55f7d5676",
+  "mergeTreeMatchesQualifiedSource": true,
+  "documentationQualification": {
+    "conclusion": "success",
+    "databaseId": 46364964304,
+    "headSha": "8c22aa5ec8383658a03f5e36518bccb55f7d5676",
+    "jobs": [
+      {
+        "conclusion": "success",
+        "databaseId": 141668434144,
+        "name": "Validate and build documentation",
+        "status": "completed"
+      },
+      {
+        "conclusion": "skipped",
+        "databaseId": 141669195016,
+        "name": "Publish production documentation",
+        "status": "completed"
+      }
+    ],
+    "status": "completed"
+  },
+  "documentationPublication": {
+    "id": 46369110436,
+    "name": "Deploy documentation",
+    "head_sha": "c5770758a205e6ab921e9d1aeb3781879fe7d7af",
+    "event": "workflow_dispatch",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 1,
+    "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46369110436",
+    "created_at": "2026-11-30T06:49:30Z",
+    "updated_at": "2026-11-30T06:52:19Z",
+    "jobs": [
+      {
+        "id": 141681595671,
+        "name": "Validate and build documentation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 141682283625,
+        "name": "Publish production documentation",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "receipt": {
+      "source": "c5770758a205e6ab921e9d1aeb3781879fe7d7af",
+      "site_id": "91774174-d4c2-41b5-aa4b-ac61eeadbf51",
+      "domain": "zellij.shebka.net",
+      "deploy_id": "6b0d1d0d262563dce9f1d814",
+      "previous_deploy_id": "6b0b9df19c60b30f4731fb13",
+      "preview": "https://6b0d1d0d262563dce9f1d814--zellij-docs.netlify.app",
+      "state": "verified",
+      "published_at": "2026-11-30T06:52:11.202Z"
+    },
+    "artifact": {
+      "id": 15354126062,
+      "sha256": "63ba1fd32795620bd98c7d360a05c401f510bc6fef273fc146d04b425d3a83a4",
+      "path": "zellij-watch-layout-documentation-2026-11-29.zip"
+    },
+    "liveGuides": {
+      "checkedAt": "2026-11-30T06:53:06.981181+00:00",
+      "pages": [
+        {
+          "url": "https://zellij.shebka.net/cli/watch",
+          "httpStatus": 200,
+          "verifiedPhrases": [
+            "Layout guard corrected after rc.26",
+            "Published rc.26 can silently switch to content/",
+            "The correction will be included in a later CLI candidate."
+          ]
+        },
+        {
+          "url": "https://zellij.shebka.net/cli/view",
+          "httpStatus": 200,
+          "verifiedPhrases": [
+            "The source correction after rc.26 rejects that transition while watching",
+            "Published rc.26 can silently switch to the nested content"
+          ]
+        }
+      ]
+    }
   }
 }

@@ -16,8 +16,12 @@ released rc.26 silently switching a running flat-folder preview/validator to
 layout validation ahead of the flat snapshot path, retaining the previous
 preview and allowing recovery after restoring the original layout. Both new
 snapshot tests fail before the fix; all six snapshot tests, 865 workspace tests
-and six real CLI scenarios pass afterward. CI now runs those scenarios on
-Linux/macOS/Windows. Hosted qualification and merge remain pending. The guides
+and six real CLI scenarios pass afterward. PR #285 merges as `c577075`, matching
+qualified `8c22aa5`; all 37 source CI jobs pass on attempt 1. The six scenarios
+pass on Linux/macOS/Windows, and four additional cached rich checks pass offline.
+The showcase passes 556 cases without retries. Documentation qualification and
+production run `46369110436` pass; both live guide pages and the hash-verified
+publication receipt confirm source `c577075`. The guides
 document the rc.26 stop/restart workaround; this fix needs a later CLI candidate.
 It is separate from the historical browser timing findings and provider checks.
 
