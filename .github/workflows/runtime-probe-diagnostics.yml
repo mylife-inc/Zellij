@@ -1,0 +1,38 @@
+name: Runtime probe diagnosis
+on:
+  push:
+    branches: [codex/runtime-probe-investigation]
+permissions:
+  contents: read
+jobs:
+  probe:
+    name: Runtime probe (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: cli
+      - name: Record platform and toolchain
+        run: |
+          sw_vers
+          rustc -Vv
+          cargo -V
+      - name: Capture copied executable status and loader diagnostics
+        working-directory: cli
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo test --locked -p zellij-engine runtime::tests::the_os_resolves_executables_and_reports_missing_files -- --exact --nocapture 2>&1 | tee "$RUNNER_TEMP/runtime-probe.log"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: runtime-probe-${{ matrix.os }}
+          path: ${{ runner.temp }}/runtime-probe.log
+          if-no-files-found: error

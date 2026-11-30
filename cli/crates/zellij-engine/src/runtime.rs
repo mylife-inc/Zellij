@@ -158,7 +158,7 @@ fn run_probe(command: &mut Command, stdout: Stdio, timeout: Duration) -> Probe {
     let mut child = match command
         .stdin(Stdio::null())
         .stdout(stdout)
-        .stderr(Stdio::null())
+        .stderr(Stdio::inherit())
         .spawn()
     {
         Ok(child) => child,
@@ -168,6 +168,10 @@ fn run_probe(command: &mut Command, stdout: Stdio, timeout: Duration) -> Probe {
     let outcome = loop {
         match child.try_wait() {
             Ok(Some(status)) => {
+                eprintln!(
+                    "DIAGNOSTIC probe exit for {:?}: {status:?}",
+                    command.get_program()
+                );
                 return if status.success() {
                     Probe::Ready
                 } else {
@@ -551,10 +555,33 @@ mod tests {
         // Omit .exe on Windows, just as real runtime invocations do.
         let mut command = Command::new(temp.path().join("docker"));
         command.args(["--exact", "runtime::tests::probe_child"]);
-        assert_eq!(
-            probe_status(&mut command, Duration::from_secs(5)),
-            Probe::Ready
+        let outcome = probe_status(&mut command, Duration::from_secs(5));
+        eprintln!(
+            "DIAGNOSTIC copied fixture: {outcome:?}; executable={:?}; metadata={:?}",
+            std::env::current_exe(),
+            std::fs::metadata(&program)
         );
+        #[cfg(target_os = "macos")]
+        for (tool, arguments) in [
+            (
+                "/usr/bin/codesign",
+                vec!["--verify", "--strict", "--verbose=4"],
+            ),
+            ("/usr/bin/otool", vec!["-L"]),
+        ] {
+            let output = Command::new(tool)
+                .args(arguments)
+                .arg(&program)
+                .output()
+                .unwrap();
+            eprintln!(
+                "DIAGNOSTIC {tool}: {:?}\n{}\n{}",
+                output.status,
+                String::from_utf8_lossy(&output.stdout),
+                String::from_utf8_lossy(&output.stderr)
+            );
+        }
+        assert_eq!(outcome, Probe::Ready);
         assert_eq!(
             probe_status(
                 &mut Command::new(temp.path().join("missing")),
