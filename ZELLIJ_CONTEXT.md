@@ -8,7 +8,7 @@ External test projects are not Zellij deliverables or product backlog.
 Last refreshed: **2026-11-30**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
 
-**2026-11-30: release upload resumption hardening**
+**2026-11-30: release upload resumption qualified and merged**
 
 The [resumption record](specs/zellij-release-resumption-2026-11-30.md) replaces
 both tagged release upload steps with an append-only publisher. It checks the
@@ -18,17 +18,23 @@ WinGet ZIP generation now normalizes timestamps and modes for reproducible
 publication retries. All 212 workflow-tool tests (including 30 publisher/archive
 cases), workflow lint and read-only checks of all 58 rc.28 assets in each
 repository pass. Implementation `47939b7` and source qualification/integration
-are tracked in [PR #291](https://github.com/mylife-inc/Zellij/pull/291). This is
-release tooling only; rc.28 remains the current CLI. Actual publication with the
-new workflow belongs to the next candidate.
+land through [PR #291](https://github.com/mylife-inc/Zellij/pull/291) as `54c11d5`,
+tree-identical to qualified `1fe44b8`. Source CI `46532521217` passes all 38
+executable jobs on attempt 1, including all six native packages and installer
+lifecycles. The browser artifact has 556 expected cases, 173 conditional skips,
+zero retries and zero runner errors. Rc.28 remains the current CLI; actual
+publication with the new workflow belongs to the next candidate.
 
 PR qualification retains two unassigned Mac runner cancellations. Its third
 attempt reaches macOS 26 and finds an [executable-fixture failure](specs/zellij-runtime-probe-fixture-2026-11-30.md).
 The Unix test now uses a minimal executable instead of relocating its Rust
 test harness, retaining the same assertions/deadlines and Windows `.exe` check.
-All 27 engine tests and Clippy pass locally. Original termination details were
-not captured; passing isolated diagnostics do not establish that cause. Fresh
-source CI and the bounded fixture comparison are required before merge.
+All 27 engine tests and Clippy pass locally. Bounded comparison `46532050823`
+passes 16 full-crate runs per fixture and 16 fresh released-CLI copies on each
+of macOS 15/26 ARM. Original termination details were not captured; the passing
+comparison does not reproduce or establish that cause. Original failure evidence
+and both hash-verified diagnostic artifacts remain retained; production runtime
+probing and deadlines are unchanged. Historical browser findings stay open.
 
 **2026-11-30: rc.28 release and documentation delivery complete**
 

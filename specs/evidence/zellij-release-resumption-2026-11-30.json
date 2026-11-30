@@ -34,5 +34,229 @@
       "inventorySha256": "cfe3dcca1401c930f802b65e58ca3374d7b9a7253b33a41813ca4e2ec3db1d27"
     }
   ],
-  "newCandidatePublished": false
+  "newCandidatePublished": false,
+  "sourceQualification": {
+    "source": "1fe44b847c878f15a2e234459b65cb37382603d7",
+    "ciRun": 46532521217,
+    "attempt": 1,
+    "conclusion": "success",
+    "jobsPassed": 38,
+    "conditionalJobsSkipped": 1,
+    "jobs": [
+      {
+        "id": 142249897208,
+        "name": "Rich website without HTTP",
+        "conclusion": "success"
+      },
+      {
+        "id": 142249897665,
+        "name": "Portable docs (macos-latest)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142249897668,
+        "name": "CLI",
+        "conclusion": "success"
+      },
+      {
+        "id": 142249897685,
+        "name": "Portable docs (ubuntu-latest)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142249897690,
+        "name": "native-packages / Windows preparation locks",
+        "conclusion": "success"
+      },
+      {
+        "id": 142249897694,
+        "name": "Native images (arm64)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142249897713,
+        "name": "Engine",
+        "conclusion": "success"
+      },
+      {
+        "id": 142249897715,
+        "name": "Showcase end to end",
+        "conclusion": "success"
+      },
+      {
+        "id": 142249897736,
+        "name": "Portable docs (windows-latest)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142249897768,
+        "name": "Native images (amd64)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142249897770,
+        "name": "Website and book templates",
+        "conclusion": "success"
+      },
+      {
+        "id": 142249897783,
+        "name": "Embedded schema is current",
+        "conclusion": "success"
+      },
+      {
+        "id": 142249897952,
+        "name": "websites / Websites (ubuntu-24.04-arm)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142249897956,
+        "name": "next-pdf / Next PDF (ubuntu-24.04-arm)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142249898058,
+        "name": "websites / Websites (ubuntu-latest)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142249898063,
+        "name": "book-pdf / LuaLaTeX (ubuntu-24.04-arm, docker)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142249898138,
+        "name": "book-pdf / LuaLaTeX (ubuntu-latest, docker)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142249898219,
+        "name": "next-pdf / Next PDF (ubuntu-latest)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142249898347,
+        "name": "book-pdf / LuaLaTeX (ubuntu-latest, podman)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142250398951,
+        "name": "native-packages / Compile shared rich renderer",
+        "conclusion": "success"
+      },
+      {
+        "id": 142250834191,
+        "name": "native-packages / Package and install (aarch64-unknown-linux-gnu)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142250834195,
+        "name": "native-packages / Package and install (x86_64-apple-darwin)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142250834220,
+        "name": "native-packages / Package and install (aarch64-apple-darwin)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142250834262,
+        "name": "native-packages / Package and install (x86_64-pc-windows-msvc)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142250834266,
+        "name": "native-packages / Package and install (aarch64-pc-windows-msvc)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142250834280,
+        "name": "native-packages / Package and install (x86_64-unknown-linux-gnu)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142251646790,
+        "name": "Combined image manifests",
+        "conclusion": "success"
+      },
+      {
+        "id": 142263008748,
+        "name": "Rich standalone file website",
+        "conclusion": "success"
+      },
+      {
+        "id": 142263009126,
+        "name": "scoop / Scoop (x86_64-pc-windows-msvc, powershell.exe)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142263009143,
+        "name": "scoop / Scoop (aarch64-pc-windows-msvc, powershell.exe)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142263009156,
+        "name": "scoop / Scoop (aarch64-pc-windows-msvc, pwsh)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142263009213,
+        "name": "scoop / Scoop (x86_64-pc-windows-msvc, pwsh)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142263009224,
+        "name": "homebrew / Homebrew (ubuntu-latest)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142263009233,
+        "name": "homebrew / Homebrew (macos-15)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142263009238,
+        "name": "homebrew / Homebrew (macos-15-intel)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142263009643,
+        "name": "homebrew / Homebrew (ubuntu-24.04-arm)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142263009905,
+        "name": "winget / WinGet lifecycle (aarch64-pc-windows-msvc)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142263009954,
+        "name": "winget / WinGet lifecycle (x86_64-pc-windows-msvc)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142263012742,
+        "name": "winget / WinGet binary (${{ matrix.target }})",
+        "conclusion": "skipped"
+      }
+    ],
+    "browser": {
+      "artifactId": 15433137486,
+      "artifactSha256": "7e8c7e88c49abf4b5cec07b4b05939185d6c217c4f212d93b83902fa3aaaa29f",
+      "reportSha256": "609ee5992f833bdc11517088c3421ead80ed0aaf7c83a384e07f83818951e6ba",
+      "stats": {
+        "startTime": "2026-11-30T23:02:17.477Z",
+        "duration": 397625.415,
+        "expected": 556,
+        "skipped": 173,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "runnerErrors": 0,
+      "retriedTests": 0
+    },
+    "merge": "54c11d57bd13f48b18be40938255ce6838c96109",
+    "qualifiedTree": "30e0001815196aa04c08235823908aee7ccef633",
+    "mergedTreeIdentical": true
+  },
+  "runtimeFixtureEvidence": "zellij-runtime-probe-fixture-2026-11-30.json"
 }
