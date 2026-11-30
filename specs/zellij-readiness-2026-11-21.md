@@ -1,5 +1,10 @@
 # Zellij readiness — 21 November 2026
 
+**30 November preparation:** rc.27 packages the watch-layout correction and
+adds its six real CLI scenarios to installed-archive/public acceptance.
+Rc.26 remains published until the new release is verified. See the
+[rc.27 release record](zellij-rc27-release-2026-11-30.md).
+
 Updated 29 November: a [flat-folder watch layout defect](zellij-watch-layout-2026-11-29.md)
 is reproduced in rc.26 and corrected in source `1c083bb`. A running preview or
 validator now rejects introduction of a versioned layout instead of silently
