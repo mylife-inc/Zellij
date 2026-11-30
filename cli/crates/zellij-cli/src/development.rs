@@ -115,7 +115,7 @@ pub fn run(dir: Option<&SiteInput>, options: Options<'_>) -> Result<()> {
     let mut announced = false;
     loop {
         if stop.load(Ordering::Acquire) {
-            session.stop();
+            session.stop()?;
             zellij_core::statusln!("Stopped.");
             return Ok(());
         }
@@ -177,10 +177,13 @@ impl Session {
             Self::Container(s) => s.try_wait(),
         }
     }
-    fn stop(&mut self) {
+    fn stop(&mut self) -> Result<()> {
         match self {
             Self::Cached(s) => s.stop(),
-            Self::Container(s) => s.stop(),
+            Self::Container(s) => {
+                s.stop();
+                Ok(())
+            }
         }
     }
 }

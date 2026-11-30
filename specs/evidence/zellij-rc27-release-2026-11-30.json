@@ -1,0 +1,714 @@
+{
+  "schemaVersion": 1,
+  "version": "v0.2.0-rc.27",
+  "status": "tagged-candidate-blocked-before-native-publication",
+  "source": {
+    "pr": 287,
+    "head": "5345298b0c1a46aa8d7337ecaab4b90ee69ae485",
+    "merge": "cde887b929d06da578fda2ab54797b687fcb0e43",
+    "tree": "a4baf8ffddc4284fe4f679d2fa821adbedee9660",
+    "mergeTreeMatchesQualifiedHead": true,
+    "ci": {
+      "databaseId": 46401517625,
+      "headSha": "5345298b0c1a46aa8d7337ecaab4b90ee69ae485",
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/mylife-inc/Zellij/actions/runs/46401517625",
+      "jobs": [
+        {
+          "databaseId": 141788907751,
+          "name": "Engine",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141788908150,
+          "name": "Native images (amd64)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141788908222,
+          "name": "Rich website without HTTP",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141788908253,
+          "name": "Showcase end to end",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141788908254,
+          "name": "CLI",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141788908259,
+          "name": "native-packages / Compile shared rich renderer",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141788908347,
+          "name": "Portable docs (macos-latest)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141788908400,
+          "name": "Website and book templates",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141788908453,
+          "name": "Portable docs (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141788908482,
+          "name": "next-pdf / Next PDF (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141788908493,
+          "name": "Portable docs (windows-latest)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141788908537,
+          "name": "Embedded schema is current",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141788908548,
+          "name": "websites / Websites (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141788908552,
+          "name": "next-pdf / Next PDF (ubuntu-24.04-arm)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141788908601,
+          "name": "Native images (arm64)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141788908720,
+          "name": "book-pdf / LuaLaTeX (ubuntu-24.04-arm, docker)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141788908782,
+          "name": "book-pdf / LuaLaTeX (ubuntu-latest, docker)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141788908821,
+          "name": "book-pdf / LuaLaTeX (ubuntu-latest, podman)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141788908896,
+          "name": "websites / Websites (ubuntu-24.04-arm)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141789450594,
+          "name": "native-packages / Package and install (aarch64-unknown-linux-gnu)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141789450605,
+          "name": "native-packages / Package and install (x86_64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141789450641,
+          "name": "native-packages / Package and install (x86_64-apple-darwin)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141789450643,
+          "name": "native-packages / Package and install (aarch64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141789450704,
+          "name": "native-packages / Package and install (x86_64-unknown-linux-gnu)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141789450852,
+          "name": "native-packages / Package and install (aarch64-apple-darwin)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141790716098,
+          "name": "Combined image manifests",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141805445023,
+          "name": "Rich standalone file website",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141805445283,
+          "name": "homebrew / Homebrew (macos-15)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141805445326,
+          "name": "scoop / Scoop (x86_64-pc-windows-msvc, pwsh)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141805445341,
+          "name": "homebrew / Homebrew (ubuntu-24.04-arm)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141805445343,
+          "name": "scoop / Scoop (aarch64-pc-windows-msvc, powershell.exe)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141805445426,
+          "name": "scoop / Scoop (aarch64-pc-windows-msvc, pwsh)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141805445433,
+          "name": "scoop / Scoop (x86_64-pc-windows-msvc, powershell.exe)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141805445438,
+          "name": "homebrew / Homebrew (macos-15-intel)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141805445771,
+          "name": "homebrew / Homebrew (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141805446356,
+          "name": "winget / WinGet lifecycle (x86_64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141805446357,
+          "name": "winget / WinGet lifecycle (aarch64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141805448025,
+          "name": "winget / WinGet binary (${{ matrix.target }})",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    "pdfOriginalAttempt": {
+      "databaseId": 46401517632,
+      "headSha": "5345298b0c1a46aa8d7337ecaab4b90ee69ae485",
+      "attempt": 1,
+      "conclusion": "failure",
+      "url": "https://github.com/mylife-inc/Zellij/actions/runs/46401517632",
+      "jobs": [
+        {
+          "databaseId": 141788906542,
+          "name": "Compile PDF companion renderer",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141788907047,
+          "name": "PDF source correspondence",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141789373208,
+          "name": "Offline LuaHBTeX (ubuntu-24.04-arm)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141789373226,
+          "name": "Offline LuaHBTeX (windows-latest)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141789373259,
+          "name": "Offline LuaHBTeX (macos-15-intel)",
+          "conclusion": "failure"
+        },
+        {
+          "databaseId": 141789373314,
+          "name": "Offline LuaHBTeX (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141789373326,
+          "name": "Offline LuaHBTeX (macos-latest)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141789373375,
+          "name": "Offline LuaHBTeX (windows-11-arm)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141813819343,
+          "name": "PDF package and source parity",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    "pdfFinal": {
+      "databaseId": 46401517632,
+      "headSha": "5345298b0c1a46aa8d7337ecaab4b90ee69ae485",
+      "attempt": 2,
+      "conclusion": "success",
+      "url": "https://github.com/mylife-inc/Zellij/actions/runs/46401517632",
+      "jobs": [
+        {
+          "databaseId": 141814985518,
+          "name": "Offline LuaHBTeX (macos-15-intel)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141814986750,
+          "name": "PDF source correspondence",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141814987617,
+          "name": "Offline LuaHBTeX (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141814988029,
+          "name": "Offline LuaHBTeX (windows-11-arm)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141815034330,
+          "name": "Offline LuaHBTeX (macos-latest)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141815046230,
+          "name": "Offline LuaHBTeX (ubuntu-24.04-arm)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141815048651,
+          "name": "Compile PDF companion renderer",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141815057406,
+          "name": "Offline LuaHBTeX (windows-latest)",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 141831259943,
+          "name": "PDF package and source parity",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "pdfOriginalObservations": {
+      "run": 46401517632,
+      "job": 141789373259,
+      "source": "5345298b0c1a46aa8d7337ecaab4b90ee69ae485",
+      "observations": [
+        "2026-11-30T11:08:27.0745770Z Real PDF/renderer pair passed on darwin-x64; full source verified; offline PDF and rich builds passed.",
+        "2026-11-30T11:09:02.6320120Z pdf-book: three offline passes, verified PDF/log",
+        "2026-11-30T11:09:35.6842210Z equations: three offline passes, verified PDF/log",
+        "2026-11-30T11:10:11.0877500Z statements: three offline passes, verified PDF/log",
+        "2026-11-30T11:10:43.8872090Z bibliography: three offline passes, verified PDF/log",
+        "2026-11-30T11:11:19.8222540Z terms: three offline passes, verified PDF/log",
+        "2026-11-30T11:11:49.0139700Z link-layout: three offline passes, verified PDF/log",
+        "2026-11-30T11:12:23.4437880Z book-10pt-a4: three offline passes, verified PDF/log",
+        "2026-11-30T11:12:48.0290300Z book-12pt-letter: three offline passes, verified PDF/log",
+        "2026-11-30T11:13:14.7048620Z book-technical: three offline passes, verified PDF/log",
+        "2026-11-30T11:13:41.7829540Z book-technical-custom: three offline passes, verified PDF/log",
+        "2026-11-30T11:14:07.6457090Z book-study: three offline passes, verified PDF/log",
+        "2026-11-30T11:14:37.3522270Z book-study-custom: three offline passes, verified PDF/log",
+        "2026-11-30T11:15:10.9886550Z ar-classic: three offline passes, verified PDF/log",
+        "2026-11-30T11:15:43.2175110Z ar-technical: three offline passes, verified PDF/log",
+        "2026-11-30T11:16:11.1834310Z ar-study: three offline passes, verified PDF/log",
+        "2026-11-30T11:16:51.6179550Z fr-study: three offline passes, verified PDF/log",
+        "2026-11-30T11:17:24.9254390Z de-classic: three offline passes, verified PDF/log",
+        "2026-11-30T11:17:57.1073930Z es-classic: three offline passes, verified PDF/log",
+        "2026-11-30T11:18:28.4826470Z ar-default-fonts: three offline passes, verified PDF/log",
+        "2026-11-30T11:18:54.8079920Z long-book: three offline passes, verified PDF/log",
+        "2026-11-30T11:19:25.8488410Z ##[error]Failed to CreateArtifact: Unable to make request: ENOTFOUND"
+      ]
+    },
+    "localPreflight": {
+      "engineTests": 556,
+      "rust": {
+        "passed": 865,
+        "failed": 0,
+        "ignored": 5
+      },
+      "complete": true,
+      "releaseGuards": 41,
+      "packagedMac": {
+        "passed": true,
+        "watchLayoutScenarios": 6
+      },
+      "setupNotes": [
+        "Release-policy tests needed npm ci in the fresh worktree.",
+        "Schema preflight needed the compiled engine bundle in the fresh worktree."
+      ]
+    },
+    "finalPreTagAudit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "observations": {
+      "run": 46401517625,
+      "source": "5345298b0c1a46aa8d7337ecaab4b90ee69ae485",
+      "showcase": {
+        "job": 141788908253,
+        "observations": [
+          "2026-11-30T10:43:03.9085075Z | Expected | Flaky (retry needed) | Unexpected | Skipped | Runner errors |",
+          "2026-11-30T10:43:03.9085488Z | ---: | ---: | ---: | ---: | ---: |",
+          "2026-11-30T10:43:03.9085742Z | 556 | 0 | 0 | 173 | 0 |",
+          "2026-11-30T10:43:03.9085865Z ",
+          "2026-11-30T10:43:03.9146052Z ##[group]Run node scripts/check-basepath.mjs",
+          "2026-11-30T10:43:03.9146364Z \u001b[36;1mnode scripts/check-basepath.mjs\u001b[0m",
+          "2026-11-30T10:43:03.9162237Z shell: /usr/bin/bash -e {0}",
+          "2026-11-30T10:43:03.9162480Z ##[endgroup]",
+          "2026-11-30T10:43:04.2935089Z [zellij] Wrote a wrapper app to /home/runner/work/Zellij/Zellij/.zellij-prefix-ACCnog"
+        ]
+      },
+      "packages": [
+        {
+          "job": 141789450594,
+          "target": "aarch64-unknown-linux-gnu",
+          "observations": [
+            "2026-11-30T10:38:56.7585430Z watch/bare: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+            "2026-11-30T10:38:58.3192726Z watch/legacy: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+            "2026-11-30T10:38:59.7874661Z watch/explicit: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+            "2026-11-30T10:39:01.3507203Z view/bare: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+            "2026-11-30T10:39:02.8838821Z view/legacy: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+            "2026-11-30T10:39:04.4125917Z view/explicit: rejects flat-to-versioned changes, preserves the session and recovers without restart."
+          ]
+        },
+        {
+          "job": 141789450704,
+          "observations": [
+            "2026-11-30T10:43:38.7701763Z watch/bare: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+            "2026-11-30T10:43:40.3299875Z watch/legacy: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+            "2026-11-30T10:43:41.8412367Z watch/explicit: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+            "2026-11-30T10:43:43.3378161Z view/bare: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+            "2026-11-30T10:43:44.8716477Z view/legacy: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+            "2026-11-30T10:43:46.4030077Z view/explicit: rejects flat-to-versioned changes, preserves the session and recovers without restart."
+          ]
+        },
+        {
+          "job": 141789450852,
+          "observations": [
+            "2026-11-30T10:41:29.5750470Z watch/bare: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+            "2026-11-30T10:41:31.2373370Z watch/legacy: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+            "2026-11-30T10:41:33.0986260Z watch/explicit: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+            "2026-11-30T10:41:35.0535230Z view/bare: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+            "2026-11-30T10:41:36.9076110Z view/legacy: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+            "2026-11-30T10:41:38.7509680Z view/explicit: rejects flat-to-versioned changes, preserves the session and recovers without restart."
+          ]
+        },
+        {
+          "job": 141789450641,
+          "observations": [
+            "2026-11-30T10:44:23.7762290Z watch/bare: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+            "2026-11-30T10:44:25.8637520Z watch/legacy: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+            "2026-11-30T10:44:27.7604990Z watch/explicit: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+            "2026-11-30T10:44:29.7956460Z view/bare: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+            "2026-11-30T10:44:31.7014690Z view/legacy: rejects flat-to-versioned changes, preserves the session and recovers without restart.",
+            "2026-11-30T10:44:33.8206700Z view/explicit: rejects flat-to-versioned changes, preserves the session and recovers without restart."
+          ]
+        },
+        {
+          "job": 141789450605,
+          "observations": [
+            "2026-11-30T10:44:01.1466232Z watch/bare: rejects flat-to-versioned changes, preserves the session and recovers without restart.\r",
+            "2026-11-30T10:44:02.7721955Z watch/legacy: rejects flat-to-versioned changes, preserves the session and recovers without restart.\r",
+            "2026-11-30T10:44:04.3833758Z watch/explicit: rejects flat-to-versioned changes, preserves the session and recovers without restart.\r",
+            "2026-11-30T10:44:06.2391253Z view/bare: rejects flat-to-versioned changes, preserves the session and recovers without restart.\r",
+            "2026-11-30T10:44:08.1313085Z view/legacy: rejects flat-to-versioned changes, preserves the session and recovers without restart.\r",
+            "2026-11-30T10:44:10.0206189Z view/explicit: rejects flat-to-versioned changes, preserves the session and recovers without restart.\r"
+          ]
+        },
+        {
+          "job": 141789450643,
+          "observations": [
+            "2026-11-30T10:45:38.6778079Z watch/bare: rejects flat-to-versioned changes, preserves the session and recovers without restart.\r",
+            "2026-11-30T10:45:40.3387397Z watch/legacy: rejects flat-to-versioned changes, preserves the session and recovers without restart.\r",
+            "2026-11-30T10:45:41.9854921Z watch/explicit: rejects flat-to-versioned changes, preserves the session and recovers without restart.\r",
+            "2026-11-30T10:45:43.9571822Z view/bare: rejects flat-to-versioned changes, preserves the session and recovers without restart.\r",
+            "2026-11-30T10:45:45.9321465Z view/legacy: rejects flat-to-versioned changes, preserves the session and recovers without restart.\r",
+            "2026-11-30T10:45:47.9011155Z view/explicit: rejects flat-to-versioned changes, preserves the session and recovers without restart.\r"
+          ]
+        }
+      ]
+    },
+    "pdfRetryObservations": {
+      "job": 141814985518,
+      "observations": [
+        "2026-11-30T11:47:45.3548110Z Real PDF/renderer pair passed on darwin-x64; full source verified; offline PDF and rich builds passed.",
+        "2026-11-30T11:48:07.8229150Z pdf-book: three offline passes, verified PDF/log",
+        "2026-11-30T11:48:31.2485200Z equations: three offline passes, verified PDF/log",
+        "2026-11-30T11:48:54.1431670Z statements: three offline passes, verified PDF/log",
+        "2026-11-30T11:49:16.8434940Z bibliography: three offline passes, verified PDF/log",
+        "2026-11-30T11:49:39.9771080Z terms: three offline passes, verified PDF/log",
+        "2026-11-30T11:49:59.4410390Z link-layout: three offline passes, verified PDF/log",
+        "2026-11-30T11:50:23.1419170Z book-10pt-a4: three offline passes, verified PDF/log",
+        "2026-11-30T11:50:44.5788860Z book-12pt-letter: three offline passes, verified PDF/log",
+        "2026-11-30T11:51:05.6447870Z book-technical: three offline passes, verified PDF/log",
+        "2026-11-30T11:51:25.6459730Z book-technical-custom: three offline passes, verified PDF/log",
+        "2026-11-30T11:51:45.3057450Z book-study: three offline passes, verified PDF/log",
+        "2026-11-30T11:52:04.3115220Z book-study-custom: three offline passes, verified PDF/log",
+        "2026-11-30T11:52:23.4802460Z ar-classic: three offline passes, verified PDF/log",
+        "2026-11-30T11:52:43.3781380Z ar-technical: three offline passes, verified PDF/log",
+        "2026-11-30T11:53:03.5905530Z ar-study: three offline passes, verified PDF/log",
+        "2026-11-30T11:53:30.5413950Z fr-study: three offline passes, verified PDF/log",
+        "2026-11-30T11:53:51.1739530Z de-classic: three offline passes, verified PDF/log",
+        "2026-11-30T11:54:14.5833790Z es-classic: three offline passes, verified PDF/log",
+        "2026-11-30T11:54:33.9122780Z ar-default-fonts: three offline passes, verified PDF/log",
+        "2026-11-30T11:54:52.3479300Z long-book: three offline passes, verified PDF/log",
+        "2026-11-30T11:54:55.2217370Z Artifact pdf-wasm-probe-macos-15-intel successfully finalized. Artifact ID 15375472522",
+        "2026-11-30T11:54:55.2221210Z Artifact pdf-wasm-probe-macos-15-intel has been successfully uploaded! Final size is 1852400 bytes. Artifact ID is 15375472522",
+        "2026-11-30T11:54:56.8493190Z Artifact pdf-format-receipts-macos-15-intel successfully finalized. Artifact ID 15374423502",
+        "2026-11-30T11:54:56.8496040Z Artifact pdf-format-receipts-macos-15-intel has been successfully uploaded! Final size is 17103 bytes. Artifact ID is 15374423502"
+      ]
+    }
+  },
+  "guides": {
+    "preparedHead": "377f7d99550ffa94b5d786f896fff651e8201556",
+    "qualification": {
+      "run": 46401737858,
+      "job": 141789660875,
+      "source": "377f7d99550ffa94b5d786f896fff651e8201556",
+      "attempt": 1,
+      "result": "success",
+      "observations": [
+        "2026-11-30T10:42:43.9356818Z Preservation passed: 46 original routes, 15 added routes, 282 original heading IDs, 82 compatibility mappings, 29 byte-identical images, current repository links and no captured browser errors after hydration."
+      ]
+    },
+    "siteInputsUnchangedAfterSourceMerge": true
+  },
+  "tag": {
+    "name": "v0.2.0-rc.27",
+    "source": "cde887b929d06da578fda2ab54797b687fcb0e43"
+  },
+  "release": {
+    "databaseId": 46414144399,
+    "headSha": "cde887b929d06da578fda2ab54797b687fcb0e43",
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "url": "https://github.com/mylife-inc/Zellij/actions/runs/46414144399",
+    "jobs": [
+      {
+        "databaseId": 141832423898,
+        "name": "Verify",
+        "conclusion": "success"
+      },
+      {
+        "databaseId": 141835066116,
+        "name": "Documentation site",
+        "conclusion": "success"
+      },
+      {
+        "databaseId": 141835066150,
+        "name": "Image diagrams \u00b7 amd64",
+        "conclusion": "success"
+      },
+      {
+        "databaseId": 141835066176,
+        "name": "Image maths \u00b7 amd64",
+        "conclusion": "success"
+      },
+      {
+        "databaseId": 141835066222,
+        "name": "binaries / Compile shared rich renderer",
+        "conclusion": "success"
+      },
+      {
+        "databaseId": 141835066223,
+        "name": "Image diagrams \u00b7 arm64",
+        "conclusion": "success"
+      },
+      {
+        "databaseId": 141835066253,
+        "name": "pdf / Compile PDF companion renderer",
+        "conclusion": "success"
+      },
+      {
+        "databaseId": 141835066283,
+        "name": "Image none \u00b7 amd64",
+        "conclusion": "success"
+      },
+      {
+        "databaseId": 141835066284,
+        "name": "Image maths \u00b7 arm64",
+        "conclusion": "success"
+      },
+      {
+        "databaseId": 141835066349,
+        "name": "Image all \u00b7 amd64",
+        "conclusion": "success"
+      },
+      {
+        "databaseId": 141835066360,
+        "name": "Image none \u00b7 arm64",
+        "conclusion": "success"
+      },
+      {
+        "databaseId": 141835066407,
+        "name": "Image all \u00b7 arm64",
+        "conclusion": "success"
+      },
+      {
+        "databaseId": 141835066427,
+        "name": "pdf / PDF source correspondence",
+        "conclusion": "success"
+      },
+      {
+        "databaseId": 141835427437,
+        "name": "binaries / Package and install (aarch64-apple-darwin)",
+        "conclusion": "success"
+      },
+      {
+        "databaseId": 141835427473,
+        "name": "binaries / Package and install (x86_64-pc-windows-msvc)",
+        "conclusion": "failure"
+      },
+      {
+        "databaseId": 141835427477,
+        "name": "binaries / Package and install (x86_64-unknown-linux-gnu)",
+        "conclusion": "success"
+      },
+      {
+        "databaseId": 141835427482,
+        "name": "binaries / Package and install (x86_64-apple-darwin)",
+        "conclusion": "cancelled"
+      },
+      {
+        "databaseId": 141835427519,
+        "name": "binaries / Package and install (aarch64-pc-windows-msvc)",
+        "conclusion": "cancelled"
+      },
+      {
+        "databaseId": 141835427580,
+        "name": "binaries / Package and install (aarch64-unknown-linux-gnu)",
+        "conclusion": "success"
+      },
+      {
+        "databaseId": 141835436714,
+        "name": "pdf / Offline LuaHBTeX (macos-15-intel)",
+        "conclusion": "cancelled"
+      },
+      {
+        "databaseId": 141835436741,
+        "name": "pdf / Offline LuaHBTeX (ubuntu-latest)",
+        "conclusion": "success"
+      },
+      {
+        "databaseId": 141835436749,
+        "name": "pdf / Offline LuaHBTeX (windows-11-arm)",
+        "conclusion": "cancelled"
+      },
+      {
+        "databaseId": 141835436792,
+        "name": "pdf / Offline LuaHBTeX (macos-latest)",
+        "conclusion": "cancelled"
+      },
+      {
+        "databaseId": 141835436813,
+        "name": "pdf / Offline LuaHBTeX (ubuntu-24.04-arm)",
+        "conclusion": "success"
+      },
+      {
+        "databaseId": 141835436826,
+        "name": "pdf / Offline LuaHBTeX (windows-latest)",
+        "conclusion": "success"
+      },
+      {
+        "databaseId": 141836362371,
+        "name": "Publish image all",
+        "conclusion": "success"
+      },
+      {
+        "databaseId": 141836362453,
+        "name": "Publish image diagrams",
+        "conclusion": "success"
+      },
+      {
+        "databaseId": 141836362474,
+        "name": "Publish image maths",
+        "conclusion": "success"
+      },
+      {
+        "databaseId": 141836362482,
+        "name": "Publish image none",
+        "conclusion": "success"
+      },
+      {
+        "databaseId": 141846341190,
+        "name": "scoop",
+        "conclusion": "skipped"
+      },
+      {
+        "databaseId": 141846341584,
+        "name": "winget",
+        "conclusion": "skipped"
+      },
+      {
+        "databaseId": 141846401000,
+        "name": "Publish the release",
+        "conclusion": "cancelled"
+      },
+      {
+        "databaseId": 141846401176,
+        "name": "pdf / PDF package and source parity",
+        "conclusion": "cancelled"
+      },
+      {
+        "databaseId": 141846402686,
+        "name": "Verify published artifacts",
+        "conclusion": "skipped"
+      }
+    ],
+    "failedJob": 141835427473,
+    "finding": "Windows EPERM asset-directory rename leaves unchanged edit not retried by the watcher.",
+    "cancelledAfterFailure": true,
+    "replacementCandidate": "v0.2.0-rc.28"
+  },
+  "deferred": [
+    "Historical rendering root cause",
+    "Historical documentation hydration finding",
+    "Live provider verification",
+    "Microsoft WinGet catalog acceptance",
+    "Further distribution retirement"
+  ],
+  "nativePublicationCheck": [
+    {
+      "repository": "mylife-inc/Zellij",
+      "tag": "v0.2.0-rc.27",
+      "releaseAbsent": true,
+      "httpStatus": 404
+    },
+    {
+      "repository": "mylife-inc/releases",
+      "tag": "zellij-v0.2.0-rc.27",
+      "releaseAbsent": true,
+      "httpStatus": 404
+    }
+  ]
+}

@@ -102,7 +102,7 @@ export async function watchPreparation(
   console.log('[zellij] Watching content; browsers reload after successful preparation.');
   const done = (async () => {
     let pending: string | undefined;
-    let attempted = JSON.stringify(applied);
+    let attempted: string | undefined = JSON.stringify(applied);
     let lastError = '';
     while (!controller.signal.aborted) {
       try {
@@ -125,9 +125,23 @@ export async function watchPreparation(
         lastError = '';
       } catch (error) {
         if (controller.signal.aborted) break;
+        // Windows readers may temporarily deny an asset-directory rename or
+        // prepared-file replacement. The edit is still pending after failure:
+        // retry it on later debounced scans without requiring another save.
+        // Invalid content and other I/O failures still wait for an authored edit.
+        if (process.platform === 'win32'
+          && ['EPERM', 'EACCES', 'EBUSY'].includes((error as NodeJS.ErrnoException)?.code ?? '')) {
+          attempted = undefined;
+        }
         const message = error instanceof Error ? error.message : String(error);
-        if (message !== lastError) {
-          lastError = message;
+        // Asset swaps use a fresh staging name on every attempt. Ignore only
+        // that generated name when deduplicating; report the original error.
+        const stagingPrefix = path.join(appRoot, 'public', '_zellij', '.assets-');
+        const errorKey = message.split(stagingPrefix).map((part, index) =>
+          index === 0 ? part : part.replace(/^[^\\/]+(?=[\\/])/, '<staging>'),
+        ).join(stagingPrefix);
+        if (errorKey !== lastError) {
+          lastError = errorKey;
           if (settings.onError) settings.onError(error);
           else console.error(`[zellij] Preparation failed; watching for a corrected edit.\n${message}`);
         }

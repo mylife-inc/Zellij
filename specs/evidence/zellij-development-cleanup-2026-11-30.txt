@@ -1,0 +1,57 @@
+2026-11-30T12:42:08.5800370Z [zellij] Search index → public/_zellij/search-index.json (1 entries from 1 guide pages)
+2026-11-30T12:42:08.5801182Z [zellij] Synced assets → public/_zellij/assets (1 fingerprinted, image cache cleared)
+2026-11-30T12:42:08.5801790Z [zellij] Watching content; browsers reload after successful preparation.
+2026-11-30T12:42:08.5802271Z ▲ Next.js 16.4.6 (Turbopack)
+2026-11-30T12:42:08.5803955Z - Local:         http://127.0.0.1:40965
+2026-11-30T12:42:08.5804358Z - Network:       http://127.0.0.1:40965
+2026-11-30T12:42:08.5804725Z ✓ Ready in 301ms
+2026-11-30T12:42:08.5805023Z ✓ Running next.config.js took 57ms
+2026-11-30T12:42:08.5805204Z 
+2026-11-30T12:42:08.5805507Z   We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+2026-11-30T12:42:08.5806290Z   The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+2026-11-30T12:42:08.5806762Z 
+2026-11-30T12:42:08.5806951Z   	- include was updated to add '.next/dev/types/**/*.ts'
+2026-11-30T12:42:08.5807183Z 
+2026-11-30T12:42:08.5807411Z   The following mandatory changes were made to your tsconfig.json:
+2026-11-30T12:42:08.5807679Z 
+2026-11-30T12:42:08.5807898Z   	- jsx was set to react-jsx (next.js uses the React automatic runtime)
+2026-11-30T12:42:08.5808170Z 
+2026-11-30T12:42:08.5808315Z - Experiments (use with caution):
+2026-11-30T12:42:08.5808637Z   · turbopackAdditionalRoots
+2026-11-30T12:42:08.5808795Z 
+2026-11-30T12:42:08.5808958Z Serving at http://127.0.0.1:40965/docs/
+2026-11-30T12:42:08.5809446Z Watching content. Successful preparation reloads the browser. Ctrl-C to stop.
+2026-11-30T12:42:08.5809895Z ○ Compiling /[[...slug]] ...
+2026-11-30T12:42:08.5810368Z  GET /manual 200 in 645ms
+2026-11-30T12:42:08.5810798Z  GET /manual 200 in 6.5s (next.js: 1.8ms, generate-params: 509ms, application-code: 6.0s)
+2026-11-30T12:42:08.5811561Z [zellij] Search index → public/_zellij/search-index.json (1 entries from 1 guide pages)
+2026-11-30T12:42:08.5812271Z [zellij] Synced assets → public/_zellij/assets (1 fingerprinted, image cache cleared)
+2026-11-30T12:42:08.5813218Z [zellij] Preparation failed; watching for a corrected edit.
+2026-11-30T12:42:08.5813820Z Cannot index 01-guide/index.mdx: Expected a closing tag for `<Callout>` (1:1-1:10)
+2026-11-30T12:42:08.5814572Z [zellij] Search index → public/_zellij/search-index.json (1 entries from 1 guide pages)
+2026-11-30T12:42:08.5814994Z [?25h
+2026-11-30T12:42:08.5815176Z Stopped.
+2026-11-30T12:42:08.5815283Z 
+2026-11-30T12:42:09.3428782Z node:internal/modules/run_main:107
+2026-11-30T12:42:09.3429167Z     triggerUncaughtException(
+2026-11-30T12:42:09.3429415Z     ^
+2026-11-30T12:42:09.3429524Z 
+2026-11-30T12:42:09.3429719Z AssertionError [ERR_ASSERTION]: session cleanup
+2026-11-30T12:42:09.3430228Z + actual - expected
+2026-11-30T12:42:09.3430366Z 
+2026-11-30T12:42:09.3430446Z + [
+2026-11-30T12:42:09.3430686Z +   'zel-dev-zDKDd8sM61mZfhpK'
+2026-11-30T12:42:09.3430976Z + ]
+2026-11-30T12:42:09.3431153Z - []
+2026-11-30T12:42:09.3431261Z 
+2026-11-30T12:42:09.3431617Z     at stop (file:///home/runner/work/Zellij/Zellij/scripts/check-cached-development.mjs:116:10)
+2026-11-30T12:42:09.3432311Z     at async file:///home/runner/work/Zellij/Zellij/scripts/check-cached-development.mjs:145:3 {
+2026-11-30T12:42:09.3433011Z   generatedMessage: false,
+2026-11-30T12:42:09.3433263Z   code: 'ERR_ASSERTION',
+2026-11-30T12:42:09.3433540Z   actual: [ 'zel-dev-zDKDd8sM61mZfhpK' ],
+2026-11-30T12:42:09.3433823Z   expected: [],
+2026-11-30T12:42:09.3434065Z   operator: 'deepStrictEqual',
+2026-11-30T12:42:09.3434314Z   diff: 'simple'
+2026-11-30T12:42:09.3434517Z }
+2026-11-30T12:42:09.3434619Z 
+2026-11-30T12:42:09.3434705Z Node.js v24.22.3

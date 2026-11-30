@@ -8,6 +8,22 @@ External test projects are not Zellij deliverables or product backlog.
 Last refreshed: **2026-11-30**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
 
+**2026-11-30: rc.27 blocked; rc.28 Windows recovery preparation**
+
+Rc.27 source qualification passes 37 CI jobs; PDF qualification passes after
+an artifact-upload DNS retry. The immutable tag is `cde887b`. Tagged release
+`46414144399` then exposes a Windows asset-directory lock: failed preparation
+is never retried for the unchanged source snapshot. Native publication is
+blocked and both release pages are absent; the tag/partial images remain.
+The [Windows record](specs/zellij-windows-asset-lock-2026-11-30.md) retains the
+failure and before/after unit evidence. Rc.28 prepares the correction and real
+Windows handle acceptance. Its initial source qualification also finds a retained
+Linux ARM development session; [explicit bounded cleanup](specs/zellij-development-cleanup-2026-11-30.md)
+replaces silent destructor-only removal. The original OS cause is unrecorded;
+fresh final-source acceptance is required. Rc.26 remains the published installation target.
+See the [rc.27 record](specs/zellij-rc27-release-2026-11-30.md) and
+[rc.28 preparation](specs/zellij-rc28-release-2026-11-30.md).
+
 **2026-11-30: rc.27 watch-layout candidate preparation**
 
 The [rc.27 record](specs/zellij-rc27-release-2026-11-30.md) packages PR #285's
