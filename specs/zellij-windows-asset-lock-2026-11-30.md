@@ -35,3 +35,11 @@ real Windows and release qualification remain pending. Rc.27 stays an immutable
 failed candidate, with no native release pages; its partial versioned images
 are retained. Rc.28 packages this correction with the prior flat-folder watch
 fix. This does not close the separate historical browser timing findings.
+
+The initial retry draft (`3f59a84`) used fixed messages in its unit fault.
+Review identified that native rename errors contain a fresh staging-directory
+name on each retry. Replacing that mock with native-shaped path/destination
+messages makes four cases fail at warning deduplication. The correction ignores
+only generated asset-staging names for comparison and still reports the original
+error. Initial draft CI/PDF/docs runs were cancelled for this source correction;
+only fresh qualification of the corrected head establishes acceptance.
