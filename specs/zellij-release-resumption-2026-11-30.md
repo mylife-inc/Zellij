@@ -100,3 +100,8 @@ The [compact evidence](evidence/zellij-release-resumption-2026-11-30.json)
 records those read-only checks, including comparison with the prior published
 asset IDs and digests. A future candidate still needs real publication acceptance; synthetic recovery tests and
 read-only rc.28 checks do not claim an actual new release has been published.
+
+Qualification also exposes a [Mac executable-fixture failure](zellij-runtime-probe-fixture-2026-11-30.md)
+after two separate runner-capacity cancellations. The fixture correction keeps
+its original assertions and deadlines and changes no production runtime code.
+Fresh source qualification is required before integration.

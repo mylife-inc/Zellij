@@ -22,6 +22,14 @@ are tracked in [PR #291](https://github.com/mylife-inc/Zellij/pull/291). This is
 release tooling only; rc.28 remains the current CLI. Actual publication with the
 new workflow belongs to the next candidate.
 
+PR qualification retains two unassigned Mac runner cancellations. Its third
+attempt reaches macOS 26 and finds an [executable-fixture failure](specs/zellij-runtime-probe-fixture-2026-11-30.md).
+The Unix test now uses a minimal executable instead of relocating its Rust
+test harness, retaining the same assertions/deadlines and Windows `.exe` check.
+All 27 engine tests and Clippy pass locally. Original termination details were
+not captured; passing isolated diagnostics do not establish that cause. Fresh
+source CI and the bounded fixture comparison are required before merge.
+
 **2026-11-30: rc.28 release and documentation delivery complete**
 
 Rc.28 is published in both repositories with 58 matching assets. PR #288 merges
