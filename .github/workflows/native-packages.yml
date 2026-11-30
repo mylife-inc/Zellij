@@ -12,8 +12,22 @@ permissions:
   contents: read
 
 jobs:
+  preparation-locks:
+    name: Windows preparation locks
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node scripts/check-prepared-file-windows.mjs
+
   renderer:
     name: Compile shared rich renderer
+    needs: preparation-locks
     runs-on: ubuntu-22.04
     timeout-minutes: 15
     steps:
@@ -135,7 +149,6 @@ jobs:
             npm ci
             npm run build --workspace @shebka/zellij
             npx playwright install --with-deps chromium
-            if [ "$RUNNER_OS" = Windows ]; then node scripts/check-prepared-file-windows.mjs; fi
           fi
           node scripts/check-cached-development.mjs "$binary"
       - name: Cached editable sources and installed Next wrapper

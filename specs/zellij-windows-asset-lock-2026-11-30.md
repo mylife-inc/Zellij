@@ -50,3 +50,13 @@ Node cannot execute the unbundled engine graph's extensionless ESM imports.
 The fixture now bundles its watch entry with the same dependency boundary as
 the CLI. This fixture import error is separate from the original product lock
 recovery defect; it does not constitute successful real-handle acceptance.
+
+The corrected import reaches the handle assertion on `d89d46b` in run
+`46422966911`, job `141863372588`, but the metadata-only directory handle does
+not prevent a rename. This is another fixture failure, before recovery testing.
+The fixture now requests `GENERIC_READ` while still excluding `FILE_SHARE_DELETE`,
+following [Microsoft's CreateFile documentation](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew).
+A dedicated Windows preparation job gates native compilation in both source and
+release workflows; the equivalent late package-step invocation is removed.
+The real denial assertion remains mandatory, and this gate must pass before
+any native package is qualified.

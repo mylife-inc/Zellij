@@ -81,7 +81,8 @@ public static class DirectoryLock {
   public static extern SafeFileHandle CreateFileW(string path, uint access, uint share, IntPtr security, uint disposition, uint flags, IntPtr template);
 }
 '@
-$handle = [DirectoryLock]::CreateFileW($args[0], 0, 3, [IntPtr]::Zero, 3, 0x02000000, [IntPtr]::Zero)
+# Request read access, not a metadata-only handle; omit FILE_SHARE_DELETE.
+$handle = [DirectoryLock]::CreateFileW($args[0], [uint32]2147483648, 3, [IntPtr]::Zero, 3, 0x02000000, [IntPtr]::Zero)
 if ($handle.IsInvalid) { throw [System.ComponentModel.Win32Exception]::new([System.Runtime.InteropServices.Marshal]::GetLastWin32Error()) }
 try { [Console]::WriteLine('LOCKED'); [Console]::ReadLine() | Out-Null } finally { $handle.Dispose() }
 `);
