@@ -1,7 +1,7 @@
 # Generated delivery acceptance
 
 These sites exercise complete GitHub workflows from the current CLI generator,
-using the **selected 0.2.0-rc.26 executable and exact engine image** at execution
+using the **selected 0.2.0-rc.28 executable and exact engine image** at execution
 time. Rich validation and HTTP exports use its verified renderer cache; explicit
 image operations use the matching base image.
 Run only after the selected release publication succeeds. Previous rc.1/rc.2 verification
@@ -11,8 +11,8 @@ records remain evidence for those versions; retargeting does not rerun live deli
 | --- | --- | --- |
 | acceptance-portable.yml | Native validation and portable build | Same |
 | acceptance-hosted.yml | Hosted validation and static export | Same |
-| acceptance-static.yml | Build portable static image | Publish ghcr.io/mylife-inc/zellij/acceptance-static:0.2.0-rc.26 |
-| acceptance-next.yml | Build portable Next.js image | Publish ghcr.io/mylife-inc/zellij/acceptance-next:0.2.0-rc.26 |
+| acceptance-static.yml | Build portable static image | Publish ghcr.io/mylife-inc/zellij/acceptance-static:0.2.0-rc.28 |
+| acceptance-next.yml | Build portable Next.js image | Publish ghcr.io/mylife-inc/zellij/acceptance-next:0.2.0-rc.28 |
 | acceptance-netlify-portable.yml | Native validation and portable build | Create a Netlify draft preview |
 | acceptance-netlify-hosted.yml | Hosted validation and static export | Create a Netlify draft preview |
 
@@ -102,3 +102,10 @@ pass; anonymous registry digests match. Both inspector targets derive from the
 same rc.26 configurations. Compressed layers are 7,290,396 / 79,232,744 bytes.
 See [the migration record](../../../specs/zellij-rc26-delivery-acceptance-2026-11-28.md).
 Deferred provider workflows still retain rc.19; no provider deployment occurred.
+
+Rc.28 migration (1 December, prepared): the selected executable, all six generated
+workflows, both image targets and their configuration hashes now use rc.28.
+The fresh published executable and rebuilt current source reproduce them exactly;
+local HTTP/metadata checks pass. Hosted qualification and publication are recorded
+in [the migration record](../../../specs/zellij-rc28-delivery-acceptance-2026-12-01.md).
+Deferred provider workflows remain on rc.19 and are not dispatched here.

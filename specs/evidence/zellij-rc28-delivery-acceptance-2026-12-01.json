@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "status": "prepared-local-verification-passed",
+  "baseSource": "4bf7af59964c49bd65cd70341a68d1d640e22f2c",
+  "version": "v0.2.0-rc.28",
+  "releaseSource": "25d649e2de2ee904e49c8b914778aa0bf309e265",
+  "download": {
+    "version": "v0.2.0-rc.28",
+    "target": "x86_64-apple-darwin",
+    "repository": "mylife-inc/releases",
+    "archive": "zel-v0.2.0-rc.28-x86_64-apple-darwin.tar.gz",
+    "sha256": "816996ed0727a60cac04c4d16445760729cd90ed6f86532b2f2f22d1ba3b9f87",
+    "bytes": 10133254,
+    "installersMatchTaggedSource": true
+  },
+  "local": {
+    "publishedGeneratorMatches": true,
+    "rebuiltCurrentGeneratorMatches": true,
+    "generatedWorkflows": 6,
+    "httpAndMetadataTestsPassed": 6,
+    "workflowLint": "passed",
+    "diffCheck": "passed"
+  },
+  "inputs": [
+    {
+      "case": "portable",
+      "config": "scripts/fixtures/release-delivery/portable/portable.yaml",
+      "configSha256": "5f0c920a171f792d74a4082733507481cbd82adb3a7363a3819351cfbd35bd91",
+      "workflow": ".github/workflows/acceptance-portable.yml",
+      "workflowSha256": "3f8765c5c3d6719fac4e73354f222cddc3cc1227279173a40a72c0ce20df8e3e"
+    },
+    {
+      "case": "hosted",
+      "config": "scripts/fixtures/release-delivery/hosted/hosted.yaml",
+      "configSha256": "be75ecc74ac733a402755429b1419957c11e4896b430147d2e67b5a47ab42935",
+      "workflow": ".github/workflows/acceptance-hosted.yml",
+      "workflowSha256": "d02d424f0c302efa4fab76b3d77ca8a91e2f4c54fb4a6d3f91185994a0e02479"
+    },
+    {
+      "case": "static",
+      "config": "scripts/fixtures/release-delivery/portable/static.yaml",
+      "configSha256": "964bc39aca4a2833d0c29071ea3a64e44229e2858f4ac373f82e045e6e23751c",
+      "workflow": ".github/workflows/acceptance-static.yml",
+      "workflowSha256": "164df1863aad9a55df5eb71ce7ca82b132c042766cb0c88b8d30fb1665996b3e",
+      "image": "ghcr.io/mylife-inc/zellij/acceptance-static:0.2.0-rc.28"
+    },
+    {
+      "case": "next",
+      "config": "scripts/fixtures/release-delivery/portable/next.yaml",
+      "configSha256": "c09101735d7f64f6cc4a1d1481bb5d93995011057ed758f05dcce7e285b9a7de",
+      "workflow": ".github/workflows/acceptance-next.yml",
+      "workflowSha256": "84c6d85158e0b6c923288211437f108f435714090e9044e03670f0744493b0bb",
+      "image": "ghcr.io/mylife-inc/zellij/acceptance-next:0.2.0-rc.28"
+    },
+    {
+      "case": "netlify-portable",
+      "config": "scripts/fixtures/release-delivery/portable/netlify-portable.yaml",
+      "configSha256": "8f3404b262f6d191ac3e93dc34af7956b43efd3a6afe7ed7ba05093b4d20c461",
+      "workflow": ".github/workflows/acceptance-netlify-portable.yml",
+      "workflowSha256": "2e0aab591bc9801ce35a28674990a5e4a567fd860ca391deac31c6ee42bad580"
+    },
+    {
+      "case": "netlify-hosted",
+      "config": "scripts/fixtures/release-delivery/hosted/netlify-hosted.yaml",
+      "configSha256": "e52dc762813ae3ff98778f37b12b8065290d994607241157510b77ab2f36edc8",
+      "workflow": ".github/workflows/acceptance-netlify-hosted.yml",
+      "workflowSha256": "41db6751be8cd2d8d6e1451083e992edf2512cb68aea8feda3e82297e65f6250"
+    }
+  ],
+  "providerDeploymentsPerformed": false,
+  "newNativeReleaseCreated": false
+}
