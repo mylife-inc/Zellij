@@ -1,0 +1,50 @@
+# Isolated draft-only investigation. Keep this workflow on its diagnostic branch.
+name: Draft release recovery probe
+on:
+  push:
+    branches: [codex/release-publication-probe]
+permissions:
+  contents: read
+jobs:
+  guards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node --test scripts/publish-release.test.mjs scripts/probe-release-publication.test.mjs
+  drafts:
+    needs: guards
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        destination: [primary, shared]
+    env:
+      GH_TOKEN: ${{ matrix.destination == 'primary' && github.token || secrets.RELEASES_GITHUB_TOKEN }}
+      PROBE_REPOSITORY: ${{ matrix.destination == 'primary' && github.repository || 'mylife-inc/releases' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Exercise isolated draft recovery in fresh processes
+        run: node scripts/probe-release-publication.mjs run "$RUNNER_TEMP/publication-probe" "$PROBE_REPOSITORY"
+      - name: Verify owned draft cleanup even after a failed phase
+        if: always()
+        run: node scripts/probe-release-publication.mjs cleanup "$RUNNER_TEMP/publication-probe"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: publication-probe-${{ matrix.destination }}
+          path: ${{ runner.temp }}/publication-probe
+          if-no-files-found: warn
