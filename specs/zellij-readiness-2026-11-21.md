@@ -1,6 +1,15 @@
 # Zellij readiness — 21 November 2026
 
-Updated 30 November: [live draft recovery](zellij-release-draft-recovery-2026-11-30.md)
+Updated 1 December: [rc.28 generated delivery](zellij-rc28-delivery-acceptance-2026-12-01.md)
+is complete. PR #294 merges as `61be5ea`, matching qualified `80ba450`; all six
+verification workflows, 38 executable source CI jobs and 556 browser cases pass
+without retries. Both image publications and independent fresh pulls pass;
+anonymous digests match. Compressed layers are 7,290,389 bytes for static and
+79,431,294 bytes for Next.js. Retained rc.26 baselines are unchanged. Deferred
+provider workflows remain on rc.19; no provider deployment or new CLI release
+occurs. Historical findings and next-candidate publisher acceptance stay open.
+
+Earlier 30 November: [live draft recovery](zellij-release-draft-recovery-2026-11-30.md)
 passes both actual publication token types and all five fresh-process phases.
 Both drafts are removed; independent checks preserve 972 assets, 24 releases and
 35 tags. Three hosted jobs and all 42 guard/publisher tests pass. Complete tagged
@@ -225,7 +234,7 @@ and [HTTP export](zellij-cached-http-export-2026-11-21.md) cache migrations now 
 | Installation | Public rc.28 packages pass independent acceptance on all six native targets after scoped recovery of release infrastructure failures. Independent Mac and local default-home cold/offline checks pass. Owned Homebrew/Scoop recipes are exact release attachments; all eight actual rc.26-to-rc.28 upgrades pass. The Homebrew Apple Silicon job succeeds after an unassigned-runner capacity retry. | Ownership protection and native WinGet manifests remain included; Microsoft catalog approval stays separate. |
 | Release publication | Rc.28 retains its original interruptions and verified recovery. Implementation `47939b7` ([PR #291](https://github.com/mylife-inc/Zellij/pull/291)) verifies complete inventories, resumes missing files and preserves asset IDs and release metadata. WinGet archive inputs are reproducible; local recovery tests and read-only checks of both rc.28 releases pass. Merge `54c11d5` matches qualified `1fe44b8`, with all 38 executable CI jobs passing. | Live draft recovery now passes on both destinations with the actual token types; owned drafts are removed and all protected inventories are unchanged. Complete tagged promotion and public acceptance remain for the next candidate. Incomplete placeholders and conflicting bytes require investigation; they are never silently deleted. |
 | Retention | The [29 November cleanup](zellij-rc21-retirement-2026-11-29.md) removes 62 obsolete rc.21 installation assets and 14 exclusive base-image versions. Both archival releases/tags and original PDF/template/checksum assets survive. Independent inventory, all 30 retained public downloads, 66 removed-URL checks, current native downloads and current image pulls pass. Earlier rc.16–rc.18 retirement remains recorded separately. | Preserve current, compatibility/catalog/upgrade/provider inputs, PDF archives, failure tags and unreferenced history. No further distribution is approved by this spent plan; any later cleanup requires a fresh dependency review. |
-| Live providers and generated runners | Adapters and build/protocol harnesses exist. The six generated GitHub workflows pass with rc.26, including static/Next image publication and fresh pulls. Anonymous manifest digests match the pulled images. Earlier live Netlify, Cloudflare, GitHub Pages and Railway checks have their recorded evidence. | Fly, S3 and actual GitLab/CircleCI runner acceptance stay at the end by user instruction. Vercel remains explicitly deferred after payment was required. Deferred provider workflows still consume rc.19; retain those inputs. |
+| Live providers and generated runners | Adapters and build/protocol harnesses exist. The six generated GitHub workflows pass with rc.28, including static/Next image publication and fresh pulls. PR #294 merges as `61be5ea` after 38 source CI jobs pass. Anonymous manifest digests match both pulled images; compressed layers are 7.29 MB / 79.43 MB. Earlier live Netlify, Cloudflare, GitHub Pages and Railway checks have their recorded evidence. | Fly, S3 and actual GitLab/CircleCI runner acceptance stay at the end by user instruction. Vercel remains explicitly deferred after payment was required. Deferred provider workflows still consume rc.19; retain those inputs. |
 
 The cached-renderer current-page defect found during rc.18 is corrected
 in `e3bc39a`: prefixed routes now match sidebar items in both rich modes, with
