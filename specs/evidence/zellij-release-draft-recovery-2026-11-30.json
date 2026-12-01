@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "status": "live-draft-recovery-and-independent-cleanup-passed",
+  "qualifiedProductSource": "a29385dd2977fa580f47490173266281f7f261cd",
+  "productionPublisherSha256": "1734f689f8b1c92f1c59e8e3b951c37eb9f8aeadf37c4606c3059405939e7b86",
+  "diagnosticSource": "a0b6f163d0506caf780156d25024c9478ed81dd1",
+  "diagnosticCodeMerged": false,
+  "run": {
+    "id": 46600341826,
+    "attempt": 1,
+    "url": "https://github.com/mylife-inc/Zellij/actions/runs/46600341826",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 142479694522,
+        "name": "guards",
+        "conclusion": "success"
+      },
+      {
+        "id": 142479808276,
+        "name": "drafts (primary)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142479808355,
+        "name": "drafts (shared)",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "localValidation": {
+    "publisherTests": 30,
+    "diagnosticGuardTests": 12,
+    "failed": 0,
+    "workflowLint": "passed"
+  },
+  "destinations": [
+    {
+      "repository": "mylife-inc/releases",
+      "releaseId": 464426064,
+      "tag": "zel-publisher-probe-c9b59930-8527-419c-9342-60b592b3f5dc-v0.0.0-acceptance",
+      "target": "3f03c9ef49ac2e715fe8ae7a48fc0b6b450922da",
+      "assetCount": 4,
+      "uploadIds": [
+        816318414,
+        816318538,
+        816318590,
+        816318619
+      ],
+      "seedPreservedByResume": true,
+      "newUploadsOnResume": 3,
+      "noOpUploads": 0,
+      "checkUploads": 0,
+      "conflictRejected": true,
+      "createAttempts": 1,
+      "discardedUploadAcknowledgements": 1,
+      "publicationAttempted": false,
+      "cleanup": "verified-absent-protected-state-unchanged",
+      "protectedReleaseCount": 13,
+      "protectedAssets": 492,
+      "protectedTags": 14,
+      "protectedSnapshotSha256": "22f3f77e93548f8b582c625f49de43d97452e330a6c4c546f53ad594051bd8d9",
+      "artifactId": 15463422006,
+      "artifactFile": "release-draft-recovery-2026-11-30/publication-probe-shared.zip",
+      "artifactSha256": "66d92e6d50cf3a4df019c6f59c617da0601ae3f5a826a603499f7695316d8178",
+      "artifactBytes": 4831
+    },
+    {
+      "repository": "mylife-inc/Zellij",
+      "releaseId": 464426079,
+      "tag": "zel-publisher-probe-3901d98c-8906-49b6-80aa-f2ab0fc49b2c-v0.0.0-acceptance",
+      "target": "a29385dd2977fa580f47490173266281f7f261cd",
+      "assetCount": 4,
+      "uploadIds": [
+        816318482,
+        816318609,
+        816318642,
+        816318687
+      ],
+      "seedPreservedByResume": true,
+      "newUploadsOnResume": 3,
+      "noOpUploads": 0,
+      "checkUploads": 0,
+      "conflictRejected": true,
+      "createAttempts": 1,
+      "discardedUploadAcknowledgements": 1,
+      "publicationAttempted": false,
+      "cleanup": "verified-absent-protected-state-unchanged",
+      "protectedReleaseCount": 11,
+      "protectedAssets": 480,
+      "protectedTags": 21,
+      "protectedSnapshotSha256": "fda264951eb5d1bfdc6bcec00e5af850d7467bc4db638657221d588ec0278d46",
+      "artifactId": 15462529402,
+      "artifactFile": "release-draft-recovery-2026-11-30/publication-probe-primary.zip",
+      "artifactSha256": "a3f1258c703cc1bdfcdec34a042af00915f1a55e20e1cef411538185cc0e6331",
+      "artifactBytes": 4659
+    }
+  ],
+  "independentVerification": {
+    "checkedAt": "2026-12-01T07:44:28.927Z",
+    "results": [
+      {
+        "repository": "mylife-inc/Zellij",
+        "releaseId": 464426079,
+        "draftReadAccessVerified": true,
+        "temporaryReleaseHttpStatus": 404,
+        "probeDrafts": 0,
+        "probeTags": 0,
+        "protectedStateUnchanged": true,
+        "protectedReleases": 11,
+        "protectedAssets": 480,
+        "protectedTags": 21,
+        "currentTag": "v0.2.0-rc.28",
+        "currentAssetCount": 58
+      },
+      {
+        "repository": "mylife-inc/releases",
+        "releaseId": 464426064,
+        "draftReadAccessVerified": true,
+        "temporaryReleaseHttpStatus": 404,
+        "probeDrafts": 0,
+        "probeTags": 0,
+        "protectedStateUnchanged": true,
+        "protectedReleases": 13,
+        "protectedAssets": 492,
+        "protectedTags": 14,
+        "currentTag": "zellij-v0.2.0-rc.28",
+        "currentAssetCount": 58
+      }
+    ]
+  },
+  "boundaries": {
+    "realGithubUploads": true,
+    "discardedSuccessfulAcknowledgementInjected": true,
+    "realTransportFailureInduced": false,
+    "freshProcessPerPhase": true,
+    "publicationOrTagCreationAttempted": false,
+    "newCandidatePublished": false,
+    "productionSourceOrWorkflowChanged": false,
+    "completeTaggedReleaseWorkflowVerified": false
+  }
+}

@@ -114,3 +114,13 @@ comparison passes all 16 full-crate runs per fixture and all 16 fresh released
 CLI copies per platform. It does not reproduce or explain the original failure;
 the original attempts and both hash-verified diagnostic artifacts remain retained.
 No diagnostic runtime instrumentation ships from that investigation.
+
+## Live draft follow-up
+
+The [live draft acceptance](zellij-release-draft-recovery-2026-11-30.md) subsequently
+passes in both publication repositories using their actual release token types.
+Five fresh-process phases verify a deliberately discarded successful upload
+acknowledgement, interruption/resumption, no-op inventory checks and conflict
+rejection. Both owned drafts are removed and independent checks preserve all
+existing releases/assets/tags. This extends the original read-only evidence;
+full tagged promotion and public acceptance remain for the next candidate.
