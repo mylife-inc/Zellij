@@ -8,6 +8,22 @@ External test projects are not Zellij deliverables or product backlog.
 Last refreshed: **2026-11-30**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
 
+**2026-11-30: live draft upload recovery accepted**
+
+The [live draft record](specs/zellij-release-draft-recovery-2026-11-30.md) verifies
+publisher recovery against both GitHub release repositories with the actual
+workflow/shared token types. Isolated diagnostic `a0b6f16`, run `46600341826`,
+passes all three jobs and 42 guard/publisher tests. Five fresh-process phases
+preserve the first completed asset, add exactly three missing files, perform
+zero-write reruns/checks and reject conflicting bytes. A successful real upload
+acknowledgement is deliberately discarded; no GitHub outage is claimed.
+Both temporary drafts are removed. Independent authenticated checks preserve
+all 972 existing assets, 24 release records and 35 tags; rc.28 retains 58 assets
+per mirror. Both hash-verified original receipts are retained. Diagnostic code
+stays on its isolated branch. Full tagged publication/promotion and public
+acceptance remain for the next actual candidate; no CLI version or production
+input changes. Historical browser and copied-executable findings stay open.
+
 **2026-11-30: release upload resumption qualified and merged**
 
 The [resumption record](specs/zellij-release-resumption-2026-11-30.md) replaces
