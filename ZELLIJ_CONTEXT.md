@@ -5,8 +5,19 @@ tests only. Keep third-party project identities, local case studies and delivery
 details out of tracked files, pull requests, release notes, logs and artifacts.
 External test projects are not Zellij deliverables or product backlog.
 
-Last refreshed: **2026-11-30**. Initial review baseline: local `main` at
+Last refreshed: **2026-12-01**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
+
+**2026-12-01: rc.28 generated delivery migration prepared**
+
+The [delivery record](specs/zellij-rc28-delivery-acceptance-2026-12-01.md) moves
+six generated acceptance workflows and both hash-bound image inspector targets
+from rc.26 to published rc.28. A fresh checksum-verified public executable and
+the rebuilt current source reproduce all six workflows exactly. Six focused
+HTTP/metadata tests, workflow lint and diff checks pass. Hosted source/generated
+qualification, manual static/Next image publication and independent fresh pulls
+remain required. Deferred provider workflows retain rc.19; no provider deployment,
+new native release or distribution retirement is included.
 
 **2026-11-30: live draft upload recovery accepted**
 
