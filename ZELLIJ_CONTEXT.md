@@ -8,7 +8,23 @@ External test projects are not Zellij deliverables or product backlog.
 Last refreshed: **2026-12-01**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
 
-**2026-12-01: rc.28 generated delivery migration prepared**
+**2026-12-01: rc.28 generated delivery accepted**
+
+[PR #294](https://github.com/mylife-inc/Zellij/pull/294) merges as `61be5ea`,
+matching qualified `80ba450`. The [delivery record](specs/zellij-rc28-delivery-acceptance-2026-12-01.md)
+verifies all six generated workflows and 38 executable source CI jobs on attempt 1.
+The hash-verified browser report has 556 expected cases, 173 conditional skips,
+zero retries and no runner errors. Static/Next publication `46615497723` /
+`46615503168` and independent fresh pulls `46615921596` pass on attempt 1.
+Anonymous registry digests match both pulls; compressed layers are 7,290,389 /
+79,431,294 bytes. Retained rc.26 digests and sizes are unchanged. All six generated
+pins and both hash-bound inspector targets now use published rc.28. Deferred
+provider workflows retain rc.19; no provider deployment or native release occurs.
+Full tagged promotion with the resumable publisher remains for the next actual
+candidate. Passing checks do not close the historical browser/copied-executable
+findings or establish zero bugs.
+
+**Earlier 2026-12-01: rc.28 generated delivery migration prepared**
 
 The [delivery record](specs/zellij-rc28-delivery-acceptance-2026-12-01.md) moves
 six generated acceptance workflows and both hash-bound image inspector targets

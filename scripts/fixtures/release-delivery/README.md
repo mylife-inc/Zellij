@@ -103,7 +103,16 @@ same rc.26 configurations. Compressed layers are 7,290,396 / 79,232,744 bytes.
 See [the migration record](../../../specs/zellij-rc26-delivery-acceptance-2026-11-28.md).
 Deferred provider workflows still retain rc.19; no provider deployment occurred.
 
-Rc.28 migration (1 December, prepared): the selected executable, all six generated
+Rc.28 qualification (1 December): PR #294 merges as `61be5ea`, tree-identical to
+qualified `80ba450`. All six generated workflows and 38 executable source CI jobs
+pass on attempt 1. Static/Next publication `46615497723` / `46615503168` and
+fresh-pull inspection `46615921596` pass on attempt 1. Anonymous registry digests
+match the actual pulled images. Compressed layers are 7,290,389 / 79,431,294 bytes;
+retained rc.26 digests and sizes are unchanged. See the
+[migration record](../../../specs/zellij-rc28-delivery-acceptance-2026-12-01.md).
+No provider deployment is performed.
+
+Earlier rc.28 preparation (1 December): the selected executable, all six generated
 workflows, both image targets and their configuration hashes now use rc.28.
 The fresh published executable and rebuilt current source reproduce them exactly;
 local HTTP/metadata checks pass. Hosted qualification and publication are recorded

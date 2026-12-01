@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-12-01",
-  "status": "prepared-local-verification-passed",
+  "status": "complete",
   "baseSource": "4bf7af59964c49bd65cd70341a68d1d640e22f2c",
   "version": "v0.2.0-rc.28",
   "releaseSource": "25d649e2de2ee904e49c8b914778aa0bf309e265",
@@ -69,5 +69,786 @@
     }
   ],
   "providerDeploymentsPerformed": false,
-  "newNativeReleaseCreated": false
+  "newNativeReleaseCreated": false,
+  "pullRequest": "https://github.com/mylife-inc/Zellij/pull/294",
+  "qualifiedHead": "80ba4505cc8120fdc09e9626ad1518b18550e726",
+  "merge": "61be5ea7c3c1de865235233e229b5434511a16c4",
+  "qualifiedAndMergedTree": "91bf6343438f57ce07eec46f70e446ea25f95f60",
+  "qualification": [
+    {
+      "run": 46610145228,
+      "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228",
+      "workflow": ".github/workflows/ci.yml",
+      "attempt": 1,
+      "source": "80ba4505cc8120fdc09e9626ad1518b18550e726",
+      "conclusion": "success",
+      "counts": {
+        "success": 38,
+        "skipped": 1
+      },
+      "jobs": [
+        {
+          "id": 142512966655,
+          "name": "Native images (amd64)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142512966655"
+        },
+        {
+          "id": 142512967087,
+          "name": "book-pdf / LuaLaTeX (ubuntu-24.04-arm, docker)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142512967087"
+        },
+        {
+          "id": 142512967163,
+          "name": "book-pdf / LuaLaTeX (ubuntu-latest, docker)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142512967163"
+        },
+        {
+          "id": 142512967328,
+          "name": "book-pdf / LuaLaTeX (ubuntu-latest, podman)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142512967328"
+        },
+        {
+          "id": 142512967352,
+          "name": "next-pdf / Next PDF (ubuntu-latest)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142512967352"
+        },
+        {
+          "id": 142512967393,
+          "name": "Portable docs (macos-latest)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142512967393"
+        },
+        {
+          "id": 142512967409,
+          "name": "Portable docs (ubuntu-latest)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142512967409"
+        },
+        {
+          "id": 142512967464,
+          "name": "Portable docs (windows-latest)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142512967464"
+        },
+        {
+          "id": 142512967608,
+          "name": "Website and book templates",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142512967608"
+        },
+        {
+          "id": 142512967621,
+          "name": "CLI",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142512967621"
+        },
+        {
+          "id": 142512967652,
+          "name": "Engine",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142512967652"
+        },
+        {
+          "id": 142512967714,
+          "name": "Embedded schema is current",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142512967714"
+        },
+        {
+          "id": 142512967757,
+          "name": "Showcase end to end",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142512967757"
+        },
+        {
+          "id": 142512967759,
+          "name": "Native images (arm64)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142512967759"
+        },
+        {
+          "id": 142512967790,
+          "name": "websites / Websites (ubuntu-latest)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142512967790"
+        },
+        {
+          "id": 142512967861,
+          "name": "native-packages / Windows preparation locks",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142512967861"
+        },
+        {
+          "id": 142512967884,
+          "name": "Rich website without HTTP",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142512967884"
+        },
+        {
+          "id": 142512967887,
+          "name": "next-pdf / Next PDF (ubuntu-24.04-arm)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142512967887"
+        },
+        {
+          "id": 142512967921,
+          "name": "websites / Websites (ubuntu-24.04-arm)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142512967921"
+        },
+        {
+          "id": 142513531348,
+          "name": "native-packages / Compile shared rich renderer",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142513531348"
+        },
+        {
+          "id": 142514066298,
+          "name": "native-packages / Package and install (aarch64-unknown-linux-gnu)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142514066298"
+        },
+        {
+          "id": 142514066302,
+          "name": "native-packages / Package and install (x86_64-pc-windows-msvc)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142514066302"
+        },
+        {
+          "id": 142514066320,
+          "name": "native-packages / Package and install (aarch64-pc-windows-msvc)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142514066320"
+        },
+        {
+          "id": 142514066375,
+          "name": "native-packages / Package and install (x86_64-unknown-linux-gnu)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142514066375"
+        },
+        {
+          "id": 142514066389,
+          "name": "native-packages / Package and install (aarch64-apple-darwin)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142514066389"
+        },
+        {
+          "id": 142514066738,
+          "name": "native-packages / Package and install (x86_64-apple-darwin)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142514066738"
+        },
+        {
+          "id": 142515077709,
+          "name": "Combined image manifests",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142515077709"
+        },
+        {
+          "id": 142526764569,
+          "name": "Rich standalone file website",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142526764569"
+        },
+        {
+          "id": 142526764777,
+          "name": "scoop / Scoop (aarch64-pc-windows-msvc, powershell.exe)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142526764777"
+        },
+        {
+          "id": 142526764936,
+          "name": "scoop / Scoop (x86_64-pc-windows-msvc, powershell.exe)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142526764936"
+        },
+        {
+          "id": 142526765015,
+          "name": "homebrew / Homebrew (macos-15)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142526765015"
+        },
+        {
+          "id": 142526765073,
+          "name": "homebrew / Homebrew (ubuntu-latest)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142526765073"
+        },
+        {
+          "id": 142526765075,
+          "name": "homebrew / Homebrew (ubuntu-24.04-arm)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142526765075"
+        },
+        {
+          "id": 142526765194,
+          "name": "scoop / Scoop (aarch64-pc-windows-msvc, pwsh)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142526765194"
+        },
+        {
+          "id": 142526765204,
+          "name": "scoop / Scoop (x86_64-pc-windows-msvc, pwsh)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142526765204"
+        },
+        {
+          "id": 142526765326,
+          "name": "homebrew / Homebrew (macos-15-intel)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142526765326"
+        },
+        {
+          "id": 142526766048,
+          "name": "winget / WinGet lifecycle (x86_64-pc-windows-msvc)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142526766048"
+        },
+        {
+          "id": 142526766104,
+          "name": "winget / WinGet lifecycle (aarch64-pc-windows-msvc)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142526766104"
+        },
+        {
+          "id": 142526767339,
+          "name": "winget / WinGet binary (${{ matrix.target }})",
+          "conclusion": "skipped",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/job/142526767339"
+        }
+      ]
+    },
+    {
+      "run": 46610145269,
+      "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145269",
+      "workflow": ".github/workflows/acceptance-portable.yml",
+      "attempt": 1,
+      "source": "80ba4505cc8120fdc09e9626ad1518b18550e726",
+      "conclusion": "success",
+      "counts": {
+        "success": 1
+      },
+      "jobs": [
+        {
+          "id": 142512963524,
+          "name": "verify",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145269/job/142512963524"
+        }
+      ]
+    },
+    {
+      "run": 46610145254,
+      "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145254",
+      "workflow": ".github/workflows/acceptance-hosted.yml",
+      "attempt": 1,
+      "source": "80ba4505cc8120fdc09e9626ad1518b18550e726",
+      "conclusion": "success",
+      "counts": {
+        "success": 1
+      },
+      "jobs": [
+        {
+          "id": 142512963924,
+          "name": "verify",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145254/job/142512963924"
+        }
+      ]
+    },
+    {
+      "run": 46610145124,
+      "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145124",
+      "workflow": ".github/workflows/acceptance-static.yml",
+      "attempt": 1,
+      "source": "80ba4505cc8120fdc09e9626ad1518b18550e726",
+      "conclusion": "success",
+      "counts": {
+        "success": 1,
+        "skipped": 1
+      },
+      "jobs": [
+        {
+          "id": 142512964300,
+          "name": "verify",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145124/job/142512964300"
+        },
+        {
+          "id": 142512967134,
+          "name": "publish",
+          "conclusion": "skipped",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145124/job/142512967134"
+        }
+      ]
+    },
+    {
+      "run": 46610145289,
+      "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145289",
+      "workflow": ".github/workflows/acceptance-next.yml",
+      "attempt": 1,
+      "source": "80ba4505cc8120fdc09e9626ad1518b18550e726",
+      "conclusion": "success",
+      "counts": {
+        "success": 1,
+        "skipped": 1
+      },
+      "jobs": [
+        {
+          "id": 142512964049,
+          "name": "verify",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145289/job/142512964049"
+        },
+        {
+          "id": 142512966063,
+          "name": "publish",
+          "conclusion": "skipped",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145289/job/142512966063"
+        }
+      ]
+    },
+    {
+      "run": 46610145131,
+      "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145131",
+      "workflow": ".github/workflows/acceptance-netlify-portable.yml",
+      "attempt": 1,
+      "source": "80ba4505cc8120fdc09e9626ad1518b18550e726",
+      "conclusion": "success",
+      "counts": {
+        "success": 1,
+        "skipped": 1
+      },
+      "jobs": [
+        {
+          "id": 142512963575,
+          "name": "verify",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145131/job/142512963575"
+        },
+        {
+          "id": 142512966480,
+          "name": "publish",
+          "conclusion": "skipped",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145131/job/142512966480"
+        }
+      ]
+    },
+    {
+      "run": 46610145169,
+      "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145169",
+      "workflow": ".github/workflows/acceptance-netlify-hosted.yml",
+      "attempt": 1,
+      "source": "80ba4505cc8120fdc09e9626ad1518b18550e726",
+      "conclusion": "success",
+      "counts": {
+        "success": 1,
+        "skipped": 1
+      },
+      "jobs": [
+        {
+          "id": 142512964056,
+          "name": "verify",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145169/job/142512964056"
+        },
+        {
+          "id": 142512967995,
+          "name": "publish",
+          "conclusion": "skipped",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46610145169/job/142512967995"
+        }
+      ]
+    }
+  ],
+  "generatedInstallationEvidence": [
+    {
+      "run": 46610145124,
+      "source": "80ba4505cc8120fdc09e9626ad1518b18550e726",
+      "jobs": [
+        {
+          "id": 142512964300,
+          "name": "verify",
+          "conclusion": "success"
+        },
+        {
+          "id": 142512967134,
+          "name": "publish",
+          "conclusion": "skipped"
+        }
+      ],
+      "logSha256": "f9f35b8f862be85bd35999e71332e5c0f7f3340fa060c188d504f8037dd26d4d",
+      "installedRc28": true,
+      "versionEvidence": [
+        "verify\tInstall pinned zel\t2026-12-01T08:47:20.0254532Z zel 0.2.0-rc.28"
+      ]
+    },
+    {
+      "run": 46610145131,
+      "source": "80ba4505cc8120fdc09e9626ad1518b18550e726",
+      "jobs": [
+        {
+          "id": 142512963575,
+          "name": "verify",
+          "conclusion": "success"
+        },
+        {
+          "id": 142512966480,
+          "name": "publish",
+          "conclusion": "skipped"
+        }
+      ],
+      "logSha256": "5fe7cb1ee97239e406b2a666ed8b00f2f31c36eb01f98774da1e080691bddf30",
+      "installedRc28": true,
+      "versionEvidence": [
+        "verify\tInstall pinned zel\t2026-12-01T08:47:19.8401479Z zel 0.2.0-rc.28"
+      ]
+    },
+    {
+      "run": 46610145169,
+      "source": "80ba4505cc8120fdc09e9626ad1518b18550e726",
+      "jobs": [
+        {
+          "id": 142512964056,
+          "name": "verify",
+          "conclusion": "success"
+        },
+        {
+          "id": 142512967995,
+          "name": "publish",
+          "conclusion": "skipped"
+        }
+      ],
+      "logSha256": "bacbbbbf62ca57cfc4d345939b21c7f7d8e1505264108d8100178e782495d3fa",
+      "installedRc28": true,
+      "versionEvidence": [
+        "verify\tInstall pinned zel\t2026-12-01T08:47:19.8838519Z zel 0.2.0-rc.28"
+      ]
+    },
+    {
+      "run": 46610145254,
+      "source": "80ba4505cc8120fdc09e9626ad1518b18550e726",
+      "jobs": [
+        {
+          "id": 142512963924,
+          "name": "verify",
+          "conclusion": "success"
+        }
+      ],
+      "logSha256": "04f748c260ad9448481c4dc11b54e695c7322bbfd045bbb09750d3dd7867a793",
+      "installedRc28": true,
+      "versionEvidence": [
+        "verify\tInstall pinned zel\t2026-12-01T08:47:20.2767166Z zel 0.2.0-rc.28"
+      ]
+    },
+    {
+      "run": 46610145269,
+      "source": "80ba4505cc8120fdc09e9626ad1518b18550e726",
+      "jobs": [
+        {
+          "id": 142512963524,
+          "name": "verify",
+          "conclusion": "success"
+        }
+      ],
+      "logSha256": "aee82998b5845584de663e0b1ba5a01b9a88b2ee766d8b26076deba6ac5d1156",
+      "installedRc28": true,
+      "versionEvidence": [
+        "verify\tInstall pinned zel\t2026-12-01T08:47:19.9635519Z zel 0.2.0-rc.28"
+      ]
+    },
+    {
+      "run": 46610145289,
+      "source": "80ba4505cc8120fdc09e9626ad1518b18550e726",
+      "jobs": [
+        {
+          "id": 142512964049,
+          "name": "verify",
+          "conclusion": "success"
+        },
+        {
+          "id": 142512966063,
+          "name": "publish",
+          "conclusion": "skipped"
+        }
+      ],
+      "logSha256": "3e3959c82d23dcda1eab208d691ce5f3482c00f579faa463580dcb8d9caddea0",
+      "installedRc28": true,
+      "versionEvidence": [
+        "verify\tInstall pinned zel\t2026-12-01T08:47:20.0147168Z zel 0.2.0-rc.28"
+      ]
+    }
+  ],
+  "browser": {
+    "artifactId": 15469051380,
+    "artifactSha256": "c1f39ab4255b0ec1d05026aab9ecdf8a8f85d2fa69200d152fe928ee3b45c2d9",
+    "reportSha256": "efb34fea84c285dbaf492c4b0fd73aa2992d34fda8be75f8d50f60bb58b44816",
+    "stats": {
+      "startTime": "2026-12-01T08:49:26.011Z",
+      "duration": 312975.143,
+      "expected": 556,
+      "skipped": 173,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "retriedTests": 0,
+    "runnerErrors": 0,
+    "artifactUrl": "https://github.com/mylife-inc/Zellij/actions/runs/46610145228/artifacts/15469051380"
+  },
+  "delivery": [
+    {
+      "id": 46615497723,
+      "name": "Documentation (acceptance-static.yml)",
+      "path": ".github/workflows/acceptance-static.yml",
+      "head_sha": "61be5ea7c3c1de865235233e229b5434511a16c4",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "created_at": "2026-12-01T09:20:36Z",
+      "updated_at": "2026-12-01T09:21:03Z",
+      "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46615497723",
+      "logSha256": "97c960ce5aaf01dc7d7ede8cbce977f1ca2bcc43b142729266536f613ecba6d9",
+      "jobs": [
+        {
+          "id": 142531403359,
+          "name": "publish",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46615497723/job/142531403359"
+        },
+        {
+          "id": 142531405186,
+          "name": "verify",
+          "conclusion": "skipped",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46615497723/job/142531405186"
+        }
+      ]
+    },
+    {
+      "id": 46615503168,
+      "name": "Documentation (acceptance-next.yml)",
+      "path": ".github/workflows/acceptance-next.yml",
+      "head_sha": "61be5ea7c3c1de865235233e229b5434511a16c4",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "created_at": "2026-12-01T09:20:38Z",
+      "updated_at": "2026-12-01T09:21:59Z",
+      "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46615503168",
+      "logSha256": "34d23a430f757302538308b7bfeac949930044a3ebdf5ea3aaa49e0b560b7af2",
+      "jobs": [
+        {
+          "id": 142531425616,
+          "name": "publish",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46615503168/job/142531425616"
+        },
+        {
+          "id": 142531428526,
+          "name": "verify",
+          "conclusion": "skipped",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46615503168/job/142531428526"
+        }
+      ]
+    },
+    {
+      "id": 46615921596,
+      "name": "Inspect published images and live providers",
+      "path": ".github/workflows/acceptance-inspect-images.yml",
+      "head_sha": "61be5ea7c3c1de865235233e229b5434511a16c4",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "created_at": "2026-12-01T09:23:11Z",
+      "updated_at": "2026-12-01T09:23:35Z",
+      "html_url": "https://github.com/mylife-inc/Zellij/actions/runs/46615921596",
+      "logSha256": "3c7211448426ee9818cb4e9d9b2ebebe489d488610115de82c2427ffaac6c842",
+      "jobs": [
+        {
+          "id": 142532871531,
+          "name": "inspect (static)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46615921596/job/142532871531"
+        },
+        {
+          "id": 142532871922,
+          "name": "inspect (next)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46615921596/job/142532871922"
+        },
+        {
+          "id": 142532874013,
+          "name": "live-providers",
+          "conclusion": "skipped",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/46615921596/job/142532874013"
+        }
+      ]
+    }
+  ],
+  "registry": {
+    "originalPreflight": {
+      "checkedAt": "2026-12-01T08:45:57.141Z",
+      "results": [
+        {
+          "kind": "static",
+          "repository": "mylife-inc/zellij/acceptance-static",
+          "baseline": {
+            "status": 200,
+            "digest": "sha256:50e7023e401078f88ade53cf60bf5e104b37480c250041289e4c84f7799cab18",
+            "platformDigest": "sha256:6a4e1d3632361658796f9b59f04a2e22bb2c11f25cc5346c4cefcc0efff617a2",
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "compressedLayersBytes": 7290396
+          },
+          "selected": {
+            "status": 404
+          }
+        },
+        {
+          "kind": "next",
+          "repository": "mylife-inc/zellij/acceptance-next",
+          "baseline": {
+            "status": 200,
+            "digest": "sha256:810ede02598ee3b2f0b0f31dd256c956cafef86955ee73558487f9d8703bfb43",
+            "platformDigest": "sha256:593f7585a224391d785e293e8f64fdd0483f66490592f1d29673ec51b3bc350e",
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "compressedLayersBytes": 79232744
+          },
+          "selected": {
+            "status": 404
+          }
+        }
+      ]
+    },
+    "immediatePrepublication": {
+      "checkedAt": "2026-12-01T09:20:20.449Z",
+      "results": [
+        {
+          "kind": "static",
+          "repository": "mylife-inc/zellij/acceptance-static",
+          "baseline": {
+            "status": 200,
+            "digest": "sha256:50e7023e401078f88ade53cf60bf5e104b37480c250041289e4c84f7799cab18",
+            "platformDigest": "sha256:6a4e1d3632361658796f9b59f04a2e22bb2c11f25cc5346c4cefcc0efff617a2",
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "compressedLayersBytes": 7290396
+          },
+          "selected": {
+            "status": 404
+          }
+        },
+        {
+          "kind": "next",
+          "repository": "mylife-inc/zellij/acceptance-next",
+          "baseline": {
+            "status": 200,
+            "digest": "sha256:810ede02598ee3b2f0b0f31dd256c956cafef86955ee73558487f9d8703bfb43",
+            "platformDigest": "sha256:593f7585a224391d785e293e8f64fdd0483f66490592f1d29673ec51b3bc350e",
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "compressedLayersBytes": 79232744
+          },
+          "selected": {
+            "status": 404
+          }
+        }
+      ]
+    },
+    "afterPublication": {
+      "checkedAt": "2026-12-01T09:23:28.367Z",
+      "results": [
+        {
+          "kind": "static",
+          "repository": "mylife-inc/zellij/acceptance-static",
+          "baseline": {
+            "status": 200,
+            "digest": "sha256:50e7023e401078f88ade53cf60bf5e104b37480c250041289e4c84f7799cab18",
+            "platformDigest": "sha256:6a4e1d3632361658796f9b59f04a2e22bb2c11f25cc5346c4cefcc0efff617a2",
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "compressedLayersBytes": 7290396
+          },
+          "selected": {
+            "status": 200,
+            "digest": "sha256:745452baadefa37abf4793845515b5c4057bf21d7f306e4e6af4c91dcace1d96",
+            "platformDigest": "sha256:58246615db1edb35b1eb3d75ebb8f6c39c397c8915b7005b49ffa380cf31e389",
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "compressedLayersBytes": 7290389
+          }
+        },
+        {
+          "kind": "next",
+          "repository": "mylife-inc/zellij/acceptance-next",
+          "baseline": {
+            "status": 200,
+            "digest": "sha256:810ede02598ee3b2f0b0f31dd256c956cafef86955ee73558487f9d8703bfb43",
+            "platformDigest": "sha256:593f7585a224391d785e293e8f64fdd0483f66490592f1d29673ec51b3bc350e",
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "compressedLayersBytes": 79232744
+          },
+          "selected": {
+            "status": 200,
+            "digest": "sha256:4b821f68efdf140562f94047ff9d0c523daaa8de9245764c9e0bed18675e0fc7",
+            "platformDigest": "sha256:f85cb225e09ce99be97d55ab6769cfed6102a7412bea23720c770387255dad26",
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "compressedLayersBytes": 79431294
+          }
+        }
+      ]
+    },
+    "freshPullDigestsMatch": true,
+    "rc26BaselineUnchanged": true,
+    "manifestBytesMatchAdvertisedDigests": true,
+    "sizeMeaning": "Sum of compressed Linux amd64 image layer sizes; not installed disk use or registry storage."
+  },
+  "images": [
+    {
+      "kind": "static",
+      "image": "ghcr.io/mylife-inc/zellij/acceptance-static:0.2.0-rc.28",
+      "digest": "sha256:745452baadefa37abf4793845515b5c4057bf21d7f306e4e6af4c91dcace1d96",
+      "platformDigest": "sha256:58246615db1edb35b1eb3d75ebb8f6c39c397c8915b7005b49ffa380cf31e389",
+      "compressedLayersBytes": 7290389,
+      "changeFromRc26Bytes": -7,
+      "platform": "linux/amd64",
+      "user": "nginx",
+      "verified": [
+        "fresh-registry-pull",
+        "startup",
+        "health-command",
+        "pages-and-assets",
+        "source-file-isolation",
+        "anonymous-registry-digest"
+      ]
+    },
+    {
+      "kind": "next",
+      "image": "ghcr.io/mylife-inc/zellij/acceptance-next:0.2.0-rc.28",
+      "digest": "sha256:4b821f68efdf140562f94047ff9d0c523daaa8de9245764c9e0bed18675e0fc7",
+      "platformDigest": "sha256:f85cb225e09ce99be97d55ab6769cfed6102a7412bea23720c770387255dad26",
+      "compressedLayersBytes": 79431294,
+      "changeFromRc26Bytes": 198550,
+      "platform": "linux/amd64",
+      "user": "nextjs",
+      "verified": [
+        "fresh-registry-pull",
+        "startup",
+        "health-command",
+        "pages-and-assets",
+        "source-file-isolation",
+        "anonymous-registry-digest"
+      ]
+    }
+  ],
+  "limits": [
+    "No provider deployment; Netlify pull-request verification is build-only.",
+    "No new native release, installer channel update, production documentation deployment or retirement.",
+    "Deferred Fly, S3, Vercel and combined live-provider workflows retain rc.19.",
+    "Historical browser and copied-executable findings are not closed by passing checks.",
+    "Full tagged publication with the resumable publisher remains for the next actual candidate.",
+    "Passing acceptance does not establish zero bugs or stable 1.0 readiness."
+  ]
 }
