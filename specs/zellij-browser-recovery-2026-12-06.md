@@ -1,7 +1,8 @@
 # Navigation scheduler recovery — 6 December 2026
 
-Status: local qualification passes, including documentation preservation;
-full hosted qualification remains required.
+Status: source qualification passes and recovery is merged through
+[PR #296](https://github.com/mylife-inc/Zellij/pull/296). Published rc.28 has not
+changed; original native browser and hydration causes remain unproven.
 [Machine-readable evidence](evidence/zellij-browser-recovery-2026-12-06.json)
 retains the failing control and passing candidate results.
 
@@ -73,8 +74,8 @@ No observers or heartbeat loops are installed on the ordinary passing path.
 - The documentation export preserves 46 original plus 15 added routes, 282
   original heading IDs, 82 compatibility mappings and 29 byte-identical images.
   All six real browser acceptance regressions pass, including missing hydration.
-- Full hosted qualification is pending. No native release or production
-  deployment has occurred.
+- Local qualification preceded the hosted acceptance below. No native release
+  or production deployment has occurred.
 
 The owner-approved [pre-1.0 roadmap](zellij-pre-1.0-roadmap-2026-12-06.md) places
 bibliography/styles/fonts next, followed by import compatibility, Kie refinement,
@@ -105,3 +106,29 @@ PATH and HTTP blocked: diagrams, malformed-source recovery, rejected unsafe
 links, themes, relocated files, mobile and JavaScript-disabled fallback. The
 original stale-artifact failure remains recorded. New pushes supersede the
 unfinished earlier runs through the workflow's existing concurrency policy.
+
+## Hosted qualification and merge
+
+The final source `0e399a8` passes [CI 47713940830](https://github.com/mylife-inc/Zellij/actions/runs/47713940830)
+on attempt 1: all 38 executable jobs succeed, with one conditional job skipped.
+This includes all six native packages, cached runtimes, Homebrew/Scoop/WinGet
+lifecycles and the packaged rich file website. The documentation build also
+passes its separate PR workflow `47713940813`; production publication is skipped.
+
+The downloaded browser artifact matches GitHub's SHA-256. Its original report
+contains 560 expected cases, 177 device-conditional skips, zero unexpected/flaky
+results, zero retries and no runner errors. All four delayed-callback cases pass.
+The hosted Engine log confirms 567 unit tests, clean dependency audits, all 61
+documentation routes, original headings/assets and six hydration/runtime
+acceptance cases. The earlier two failing source heads remain in the evidence;
+this is not a claim that the entire PR passed on its first qualification.
+
+PR #296 merges as `a471e34`. Its tree is identical to the qualified tree
+`75d617850f0e524f92b8aba30bfc835c6165970f`. The merge uses the established
+`[skip ci]` convention after exact-source qualification; the evidence-only
+follow-up does not alter runtime code or workflow inputs.
+
+The native compositor and historical Chromium readiness causes are still open.
+Passing this run cannot retrospectively explain them. The next implementation
+phase is [bibliography/styles/fonts](zellij-citation-font-plan-2026-12-06.md);
+its isolated native prototype is preparatory, not a released CLI feature.

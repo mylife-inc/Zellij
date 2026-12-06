@@ -43,4 +43,8 @@ Vercel remains deferred. WinGet catalog review is external. Future retirement or
 sealing requires a fresh inventory and preservation of required distributions,
 corresponding PDF sources, notices and failure history.
 
-Current work: browser reliability. Later phases remain planned, not implemented.
+Browser recovery is qualified and merged through PR #296; original native and
+hydration causes remain tracked. Next implementation is
+[citations and fonts](zellij-citation-font-plan-2026-12-06.md). A native prototype
+confirms ordinary-input feasibility; CLI integration and font delivery remain
+required. Later phases remain planned, not implemented.
