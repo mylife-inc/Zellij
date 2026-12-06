@@ -95,3 +95,13 @@ failure.
 Fresh installation, production/full/optional-runtime audits, all workspace
 typechecks, all 567 engine tests and seven audit-policy tests pass with the
 updated lock. Full source qualification must run on the updated commit.
+
+The updated-lock run `47713479622` at `1c868da` correctly rejects the stale
+committed portable Mermaid bundle. Regenerate the bundle, source hashes and
+exact-version notices with the existing maintainer generator; the CLI must not
+retain the old sanitizer. Its byte comparison now passes. A freshly rebuilt
+Rust CLI passes the existing Chromium and WebKit Mermaid scenarios with an empty
+PATH and HTTP blocked: diagrams, malformed-source recovery, rejected unsafe
+links, themes, relocated files, mobile and JavaScript-disabled fallback. The
+original stale-artifact failure remains recorded. New pushes supersede the
+unfinished earlier runs through the workflow's existing concurrency policy.

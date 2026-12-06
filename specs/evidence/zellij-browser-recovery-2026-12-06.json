@@ -194,5 +194,24 @@
       "workspaceTypechecks": "passed",
       "dependencyAudits": "production, full and optional development runtime clean"
     }
+  },
+  "secondHostedAttempt": {
+    "runId": 47713479622,
+    "head": "1c868da8646491bdac84964ad1af7a36901df081",
+    "schemaJobId": 146284474669,
+    "failure": "Portable Mermaid byte-comparison rejected the committed bundle after the DOMPurify lock update.",
+    "originalLogSha256": "4200605bf5b02bfab61ad67fde2d05bb0be6d3960e8bde7b6c72b855f845b3b3",
+    "correction": "Regenerate portable Mermaid runtime, manifest and exact-version notices with the existing maintainer generator.",
+    "bundleBytes": 3455725,
+    "localAcceptance": {
+      "engines": [
+        "chromium",
+        "webkit"
+      ],
+      "cli": "freshly rebuilt",
+      "environment": "empty PATH; HTTP blocked; file://",
+      "checks": "diagrams, invalid-source fallback, strict labels/unsafe links, math, themes, relocation, mobile and no-JavaScript fallback",
+      "logSha256": "3846b7fb13109ae990b129059782b2e898d2f958683916da63577d5da7e1047e"
+    }
   }
 }

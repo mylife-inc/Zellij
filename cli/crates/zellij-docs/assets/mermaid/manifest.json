@@ -1,8 +1,8 @@
 {
   "generator": "scripts/prepare-portable-mermaid.mjs",
   "esbuild": "0.28.2",
-  "sha256": "80e912b242847cf451fe039f7c655f0b28cd61e713f93da6b551cc14e4565a33",
-  "sourceGraphSha256": "33615b111661daa340849ee698082fd9f197c935e14bc34061d05dce18db3e62",
+  "sha256": "fd3469e397d32dc0aef794080c947340707158032a54276e9979c7516bd62b6b",
+  "sourceGraphSha256": "ec9d598cd997e7eb37f7dd2d6c31c553310d7f1e45a538a5f4d9ba005fac6072",
   "packages": [
     {
       "name": "@braintree/sanitize-url",
@@ -202,7 +202,7 @@
     },
     {
       "name": "dompurify",
-      "version": "3.4.17"
+      "version": "3.5.1"
     },
     {
       "name": "es-toolkit",
