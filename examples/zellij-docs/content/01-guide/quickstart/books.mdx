@@ -106,6 +106,25 @@ Zellij generates the title page, contents, numbering and previous/next links.
 The [book reference](/cli/books) explains numbered equations, theorem/proof
 blocks, citations, glossary and index syntax.
 
+### Bring an existing BibTeX library
+
+The next candidate after rc.28 adds native `.bib` input; this is available in the
+development source, while published rc.28 still uses CSL-JSON.
+
+1. Export your reference library as UTF-8 BibTeX and save it as
+   `content/references.bib`.
+2. Change `book.bibliography.source` in the existing `zel.yaml` to
+   `references.bib`. Keep the rest of the book configuration.
+3. Cite an entry key in a chapter, for example `Read the source [@vale2024].`
+4. Run `zel lint`, then `zel bp` to regenerate the website and PDF together.
+   Use `zel b` when you only want the website.
+
+The bibliography is generated automatically. No BibTeX/Biber installation is
+needed. See [supported BibTeX fields and limits](/cli/books#use-a-bibtex-catalog)
+if the validator reports an unsupported entry or macro. This uses Zellij's
+numeric citation presentation; selecting APA, Chicago or another CSL style is
+still upcoming work.
+
 ## 4. Preview while writing
 
 ```sh

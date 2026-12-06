@@ -273,7 +273,7 @@ fn generated_routes_and_catalog_paths_are_guarded_and_metadata_is_literal() {
     for path in [
         "../references.json",
         "/tmp/references.json",
-        "references.bib",
+        "references.yaml",
         ".secret.json",
     ] {
         fs::write(

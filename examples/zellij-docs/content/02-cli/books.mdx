@@ -280,7 +280,8 @@ The numeric bibliography described here is included in rc.11. Use the matching
 engine image for Next output.
 </Callout>
 
-Save a local CSL-JSON reference catalog under `content/` and configure it in
+Save a local CSL-JSON (`.json`) or BibTeX (`.bib`) reference catalog under
+`content/` and configure it in
 `zel.yaml`:
 
 ```yaml
@@ -293,7 +294,7 @@ book:
 ```
 
 `source` is relative to `content/`, stays within that directory, and must be a
-regular `.json` file. `title` is optional; its default is `Bibliography`.
+regular `.json` or `.bib` file. `title` is optional; its default is `Bibliography`.
 `include-uncited` defaults to `false`. Set it to `true` to append unused catalog
 entries in catalog order after the cited entries.
 
@@ -338,7 +339,7 @@ Inline/fenced code and escaped brackets (`\[@literal]`) remain literal. Markers
 inside existing Markdown link labels and image alt text also remain literal.
 Citation markers cannot supply heading text or act as Markdown reference-link
 or image definitions. Bare `@id`, author-in-text citations, automatic locator
-translation, BibTeX input and user-selected CSL styles are not implemented.
+translation and user-selected CSL styles are not implemented.
 Ordinary non-book Markdown is unchanged.
 
 The generated `bibliography.html` follows the appendices in navigation and PDF
@@ -371,6 +372,88 @@ collisions fail before publishing output. A failed build retains the previous
 complete website/PDF. Bibliography details are exposed in the optional
 `bibliography` field of publication schema version 1; books without this setting
 omit that field and keep their existing revision behavior.
+
+### Use a BibTeX catalog
+
+<Callout type="info" title="Source implementation; next candidate">
+BibTeX input is implemented in the development source after rc.28. Published
+rc.28 still requires CSL-JSON. No separate BibTeX, Biber, Python, Node.js or
+LaTeX installation is needed to read a `.bib` catalog. PDF compilation continues
+to use the existing optional cached compiler.
+</Callout>
+
+Keep the same book manifest and change only the bibliography source:
+
+```yaml
+book:
+  # Keep the existing title, authors and reading order.
+  bibliography:
+    source: references.bib
+```
+
+Save this illustrative entry in `content/references.bib`:
+
+```bibtex
+@book{vale2024,
+  author = {Vale, Mira},
+  title = {An atlas of quiet ideas},
+  date = {2024},
+  publisher = {Example Press},
+  url = {https://example.com/atlas},
+}
+```
+
+Write `[@vale2024]` in a chapter, then run `zel lint`, `zel b` or `zel bp` as
+usual. BibTeX entry keys follow the same case-sensitive citation-ID rules above.
+The built-in numeric presentation, bibliography page, search and PDF targets
+are shared with CSL-JSON; switching catalog formats does not select a new
+citation style.
+
+The reader supports Unicode, common TeX accents, protected capitalization,
+corporate authors (`author = {{Example Research Group}}`), name particles and
+suffixes. It reads `@string` macros and `#` concatenation; macro names and field
+names are case-insensitive, and month abbreviations such as `jan` work. For
+example:
+
+```bibtex
+@string{press = {Example Press}}
+@book{notes2026,
+  title = {Notes on {NASA} and geometry},
+  author = {de la Cruz, Jr., Jos{\'e}},
+  publisher = PRESS,
+  year = 2026,
+  month = jan,
+}
+```
+
+`crossref` and `xdata` can refer to entries later in the same catalog. Inheritance
+uses the entry-type rules of the native parser; `@xdata` entries supply metadata
+without appearing in the bibliography. Parent entries of ordinary types remain
+citable. Explicit child fields take precedence. Missing parents and cycles are
+errors; no remote catalogs are fetched.
+
+Displayed fields are `title`, `author`, `date` (or `year`/`month`/`day`),
+`journaltitle`/`journal`/`booktitle`, `publisher`/`institution`/`school`/`organization`,
+`location`/`address`, `volume`, `number`/`issue`, `pages`, `doi` and `url`.
+Slash-separated date ranges such as `2023/2024` work. Uncertain, approximate,
+open and textual `date` values remain literal; ordinary dates show their year.
+Common TeX text is normalized to Unicode; unknown commands and math remain
+literal text, never executable TeX. URL and DOI hyphens remain literal, with
+common URL escapes (`\&`, `\%`, `\_`, `\#`) accepted.
+
+This does not run a `.bst` style, BibTeX/Biber executable, arbitrary LaTeX macros
+or a complete BibLaTeX document. `@preamble`, `@set` and `ids` aliases are rejected
+with an explicit error. Other fields can be parsed but are not displayed by the
+numeric presentation; in particular, this is not yet a full editor/translator
+or citation-style formatter. Use Unicode for custom TeX macro output.
+
+The existing 8 MiB/10,000-entry limit applies. Parsing additionally bounds string
+and reference nesting to 32 levels, fields to 256 per entry, parents to 32 per
+entry, expanded-field work to 64 KiB, expanded-catalog work to 16 MiB, and
+reference inheritance to 100,000 visits and 64 MiB of estimated work. These are
+work budgets, not promises about accepted raw file size. Duplicate fields/macros,
+unsafe links, invalid keys and malformed files fail before replacing output.
+Parser dependency notices accompany generated `.bib` books.
 
 ## Glossary and index
 

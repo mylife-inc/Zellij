@@ -1,0 +1,80 @@
+# Native BibTeX bibliography input — 6 December 2026
+
+Status: source implementation; full source CI and merge are pending. Published
+v0.2.0-rc.28 does not include this change. This is the first integrated piece of
+the required [citation/font phase](zellij-citation-font-plan-2026-12-06.md), not
+completion of custom CSL styles or broader fonts.
+
+## Behavior and implementation
+
+A book can set `book.bibliography.source: references.bib` and keep its existing
+`[@key]` markers, clusters and locators. The native parser feeds the existing
+numeric registry once; portable HTML, hosted document trees, search and PDF TeX
+use the same text, numbers, links and reading order. CSL-JSON remains supported
+with unchanged output. Original catalog bytes still contribute to content
+revision, including unused metadata; watch snapshots include `.bib` edits.
+
+`biblatex` 0.12.0 is pinned without additional tools or an online citation
+service. New transitive packages are paste, strum/strum_macros, unscanny and
+roman-numerals-rs. Parser notices are embedded in the CLI and exported with `.bib`
+books (`_zellij/bibtex-notices.txt`, or hosted `assets/bibtex-notices.txt`). Native
+archive layout stays one executable. The parser and relevant new dependencies
+use their MIT option; roman-numerals-rs uses its 0BSD option. This does not change
+Zellij's own license or the separately approved PDF-adapter scope.
+
+The wrapper expands case-insensitive string macros with concatenation and month
+abbreviations before invoking resolved parsing. It validates crossref/xdata
+parents, cycles, depth and repeated traversal work, including acyclic diamond
+expansion. It bounds field/cumulative expansion and inherited metadata work,
+rather than only checking raw input size. URL/DOI and cross-reference hyphens
+are protected from the parser's typographic dash conversion. Common URL escapes
+are normalized without allowing executable content or unsafe schemes.
+
+Unicode, common accents, protected case, corporate names, name particles and
+suffixes are supported. Forward references and type-aware inherited fields work;
+`@xdata` records are metadata only. `@preamble`, `@set`, `ids` aliases and missing
+parents fail explicitly. Other non-displayed fields do not imply full BibLaTeX
+semantic support. Unknown TeX and math remain literal text; no authored command
+is executed. See the book guide for exact field aliases and work limits.
+
+Custom CSL, author-in-text and note-style citations, `.bst` files, full
+editor/translator formatting and unrestricted macro packages remain unsupported.
+No change to fonts, templates, importer behavior or deployed documentation is
+included. The Quickstart and book reference mark the new input as available in
+development source, awaiting a candidate.
+
+## Verification
+
+Local verification before full CI:
+
+- All 118 native core/document tests pass, including seven existing CSL-JSON
+  tests and five new BibTeX acceptance tests. The focused suite covers exact
+  32-level macro boundaries, duplicate/undefined/cyclic inputs, repeated-graph
+  expansion, malformed UTF-8, BOM/CRLF, literal links, dates and output retention.
+- Equivalent synthetic JSON/BibTeX catalogs produce identical reference records,
+  hosted document trees, search and web/PDF text; only source revision metadata
+  differs. Raw catalogs are not copied unless explicitly linked.
+- Strict Rust Clippy passes. The modified engine documentation passes deep and
+  strict validation (61 routes and 33 examples).
+- `check-book.mjs` passes relocated file browsing in Chromium and WebKit, with
+  network requests blocked and with JavaScript enabled/disabled. It exercises
+  both JSON and BibTeX editions.
+- The actual CLI builds the synthetic six-page website and nine-page PDF with
+  an empty tool PATH. The first offline attempt correctly reports that the
+  matching rc.28 compiler is absent; ordinary acquisition then succeeds and the
+  subsequent offline build succeeds. Independent Poppler extraction verifies
+  citations, all four references and PDF/content revision equality. All 13 font
+  subsets are embedded and Unicode mapped. The bibliography page was visually
+  inspected for text, wrapping and links.
+
+Development checks initially caught the parser's permissive date API, expected
+revision-only differences in parity assertions, and escaped URL handling. These
+were fixed before qualification; no runtime deadline or retry policy changed.
+A direct `--target file` attempt on a portable manifest correctly rejects the
+renderer mismatch; this change does not add a new portable-to-rich CLI route.
+The existing Next-image adapter supplies hosted book coverage instead.
+
+Full CI also exercises the new `.bib` source through a prefixed Next image and
+adds real PDF acceptance on Linux x64/ARM64 and rootless Podman. The optional
+Wasm manuscript suite includes an additional BibTeX case. Do not infer those
+results from local checks; record the actual source run before merging.

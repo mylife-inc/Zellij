@@ -1,4 +1,6 @@
 //! Resolve numeric book citations once, before any web/print adapter runs.
+mod bibtex;
+
 use crate::{Page, Publication, config, links, markdown};
 use camino::Utf8Path;
 use pulldown_cmark::{Event, LinkType, Tag, TagEnd};
@@ -265,12 +267,20 @@ pub(crate) fn prepare(
         return Err(invalid("catalog exceeds 8 MiB"));
     }
     let original = fs::read(path)?;
-    let values: Value = serde_json::from_slice(&original)
-        .map_err(|e| invalid(format!("{}: {e}", settings.source)))?;
+    let values: Value = if settings.source.ends_with(".bib") {
+        bibtex::read(&original)
+            .map_err(|e| invalid(format!("{}: {e}", settings.source)))?
+            .into()
+    } else {
+        serde_json::from_slice(&original)
+            .map_err(|e| invalid(format!("{}: {e}", settings.source)))?
+    };
     let values = values
         .as_array()
         .filter(|a| !a.is_empty() && a.len() <= 10000)
-        .ok_or_else(|| invalid("CSL-JSON catalog must be an array of 1–10000 references"))?;
+        .ok_or_else(|| {
+            invalid("catalog must contain 1–10000 references (CSL-JSON uses an array)")
+        })?;
     let mut references = vec![];
     let mut ids = BTreeSet::new();
     let mut source_ids = BTreeSet::new();

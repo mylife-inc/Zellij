@@ -21,6 +21,17 @@ Keep the universal-section design discussion before its implementation and
 provider verification at the end. Preserve original failures and avoid claiming
 that later passing runs prove their cause or establish zero bugs.
 
+**2026-12-06: native BibTeX input — qualification in progress**
+
+The [BibTeX record](specs/zellij-bibtex-input-2026-12-06.md) adds `.bib` catalogs
+alongside CSL-JSON to the shared numeric bibliography pipeline. String macros,
+Unicode/accents and bounded crossref/xdata inheritance are native Rust; URLs and
+citation keys retain literal hyphens. Validation precedes output replacement.
+Website, hosted document trees, search and PDF share the same reference registry.
+The books reference and Quickstart distinguish development source from rc.28.
+Custom CSL styles and broader fonts are the next implementation pieces, not
+completed capabilities. No new candidate or stable release is included here.
+
 **2026-12-06: browser recovery qualified and merged**
 
 The [recovery record](specs/zellij-browser-recovery-2026-12-06.md) isolates a

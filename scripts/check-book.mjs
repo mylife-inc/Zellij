@@ -1,3 +1,4 @@
+import { useBibTeX } from './fixtures/bibtex.mjs';
 // Hosted CI only: a complete book must remain usable after moving its export.
 import assert from 'node:assert/strict';
 import { writeLanguageBook } from './fixtures/book-languages.mjs';
@@ -50,6 +51,15 @@ try {
   await rename(path.join(bibliography, 'site'), movedBibliography);
   const bibRecord = JSON.parse(await readFile(path.join(movedBibliography, '_zellij/book.json'), 'utf8'));
   assert.deepEqual(bibRecord.bibliography.references.map(r => r.id), ['vale2024', 'river2021', 'shebka2026', 'uncited']);
+  const bibtex = path.join(temp, 'bibtex');
+  await cp('scripts/fixtures/bibliography', bibtex, { recursive: true });
+  useBibTeX(bibtex);
+  execFileSync(binary, ['build', bibtex], { env, stdio: 'pipe' });
+  const movedBibTeX = path.join(temp, 'Relocated BibTeX 日本');
+  await rename(path.join(bibtex, 'site'), movedBibTeX);
+  const bibtexRecord = JSON.parse(await readFile(path.join(movedBibTeX, '_zellij/book.json'), 'utf8'));
+  assert.equal(bibtexRecord.bibliography.source, 'references.bib');
+  assert.deepEqual(bibtexRecord.bibliography.references, bibRecord.bibliography.references);
   const arabic = path.join(temp,'arabic');
   writeLanguageBook(arabic);
   execFileSync(binary,['build',arabic,'--no-pdf'],{env,stdio:'pipe'});
@@ -131,6 +141,7 @@ try {
         await checkEquations(equationPage, pathToFileURL(relocated + path.sep).href, captures, `${engine}-equations-${javaScriptEnabled}`);
         await checkStatements(equationPage, pathToFileURL(movedStatements + path.sep).href, captures, `${engine}-statements-${javaScriptEnabled}`);
         await checkBibliography(equationPage, pathToFileURL(movedBibliography + path.sep).href, captures, `${engine}-bibliography-${javaScriptEnabled}`);
+        await checkBibliography(equationPage, pathToFileURL(movedBibTeX + path.sep).href, captures, `${engine}-bibtex-${javaScriptEnabled}`);
         await checkTerms(equationPage, pathToFileURL(movedTerms + path.sep).href, captures, `${engine}-terms-${javaScriptEnabled}`);
         for(const [edition,moved] of editions) {
           await equationPage.goto(pathToFileURL(path.join(moved,'index.html')).href);

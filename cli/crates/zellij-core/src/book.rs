@@ -168,9 +168,9 @@ impl Manifest {
         let mut ids = BTreeSet::from(["title-page".to_string()]);
         if let Some(bib) = &self.bibliography {
             files::relative_path(Utf8Path::new(&bib.source))?;
-            if !bib.source.ends_with(".json") {
+            if !bib.source.ends_with(".json") && !bib.source.ends_with(".bib") {
                 return Err(invalid(
-                    "bibliography.source must name a local CSL-JSON .json file within content/",
+                    "bibliography.source must name a local CSL-JSON .json or BibTeX .bib file within content/",
                 ));
             }
             ids.insert("bibliography".into());

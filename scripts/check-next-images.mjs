@@ -1,3 +1,4 @@
+import { useBibTeX } from './fixtures/bibtex.mjs';
 // The actual CLI adapts portable Markdown; real container mode also exercises
 // hosted-prefix Next servers and publication to a loopback registry.
 // --local uses an isolated wrapper and no daemon.
@@ -55,6 +56,7 @@ async function browserChecks(origin, prefix, portable) {
       assert.deepEqual(record.publication.statements.map(s => s.number ?? null), ['T.1','F1.1','1.1','1.2','1.3',null,'1.4','2.1','2.2','A.1']);
       await checkStatements(page, `${origin}${prefix}/`, path.join(repo, 'test-results/next-equations'), 'next-statements');
       assert.deepEqual(record.publication.bibliography.references.map(r => r.number), [1,2,3,4]);
+      assert.equal(record.publication.bibliography.source, 'references.bib');
       await checkBibliography(page, `${origin}${prefix}/`, path.join(repo, 'test-results/next-equations'), 'next-bibliography');
       assert.deepEqual(record.publication.terms.map(c => c.kind), ['glossary','index']);
       await checkTerms(page, `${origin}${prefix}/`, path.join(repo, 'test-results/next-equations'), 'next-terms');
@@ -199,6 +201,7 @@ try {
     run(['image', 'next', 'book', '--tag', book, '--features', 'none']);
     await container(book, '', 'book');
     await cp(path.join(repo, 'scripts/fixtures/terms'), path.join(root, 'equations'), { recursive: true });
+    useBibTeX(path.join(root, 'equations'));
     const equationSettings=path.join(root,'equations/zel.yaml');
     await writeFile(equationSettings,(await readFile(equationSettings,'utf8')).replace('book:', 'book:\n  edition: technical'));
     const equations = `zellij-next-equations:${suffix}`; images.push(equations);
