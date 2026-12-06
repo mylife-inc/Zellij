@@ -5,8 +5,33 @@ tests only. Keep third-party project identities, local case studies and delivery
 details out of tracked files, pull requests, release notes, logs and artifacts.
 External test projects are not Zellij deliverables or product backlog.
 
-Last refreshed: **2026-12-01**. Initial review baseline: local `main` at
+Last refreshed: **2026-12-06**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
+
+**2026-12-06: expanded required pre-1.0 work**
+
+The owner sets the [new ordered roadmap](specs/zellij-pre-1.0-roadmap-2026-12-06.md):
+browser reliability first; then BibTeX/citation styles/fonts; importer/plugin
+compatibility; Kie visual refinement; a joint Markdown/MDX universal-section
+syntax discussion; existing-theme refinement; and configurable left-panel looks,
+including backgrounds. All are ahead of stable 1.0. These expansions are now
+required planned work, superseding earlier optional-scope summaries. Browser
+investigation starts from current `c2a56fa`; rc.28 remains the published candidate.
+Keep the universal-section design discussion before its implementation and
+provider verification at the end. Preserve original failures and avoid claiming
+that later passing runs prove their cause or establish zero bugs.
+
+**2026-12-06: browser recovery candidate**
+
+The [recovery record](specs/zellij-browser-recovery-2026-12-06.md) isolates a
+navigation dependency on ResizeObserver and animation frames. Four controlled
+Chromium/WebKit cases fail on `c2a56fa` and pass with coalesced viewport-event
+measurement plus a cancellable frame/timer task. Both resize focus paths retain
+their live-intent guards. All 98 navigation cases and 567 engine tests pass.
+Failure capture now preserves attribute-only hydration labels before geometry;
+two new regressions fail before and pass after. Hosted qualification remains
+required; this is not yet in published rc.28. Native compositor and historical
+hydration causes remain unproven; no deadlines or retry policies are relaxed.
 
 **2026-12-01: rc.28 generated delivery accepted**
 

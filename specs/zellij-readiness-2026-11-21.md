@@ -1,6 +1,13 @@
 # Zellij readiness — 21 November 2026
 
-Updated 1 December: [rc.28 generated delivery](zellij-rc28-delivery-acceptance-2026-12-01.md)
+Updated 6 December: the owner expands required pre-1.0 scope. Follow the
+[ordered roadmap](zellij-pre-1.0-roadmap-2026-12-06.md): browser reliability,
+bibliography/styles/fonts, imports/plugins, Kie refinement, a joint Markdown/MDX
+section-syntax discussion, theme refinement and sidebar appearances. These are
+planned requirements ahead of stable 1.0; the earlier table describes the
+implemented contract and does not mark this new scope complete.
+
+Earlier 1 December: [rc.28 generated delivery](zellij-rc28-delivery-acceptance-2026-12-01.md)
 is complete. PR #294 merges as `61be5ea`, matching qualified `80ba450`; all six
 verification workflows, 38 executable source CI jobs and 556 browser cases pass
 without retries. Both image publications and independent fresh pulls pass;

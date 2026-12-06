@@ -1,0 +1,46 @@
+# Pre-1.0 roadmap — 6 December 2026
+
+The owner expanded the required pre-1.0 scope on 6 December. This supersedes
+older statements that citation/font, importer and theme enhancements were only
+optional expansions. Completed implementation and dated failure evidence remain
+valid. Stable 1.0 must wait for this sequence and an explicit release decision.
+
+## Agreed order
+
+1. **Browser reliability.** Investigate the retained WebKit resize/frame stalls
+   and Chromium documentation readiness timeout. Use controlled failing cases,
+   preserve original evidence and distinguish product fixes, runtime mitigations
+   and test diagnostics. Do not close a finding from passing retries alone.
+2. **Books: bibliography, citation styles and fonts.** Add BibTeX input, support
+   user-selected citation styles and broaden font selection. Define supported
+   authoring inputs and web/PDF parity, including cached/offline operation and
+   missing-input errors. Record unsupported cases explicitly.
+3. **Imported generators and plugins.** Expand import compatibility beyond the
+   documented current subset. Inventory actual unsupported constructs, prioritize
+   common generator/plugin patterns and verify converted content and assets with
+   repository-owned fixtures. Do not silently drop unsupported source content.
+4. **Kie visual refinement.** Refine the existing theme against an inspectable
+   reference, retaining responsive behavior, accessibility and offline operation.
+   Do not claim a pixel-identical result without visual verification.
+5. **Universal-section design discussion.** Brainstorm with the owner before
+   implementation: syntax in `.md` and `.mdx` for composing sections, layout,
+   typography, media, styling and interactions. Clarify which effects and custom
+   components are supported and how syntax maps to web, offline and print.
+6. **Theme refinement.** Enhance existing themes following the agreed section
+   model, with concrete visual review across desktop/mobile and light/dark modes.
+7. **Left-panel appearances.** Add multiple sidebar looks, including configurable
+   background colors, with clear configuration and responsive examples.
+
+## Release and verification boundaries
+
+Current published candidate: v0.2.0-rc.28. No stable 1.0 release is authorized by
+this roadmap. Candidate versions may accompany substantive completed changes;
+the next actual candidate must exercise full tagged publication through the
+new resumable publisher and independent public-download acceptance.
+
+Provider and external-runner verification stays at the end as previously agreed.
+Vercel remains deferred. WinGet catalog review is external. Future retirement or
+sealing requires a fresh inventory and preservation of required distributions,
+corresponding PDF sources, notices and failure history.
+
+Current work: browser reliability. Later phases remain planned, not implemented.

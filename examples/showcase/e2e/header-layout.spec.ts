@@ -14,7 +14,8 @@ test.afterEach(async ({ page }, info) => {
 });
 
 // Delay application work without stopping native resize/media delivery. A single
-// batch can commit the new menu while its focus-restoration frame stays queued.
+// batch can commit the new menu while its focus-restoration task stays queued.
+// Hold a frame callback's paired timer too: this fixture controls callback order.
 async function holdApplicationFrames(page: Page) {
   await page.evaluate(() => {
     const request = window.requestAnimationFrame.bind(window);
@@ -32,6 +33,20 @@ async function holdApplicationFrames(page: Page) {
     window.cancelAnimationFrame = handle => {
       if (handle < 0) callbacks.delete(handle);
       else cancel(handle);
+    };
+    const browserTimers: Window = window;
+    const timeout = browserTimers.setTimeout.bind(window);
+    const clear = browserTimers.clearTimeout.bind(window);
+    const pairedTimers = new Set<number>();
+    browserTimers.setTimeout = (handler, delay, ...args) => {
+      if (held && typeof handler === 'function' && [...callbacks.values()].some(callback => callback === handler)) {
+        pairedTimers.add(--id);
+        return id;
+      }
+      return timeout(handler, delay, ...args);
+    };
+    browserTimers.clearTimeout = handle => {
+      if (handle !== undefined && handle < 0) pairedTimers.delete(handle); else clear(handle);
     };
     const advance = () => new Promise<void>(resolve => request(() => request(time => {
       for (const handle of [...callbacks.keys()]) {
@@ -440,6 +455,20 @@ async function installOverflowCommitFrames(page: Page) {
       if (handle < 0) callbacks.delete(handle);
       else cancel(handle);
     };
+    const browserTimers: Window = window;
+    const timeout = browserTimers.setTimeout.bind(window);
+    const clear = browserTimers.clearTimeout.bind(window);
+    const pairedTimers = new Set<number>();
+    browserTimers.setTimeout = (handler, delay, ...args) => {
+      if (held && typeof handler === 'function' && [...callbacks.values()].some(entry => entry.callback === handler)) {
+        pairedTimers.add(--id);
+        return id;
+      }
+      return timeout(handler, delay, ...args);
+    };
+    browserTimers.clearTimeout = handle => {
+      if (handle !== undefined && handle < 0) pairedTimers.delete(handle); else clear(handle);
+    };
     const drive = () => { if (held) request(drive); };
     const run = (handle: number) => {
       const entry = callbacks.get(handle);
@@ -525,5 +554,94 @@ for (const finalWidth of [901, 1600]) {
     await expect(nav.locator('[data-zellij-navitem]:focus')).toHaveCount(1);
     if (finalWidth === 901) await expect(more).toBeFocused();
     else await expect(nav.locator('[data-zellij-navitem]').first()).toBeFocused();
+  });
+}
+
+// Hold only the navigation observer and application frame callbacks. Native
+// rendering, window resize events, timers and React commits continue. This is a
+// controlled scheduler fault, not a reproduction of the browser's native cause.
+async function holdNavigationScheduling(page: Page) {
+  await page.addInitScript(() => {
+    const request = window.requestAnimationFrame.bind(window);
+    const cancel = window.cancelAnimationFrame.bind(window);
+    const Observer = window.ResizeObserver;
+    let held = false;
+    let next = 0;
+    const frames = new Map<number, FrameRequestCallback>();
+    const observers = new WeakSet<ResizeObserver>();
+    const pending = new Map<ResizeObserver, { callback: ResizeObserverCallback; entries: ResizeObserverEntry[] }>();
+    window.ResizeObserver = class extends Observer {
+      constructor(callback: ResizeObserverCallback) {
+        super((entries, observer) => {
+          if (held && observers.has(observer)) pending.set(observer, { callback, entries });
+          else callback(entries, observer);
+        });
+      }
+      override observe(target: Element, options?: ResizeObserverOptions) {
+        if (target.matches('.zellij-nav-desktop')) observers.add(this);
+        super.observe(target, options);
+      }
+      override disconnect() { pending.delete(this); super.disconnect(); }
+    };
+    window.requestAnimationFrame = callback => {
+      if (!held) return request(callback);
+      frames.set(--next, callback);
+      return next;
+    };
+    window.cancelAnimationFrame = handle => {
+      if (handle < 0) frames.delete(handle); else cancel(handle);
+    };
+    (window as unknown as { heldNavigation: { hold(): void; release(): void; pending(): number } }).heldNavigation = {
+      hold() { held = true; },
+      pending() { return frames.size + pending.size; },
+      release() {
+        held = false;
+        for (const [observer, { callback, entries }] of pending) callback(entries, observer);
+        pending.clear();
+        for (const [handle, callback] of frames) { frames.delete(handle); request(callback); }
+      },
+    };
+  });
+}
+
+for (const direction of ['grow', 'shrink'] as const) {
+  test(`recovers ${direction} navigation and focus while frame and observer callbacks are withheld`, async ({ page, isMobile }) => {
+    test.skip(Boolean(isMobile), 'desktop scheduler recovery');
+    await holdNavigationScheduling(page);
+    await page.setViewportSize({ width: direction === 'grow' ? 901 : 1600, height: 900 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    await page.addStyleTag({ content: '.zellij-nav-link, .zellij-nav-probe-label { font-size: 1.25rem; }' });
+    const nav = page.getByRole('navigation', { name: 'Main', exact: true });
+    const more = nav.locator('[data-nav-index="more"] > button');
+    const guide = nav.getByRole('link', { name: 'Guide', exact: true });
+    if (direction === 'grow') {
+      await expect(nav.locator('[data-nav-index]:not([data-nav-index="more"])')).toHaveCount(0);
+      await more.focus();
+      await page.keyboard.press('ArrowDown');
+      await expect(nav.locator('[data-nav-index="more"] a').first()).toBeFocused();
+      await page.keyboard.press('Escape');
+      await expect(more).toBeFocused();
+    } else {
+      await expect(more).toHaveCount(0);
+      await guide.focus();
+      await expect(guide).toBeFocused();
+    }
+    await page.evaluate(() => (window as unknown as { heldNavigation: { hold(): void } }).heldNavigation.hold());
+    await page.setViewportSize({ width: direction === 'grow' ? 1600 : 901, height: 900 });
+    await expect(more).toHaveCount(direction === 'grow' ? 0 : 1);
+    if (direction === 'shrink') await expect(more).toBeFocused();
+    else await expect(nav.locator('[data-zellij-navitem]:focus')).toHaveCount(1);
+    await expect.poll(() => page.evaluate(() =>
+      (window as unknown as { heldNavigation: { pending(): number } }).heldNavigation.pending())).toBeGreaterThan(0);
+    // Delayed delivery must not undo the recovered layout or steal newer focus.
+    await guide.or(page.locator('.zellij-logo')).last().focus();
+    const focused = await page.evaluate(() => document.activeElement?.outerHTML);
+    await page.evaluate(async () => {
+      (window as unknown as { heldNavigation: { release(): void } }).heldNavigation.release();
+      await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+    });
+    await expect.poll(() => page.evaluate(() => document.activeElement?.outerHTML)).toBe(focused);
+    await expect(more).toHaveCount(direction === 'grow' ? 0 : 1);
   });
 }

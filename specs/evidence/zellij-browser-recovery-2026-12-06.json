@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-06",
+  "status": "local-candidate-hosted-qualification-pending",
+  "baseline": "c2a56facdb8b332d2f493b39381359b846a11c71",
+  "currentRelease": "v0.2.0-rc.28",
+  "scope": "Navigation scheduler recovery and layout-independent failure capture; original native/hydration causes remain unresolved.",
+  "local": {
+    "control": {
+      "originalReportSha256": "05d80d48515d7742449d3b3019cca571ce737fe4e056b9261298cb2bae7479b6",
+      "stats": {
+        "startTime": "2026-12-06T22:43:25.243Z",
+        "duration": 17694.367,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 4,
+        "flaky": 0
+      },
+      "runnerErrors": 0,
+      "cases": [
+        {
+          "project": "desktop",
+          "title": "recovers grow navigation and focus while frame and observer callbacks are withheld",
+          "results": [
+            {
+              "status": "failed",
+              "retry": 0,
+              "error": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('navigation', { name: 'Main', exact: true }).locator('[data-nav-index=\"more\"] > button')\nExpected: 0\nReceived: 1\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveCount\" with timeout 5000ms\n  - waiting for getByRole('navigation', { name: 'Main', exact: true }).locator('[data-nav-index=\"more\"] > button')\n    14 \u00d7 locator resolved to 1 element\n       - unexpected value \"1\"\n"
+            }
+          ]
+        },
+        {
+          "project": "desktop",
+          "title": "recovers shrink navigation and focus while frame and observer callbacks are withheld",
+          "results": [
+            {
+              "status": "failed",
+              "retry": 0,
+              "error": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('navigation', { name: 'Main', exact: true }).locator('[data-nav-index=\"more\"] > button')\nExpected: 1\nReceived: 0\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveCount\" with timeout 5000ms\n  - waiting for getByRole('navigation', { name: 'Main', exact: true }).locator('[data-nav-index=\"more\"] > button')\n    14 \u00d7 locator resolved to 0 elements\n       - unexpected value \"0\"\n"
+            }
+          ]
+        },
+        {
+          "project": "desktop-safari",
+          "title": "recovers grow navigation and focus while frame and observer callbacks are withheld",
+          "results": [
+            {
+              "status": "failed",
+              "retry": 0,
+              "error": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('navigation', { name: 'Main', exact: true }).locator('[data-nav-index=\"more\"] > button')\nExpected: 0\nReceived: 1\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveCount\" with timeout 5000ms\n  - waiting for getByRole('navigation', { name: 'Main', exact: true }).locator('[data-nav-index=\"more\"] > button')\n    14 \u00d7 locator resolved to 1 element\n       - unexpected value \"1\"\n"
+            }
+          ]
+        },
+        {
+          "project": "desktop-safari",
+          "title": "recovers shrink navigation and focus while frame and observer callbacks are withheld",
+          "results": [
+            {
+              "status": "failed",
+              "retry": 0,
+              "error": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('navigation', { name: 'Main', exact: true }).locator('[data-nav-index=\"more\"] > button')\nExpected: 1\nReceived: 0\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveCount\" with timeout 5000ms\n  - waiting for getByRole('navigation', { name: 'Main', exact: true }).locator('[data-nav-index=\"more\"] > button')\n    14 \u00d7 locator resolved to 0 elements\n       - unexpected value \"0\"\n"
+            }
+          ]
+        }
+      ]
+    },
+    "candidate": {
+      "originalReportSha256": "c7cce186b867397b8bd267384ae6490644185374eeec002b471cdbe98f4b2a37",
+      "stats": {
+        "startTime": "2026-12-06T22:46:44.302Z",
+        "duration": 6161.355,
+        "expected": 4,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "runnerErrors": 0,
+      "cases": [
+        {
+          "project": "desktop",
+          "title": "recovers grow navigation and focus while frame and observer callbacks are withheld",
+          "results": [
+            {
+              "status": "passed",
+              "retry": 0,
+              "error": ""
+            }
+          ]
+        },
+        {
+          "project": "desktop",
+          "title": "recovers shrink navigation and focus while frame and observer callbacks are withheld",
+          "results": [
+            {
+              "status": "passed",
+              "retry": 0,
+              "error": ""
+            }
+          ]
+        },
+        {
+          "project": "desktop-safari",
+          "title": "recovers grow navigation and focus while frame and observer callbacks are withheld",
+          "results": [
+            {
+              "status": "passed",
+              "retry": 0,
+              "error": ""
+            }
+          ]
+        },
+        {
+          "project": "desktop-safari",
+          "title": "recovers shrink navigation and focus while frame and observer callbacks are withheld",
+          "results": [
+            {
+              "status": "passed",
+              "retry": 0,
+              "error": ""
+            }
+          ]
+        }
+      ]
+    },
+    "navigation": {
+      "originalReportSha256": "ac45cfc3e3b3187362a4a358228c8a52fd3a6aacc30daed009596486dc08f533",
+      "stats": {
+        "startTime": "2026-12-06T22:48:06.304Z",
+        "duration": 113206.552,
+        "expected": 98,
+        "skipped": 54,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "runnerErrors": 0
+    },
+    "setupAttempt": {
+      "originalReportSha256": "0d9660a37c014f07b1ea62abcac997232418f2673f7da87824077e20f88cf124",
+      "outcome": "Browser web server was started before the initial build completed; zero tests ran. Build completion preceded the recorded control."
+    },
+    "unit": {
+      "enginePassed": 567,
+      "schedulerAndFittingPassed": 10,
+      "capturePassed": 8,
+      "newCaptureRegressionsFailBefore": 2,
+      "newCaptureRegressionsPassAfter": 2
+    },
+    "types": {
+      "engine": "passed",
+      "showcase": "passed"
+    },
+    "hydration-before.log": {
+      "sha256": "9d2f1addb7c2aefd0ef81598327d070a3c95830710bc077aa389968cdb000631"
+    },
+    "hydration-after.log": {
+      "sha256": "85da805dd8cba2157c686e09bed9b97c1c6132c529fb56a3f87fdad89bf1e038"
+    },
+    "engine-tests.log": {
+      "sha256": "2f7ea50be7671b94de8765892bd53e42ab87fd56ecf31169cf50ab4232e2b656"
+    },
+    "documentation": {
+      "originalRoutes": 46,
+      "addedRoutes": 15,
+      "originalHeadingIds": 282,
+      "compatibilityMappings": 82,
+      "byteIdenticalImages": 29,
+      "regressionsPassed": 6,
+      "browserErrors": 0
+    },
+    "docs-check.log": {
+      "sha256": "a749aedafbcd123bb7609df2d7a5e883592b0b1e5f765478180d745409a67430"
+    },
+    "docs-regressions.log": {
+      "sha256": "0dce2d146be50a047fd3851c70d1bfe647e5cd562bcae9847933454adc0b3b64"
+    }
+  },
+  "limits": [
+    "Controlled withheld-callback tests are not a reproduction of the historical native compositor cause.",
+    "The timer backstop requires a responsive event loop and a delivered event; it cannot force painting or recover blocked JavaScript.",
+    "Hydration capture preserves attribute-only state before geometry, without changing the existing readiness or capture deadlines.",
+    "No stable release, native candidate, provider deployment or production documentation deployment is performed by local qualification."
+  ],
+  "firstHostedAttempt": {
+    "runId": 47712900793,
+    "head": "4fbf442eb7fbad2a6d3a038ba6151ecfe201b537",
+    "engineJobId": 146282483856,
+    "failure": "Full dependency audit: main-workspace DOMPurify 3.4.17 flagged by GHSA-qm7q-q8h9-jg8q and GHSA-hrxw-jjj6-2g2j. Other jobs still running when correction prepared.",
+    "originalEngineLogSha256": "0709b3195453990b36ab3d92365c95d3dd62dcf7b007c8cf034f42829951ad42",
+    "correction": "Only DOMPurify entries updated to 3.5.1 in main and optional development lockfiles. Audit gates unchanged.",
+    "updatedAuditLogSha256": "73fe156517463837a0d2a077f57170d2feb642bf1845ae981605f6ce71bb2bbe",
+    "updatedLocalChecks": {
+      "engineTestsPassed": 567,
+      "auditTestsPassed": 7,
+      "workspaceTypechecks": "passed",
+      "dependencyAudits": "production, full and optional development runtime clean"
+    }
+  },
+  "secondHostedAttempt": {
+    "runId": 47713479622,
+    "head": "1c868da8646491bdac84964ad1af7a36901df081",
+    "schemaJobId": 146284474669,
+    "failure": "Portable Mermaid byte-comparison rejected the committed bundle after the DOMPurify lock update.",
+    "originalLogSha256": "4200605bf5b02bfab61ad67fde2d05bb0be6d3960e8bde7b6c72b855f845b3b3",
+    "correction": "Regenerate portable Mermaid runtime, manifest and exact-version notices with the existing maintainer generator.",
+    "bundleBytes": 3455725,
+    "localAcceptance": {
+      "engines": [
+        "chromium",
+        "webkit"
+      ],
+      "cli": "freshly rebuilt",
+      "environment": "empty PATH; HTTP blocked; file://",
+      "checks": "diagrams, invalid-source fallback, strict labels/unsafe links, math, themes, relocation, mobile and no-JavaScript fallback",
+      "logSha256": "3846b7fb13109ae990b129059782b2e898d2f958683916da63577d5da7e1047e"
+    }
+  }
+}

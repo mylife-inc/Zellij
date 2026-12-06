@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { fittingItems } from './nav-overflow';
+import { scheduleLayoutTask } from './schedule-layout-task';
 
 /** Measure inert copies so hidden entries still have widths when space grows. */
 export function useNavOverflow(
@@ -22,7 +23,7 @@ export function useNavOverflow(
     const brand = content?.querySelector<HTMLElement>('.zellij-brand');
     const company = bar?.querySelector<HTMLElement>('.zellij-nav-company');
     const actions = bar?.querySelector<HTMLElement>('.zellij-nav-actions');
-    let frame = 0;
+    let cancelPending: (() => void) | undefined;
     let disposed = false;
     const update = () => {
       if (disposed || !container.getClientRects().length) return;
@@ -55,9 +56,11 @@ export function useNavOverflow(
       setLayout((current) => current.ready && current.count === count ? current : { count, ready: true });
     };
     const schedule = () => {
-      if (disposed) return;
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(update);
+      if (disposed || cancelPending) return;
+      cancelPending = scheduleLayoutTask(() => {
+        cancelPending = undefined;
+        update();
+      });
     };
     const observer = new ResizeObserver(schedule);
     observer.observe(container);
@@ -68,11 +71,17 @@ export function useNavOverflow(
     // ResizeObserver also catches changes to fonts, theme, active weight, logo
     // dimensions and action widths through the remaining navigation space.
     document.fonts.ready.then(schedule);
+    // ResizeObserver and animation frames can both wait for rendering. A
+    // viewport event can still request recovery through the timer backstop.
+    window.addEventListener('resize', schedule);
+    document.addEventListener('visibilitychange', schedule);
     update();
     return () => {
       disposed = true;
       observer.disconnect();
-      cancelAnimationFrame(frame);
+      window.removeEventListener('resize', schedule);
+      document.removeEventListener('visibilitychange', schedule);
+      cancelPending?.();
     };
   }, [nav, measure, itemCount, onChange]);
 
