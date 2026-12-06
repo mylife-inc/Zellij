@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-12-06",
-  "status": "local-candidate-hosted-qualification-pending",
+  "status": "recovery-qualified-and-merged",
   "baseline": "c2a56facdb8b332d2f493b39381359b846a11c71",
   "currentRelease": "v0.2.0-rc.28",
   "scope": "Navigation scheduler recovery and layout-independent failure capture; original native/hydration causes remain unresolved.",
@@ -193,7 +193,16 @@
       "auditTestsPassed": 7,
       "workspaceTypechecks": "passed",
       "dependencyAudits": "production, full and optional development runtime clean"
-    }
+    },
+    "finalConclusion": "cancelled",
+    "counts": {
+      "success": 13,
+      "cancelled": 14,
+      "failure": 1,
+      "skipped": 3
+    },
+    "metadataSha256": "38051a66a829dc9bbbac7a885622e13071f1239016725a27505c10d761546a7a",
+    "supersededByCorrectedSource": true
   },
   "secondHostedAttempt": {
     "runId": 47713479622,
@@ -212,6 +221,375 @@
       "environment": "empty PATH; HTTP blocked; file://",
       "checks": "diagrams, invalid-source fallback, strict labels/unsafe links, math, themes, relocation, mobile and no-JavaScript fallback",
       "logSha256": "3846b7fb13109ae990b129059782b2e898d2f958683916da63577d5da7e1047e"
-    }
-  }
+    },
+    "finalConclusion": "cancelled",
+    "counts": {
+      "success": 7,
+      "cancelled": 20,
+      "failure": 1,
+      "skipped": 3
+    },
+    "metadataSha256": "fc21f800b58bad7d623ce1ffd63f07c076eff5841b573d058736641369635b17",
+    "supersededByCorrectedSource": true
+  },
+  "pullRequest": "https://github.com/mylife-inc/Zellij/pull/296",
+  "qualifiedHead": "0e399a8d6619eb2ffc1bc6cfabe229d111e3505a",
+  "merge": "a471e3484680b83892ed4a360139fed4d61a1020",
+  "qualifiedAndMergedTree": "75d617850f0e524f92b8aba30bfc835c6165970f",
+  "qualification": {
+    "run": 47713940830,
+    "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830",
+    "source": "0e399a8d6619eb2ffc1bc6cfabe229d111e3505a",
+    "attempt": 1,
+    "conclusion": "success",
+    "metadataSha256": "26dc29567b0b19b3552373e0a5f267c40902129af98b86e370a9a30f3f561bb4",
+    "counts": {
+      "success": 38,
+      "skipped": 1
+    },
+    "jobs": [
+      {
+        "id": 146285868577,
+        "name": "Website and book templates",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146285868577"
+      },
+      {
+        "id": 146285868798,
+        "name": "native-packages / Windows preparation locks",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146285868798"
+      },
+      {
+        "id": 146285868839,
+        "name": "CLI",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146285868839"
+      },
+      {
+        "id": 146285868862,
+        "name": "Embedded schema is current",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146285868862"
+      },
+      {
+        "id": 146285868875,
+        "name": "Rich website without HTTP",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146285868875"
+      },
+      {
+        "id": 146285868896,
+        "name": "Native images (amd64)",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146285868896"
+      },
+      {
+        "id": 146285868914,
+        "name": "next-pdf / Next PDF (ubuntu-24.04-arm)",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146285868914"
+      },
+      {
+        "id": 146285868920,
+        "name": "book-pdf / LuaLaTeX (ubuntu-latest, podman)",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146285868920"
+      },
+      {
+        "id": 146285868921,
+        "name": "Engine",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146285868921"
+      },
+      {
+        "id": 146285868932,
+        "name": "book-pdf / LuaLaTeX (ubuntu-latest, docker)",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146285868932"
+      },
+      {
+        "id": 146285868935,
+        "name": "websites / Websites (ubuntu-24.04-arm)",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146285868935"
+      },
+      {
+        "id": 146285868939,
+        "name": "websites / Websites (ubuntu-latest)",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146285868939"
+      },
+      {
+        "id": 146285868941,
+        "name": "Showcase end to end",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146285868941"
+      },
+      {
+        "id": 146285868960,
+        "name": "Portable docs (windows-latest)",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146285868960"
+      },
+      {
+        "id": 146285868961,
+        "name": "Portable docs (macos-latest)",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146285868961"
+      },
+      {
+        "id": 146285869011,
+        "name": "Native images (arm64)",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146285869011"
+      },
+      {
+        "id": 146285869049,
+        "name": "book-pdf / LuaLaTeX (ubuntu-24.04-arm, docker)",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146285869049"
+      },
+      {
+        "id": 146285869058,
+        "name": "Portable docs (ubuntu-latest)",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146285869058"
+      },
+      {
+        "id": 146285869241,
+        "name": "next-pdf / Next PDF (ubuntu-latest)",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146285869241"
+      },
+      {
+        "id": 146286236570,
+        "name": "native-packages / Compile shared rich renderer",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146286236570"
+      },
+      {
+        "id": 146286469770,
+        "name": "native-packages / Package and install (aarch64-pc-windows-msvc)",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146286469770"
+      },
+      {
+        "id": 146286469775,
+        "name": "native-packages / Package and install (x86_64-pc-windows-msvc)",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146286469775"
+      },
+      {
+        "id": 146286469786,
+        "name": "native-packages / Package and install (x86_64-apple-darwin)",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146286469786"
+      },
+      {
+        "id": 146286469796,
+        "name": "native-packages / Package and install (aarch64-apple-darwin)",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146286469796"
+      },
+      {
+        "id": 146286469827,
+        "name": "native-packages / Package and install (aarch64-unknown-linux-gnu)",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146286469827"
+      },
+      {
+        "id": 146286469831,
+        "name": "native-packages / Package and install (x86_64-unknown-linux-gnu)",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146286469831"
+      },
+      {
+        "id": 146286914922,
+        "name": "Combined image manifests",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146286914922"
+      },
+      {
+        "id": 146293225619,
+        "name": "Rich standalone file website",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146293225619"
+      },
+      {
+        "id": 146293225670,
+        "name": "scoop / Scoop (x86_64-pc-windows-msvc, powershell.exe)",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146293225670"
+      },
+      {
+        "id": 146293225672,
+        "name": "scoop / Scoop (aarch64-pc-windows-msvc, pwsh)",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146293225672"
+      },
+      {
+        "id": 146293225712,
+        "name": "scoop / Scoop (x86_64-pc-windows-msvc, pwsh)",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146293225712"
+      },
+      {
+        "id": 146293225730,
+        "name": "homebrew / Homebrew (macos-15-intel)",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146293225730"
+      },
+      {
+        "id": 146293225751,
+        "name": "scoop / Scoop (aarch64-pc-windows-msvc, powershell.exe)",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146293225751"
+      },
+      {
+        "id": 146293225756,
+        "name": "homebrew / Homebrew (macos-15)",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146293225756"
+      },
+      {
+        "id": 146293225769,
+        "name": "homebrew / Homebrew (ubuntu-24.04-arm)",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146293225769"
+      },
+      {
+        "id": 146293225819,
+        "name": "homebrew / Homebrew (ubuntu-latest)",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146293225819"
+      },
+      {
+        "id": 146293226022,
+        "name": "winget / WinGet lifecycle (x86_64-pc-windows-msvc)",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146293226022"
+      },
+      {
+        "id": 146293226046,
+        "name": "winget / WinGet lifecycle (aarch64-pc-windows-msvc)",
+        "conclusion": "success",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146293226046"
+      },
+      {
+        "id": 146293227502,
+        "name": "winget / WinGet binary (${{ matrix.target }})",
+        "conclusion": "skipped",
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47713940830/job/146293227502"
+      }
+    ]
+  },
+  "browser": {
+    "artifactId": 16015130650,
+    "artifactSha256": "de336b97aa126852801e2d09a731c694b29bf7edd9ff647e03ec2bb32bd62576",
+    "reportSha256": "c7636453e7e319f8377b163750b7daede7dcbd8aa1d0c414e5b2d7f756033a98",
+    "stats": {
+      "startTime": "2026-12-06T23:06:42.308Z",
+      "duration": 324089.529,
+      "expected": 560,
+      "skipped": 177,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "retriedTests": 0,
+    "runnerErrors": 0,
+    "recoveryCases": [
+      {
+        "title": "recovers grow navigation and focus while frame and observer callbacks are withheld",
+        "project": "desktop",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "recovers shrink navigation and focus while frame and observer callbacks are withheld",
+        "project": "desktop",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "recovers grow navigation and focus while frame and observer callbacks are withheld",
+        "project": "desktop-safari",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "recovers shrink navigation and focus while frame and observer callbacks are withheld",
+        "project": "desktop-safari",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "recovers grow navigation and focus while frame and observer callbacks are withheld",
+        "project": "mobile",
+        "status": "skipped",
+        "results": [
+          {
+            "status": "skipped",
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "recovers shrink navigation and focus while frame and observer callbacks are withheld",
+        "project": "mobile",
+        "status": "skipped",
+        "results": [
+          {
+            "status": "skipped",
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "recovers grow navigation and focus while frame and observer callbacks are withheld",
+        "project": "mobile-safari",
+        "status": "skipped",
+        "results": [
+          {
+            "status": "skipped",
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "recovers shrink navigation and focus while frame and observer callbacks are withheld",
+        "project": "mobile-safari",
+        "status": "skipped",
+        "results": [
+          {
+            "status": "skipped",
+            "retry": 0
+          }
+        ]
+      }
+    ]
+  },
+  "engineLogSha256": "9c77a438c672c50876333c9e1d4292320e597e059a7d39d462c5d0bd7b83b6bc",
+  "releaseCreated": false,
+  "productionDeployed": false
 }

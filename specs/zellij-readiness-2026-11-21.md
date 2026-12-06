@@ -7,6 +7,16 @@ section-syntax discussion, theme refinement and sidebar appearances. These are
 planned requirements ahead of stable 1.0; the earlier table describes the
 implemented contract and does not mark this new scope complete.
 
+Browser recovery subsequently lands through [PR #296](https://github.com/mylife-inc/Zellij/pull/296)
+as `a471e34`, matching qualified `0e399a8`. All 38 executable source CI jobs and
+560 browser cases pass without retries; all six native packages and installer
+lifecycles pass. Original audit/stale-bundle failures remain recorded with their
+corrections. See the [recovery record](zellij-browser-recovery-2026-12-06.md).
+Historical native/hydration causes remain unproven, and rc.28 is unchanged.
+Next implementation: [citations and fonts](zellij-citation-font-plan-2026-12-06.md).
+The native prototype is preparatory; the expanded book features are not yet
+implemented in the CLI.
+
 Earlier 1 December: [rc.28 generated delivery](zellij-rc28-delivery-acceptance-2026-12-01.md)
 is complete. PR #294 merges as `61be5ea`, matching qualified `80ba450`; all six
 verification workflows, 38 executable source CI jobs and 556 browser cases pass

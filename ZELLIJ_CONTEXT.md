@@ -16,12 +16,12 @@ compatibility; Kie visual refinement; a joint Markdown/MDX universal-section
 syntax discussion; existing-theme refinement; and configurable left-panel looks,
 including backgrounds. All are ahead of stable 1.0. These expansions are now
 required planned work, superseding earlier optional-scope summaries. Browser
-investigation starts from current `c2a56fa`; rc.28 remains the published candidate.
+investigation baseline is `c2a56fa`; rc.28 remains the published candidate.
 Keep the universal-section design discussion before its implementation and
 provider verification at the end. Preserve original failures and avoid claiming
 that later passing runs prove their cause or establish zero bugs.
 
-**2026-12-06: browser recovery candidate**
+**2026-12-06: browser recovery qualified and merged**
 
 The [recovery record](specs/zellij-browser-recovery-2026-12-06.md) isolates a
 navigation dependency on ResizeObserver and animation frames. Four controlled
@@ -29,9 +29,19 @@ Chromium/WebKit cases fail on `c2a56fa` and pass with coalesced viewport-event
 measurement plus a cancellable frame/timer task. Both resize focus paths retain
 their live-intent guards. All 98 navigation cases and 567 engine tests pass.
 Failure capture now preserves attribute-only hydration labels before geometry;
-two new regressions fail before and pass after. Hosted qualification remains
-required; this is not yet in published rc.28. Native compositor and historical
-hydration causes remain unproven; no deadlines or retry policies are relaxed.
+two new regressions fail before and pass after. [PR #296](https://github.com/mylife-inc/Zellij/pull/296)
+merges as `a471e34`, tree-identical to qualified `0e399a8`. Source CI `47713940830`
+passes all 38 executable jobs on attempt 1, including six native packages and
+installer lifecycles. The hash-verified browser report has 560 expected cases,
+177 device-conditional skips, zero retries and no runner errors. Documentation
+preservation and all six hydration/runtime acceptance cases pass. Two earlier
+heads retain an audit failure and a stale generated-bundle failure: both locks
+and the portable Mermaid bundle/notices now use DOMPurify 3.5.1. No audit
+exception is added. This source is not yet in published rc.28. Native compositor
+and historical hydration causes remain unproven; no deadlines or retry policies
+are relaxed. Next: the [citation/font implementation plan](specs/zellij-citation-font-plan-2026-12-06.md).
+A separate native prototype handles BibTeX and CSL-JSON with one custom style;
+CLI integration and broader font delivery remain required.
 
 **2026-12-01: rc.28 generated delivery accepted**
 
