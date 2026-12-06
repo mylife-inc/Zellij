@@ -80,3 +80,18 @@ The owner-approved [pre-1.0 roadmap](zellij-pre-1.0-roadmap-2026-12-06.md) place
 bibliography/styles/fonts next, followed by import compatibility, Kie refinement,
 a joint section-syntax design discussion, themes and sidebar appearances. Keep
 original unresolved findings visible while advancing that work.
+
+## Qualification dependency correction
+
+The first hosted run `47712900793` at `4fbf442` stops its Engine job at the
+full dependency audit: Mermaid's main-workspace DOMPurify lock was still 3.4.17.
+The original log is retained and hashed in the evidence. The advisory
+[GHSA-hrxw-jjj6-2g2j](https://github.com/advisories/GHSA-hrxw-jjj6-2g2j)
+requires 3.5.0 or later. Both the main and optional development locks now use
+3.5.1; these are the only dependency entries changed. The optional lock was
+already on patched 3.5.0. No audit exception or retry is used to bypass this
+failure.
+
+Fresh installation, production/full/optional-runtime audits, all workspace
+typechecks, all 567 engine tests and seven audit-policy tests pass with the
+updated lock. Full source qualification must run on the updated commit.

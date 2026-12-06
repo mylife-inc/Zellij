@@ -179,5 +179,20 @@
     "The timer backstop requires a responsive event loop and a delivered event; it cannot force painting or recover blocked JavaScript.",
     "Hydration capture preserves attribute-only state before geometry, without changing the existing readiness or capture deadlines.",
     "No stable release, native candidate, provider deployment or production documentation deployment is performed by local qualification."
-  ]
+  ],
+  "firstHostedAttempt": {
+    "runId": 47712900793,
+    "head": "4fbf442eb7fbad2a6d3a038ba6151ecfe201b537",
+    "engineJobId": 146282483856,
+    "failure": "Full dependency audit: main-workspace DOMPurify 3.4.17 flagged by GHSA-qm7q-q8h9-jg8q and GHSA-hrxw-jjj6-2g2j. Other jobs still running when correction prepared.",
+    "originalEngineLogSha256": "0709b3195453990b36ab3d92365c95d3dd62dcf7b007c8cf034f42829951ad42",
+    "correction": "Only DOMPurify entries updated to 3.5.1 in main and optional development lockfiles. Audit gates unchanged.",
+    "updatedAuditLogSha256": "73fe156517463837a0d2a077f57170d2feb642bf1845ae981605f6ce71bb2bbe",
+    "updatedLocalChecks": {
+      "engineTestsPassed": 567,
+      "auditTestsPassed": 7,
+      "workspaceTypechecks": "passed",
+      "dependencyAudits": "production, full and optional development runtime clean"
+    }
+  }
 }
