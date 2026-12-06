@@ -12,8 +12,10 @@ export async function browserFailureState(page, { sampleFrames = true } = {}) {
   try {
     return await Promise.race([
       (async () => {
-        // Return the immediate snapshot before depending on page scheduling.
-        // A stalled timer/frame must not discard already captured DOM state.
+        // Read labels/attributes first: geometry and computed styles below can
+        // force layout. A stalled layout must not hide a hydrated DOM snapshot.
+        partial.dom = await page.evaluate(readBrowserDom);
+        // A stalled timer/frame must not discard already captured layout state.
         partial.before = await page.evaluate(readBrowserState);
         if (!sampleFrames) {
           partial.frameTimes = [];
@@ -43,6 +45,22 @@ export async function browserFailureState(page, { sampleFrames = true } = {}) {
   } finally {
     clearTimeout(timer);
   }
+}
+
+// Attribute-only capture: do not add geometry, computed styles, fonts.ready,
+// page timers or animation frames here. Keep it independent of rendering work.
+function readBrowserDom() {
+  const describe = element => element && ({
+    tag: element.tagName, id: element.id, class: String(element.className),
+    role: element.getAttribute('role'), label: element.getAttribute('aria-label'),
+  });
+  return {
+    at: performance.now(), url: location.href, readyState: document.readyState,
+    visibility: document.visibilityState, active: describe(document.activeElement),
+    themeControls: [...document.querySelectorAll('button[aria-label]')]
+      .filter(element => /theme/i.test(element.getAttribute('aria-label') ?? ''))
+      .map(describe),
+  };
 }
 
 // Self-contained so Playwright can serialize it into the page execution context.

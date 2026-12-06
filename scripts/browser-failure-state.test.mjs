@@ -71,3 +71,35 @@ test('a frame sampling error retains the immediate DOM snapshot', async () => {
   assert.equal(state.before.readyState, 'complete');
   assert.match(state.captureError, /Frame sampling unavailable/);
 });
+
+function geometryPage() {
+  const button = { tagName: 'BUTTON', id: '', className: 'zellij-icon-button',
+    getAttribute: name => name === 'aria-label' ? 'Switch to dark theme' : null,
+    getBoundingClientRect: () => { throw new Error('layout read sentinel'); },
+  };
+  return schedulingPage({
+    document: { readyState: 'complete', visibilityState: 'visible', hasFocus: () => true,
+      fonts: { status: 'loaded' }, activeElement: button,
+      querySelector: () => null, querySelectorAll: () => [button],
+    },
+  });
+}
+
+test('layout failure retains hydration labels captured without geometry', async () => {
+  const state = await browserFailureState(geometryPage());
+  assert.match(state.captureError, /layout read sentinel/);
+  assert.equal(state.dom?.readyState, 'complete');
+  assert.equal(state.dom?.themeControls[0].label, 'Switch to dark theme');
+  assert.equal(state.dom?.active.tag, 'BUTTON');
+  assert.equal(state.before, undefined);
+});
+
+test('stalled layout retains hydration labels within the existing capture deadline', { timeout: 5_000 }, async () => {
+  const page = geometryPage();
+  const state = await browserFailureState({ evaluate: (fn, args) =>
+    fn.toString().includes('getBoundingClientRect') ? new Promise(() => {}) : page.evaluate(fn, args),
+  });
+  assert.match(state.captureError, /exceeded 1500 ms/);
+  assert.equal(state.dom?.themeControls[0].label, 'Switch to dark theme');
+  assert.equal(state.before, undefined);
+});

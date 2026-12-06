@@ -1,0 +1,82 @@
+# Navigation scheduler recovery — 6 December 2026
+
+Status: local qualification passes, including documentation preservation;
+full hosted qualification remains required.
+[Machine-readable evidence](evidence/zellij-browser-recovery-2026-12-06.json)
+retains the failing control and passing candidate results.
+
+## Evidence and scope
+
+Baseline: `c2a56fa`. Current published candidate: rc.28. The
+[earlier scheduling investigation](zellij-browser-scheduling-2026-11-28.md)
+retains responsive DOM/timers alongside missing frame callbacks and stale More
+menus. The shipped header-filter mitigation remains. This change addresses the
+application's dependence on rendering callbacks, without claiming the native
+stall or the separate hydration timeout has been explained.
+
+A new controlled browser fixture withholds application animation callbacks and
+the navigation ResizeObserver while native rendering, ordinary window resize
+events, timers and React commits continue. Grow and shrink cases fail before the
+change in Chromium and WebKit: all four retain the old More state at the existing
+five-second assertion deadline. The corrected build passes all four cases,
+including keyboard focus restoration. Delayed delivery cannot undo the recovered
+layout or steal a newer focus choice. These are injected scheduler faults, not
+natural reproductions of the native browser defect.
+
+## Navigation recovery
+
+- A shared task scheduler prefers the next animation frame and uses a 100 ms
+  timer backstop. The winner cancels both registrations; cancellation and late
+  callback delivery cannot execute the task twice.
+- Overflow measurements coalesce pending work. Window resize and visibility
+  events can schedule recovery independently of ResizeObserver. There is no
+  continuous polling when the page is idle.
+- Both overflow and desktop/mobile focus restoration use the same bounded
+  scheduler. Existing live-intent and matching-commit guards remain unchanged.
+- Unmounting removes event listeners, observers and pending frame/timer work.
+  Timers are not a hard wall-clock guarantee under browser throttling, and cannot
+  repair a blocked JavaScript thread or force a native compositor to paint.
+
+[requestAnimationFrame](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame)
+and [ResizeObserver](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver)
+are tied to rendering. The backstop reduces the navigation dependency on that
+schedule; it does not change their browser semantics.
+
+Existing callback-order tests now hold both a queued frame task and its paired
+timer. They continue to exercise the same focus ordering. The new recovery tests
+hold only frame/observer callbacks, so the actual timer remains enabled.
+
+## Hydration evidence
+
+The old immediate snapshot reads geometry/computed styles, which can force
+layout before any evidence is returned. Failure capture now first returns
+attribute-only DOM state, including theme-control labels and document readiness.
+Geometry and frame/timer observations follow within the same 1.5-second bound.
+Two regressions fail before this change and pass afterward: a geometry read that
+throws, and an unresponsive geometry evaluation. Both retain the already-read
+hydration label. All eight capture tests pass.
+
+This corrects a diagnostic blind spot. It does not prove the historical page had
+hydrated, relax the 15-second readiness assertion, or close that original finding.
+No observers or heartbeat loops are installed on the ordinary passing path.
+
+## Local validation
+
+- Four controlled browser cases fail before and pass after, with zero retries.
+- All 98 desktop/mobile navigation cases pass, with 54 device-conditional skips,
+  zero retries, unexpected outcomes or runner errors.
+- All 567 engine tests pass; all ten scheduler/item-fitting tests pass.
+- Engine and showcase typechecks, engine packaging and production showcase build
+  pass. The timer test shim's initial TypeScript declaration was corrected before
+  the passing build. An earlier browser setup attempted to start before its build
+  completed; it ran zero cases and is excluded from control results.
+- The documentation export preserves 46 original plus 15 added routes, 282
+  original heading IDs, 82 compatibility mappings and 29 byte-identical images.
+  All six real browser acceptance regressions pass, including missing hydration.
+- Full hosted qualification is pending. No native release or production
+  deployment has occurred.
+
+The owner-approved [pre-1.0 roadmap](zellij-pre-1.0-roadmap-2026-12-06.md) places
+bibliography/styles/fonts next, followed by import compatibility, Kie refinement,
+a joint section-syntax design discussion, themes and sidebar appearances. Keep
+original unresolved findings visible while advancing that work.

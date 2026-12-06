@@ -15,6 +15,7 @@ import {
 
 import { overflowItem } from './nav-overflow';
 import { useNavOverflow } from './use-nav-overflow';
+import { scheduleLayoutTask } from './schedule-layout-task';
 import { AnnouncementBar } from './announcement-bar';
 import { MobileDrawer } from './mobile-drawer';
 import { ThemeToggle } from './theme-toggle';
@@ -283,10 +284,10 @@ export function NavBarClient({ model }: { model: NavModel }) {
   useEffect(() => {
     if (focusAfterResize.current === null) return;
     // A new focus destination or pointer choice can cancel restoration after
-    // this effect schedules its frame. Read the live intent, not a stale target.
-    const frame = requestAnimationFrame(() => {
+    // this effect schedules its task. Read the live intent, not a stale target.
+    const cancel = scheduleLayoutTask(() => {
       const request = focusAfterResize.current;
-      // Another measurement can run earlier in this frame, before React commits
+      // Another measurement can run before this task and before React commits
       // its new menu. Leave that request for the effect of the matching layout.
       if (request === null || request.count !== visibleCount) return;
       focusAfterResize.current = null;
@@ -294,7 +295,7 @@ export function NavBarClient({ model }: { model: NavModel }) {
       if (active !== document.body && active?.getClientRects().length) return;
       menuBarRef.current?.querySelector<HTMLElement>(`[data-nav-index="${request.target}"] [data-zellij-navitem]`)?.focus({ preventScroll: true });
     });
-    return () => cancelAnimationFrame(frame);
+    return cancel;
   }, [visibleCount]);
 
   useEffect(() => {
@@ -352,8 +353,8 @@ export function NavBarClient({ model }: { model: NavModel }) {
   useEffect(() => {
     if (!pendingResizeFocus.current || drawerOpen) return;
     // Close panels and let their traps clean up first. A single pending intent
-    // survives intervening resizes; the eventual frame uses the current width.
-    const frame = requestAnimationFrame(() => {
+    // survives intervening resizes; the eventual task uses the current width.
+    const cancel = scheduleLayoutTask(() => {
       if (!pendingResizeFocus.current) return;
       pendingResizeFocus.current = false;
       const active = document.activeElement;
@@ -365,7 +366,7 @@ export function NavBarClient({ model }: { model: NavModel }) {
         : menuBarRef.current?.querySelector<HTMLElement>('[data-zellij-navitem]') ?? headerRef.current?.querySelector<HTMLElement>('.zellij-logo');
       target?.focus({ preventScroll: true });
     });
-    return () => cancelAnimationFrame(frame);
+    return cancel;
   }, [resizeRevision, drawerOpen, visibleCount, inNavigation]);
 
   /*
