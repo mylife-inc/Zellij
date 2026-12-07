@@ -43,9 +43,21 @@ The retained memory measurements exposed an existing guest-growth overshoot;
 [PR #306](https://github.com/mylife-inc/Zellij/pull/306) corrects it with a real
 failing-before/passing-after compiler regression and renewed source review.
 [PR #307](https://github.com/mylife-inc/Zellij/pull/307) begins importer work by
-preserving literal quoted/list code. Both follow-ups still require hosted
-qualification. Nested Material mapping and broader plugin compatibility remain
+preserving literal quoted/list code. The memory fix is now qualified; importer
+qualification is still pending. Nested Material mapping and broader plugin compatibility remain
 next; the universal-section discussion still precedes its implementation.
+
+**2026-12-07: PDF heap boundary correction qualified**
+
+The subsequent [heap-boundary correction](specs/zellij-pdf-heap-boundary-2026-12-07.md)
+is implemented with a failing-before/passing-after real-compiler regression.
+The old adapter could reserve 552,861,696 bytes despite its 512 MiB request cap;
+the correction also bounds the glue's growth ceiling. Local compiler and
+reproducible-format checks pass. Source `fa088ff1` passes all 38 source jobs
+and nine PDF jobs on attempt 1, including the real boundary test on all six
+native platforms. Its verified browser report has 564 expected cases and zero
+retries/errors. Integration with main adds context/spec records only. This does
+not increase resource limits or replace a published runtime.
 
 **2026-12-07: PDF font fidelity qualified and merged**
 
