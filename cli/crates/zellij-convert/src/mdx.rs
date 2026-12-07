@@ -261,7 +261,7 @@ pub(crate) fn make_mdx_safe_in_context(source: &str, document: &str) -> String {
         let parsed_code = fenced
             .peek()
             .is_some_and(|range| range.start < offset + chunk.len());
-        if fence.contains(line) || parsed_code {
+        if parsed_code || fence.contains(line) {
             // Code is quoted verbatim by definition. Escaping inside a fence
             // would put backslashes into commands people copy and run.
             out.push_str(line);
@@ -491,6 +491,22 @@ mod tests {
             make_mdx_safe("> ```sh\r\n> run {value} < input\r\n> ```\r\n\r\nAfter {text}."),
             "> ```sh\n> run {value} < input\n> ```\n\nAfter \\{text\\}.\n"
         );
+    }
+
+    #[test]
+    fn a_container_end_closes_an_unterminated_fence_before_following_prose() {
+        for (source, expected) in [
+            (
+                "> ```sh\n> run {value}\n\nAfter {prose}.\n",
+                "> ```sh\n> run {value}\n\nAfter \\{prose\\}.\n",
+            ),
+            (
+                "- ```sh\n  run {value}\n\nAfter {prose}.\n",
+                "- ```sh\n  run {value}\n\nAfter \\{prose\\}.\n",
+            ),
+        ] {
+            assert_eq!(make_mdx_safe(source), expected);
+        }
     }
 
     #[test]

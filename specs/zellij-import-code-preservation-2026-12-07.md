@@ -16,6 +16,10 @@ The existing CommonMark parser now identifies full fenced-code source spans,
 including blockquotes and lists. Both transformations retain those spans
 verbatim while preserving their existing plain-fence behavior. Prose still
 receives MDX escaping. CRLF inputs retain their existing LF normalization.
+The parser also closes an unterminated fence when its surrounding list or
+blockquote ends, allowing subsequent prose to receive the required escaping.
+Those parsed blocks bypass the legacy fence tracker so it cannot remain active
+beyond the container boundary.
 
 Indented Markdown blocks are deliberately not treated as MDX code: a direct
 MDX compiler check shows that unescaped braces there can lose displayed text.
@@ -28,7 +32,7 @@ also still need the structural mapping already identified in the roadmap.
 A focused quoted-command regression fails before the correction. The actual
 Mac Intel CI archive from source `57cabc64` also fails the new rendered-code
 assertion on its first MkDocs import; the corrected source passes that same
-integration suite. All 98
+integration suite. All 99
 converter tests pass afterward, including nested/long fences, list containers,
 CRLF and preservation of prose escaping. Strict converter Clippy and formatting
 pass. The real CLI conversion/MDX integration suite verifies rendered copyable
@@ -38,3 +42,6 @@ checks continue to pass. All fixtures are synthetic/repository-owned.
 
 Hosted source/installer/image/browser checks remain required; no candidate or
 public runtime is changed by this correction.
+
+The [evidence record](evidence/zellij-import-code-preservation-2026-12-07.json)
+retains the native archive identity and local before/after log fingerprints.

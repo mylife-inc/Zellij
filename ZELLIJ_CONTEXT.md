@@ -26,7 +26,7 @@ that later passing runs prove their cause or establish zero bugs.
 The importer phase begins with [quoted-code preservation](specs/zellij-import-code-preservation-2026-12-07.md):
 the shared pipeline used to escape command braces/redirections and strip literal
 Material attributes inside quoted fences. Parser-derived fenced spans now
-protect both normalization and MDX escaping. All 98 converter tests and real
+protect both normalization and MDX escaping. All 99 converter tests and real
 CLI/MDX integration pass locally; the same rendered-code test fails against the
 earlier CLI archive. Hosted qualification remains required. Nested Material
 block mapping and broader plugin support remain separate work.
@@ -110,7 +110,7 @@ The [recovery record](specs/zellij-browser-recovery-2026-12-06.md) isolates a
 navigation dependency on ResizeObserver and animation frames. Four controlled
 Chromium/WebKit cases fail on `c2a56fa` and pass with coalesced viewport-event
 measurement plus a cancellable frame/timer task. Both resize focus paths retain
-their live-intent guards. All 98 navigation cases and 567 engine tests pass.
+their live-intent guards. All 99 navigation cases and 567 engine tests pass.
 Failure capture now preserves attribute-only hydration labels before geometry;
 two new regressions fail before and pass after. [PR #296](https://github.com/mylife-inc/Zellij/pull/296)
 merges as `a471e34`, tree-identical to qualified `0e399a8`. Source CI `47713940830`
@@ -1446,7 +1446,7 @@ image jobs also pass.
 
 The local standalone CLI is rc.14 at `~/Dev/config/zellij/bin/zel`, resolved by
 a new shell. An empty-PATH check downloads its renderer into the default home;
-offline rebuilding preserves all 98 files byte for byte. Real validation/watch,
+offline rebuilding preserves all 99 files byte for byte. Real validation/watch,
 preview recovery, legacy discovery, Ctrl-C and Chromium/WebKit reload tests
 pass; both browsers also pass the four-route public template through file://
 without captured errors or HTTP requests. Prior caches remain intact.

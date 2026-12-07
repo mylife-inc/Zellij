@@ -114,7 +114,7 @@ pub fn demote_material(source: &str) -> String {
             .peek()
             .is_some_and(|range| range.start < offset + chunk.len());
         offset += chunk.len();
-        if fence.contains(line) || parsed_code {
+        if parsed_code || fence.contains(line) {
             out.push_str(line);
             out.push('\n');
             continue;
