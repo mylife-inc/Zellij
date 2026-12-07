@@ -1,9 +1,8 @@
 # Coordinated book fonts — 7 December 2026
 
-Status: implementation and local qualification in progress. Not merged or in
-published rc.28. The immutable `zellij-fonts-v1` release has not yet been
-published. The source/native PDF matrix must pass before this increment is
-accepted. This follows the [feasibility record](zellij-font-feasibility-2026-12-07.md)
+Status: qualified and merged through [PR #305](https://github.com/mylife-inc/Zellij/pull/305).
+The immutable `zellij-fonts-v1` font release is published; CLI rc.28 is unchanged
+and does not include these new settings. This follows the [feasibility record](zellij-font-feasibility-2026-12-07.md)
 and [font-shape correction](zellij-pdf-font-shapes-2026-12-07.md); their original
 failures remain part of the record.
 
@@ -29,7 +28,7 @@ and archive hash into the publication revision.
 Packs contain six unchanged original OTF faces (300/400/700, normal/italic) and
 the original license. They are separate from executable and PDF-runtime assets.
 They live at `$ZELLIJ_HOME/cache/fonts/zellij-fonts-v1/<family>`; default home
-remains `~/Dev/config/zellij`. Proposed publication is the immutable
+remains `~/Dev/config/zellij`. Publication uses the immutable
 `mylife-inc/releases` tag `zellij-fonts-v1`; supported CLI retirement must retain
 referenced packs. Later font byte changes require new identities, not replacing
 these archives. `scripts/fonts/package.py` reproduces the reviewed archives from
@@ -61,7 +60,7 @@ is needed. The Rust executable contains metadata, not the new font binaries.
 These level-9 archives are smaller than the earlier level-6 prototypes. The
 first attempted reproduction against the old prototype hashes failed correctly;
 the decompressed tar inventories were identical. The new catalog intentionally
-pins the level-9 identities. Cross-platform reproduction remains a hosted gate.
+pins the level-9 identities. All six hosted platforms reproduce those identities.
 
 ## Boundaries
 
@@ -136,7 +135,7 @@ in the logical output `_zellij/book-fonts\fonts.css`. The existing publication
 validator correctly rejected it. Font output keys now use explicit forward
 slashes for both CSS and original-file entries; cache/source filesystem paths
 still use native joins. The existing failing Windows test is the regression.
-Hosted verification of the correction remains required.
+The final Windows source and native PDF jobs verify the correction.
 
 The same source run's rich-font fixture (job `146443396275`) checked every
 FontFace, including the engine's optional `local('Arial')` / `local('Times New
@@ -147,10 +146,52 @@ to load, correct computed roles, no page errors and zero HTTP requests. The
 original failure is retained. Pinned archives reproduced successfully on this
 Linux runner before the browser fixture failed.
 
-## Required qualification before acceptance
+## Hosted qualification, publication and merge
 
-Complete source checks and native Windows/macOS/Linux runs, actual installed
-CLI mixed-font PDF/receipt checks, independent container/cached PDF comparison,
-responsive/no-script visual inspection, immutable font publication and an
-anonymous download/reuse check. Record the source/merge identities and final
-workflow outcomes here. No zero-bug claim follows from passing this matrix.
+Source `57cabc6428b214345e192eab859614d755391962` passes all 38 executable jobs in
+[source CI 47764174622](https://github.com/mylife-inc/Zellij/actions/runs/47764174622)
+(one conditional skip), all nine jobs in
+[PDF CI 47764174523](https://github.com/mylife-inc/Zellij/actions/runs/47764174523)
+and documentation validation `47764174529`, all on attempt 1. This includes six
+native targets, installer lifecycles, original font-pack reproduction, matching
+compiler/source packages, real CLI acquisition, offline mixed-font PDF builds,
+unsupported-shape preservation and print-override receipt isolation.
+
+The hash-verified browser report has 564 expected cases, 181 conditional skips,
+zero retries/unexpected outcomes and no runner errors. Independent inspection of
+the actual Windows x64 and ARM64 PDFs confirms all six original embedded/subset
+Unicode faces for each of the four families, preserved accented text and no
+font substitutions. Linux qpdf and independent container comparisons pass; all
+four four-page font specimens have identical normalized text and every page
+raster. These are synthetic books, not a claim of universal glyph coverage.
+
+The [immutable original font release](https://github.com/mylife-inc/releases/releases/tag/zellij-fonts-v1)
+contains four archives, their checksums, the catalog, README and combined
+checksums. All 11 uploaded identities match the reviewed staging files. The
+release is marked prerelease and explicitly not latest; it is not a CLI version.
+Anonymous requests verify all four archive sizes/hashes. The actual CI Mac Intel
+CLI archive (11,303,128 compressed bytes) then downloads selected fonts from the
+default public URL and compiles a book with an empty system PATH. Offline reuse
+with an unreachable font mirror preserves the exact print-input fingerprint.
+A fourth, print-only font is downloaded only when requested; its PDF source hash
+changes while the website/content revision remains unchanged. PDF file hashes
+may differ across builds because timestamps are not normalized.
+
+Local watch-mode verification also covers a font change, a corrupt cache that
+preserves the prior site, recovery after repair/save, and clean SIGINT shutdown.
+The [qualification evidence](evidence/zellij-book-fonts-qualification-2026-12-07.json)
+retains workflow/job, artifact, release and public-acquisition identities.
+
+PR #305 merges as `39726c28f77ce06e4aad09e0f3aa2b910c096ddd`; tree
+`ee0004a5d008e59459f82168ba931846e9694add` exactly matches the qualified source.
+Only that identical merge skips duplicate CI. The earlier incomplete/failed
+heads remain recorded above; publication does not imply zero bugs.
+
+The default-renderer measurements above also exposed an existing 512 MiB heap
+boundary overshoot. A separate real allocation/recovery test reaches
+552,861,696 bytes before the correction and 536,870,912 bytes afterward.
+[PR #306](https://github.com/mylife-inc/Zellij/pull/306) bounds the glue's own
+growth ceiling, without increasing resource limits. It remains a separate
+qualification task; the font work's HarfBuzz specimens already stay below the
+cap. [PR #307](https://github.com/mylife-inc/Zellij/pull/307) starts the next
+importer phase with literal code preservation. No stable release is authorized.
