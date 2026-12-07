@@ -1,7 +1,6 @@
 # Browser frame-pause fixture — 7 December 2026
 
-Status: local correction qualified; hosted qualification pending. No engine or
-published runtime changes.
+Status: qualified and merged through [PR #302](https://github.com/mylife-inc/Zellij/pull/302). No engine or published runtime changes.
 
 Custom-CSL source `a626835` in [CI 47736665347](https://github.com/mylife-inc/Zellij/actions/runs/47736665347)
 records one flaky WebKit test: `retargets overflow focus when a new measurement
@@ -38,5 +37,20 @@ all 80 desktop Chromium/WebKit header/drawer cases and showcase TypeScript
 checking pass. The first expanded run exposed an event-counter setup error
 (76 passes/four WebKit failures): installing earlier included the initial
 viewport transition. Resetting that counter at the pause preserves its original
-meaning and assertions. Hosted qualification remains pending. This fixture finding
+meaning and assertions. This fixture finding
 is separate from the previously retained historical frame/hydration observations.
+
+## Hosted qualification and merge
+
+Source `a558b075a2f35c76b5b42ed186fc935dbcdc7cd2` passes all 38 executable
+jobs in [CI 47739262408](https://github.com/mylife-inc/Zellij/actions/runs/47739262408)
+on attempt 1, with one conditional skip. The checksum-verified browser artifact
+records 564 expected outcomes, 181 conditional skips, zero flaky or unexpected
+outcomes and no runner errors. This records the complete report, not only its
+final workflow conclusion.
+
+PR #302 merges as `e9c90eb2718bbc971585ace5bcb35053370fd718`; source and merge
+both have tree `74f38b1b8b756d681f47f2b332a37fe4d1df36d7`. The identical merge
+skips duplicate CI. Original failed attempts and the bounded reproduction remain
+retained above; these passing checks do not prove the cause of unrelated older
+native-frame or hydration findings.

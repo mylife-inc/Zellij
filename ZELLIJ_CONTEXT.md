@@ -36,12 +36,16 @@ ranges/open/literal-only dates rather than losing information.
 The source browser report retains one flaky WebKit focus-fixture result (two
 failed attempts then a pass). The [separate fixture correction](specs/zellij-browser-frame-pause-2026-12-07.md)
 tracks callbacks before the test's pause; original traces and controlled evidence
-remain retained. Its hosted qualification is pending. Historical browser causes
-remain separate and unproven.
+remain retained. PR #302 merges qualified `a558b075` as `e9c90eb`, with identical
+trees. All 38 executable jobs pass; its full browser report has 564 expected
+outcomes, 181 conditional skips and zero retries/errors. Historical browser
+causes remain separate and unproven.
 
 The [expanded-font feasibility record](specs/zellij-font-feasibility-2026-12-07.md)
-proves 16 original static faces across Source Serif, Cormorant, IBM Plex Sans and
-IBM Plex Mono in offline cached PDF and Chromium/WebKit file pages. Download/cache
+proves 24 original static faces across Source Serif, Cormorant, IBM Plex Sans and
+IBM Plex Mono in offline cached PDF and Chromium/WebKit file pages. A separate
+combined italic/small-cap specimen exposes unsupported faces and the need to
+reject individual font warnings even without a final summary. Download/cache
 integration, coordinated book/print settings, rich-site application and native
 qualification still require implementation. No new candidate is published; rc.28
 remains current.

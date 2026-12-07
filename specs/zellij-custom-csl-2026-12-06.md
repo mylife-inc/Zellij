@@ -134,3 +134,15 @@ Only the identical merge skips duplicate CI. The
 [machine-readable record](evidence/zellij-custom-csl-2026-12-07.json) retains
 prior failed/superseded heads, native package sizes/hashes, PDF sample hashes,
 source jobs and browser retry evidence. This is not a new candidate release.
+
+## Subsequent font-fidelity finding
+
+The expanded-font investigation later finds substitution warnings in all three
+original accepted citation PDFs. Their readable text and embedded-font checks
+did not establish preservation of small capitals. The separate
+[font-shape correction](zellij-pdf-font-shapes-2026-12-07.md) records that gap,
+selects the already included compatible Libertinus family for the synthetic
+styles, and rejects individual/summary substitution warnings before publishing.
+It also retains light-weight requests in TeX. The original qualification and
+artifacts above remain evidence of what was tested at that source; they are not
+rewritten as having caught these later findings.

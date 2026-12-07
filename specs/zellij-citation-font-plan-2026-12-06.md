@@ -65,8 +65,10 @@ style is perfectly reproduced.
 Current PDF family choices are Latin Modern serif/sans, Libertinus and Amiri.
 The web engine already ships more families. Start the expanded catalog with
 matching body and display choices such as Source Serif, IBM Plex Sans,
-Cormorant and a monospaced family. Confirm actual glyph coverage, four style
-faces, license/provenance and embedding before documenting support.
+Cormorant and a monospaced family. The later [feasibility record](zellij-font-feasibility-2026-12-07.md)
+checks six faces per family, including light and light italic, and retains an
+unsupported combined-shape finding. Confirm actual glyph coverage, per-face
+shape compatibility, license/provenance and embedding before documenting support.
 
 Prefer a checksum-pinned downloadable font pack under ZELLIJ_HOME to growing
 the CLI with every font. Reuse cached downloads offline and place only selected

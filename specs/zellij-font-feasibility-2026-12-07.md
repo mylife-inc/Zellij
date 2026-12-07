@@ -57,5 +57,41 @@ ordinary shape. The specimen PDF hash is
 This is a font-integration constraint: a successful PDF and Unicode extraction
 do not by themselves establish preservation of requested citation formatting.
 The new catalog must expose supported shapes and define explicit handling of
-unsupported requests; do not silently substitute ordinary letters. The current
-prototype log checks do not reject these warnings. These packs are not shipped.
+unsupported requests; do not silently substitute ordinary letters. The original
+prototype log checks did not reject these warnings. The subsequent
+[PDF font-shape correction](zellij-pdf-font-shapes-2026-12-07.md) adds rejection
+to both production paths. These packs are not shipped.
+
+## Six-face follow-up
+
+The original four-face proof is retained above. A later prototype adds the
+unchanged upstream light and light-italic faces to every family. All 24 requested
+faces render through the existing cached compiler with an empty PATH and three
+passes; no font-shape substitutions or missing glyphs are reported. The PDF
+embeds those 24 faces and two supporting Latin Modern faces, all subset with
+Unicode maps. French/German/Spanish text and each light-weight sample survive
+extraction. Source Serif's light versus regular text is visually inspected.
+
+All 24 original faces also load from a synthetic `file://` page in Chromium
+and WebKit with zero HTTP requests or page errors. These remain isolated
+feasibility results; shared book settings, actual rich-site output and the
+platform matrix are still required.
+
+The six-face packs contain 4,350,276 font bytes in total. Two repeated deterministic
+prototype packings agree byte for byte, including the unchanged original license
+files. Compressed family sizes are 718,944 bytes (Source Serif), 1,070,300
+(Cormorant), 503,861 (Plex Sans) and 374,976 (Plex Mono). The specimen PDF is
+93,699 bytes, SHA-256
+`47383e0565fea19134a6c7417623cb112473227a160164cd720e12c3eba355c3`.
+These are still prototype packages, not published release assets.
+
+## Combined-shape boundary
+
+A separate Source Serif/Cormorant specimen requests small capitals together with
+italics in regular, bold and light weights. All six combined requests substitute
+upright small capitals. The actual log contains six individual font-shape
+warnings but no final substitution summary. This is a failing compatibility
+case, not evidence of combined-shape support. It exposes the summary-only guard
+gap, now addressed by the linked PDF correction and a repository-owned compiler
+regression. The ordinary six-face proof above remains valid; the catalog must
+track small-cap compatibility per face and reject unsupported combinations.

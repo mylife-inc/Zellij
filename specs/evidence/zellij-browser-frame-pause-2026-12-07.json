@@ -75,5 +75,26 @@
     "passed": 76,
     "failed": 4,
     "cause": "Earlier installation includes initial WebKit viewport transition; reset event counter at hold to retain original measurement interval."
+  },
+  "qualification": {
+    "source": "a558b075a2f35c76b5b42ed186fc935dbcdc7cd2",
+    "run": 47739262408,
+    "attempt": 1,
+    "jobs": {
+      "success": 38,
+      "conditional_skip": 1
+    },
+    "browser": {
+      "expected": 564,
+      "skipped": 181,
+      "flaky": 0,
+      "unexpected": 0,
+      "errors": 0
+    },
+    "artifact": 16024734069,
+    "artifact_sha256": "a2d98420c5742b71884420d93d6d5c2cd8cd7fe0a7b4bf4279ab5156cbb47a0b",
+    "report_sha256": "8b71171d7f1563fed68e32ca9bba7c2cea9642fdee73eb8c3987eb00ed44105a",
+    "merge": "e9c90eb2718bbc971585ace5bcb35053370fd718",
+    "source_and_merge_tree": "74f38b1b8b756d681f47f2b332a37fe4d1df36d7"
   }
 }

@@ -15,8 +15,10 @@ as `d9801b1`, matching `4d3200b`, with all 38 executable jobs and 562 browser ca
 passing without retries. New malformed-date regressions, upstream compatibility,
 optimized builds and the actual Mac Intel archive pass. Local book/Quickstart
 docs distinguish this development input from published rc.28. [Custom CSL styles](zellij-custom-csl-2026-12-06.md) subsequently qualify and merge
-through PR #301 on 7 December; the retained browser fixture retry has a separate
-follow-up. [Expanded fonts](zellij-font-feasibility-2026-12-07.md) pass local
+through PR #301 on 7 December; the retained browser fixture retry leads to PR #302,
+qualified with 564 expected browser outcomes and zero retries. The separate
+[font-shape follow-up](zellij-pdf-font-shapes-2026-12-07.md) retains the later
+formatting findings and corrections. [Expanded fonts](zellij-font-feasibility-2026-12-07.md) pass local
 feasibility but remain the next required implementation. The broader book
 phase is not complete. No new release or production deployment occurs.
 
