@@ -101,9 +101,20 @@ pub fn demote_material(source: &str) -> String {
     let mut out = String::with_capacity(source.len());
     let mut fence = crate::fences::Fence::default();
     let mut block: Option<usize> = None;
+    let mut fenced = crate::fences::fenced_ranges(source).into_iter().peekable();
+    let mut offset = 0;
 
-    for line in source.lines() {
-        if fence.contains(line) {
+    for chunk in source.split_inclusive('\n') {
+        let line = chunk.strip_suffix('\n').unwrap_or(chunk);
+        let line = line.strip_suffix('\r').unwrap_or(line);
+        while fenced.peek().is_some_and(|range| range.end <= offset) {
+            fenced.next();
+        }
+        let parsed_code = fenced
+            .peek()
+            .is_some_and(|range| range.start < offset + chunk.len());
+        offset += chunk.len();
+        if parsed_code || fence.contains(line) {
             out.push_str(line);
             out.push('\n');
             continue;
@@ -207,5 +218,13 @@ mod tests {
         ] {
             assert_eq!(demote_material(source), source);
         }
+    }
+
+    #[test]
+    fn quoted_fenced_examples_keep_literal_attributes_and_material_markers() {
+        let source =
+            "> ```md\n> [Button](target){ .md-button }\n> !!! note\n> === \"Example\"\n> ```\n";
+        assert_eq!(demote_material(source), source);
+        assert_eq!(crate::mdx::make_mdx_safe(&demote_material(source)), source);
     }
 }

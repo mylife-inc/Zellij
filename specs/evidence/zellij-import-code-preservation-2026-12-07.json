@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "baseline": "e5ec85c6",
+  "earlierNativeArchive": {
+    "source": "57cabc6428b214345e192eab859614d755391962",
+    "run": 47764174622,
+    "artifact": 16037795132,
+    "artifactSha256": "1ab857c1aacafccd3da5284b6f89882e6d43b10606f1d8b331c9bed4b22a9f55",
+    "archiveSha256": "419ca47b84e14b4018f3174977c6b6396d7fbdebd69cbe1f51b1a1370c2ba3c2"
+  },
+  "converterTests": 99,
+  "beforeRenderedResult": "failed quoted MkDocs code assertion",
+  "afterRenderedResult": "passed full conversion/MDX integration suite",
+  "logs": [
+    {
+      "name": "zellij-import-code-before.log",
+      "bytes": 2217,
+      "sha256": "77edb6327cab8e43a2cee7362cd479bf84c5258aab8faf78bdfbb1c1cee65622"
+    },
+    {
+      "name": "zellij-import-code-after.log",
+      "bytes": 8350,
+      "sha256": "0a29464b04eba9558674efb626cf84ad4558ce707aad31dee17441bef4f41cb9"
+    },
+    {
+      "name": "zellij-import-code-rendered-before.log",
+      "bytes": 1419,
+      "sha256": "6dff03a7ca900f8aa2a790be92eb5ab9cd1a038295d3b5489c25c0214c314f0f"
+    },
+    {
+      "name": "zellij-import-code-rendered.log",
+      "bytes": 25238,
+      "sha256": "885cb87d9da5f9eca60962cbae4b45da26819c93af6b8bbdff4d6f9a9ffe3d15"
+    },
+    {
+      "name": "zellij-import-code-clippy.log",
+      "bytes": 1031,
+      "sha256": "4c326ac726bb7cf5e302b6237ec28f92a545bd41585aea9e2460652e7065d07c"
+    },
+    {
+      "name": "zellij-import-code-docs.log",
+      "bytes": 330,
+      "sha256": "41995bb4fd0f28f40a8d435dc3f166fcf78edbefccbf65695b8fe735ad77d8c3"
+    },
+    {
+      "name": "zellij-import-code-final-tests.log",
+      "bytes": 8442,
+      "sha256": "7131ce94f70efa544a0569c2b7140add82b3c4eca71302b5899ca3c6564df6d1"
+    },
+    {
+      "name": "zellij-import-code-final-clippy.log",
+      "bytes": 193,
+      "sha256": "e269b9d8ed61baa12dcc7bb803125f281baef00f5872e8c8cf6c283314dbba7b"
+    },
+    {
+      "name": "zellij-import-code-rendered-final.log",
+      "bytes": 25682,
+      "sha256": "07fe2f9467ab623558a2b515476430a11d849066ef5a9529ba26765547c0e9a9"
+    },
+    {
+      "name": "zellij-pinned-generated-app.log",
+      "bytes": 4195,
+      "sha256": "e892248e7dbc083c79b400609e60f4250c84221021c581ebf7b0afca33c45f45"
+    },
+    {
+      "name": "zellij-import-pinned-engine-build.log",
+      "bytes": 75626,
+      "sha256": "21ebea084ce520fe565a3255f0edb7457b642a459222ff53488fd45d0cd59aca"
+    },
+    {
+      "name": "zellij-import-native-actual-conversion.log",
+      "bytes": 25386,
+      "sha256": "7c46bfcabbe4a6f6d23674f88125a919de50d9fcb7b6d59452d42b1c258103c5"
+    }
+  ],
+  "freshInstallFinding": {
+    "source": "90b311e70fd4fd081d88bfcfd3c31a281d5b0c51",
+    "run": 47770870919,
+    "success": 34,
+    "failure": "ETARGET for coupled @shikijs packages at 4.6.1 during fresh npm installation",
+    "conditionalSkip": 1,
+    "failedJobs": [
+      146467354000,
+      146467354087,
+      146467354101,
+      146467354122
+    ],
+    "testedVersion": "4.4.1",
+    "after": "fresh generated app install, content checks, production build, typecheck and browser lifecycle pass locally"
+  },
+  "qualification": {
+    "source": "068e59fb204f7a3b314f77ae2ec6b43b67a472e0",
+    "run": 47775884717,
+    "attempt": 1,
+    "passedJobs": 38,
+    "conditionalSkip": 1,
+    "jobs": [
+      {
+        "id": 146482937368,
+        "name": "Native images (amd64)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146482937631,
+        "name": "Portable docs (windows-latest)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146482937691,
+        "name": "next-pdf / Next PDF (ubuntu-latest)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146482937720,
+        "name": "book-pdf / LuaLaTeX (ubuntu-latest, podman)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146482937752,
+        "name": "CLI",
+        "conclusion": "success"
+      },
+      {
+        "id": 146482937755,
+        "name": "Embedded schema is current",
+        "conclusion": "success"
+      },
+      {
+        "id": 146482937760,
+        "name": "Engine",
+        "conclusion": "success"
+      },
+      {
+        "id": 146482937765,
+        "name": "next-pdf / Next PDF (ubuntu-24.04-arm)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146482937768,
+        "name": "book-pdf / LuaLaTeX (ubuntu-latest, docker)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146482937785,
+        "name": "Website and book templates",
+        "conclusion": "success"
+      },
+      {
+        "id": 146482937807,
+        "name": "Showcase end to end",
+        "conclusion": "success"
+      },
+      {
+        "id": 146482937831,
+        "name": "websites / Websites (ubuntu-24.04-arm)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146482937860,
+        "name": "book-pdf / LuaLaTeX (ubuntu-24.04-arm, docker)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146482937875,
+        "name": "Native images (arm64)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146482937893,
+        "name": "Rich website without HTTP",
+        "conclusion": "success"
+      },
+      {
+        "id": 146482937901,
+        "name": "Portable docs (ubuntu-latest)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146482938117,
+        "name": "Portable docs (macos-latest)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146482938218,
+        "name": "native-packages / Windows preparation locks",
+        "conclusion": "success"
+      },
+      {
+        "id": 146482938248,
+        "name": "websites / Websites (ubuntu-latest)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146483444558,
+        "name": "native-packages / Compile shared rich renderer",
+        "conclusion": "success"
+      },
+      {
+        "id": 146483816283,
+        "name": "native-packages / Package and install (x86_64-unknown-linux-gnu)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146483816305,
+        "name": "native-packages / Package and install (aarch64-unknown-linux-gnu)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146483816313,
+        "name": "native-packages / Package and install (x86_64-pc-windows-msvc)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146483816317,
+        "name": "native-packages / Package and install (x86_64-apple-darwin)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146483816339,
+        "name": "native-packages / Package and install (aarch64-pc-windows-msvc)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146483816417,
+        "name": "native-packages / Package and install (aarch64-apple-darwin)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146484071928,
+        "name": "Combined image manifests",
+        "conclusion": "success"
+      },
+      {
+        "id": 146495384554,
+        "name": "Rich standalone file website",
+        "conclusion": "success"
+      },
+      {
+        "id": 146495384738,
+        "name": "homebrew / Homebrew (macos-15-intel)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146495384811,
+        "name": "scoop / Scoop (x86_64-pc-windows-msvc, pwsh)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146495384882,
+        "name": "homebrew / Homebrew (ubuntu-latest)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146495384924,
+        "name": "scoop / Scoop (aarch64-pc-windows-msvc, pwsh)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146495384962,
+        "name": "scoop / Scoop (x86_64-pc-windows-msvc, powershell.exe)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146495384970,
+        "name": "homebrew / Homebrew (ubuntu-24.04-arm)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146495385008,
+        "name": "scoop / Scoop (aarch64-pc-windows-msvc, powershell.exe)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146495385082,
+        "name": "homebrew / Homebrew (macos-15)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146495385844,
+        "name": "winget / WinGet lifecycle (x86_64-pc-windows-msvc)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146495385894,
+        "name": "winget / WinGet lifecycle (aarch64-pc-windows-msvc)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146495387226,
+        "name": "winget / WinGet binary (${{ matrix.target }})",
+        "conclusion": "skipped"
+      }
+    ],
+    "documentationRuns": [
+      47775884116,
+      47775884594
+    ],
+    "supersededRetargetRun": 47775884310,
+    "browser": {
+      "artifact": 16040627111,
+      "sha256": "5b72eb1c739736d54aeab5ff42ed8067ca847ed9945f59c24a808496c81c69e1",
+      "expected": 564,
+      "skipped": 181,
+      "unexpected": 0,
+      "flaky": 0,
+      "errors": []
+    },
+    "actualMacArchive": {
+      "source": "068e59fb204f7a3b314f77ae2ec6b43b67a472e0",
+      "run": 47775884717,
+      "artifact": 16042090927,
+      "artifactSha256": "434ee08ff1f0297cce2cfb2d4615358d7429ce2cf27e39f09ba32ef57b91087b",
+      "archiveBytes": 11303975,
+      "archiveSha256": "3f69552d73b3784b50866303e87180a7849f5e9ffdd50a7e1964def70d6bb594"
+    },
+    "nativeArchiveConversion": "six Markdown variants and existing Sphinx real MDX suite pass"
+  }
+}

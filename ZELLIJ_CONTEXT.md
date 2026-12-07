@@ -44,10 +44,28 @@ The retained memory measurements exposed an existing guest-growth overshoot;
 failing-before/passing-after compiler regression and renewed source review.
 [PR #307](https://github.com/mylife-inc/Zellij/pull/307) begins importer work by
 preserving literal quoted/list code. The memory fix is now qualified; importer
-qualification is still pending. Nested Material mapping and broader plugin compatibility remain
-next; the universal-section discussion still precedes its implementation.
+qualification now passes after exact Shiki 4.4.1 pins correct a retained
+fresh-install dependency drift failure. Nested Material mapping is implemented
+in PR #309 with qualification running; broader plugin compatibility remains next; the universal-section discussion still precedes its implementation.
 
-**2026-12-07: PDF heap boundary correction qualified**
+**2026-12-07: imported literal code and fresh-app installs qualified**
+
+[PR #307](https://github.com/mylife-inc/Zellij/pull/307) qualifies source `068e59fb`
+with all 38 executable jobs passing on attempt 1. Quoted/list code retains
+copyable braces, redirections and literal attributes. Fresh apps now use the
+repository-tested Shiki 4.4.1 family after four retained npm 4.6.1 acquisition
+failures. The browser report has 564 expected cases and zero retries/errors.
+The actual 11,303,975-byte Mac archive independently passes the real conversion
+suite. See the [preservation record](specs/zellij-import-code-preservation-2026-12-07.md).
+
+[PR #309](https://github.com/mylife-inc/Zellij/pull/309) implements nested Material
+structure and explicit interaction-loss reporting; all 914 local workspace
+tests pass (five existing ignored), with hosted qualification still running.
+Broader plugin/configuration support remains next: a synthetic MkDocs INHERIT
+case currently returns success with no imported pages, and malformed nav/snippet
+cases need explicit handling. No new candidate is published; rc.28 stays current.
+
+**2026-12-07: PDF heap boundary correction qualified and merged**
 
 The subsequent [heap-boundary correction](specs/zellij-pdf-heap-boundary-2026-12-07.md)
 is implemented with a failing-before/passing-after real-compiler regression.
@@ -57,7 +75,19 @@ reproducible-format checks pass. Source `fa088ff1` passes all 38 source jobs
 and nine PDF jobs on attempt 1, including the real boundary test on all six
 native platforms. Its verified browser report has 564 expected cases and zero
 retries/errors. Integration with main adds context/spec records only. This does
-not increase resource limits or replace a published runtime.
+not increase resource limits or replace a published runtime. PR #306 merges
+record-integrated `dc6ee4d5` as `47c22cb0` with identical trees.
+The font documentation is deployed by successful production run `47771322119`.
+
+**2026-12-07: imported quoted-code preservation prepared**
+
+The importer phase begins with [quoted-code preservation](specs/zellij-import-code-preservation-2026-12-07.md):
+the shared pipeline used to escape command braces/redirections and strip literal
+Material attributes inside quoted fences. Parser-derived fenced spans now
+protect both normalization and MDX escaping. All 99 converter tests and real
+CLI/MDX integration pass locally; the same rendered-code test fails against the
+earlier CLI archive. Hosted qualification remains required. Nested Material
+block mapping and broader plugin support remain separate work.
 
 **2026-12-07: PDF font fidelity qualified and merged**
 
@@ -138,7 +168,7 @@ The [recovery record](specs/zellij-browser-recovery-2026-12-06.md) isolates a
 navigation dependency on ResizeObserver and animation frames. Four controlled
 Chromium/WebKit cases fail on `c2a56fa` and pass with coalesced viewport-event
 measurement plus a cancellable frame/timer task. Both resize focus paths retain
-their live-intent guards. All 98 navigation cases and 567 engine tests pass.
+their live-intent guards. All 99 navigation cases and 567 engine tests pass.
 Failure capture now preserves attribute-only hydration labels before geometry;
 two new regressions fail before and pass after. [PR #296](https://github.com/mylife-inc/Zellij/pull/296)
 merges as `a471e34`, tree-identical to qualified `0e399a8`. Source CI `47713940830`
@@ -1474,7 +1504,7 @@ image jobs also pass.
 
 The local standalone CLI is rc.14 at `~/Dev/config/zellij/bin/zel`, resolved by
 a new shell. An empty-PATH check downloads its renderer into the default home;
-offline rebuilding preserves all 98 files byte for byte. Real validation/watch,
+offline rebuilding preserves all 99 files byte for byte. Real validation/watch,
 preview recovery, legacy discovery, Ctrl-C and Chromium/WebKit reload tests
 pass; both browsers also pass the four-route public template through file://
 without captured errors or HTTP requests. Prior caches remain intact.

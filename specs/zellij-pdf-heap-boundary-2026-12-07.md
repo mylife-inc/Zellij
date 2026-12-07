@@ -63,3 +63,7 @@ skips, zero retries or unexpected results and no runner errors. Artifact
 Integrating the font qualification records from main changes only context/spec
 records; compiler, source-review, workflow and test bytes remain identical to
 the qualified source. No published runtime is replaced by this merge.
+
+PR #306 merges record-integrated head `dc6ee4d58ec580e87439fd878e2ebe5ec3166fc6`
+as `47c22cb015619117dd87bbaf6f420420a86ec1be`. Both trees are
+`0b537f8328a7eff6e370c444f8cccdff99aeddf8`.
