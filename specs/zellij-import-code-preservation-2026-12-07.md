@@ -1,6 +1,6 @@
 # Imported quoted code — 7 December 2026
 
-Status: source `068e59fb` is qualified; merge recording follows.
+Status: source `068e59fb` is qualified and merged through PR #307.
 This is the first focused correction in the ordered importer compatibility
 phase, not a claim of complete generator/plugin support.
 
@@ -77,3 +77,7 @@ The actual CI Mac Intel archive independently passes the complete conversion/MDX
 suite against the six Markdown variants and Sphinx. Its archive is 11,303,975
 bytes and both the API artifact digest and packaged checksum are verified.
 No new CLI candidate or public runtime is published by this PR.
+
+PR #307 merges record-integrated `f99c2f26c8abbe6100afae92755a88dc6664679e`
+as `430c59c7af4f9e5fba6e8a79f7a169c0256c8fe7`, with identical trees
+`598d8367523f92577f2f74daa3e6cf240a933017`.

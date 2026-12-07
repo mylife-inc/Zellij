@@ -12,10 +12,7 @@
     "real CLI/MDX fixture passes six Markdown variants and existing Sphinx cases",
     "914 Rust workspace tests pass, five existing ignored"
   ],
-  "pending": [
-    "Final source-line diagnostic check with front matter",
-    "Hosted source/native/image/browser qualification"
-  ],
+  "pending": [],
   "logs": [
     {
       "name": "zellij-nested-material-before.log",
@@ -46,6 +43,336 @@
       "name": "zellij-nested-material-docs.log",
       "bytes": 330,
       "sha256": "917f2590943bfe8203a45dc988597e6963e928f2fb596ea9ad164700d8aa2a3c"
+    },
+    {
+      "name": "zellij-nested-native-actual-conversion.log",
+      "bytes": 27797,
+      "sha256": "6047e784e0b4abf17908d430fc678f6c54ca8144418d36cc12edb04e7454276e"
     }
-  ]
+  ],
+  "finalLocal": {
+    "source": "e9520bdaa9b46b34c0c3e2cff97396402b90d51c",
+    "workspace": {
+      "passed": 914,
+      "failed": 0,
+      "ignored": 5
+    },
+    "diagnosticNormalAndDryRun": "pass with front matter and no destination write",
+    "logs": [
+      {
+        "name": "zellij-nested-material-workspace.log",
+        "bytes": 92000,
+        "sha256": "c067e044e2b2ca9f2e55e40be7d1e82d2fa2a56d77319984f0b4a017d289203b"
+      },
+      {
+        "name": "zellij-nested-material-rendered-lines.log",
+        "bytes": 27723,
+        "sha256": "a18937f0100bcedde9eb7739059a996f026cfe2171931c390048a61cfc1cf704"
+      },
+      {
+        "name": "zellij-nested-material-clippy-final.log",
+        "bytes": 72,
+        "sha256": "182e0273ab1d85020feb801d5e48b162fe456a7158fff856876f75864df8bcb0"
+      }
+    ]
+  },
+  "browser": {
+    "source": "e9520bdaa9b46b34c0c3e2cff97396402b90d51c",
+    "run": 47778055206,
+    "artifact": 16041369899,
+    "sha256": "096505742283e38a638147fd7f6def8a6185c63bfc6987870ff5badab93cc017",
+    "expected": 564,
+    "conditionalSkips": 181,
+    "flaky": 0,
+    "unexpected": 0,
+    "errors": []
+  },
+  "nextMkdocsFindings": {
+    "schemaVersion": 1,
+    "observedSource": "e9520bdaa9b46b34c0c3e2cff97396402b90d51c",
+    "scope": "synthetic repository-development fixtures only",
+    "observations": [
+      {
+        "case": "invalid-nav",
+        "exit": 0,
+        "pages": [
+          "01-guide/index.mdx"
+        ],
+        "inputFiles": {
+          "docs/index.md": "# Expected home\n\nContent.\n",
+          "mkdocs.yml": "site_name: Synthetic navigation\nnav: [42]\n"
+        }
+      },
+      {
+        "case": "multi-member",
+        "exit": 0,
+        "pages": [
+          "01-guide/index.mdx"
+        ],
+        "inputFiles": {
+          "docs/extra.md": "# Extra\n",
+          "docs/index.md": "# Home\n",
+          "mkdocs.yml": "site_name: Synthetic navigation\nnav:\n  - Home: index.md\n    Extra: extra.md\n"
+        }
+      },
+      {
+        "case": "inherit",
+        "exit": 0,
+        "pages": [],
+        "inputFiles": {
+          "base.yml": "site_name: Inherited metadata\ndocs_dir: manual\nnav:\n  - Inherited home: index.md\n",
+          "manual/index.md": "# Inherited content\n\nThis passage must be imported.\n",
+          "mkdocs.yml": "INHERIT: base.yml\n"
+        }
+      },
+      {
+        "case": "snippets",
+        "exit": 0,
+        "pages": [
+          "01-guide/index.mdx"
+        ],
+        "inputFiles": {
+          "docs/index.md": "# Snippets\n\n--8<-- \"parts/body.md\"\n",
+          "docs/parts/body.md": "Included source passage.\n",
+          "mkdocs.yml": "site_name: Synthetic snippets\nnav: [index.md]\nmarkdown_extensions:\n  - pymdownx.snippets:\n      base_path: [docs]\n"
+        }
+      }
+    ],
+    "logs": [
+      {
+        "name": "inherit.log",
+        "bytes": 649,
+        "sha256": "99e3297be80a761bf56a6c8632eedd86f6bddb605671c18a6fb05a0f235c8742"
+      },
+      {
+        "name": "invalid-nav.log",
+        "bytes": 661,
+        "sha256": "9cde10360fbf18f62932a339ce8d0fd2dd7a157080f660c4c4b890ecc009f50f"
+      },
+      {
+        "name": "multi-member.log",
+        "bytes": 643,
+        "sha256": "30ff4bf67993e39425ff6436e1354abb80ebbd0a0ad83722e20b61e8345afe67"
+      },
+      {
+        "name": "snippets.log",
+        "bytes": 636,
+        "sha256": "c7c0bb33c21f5cbfbe71e9415478348b11263616ad3fd45d4cc242d220e301bb"
+      }
+    ]
+  },
+  "actualMacArchive": {
+    "source": "e9520bdaa9b46b34c0c3e2cff97396402b90d51c",
+    "run": 47778055206,
+    "artifact": 16043232278,
+    "artifactSha256": "e56a96613daf9ce3b668e00d6a80257dcd841bbb4c2fa4f0db1cd1a2fdb2c691",
+    "archiveBytes": 11306719,
+    "archiveSha256": "803f70ec771c8368c16de11c40a7ffb4f44b82ba377bd760d7370c61f5b7fe08",
+    "conversionResult": "Complete real CLI/MDX suite passes, including nested Material, linked assets, search and front-matter-aware normal/dry-run rejection."
+  },
+  "qualification": {
+    "source": "e9520bdaa9b46b34c0c3e2cff97396402b90d51c",
+    "run": 47778055206,
+    "attempt": 1,
+    "passedJobs": 38,
+    "conditionalSkip": 1,
+    "documentationRun": 47778054926,
+    "jobs": [
+      {
+        "id": 146489979759,
+        "name": "Native images (arm64)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146489979946,
+        "name": "Portable docs (windows-latest)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146489979957,
+        "name": "Engine",
+        "conclusion": "success"
+      },
+      {
+        "id": 146489979970,
+        "name": "Embedded schema is current",
+        "conclusion": "success"
+      },
+      {
+        "id": 146489980001,
+        "name": "Portable docs (ubuntu-latest)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146489980006,
+        "name": "Rich website without HTTP",
+        "conclusion": "success"
+      },
+      {
+        "id": 146489980011,
+        "name": "CLI",
+        "conclusion": "success"
+      },
+      {
+        "id": 146489980056,
+        "name": "next-pdf / Next PDF (ubuntu-24.04-arm)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146489980086,
+        "name": "websites / Websites (ubuntu-24.04-arm)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146489980098,
+        "name": "Portable docs (macos-latest)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146489980111,
+        "name": "Native images (amd64)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146489980164,
+        "name": "Showcase end to end",
+        "conclusion": "success"
+      },
+      {
+        "id": 146489980207,
+        "name": "book-pdf / LuaLaTeX (ubuntu-latest, podman)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146489980264,
+        "name": "websites / Websites (ubuntu-latest)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146489980270,
+        "name": "next-pdf / Next PDF (ubuntu-latest)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146489980284,
+        "name": "native-packages / Windows preparation locks",
+        "conclusion": "success"
+      },
+      {
+        "id": 146489980307,
+        "name": "Website and book templates",
+        "conclusion": "success"
+      },
+      {
+        "id": 146489980436,
+        "name": "book-pdf / LuaLaTeX (ubuntu-24.04-arm, docker)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146489980574,
+        "name": "book-pdf / LuaLaTeX (ubuntu-latest, docker)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146491569950,
+        "name": "native-packages / Compile shared rich renderer",
+        "conclusion": "success"
+      },
+      {
+        "id": 146491859607,
+        "name": "Combined image manifests",
+        "conclusion": "success"
+      },
+      {
+        "id": 146492233065,
+        "name": "native-packages / Package and install (aarch64-pc-windows-msvc)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146492233096,
+        "name": "native-packages / Package and install (x86_64-apple-darwin)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146492233141,
+        "name": "native-packages / Package and install (aarch64-unknown-linux-gnu)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146492233180,
+        "name": "native-packages / Package and install (x86_64-unknown-linux-gnu)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146492233298,
+        "name": "native-packages / Package and install (aarch64-apple-darwin)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146492234040,
+        "name": "native-packages / Package and install (x86_64-pc-windows-msvc)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146509173037,
+        "name": "Rich standalone file website",
+        "conclusion": "success"
+      },
+      {
+        "id": 146509173072,
+        "name": "scoop / Scoop (aarch64-pc-windows-msvc, pwsh)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146509173105,
+        "name": "scoop / Scoop (aarch64-pc-windows-msvc, powershell.exe)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146509173107,
+        "name": "homebrew / Homebrew (macos-15-intel)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146509173124,
+        "name": "homebrew / Homebrew (ubuntu-latest)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146509173131,
+        "name": "homebrew / Homebrew (macos-15)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146509173155,
+        "name": "homebrew / Homebrew (ubuntu-24.04-arm)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146509173160,
+        "name": "scoop / Scoop (x86_64-pc-windows-msvc, pwsh)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146509173221,
+        "name": "scoop / Scoop (x86_64-pc-windows-msvc, powershell.exe)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146509173609,
+        "name": "winget / WinGet lifecycle (x86_64-pc-windows-msvc)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146509173633,
+        "name": "winget / WinGet lifecycle (aarch64-pc-windows-msvc)",
+        "conclusion": "success"
+      },
+      {
+        "id": 146509176518,
+        "name": "winget / WinGet binary (${{ matrix.target }})",
+        "conclusion": "skipped"
+      }
+    ]
+  }
 }

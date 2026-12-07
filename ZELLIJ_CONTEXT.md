@@ -46,9 +46,10 @@ failing-before/passing-after compiler regression and renewed source review.
 preserving literal quoted/list code. The memory fix is now qualified; importer
 qualification now passes after exact Shiki 4.4.1 pins correct a retained
 fresh-install dependency drift failure. Nested Material mapping is implemented
-in PR #309 with qualification running; broader plugin compatibility remains next; the universal-section discussion still precedes its implementation.
+in PR #309 with all 38 source jobs passing; broader plugin compatibility remains
+next. The universal-section discussion still precedes its implementation.
 
-**2026-12-07: imported literal code and fresh-app installs qualified**
+**2026-12-07: imported literal code and fresh-app installs qualified and merged**
 
 [PR #307](https://github.com/mylife-inc/Zellij/pull/307) qualifies source `068e59fb`
 with all 38 executable jobs passing on attempt 1. Quoted/list code retains
@@ -56,11 +57,13 @@ copyable braces, redirections and literal attributes. Fresh apps now use the
 repository-tested Shiki 4.4.1 family after four retained npm 4.6.1 acquisition
 failures. The browser report has 564 expected cases and zero retries/errors.
 The actual 11,303,975-byte Mac archive independently passes the real conversion
-suite. See the [preservation record](specs/zellij-import-code-preservation-2026-12-07.md).
+suite. Record-integrated `f99c2f26` merges as `430c59c7`, with identical trees.
+See the [preservation record](specs/zellij-import-code-preservation-2026-12-07.md).
 
 [PR #309](https://github.com/mylife-inc/Zellij/pull/309) implements nested Material
 structure and explicit interaction-loss reporting; all 914 local workspace
-tests pass (five existing ignored), with hosted qualification still running.
+tests pass (five existing ignored). Source `e9520bda` also passes all 38 source
+jobs on attempt 1, with 564 expected browser cases and zero retries/errors.
 Broader plugin/configuration support remains next: a synthetic MkDocs INHERIT
 case currently returns success with no imported pages, and malformed nav/snippet
 cases need explicit handling. No new candidate is published; rc.28 stays current.
@@ -79,25 +82,29 @@ not increase resource limits or replace a published runtime. PR #306 merges
 record-integrated `dc6ee4d5` as `47c22cb0` with identical trees.
 The font documentation is deployed by successful production run `47771322119`.
 
-**2026-12-07: imported quoted-code preservation prepared**
+**2026-12-07: imported quoted-code preservation — earlier local checkpoint**
 
 The importer phase begins with [quoted-code preservation](specs/zellij-import-code-preservation-2026-12-07.md):
 the shared pipeline used to escape command braces/redirections and strip literal
 Material attributes inside quoted fences. Parser-derived fenced spans now
 protect both normalization and MDX escaping. All 99 converter tests and real
 CLI/MDX integration pass locally; the same rendered-code test fails against the
-earlier CLI archive. Hosted qualification remains required. Nested Material
-block mapping and broader plugin support remain separate work.
+earlier CLI archive. Hosted qualification was pending at this checkpoint;
+PR #307 is now qualified and merged as recorded above. Nested Material block
+mapping and broader plugin support remain separate work.
 
-**2026-12-07: nested Material import structure — implementation in progress**
+**2026-12-07: nested Material import structure qualified**
 
 The [nested import record](specs/zellij-import-nested-material-2026-12-07.md)
 retains a rendered failure in which list nesting flattened and inner callouts
 remained literal. A bounded recursive conversion removes one container's
 indentation at a time, preserving nested lists/fenced code, titleless bodies,
 links/assets and readable details/tab content. Per-page reports explicitly name
-the loss of Material styling and tab/collapse interaction. Hosted qualification
-is required before merging; this is not full generator/plugin compatibility.
+the loss of Material styling and tab/collapse interaction. Source `e9520bda`
+passes all 38 source jobs on attempt 1, the actual Mac archive passes the full
+conversion suite, and product documentation is updated. This is not full
+generator/plugin compatibility. The same record retains synthetic reproductions
+of still-open MkDocs inheritance/navigation/snippets gaps.
 
 **2026-12-07: PDF font fidelity qualified and merged**
 

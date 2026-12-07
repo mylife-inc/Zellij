@@ -1,6 +1,6 @@
 # Nested Material imports — 7 December 2026
 
-Status: implemented locally; hosted qualification pending. Builds on PR #307's
+Status: source `e9520bda` is qualified through PR #309. Builds on PR #307's
 quoted-code preservation and fresh-install dependency correction.
 
 ## Retained finding
@@ -59,6 +59,32 @@ also remain distinct work.
 
 Local structural checks pass: 108 converter tests, 914 workspace tests (five
 existing ignored), strict Clippy, real CLI/MDX integration and deep/strict
-documentation validation. The final front-matter-aware diagnostic check and
-hosted qualification remain pending. The [evidence record](evidence/zellij-import-nested-material-2026-12-07.json)
+documentation validation. The final front-matter-aware diagnostic check passes in real and dry-run
+conversions, and all 914 workspace tests pass again on `e9520bda`. The verified
+browser artifact has 564 expected cases, 181 conditional skips and zero
+retries/errors. Hosted native/image/installer qualification now passes. The [evidence record](evidence/zellij-import-nested-material-2026-12-07.json)
 retains before/after log fingerprints.
+
+The next MkDocs findings now have actual CLI reproductions on `e9520bda`, with
+inputs and outcomes retained in the evidence record. `nav: [42]` returns success
+and derives navigation; a two-member nav entry emits only the first page and
+reports the second as an orphan. `INHERIT` with content location/navigation only
+in its parent returns success with zero MDX pages. A configured local snippets
+directive remains literal instead of including its source. These remain open
+and are not fixed by the Material nesting change.
+
+The actual Mac Intel CI archive independently passes the final real CLI/MDX
+suite, including nested structure, copyable code, links/assets/search and both
+normal/dry-run depth rejection with front matter. The artifact digest and
+packaged checksum match; its compressed archive is 11,306,719 bytes.
+
+## Hosted qualification
+
+Source `e9520bdaa9b46b34c0c3e2cff97396402b90d51c` passes all 38 executable
+jobs in run `47778055206` on attempt 1, with one conditional WinGet skip.
+The six native packages, generated apps/images, Homebrew, Scoop, WinGet and
+packaged direct-file rich website checks pass. Documentation run `47778054926`
+also passes. Browser results and the independently checked Mac archive are
+recorded above. Integration with main adds context/spec records only; runtime,
+converter, fixture and product documentation sources remain identical to the
+qualified source. No candidate release is published by this change.
