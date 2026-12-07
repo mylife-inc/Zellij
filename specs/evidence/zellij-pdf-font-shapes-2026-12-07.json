@@ -109,6 +109,27 @@
       "pdf_run": 47744521492,
       "docs_run": 47744521444,
       "finding": "superseded after the no-summary font-shape warning was reproduced; source correspondence passed on this head; final full qualification remains mandatory"
+    },
+    {
+      "head": "e2e1dafa1a2e35a592a65e408d083cf693aa1b09",
+      "source_run": 47746270111,
+      "pdf_run": 47746269792,
+      "docs_run": 47746269821,
+      "finding": "production fix unchanged; regression made runnable from isolated source package without repository font fixtures; all six native probe suites passed before this test-only change",
+      "browser": {
+        "artifact": 16028572428,
+        "artifact_sha256": "d90f938b334c5c96e64239a95265bccda439f6343740b4116e7418af3a0bb26f",
+        "report_sha256": "49e79814bd505f6f3df4ecbc7fd98f23d4f86417239f65ac75d9fb0d09043c8f",
+        "stats": {
+          "startTime": "2026-12-07T04:03:26.018Z",
+          "duration": 282055.675,
+          "expected": 564,
+          "skipped": 181,
+          "unexpected": 0,
+          "flaky": 0
+        },
+        "errors": []
+      }
     }
   ],
   "individual_warning_follow_up": {
@@ -138,6 +159,8 @@
     "real_compiler_regression": "pass: isolated individual warning, no final summary, compile rejects and leaves no output",
     "source_package_tests": 52,
     "clippy": "pass",
-    "positive_pdf_logs": "all three prior corrected PDFs contain neither individual nor summary substitution warnings"
+    "positive_pdf_logs": "all three prior corrected PDFs contain neither individual nor summary substitution warnings",
+    "packaged_regression": "synthetic family mapped to bundled Latin Modern faces; no full-repository font fixture dependency",
+    "isolated_source_package_regression": "passed with only distribution-inputs.json buildFiles plus the verified compiler resources; no CLI checkout or font fixtures"
   }
 }

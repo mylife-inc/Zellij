@@ -127,16 +127,17 @@ test('an individual font-shape substitution rejects output even without a final 
   const root = mkdtempSync(path.join(tmpdir(), 'zel-probe-font-shape-'));
   try {
     const input = path.join(root, 'input');
-    mkdirSync(path.join(input, 'fonts'), { recursive: true });
-    for (const name of ['LibertinusSerif-Regular.otf', 'LibertinusSerif-Italic.otf']) {
-      copyFileSync(new URL('../../cli/crates/zellij-docs/assets/print-fonts/libertinus/' + name, import.meta.url), path.join(input, 'fonts', name));
-    }
-    // Deliberately omit the combined shape from an otherwise usable family.
-    // LaTeX falls back to upright small caps and emits only an individual warning.
+    mkdirSync(input);
+    // A synthetic family maps available shapes to bundled Latin Modern faces.
+    // Its absent combined shape triggers a real compiler fallback without a
+    // summary. Keep this test runnable from the isolated PDF source archive.
     writeFileSync(path.join(input, 'book.tex'), String.raw`\documentclass{article}
 \usepackage{fontspec}
-\newfontfamily\subsetfont[Path=fonts/,UprightFont=LibertinusSerif-Regular.otf,ItalicFont=LibertinusSerif-Italic.otf,ItalicFeatures={SmallCapsFont={}}]{LibertinusSerif-Regular.otf}
-\begin{document}{\subsetfont\textsc{\textit{A combined shape.}}}\end{document}`);
+\DeclareFontFamily{TU}{zelsubset}{}
+\DeclareFontShape{TU}{zelsubset}{m}{n}{<->ssub*lmr/m/n}{}
+\DeclareFontShape{TU}{zelsubset}{m}{sc}{<->ssub*lmr/m/n}{}
+\DeclareFontShape{TU}{zelsubset}{m}{it}{<->ssub*lmr/m/it}{}
+\begin{document}\fontfamily{zelsubset}\selectfont\textsc{\textit{A combined shape.}}\end{document}`);
     const pass = await runPass(bundle, loadInputs(input));
     const log = new TextDecoder().decode(pass.log);
     assert(log.includes('LaTeX Font Warning: Font shape'));

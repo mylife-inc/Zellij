@@ -71,8 +71,11 @@ The original summary-only guard therefore still accepted that PDF. Its source,
 PDF/log hashes and six warnings are retained in the evidence record. Both guards
 and the independent PDF assertion now reject individual warnings too. A native
 CLI regression fails before and passes after, preserving the prior output. A real
-compiler regression uses the already included Libertinus files with the combined
-shape deliberately omitted; it verifies an individual warning, absence of the
-summary and rejection without publishing a partial PDF. No external font files
+compiler regression declares a synthetic family mapped to bundled Latin Modern
+faces with the combined shape deliberately omitted; it verifies an individual
+warning, absence of the summary and rejection without publishing a partial PDF.
+An initial version used repository Libertinus fixtures; it was changed to bundled
+resources so the packaged test also works outside the full checkout. The original
+real Source Serif/Cormorant reproduction remains retained. No external font files
 are added to runtime or test distributions. This does not claim support for
 every combination of shapes in every font.
