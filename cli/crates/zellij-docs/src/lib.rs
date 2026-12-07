@@ -612,10 +612,35 @@ fn compile(
             hosted.insert("assets/bibtex-notices.txt".into(), notices);
         }
     }
+    if publication
+        .as_ref()
+        .and_then(|b| b.bibliography.as_ref())
+        .is_some_and(|b| b.csl.is_some())
+    {
+        for (name, bytes) in [
+            (
+                "csl-notices.txt",
+                include_bytes!("../assets/csl-notices.txt").as_slice(),
+            ),
+            (
+                "csl-locales-en-US.xml",
+                include_bytes!("../assets/csl-locales-en-US.xml").as_slice(),
+            ),
+            (
+                "csl-provenance.json",
+                include_bytes!("../assets/csl-provenance.json").as_slice(),
+            ),
+        ] {
+            files.insert(format!("_zellij/{name}").into(), bytes.to_vec());
+            if let Some(hosted) = &mut hosted_files {
+                hosted.insert(format!("assets/{name}").into(), bytes.to_vec());
+            }
+        }
+    }
     for ((index, page), events) in pages.iter().enumerate().zip(rewritten) {
         let mut body = String::new();
         let highlighted = diagnostics.capture(
-            markdown::highlight(events, config.markdown.mermaid, publication.as_ref()),
+            markdown::highlight(events, config.markdown.mermaid, publication.as_ref(), page),
             Code::Rendering,
             Some(&page.source),
         )?;

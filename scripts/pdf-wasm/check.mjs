@@ -1,3 +1,5 @@
+import {checkCslPdf} from '../check-csl-pdf.mjs';
+import {writeCslBook} from '../fixtures/csl.mjs';
 import { useBibTeX } from '../fixtures/bibtex.mjs';
 // Repository-owned manuscripts only. Output is evidence, never a CLI release.
 import { execFileSync } from 'node:child_process';
@@ -64,6 +66,7 @@ async function check(name, manuscript) {
       result.linkDestinationsVerified = true;
     }
   }
+  if(name.startsWith('csl-') && process.env.ZEL_PDF_PROBE_BASELINE === '1') checkCslPdf(path.join(output,'book.pdf'),name.slice(4),output);
   results.push({ name, ...result });
   writeFileSync(path.join(artifacts, 'acceptance.json'), JSON.stringify({
     experimental: true, platform: process.platform, arch: process.arch, node: process.version, results,
@@ -76,6 +79,7 @@ try {
     cpSync(`scripts/fixtures/${name}`, manuscript, { recursive: true });
     await check(name, manuscript);
   }
+  for(const kind of ['author-date','note','numeric']) {const manuscript=path.join(root,`csl-${kind}`);writeCslBook(manuscript,kind);await check(`csl-${kind}`,manuscript);}
   const bibtex = path.join(root, 'bibtex');
   cpSync('scripts/fixtures/bibliography', bibtex, { recursive: true });
   useBibTeX(bibtex);

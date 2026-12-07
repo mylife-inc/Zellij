@@ -1,3 +1,5 @@
+import {writeCslBook} from './fixtures/csl.mjs';
+import {checkCslPdf} from './check-csl-pdf.mjs';
 import { useBibTeX } from './fixtures/bibtex.mjs';
 // This suite deliberately exercises the optional container compiler.
 process.env.ZEL_PDF_BACKEND = 'container';
@@ -62,6 +64,11 @@ try {
     const capture=path.join(artifacts,edition+'-custom');cpSync(printed,capture,{recursive:true});
     writeFileSync(path.join(capture,'text.txt'),text);writeFileSync(path.join(capture,'pdfinfo.txt'),info);writeFileSync(path.join(capture,'fonts.txt'),fonts);
     for(let n=1;n<=Number(info.match(/Pages:\s+(\d+)/)[1]);n++) execFileSync('pdftoppm',['-f',String(n),'-singlefile','-scale-to','1300','-png',pdf,path.join(capture,`page-${n}`)]);
+  }
+  for(const kind of ['author-date','note','numeric']) {
+    const source=path.join(root,`csl-${kind}`);writeCslBook(source,kind);run(['build',source,'--pdf']);
+    const printed=path.join(source,'site/_zellij/pdf'),capture=path.join(artifacts,`csl-${kind}`);
+    cpSync(printed,capture,{recursive:true});checkCslPdf(path.join(capture,'book.pdf'),kind,capture);
   }
   const equations = path.join(root,'equations');
   cpSync('scripts/fixtures/equations',equations,{recursive:true});

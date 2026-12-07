@@ -275,6 +275,7 @@ pub fn highlight(
     events: Vec<Event<'static>>,
     mermaid: bool,
     book: Option<&crate::Publication>,
+    page: &crate::Page,
 ) -> Result<Vec<Event<'static>>> {
     static SYNTAXES: LazyLock<SyntaxSet> = LazyLock::new(SyntaxSet::load_defaults_newlines);
     static THEMES: LazyLock<ThemeSet> = LazyLock::new(ThemeSet::load_defaults);
@@ -285,7 +286,34 @@ pub fn highlight(
     let mut mindmap = 0;
     let mut diagram = 0;
     while let Some(event) = iter.next() {
-        if let Event::Start(Tag::Link {
+        if let Some(book) = book
+            && let Some(cite) = crate::bibliography::csl::token(&event, book)
+        {
+            output.push(Event::InlineHtml(
+                crate::bibliography::csl::html(&cite.content, &crate::links::prefix(&page.output))
+                    .into(),
+            ));
+        } else if let Event::FootnoteReference(id) = &event
+            && let Some(n) = book
+                .and_then(|b| crate::bibliography::csl::note_number(b, page.output.as_str(), id))
+        {
+            output.push(Event::InlineHtml(
+                format!(
+                    "<sup class=\"footnote-reference\"><a href=\"#{}\">{n}</a></sup>",
+                    escape(&crate::links::encode(id))
+                )
+                .into(),
+            ));
+        } else if let Event::Start(Tag::FootnoteDefinition(id)) = &event
+            && let Some(n) = book
+                .and_then(|b| crate::bibliography::csl::note_number(b, page.output.as_str(), id))
+        {
+            output.push(Event::Html(format!("<div class=\"footnote-definition\" id=\"{}\"><sup class=\"footnote-definition-label\">{n}</sup>",escape(id)).into()));
+        } else if matches!(&event, Event::End(TagEnd::FootnoteDefinition))
+            && book.is_some_and(|b| b.bibliography.as_ref().is_some_and(|b| b.csl.is_some()))
+        {
+            output.push(Event::Html("</div>".into()));
+        } else if let Event::Start(Tag::Link {
             ref id,
             ref dest_url,
             ref title,

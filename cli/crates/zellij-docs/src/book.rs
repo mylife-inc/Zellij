@@ -166,11 +166,11 @@ pub(crate) fn resolve(manifest: &Manifest, pages: &[Page]) -> Result<(Navigation
     for (i, c) in manifest.appendices.iter().enumerate() {
         items.push(builder.chapter(c, "appendix", Some(appendix(i + 1)), None)?);
     }
-    if manifest.bibliography.is_some() {
-        let index = pages
+    if manifest.bibliography.is_some()
+        && let Some(index) = pages
             .iter()
             .position(|p| p.output == crate::bibliography::OUTPUT)
-            .expect("prepared bibliography page");
+    {
         builder.seen.insert(index);
         let title = pages[index].markdown.title.clone();
         builder.entries.push(ReadingEntry {
@@ -305,6 +305,12 @@ impl Publication {
         }
         if let Some(bib) = &self.bibliography {
             add(&mut hash, &bib.original);
+            if let Some(csl) = &bib.csl {
+                for (path, bytes) in &csl.inputs.bytes {
+                    add(&mut hash, path.as_bytes());
+                    add(&mut hash, bytes);
+                }
+            }
         }
         for collection in &self.terms {
             add(&mut hash, &collection.original);

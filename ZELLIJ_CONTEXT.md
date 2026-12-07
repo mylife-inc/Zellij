@@ -21,6 +21,17 @@ Keep the universal-section design discussion before its implementation and
 provider verification at the end. Preserve original failures and avoid claiming
 that later passing runs prove their cause or establish zero bugs.
 
+**2026-12-06: custom CSL implementation under qualification**
+
+The [CSL implementation record](specs/zellij-custom-csl-2026-12-06.md) adds local
+styles/parents/locales, shared structured web/search/PDF formatting and occurrence-
+specific note handling. Numeric defaults remain unchanged. Thirteen focused tests,
+strict workspace Clippy, engine tests, typechecks and relocated browser checks pass.
+Date-boundary panics and unsupported range behavior in the selected dependencies
+are guarded before formatting; ranges/open/literal-only dates require the numeric
+presentation. Source/PDF hosted qualification and merge remain pending. No new
+candidate is published; broader downloadable fonts follow this work.
+
 **2026-12-06: overflow focus retargeting qualified and merged**
 
 The [overflow retargeting record](specs/zellij-overflow-retarget-2026-12-06.md)

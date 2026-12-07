@@ -51,6 +51,7 @@ is qualified and merged through PR #298, covering the existing numeric web/PDF
 presentation. This completes one part of the book phase.
 
 Next implementation is [custom citation styles and expanded fonts](zellij-citation-font-plan-2026-12-06.md).
-The native style prototype remains preparatory; integrated CSL output adapters
-and font delivery are still required. Later phases remain planned, not implemented.
+[Native custom CSL adapters](zellij-custom-csl-2026-12-06.md) are implemented and
+under hosted qualification; font delivery remains required. Later phases remain
+planned, not implemented.
 Rc.28 remains the published candidate.

@@ -1,3 +1,5 @@
+import {writeCslBook} from './fixtures/csl.mjs';
+import {checkCsl} from './check-csl.mjs';
 import { useBibTeX } from './fixtures/bibtex.mjs';
 // Hosted CI only: a complete book must remain usable after moving its export.
 import assert from 'node:assert/strict';
@@ -60,6 +62,12 @@ try {
   const bibtexRecord = JSON.parse(await readFile(path.join(movedBibTeX, '_zellij/book.json'), 'utf8'));
   assert.equal(bibtexRecord.bibliography.source, 'references.bib');
   assert.deepEqual(bibtexRecord.bibliography.references, bibRecord.bibliography.references);
+  const styled = [];
+  for(const kind of ['author-date','note','numeric']) {
+    const manuscript=path.join(temp,`csl-${kind}`);writeCslBook(manuscript,kind);
+    execFileSync(binary,['build',manuscript],{env,stdio:'pipe'});
+    const moved=path.join(temp,`CSL ${kind} moved 日本`);await rename(path.join(manuscript,'site'),moved);styled.push([kind,moved]);
+  }
   const arabic = path.join(temp,'arabic');
   writeLanguageBook(arabic);
   execFileSync(binary,['build',arabic,'--no-pdf'],{env,stdio:'pipe'});
@@ -142,6 +150,7 @@ try {
         await checkStatements(equationPage, pathToFileURL(movedStatements + path.sep).href, captures, `${engine}-statements-${javaScriptEnabled}`);
         await checkBibliography(equationPage, pathToFileURL(movedBibliography + path.sep).href, captures, `${engine}-bibliography-${javaScriptEnabled}`);
         await checkBibliography(equationPage, pathToFileURL(movedBibTeX + path.sep).href, captures, `${engine}-bibtex-${javaScriptEnabled}`);
+        for(const [kind,moved] of styled) await checkCsl(equationPage,pathToFileURL(moved+path.sep).href,captures,`${engine}-csl-${kind}-${javaScriptEnabled}`,{kind});
         await checkTerms(equationPage, pathToFileURL(movedTerms + path.sep).href, captures, `${engine}-terms-${javaScriptEnabled}`);
         for(const [edition,moved] of editions) {
           await equationPage.goto(pathToFileURL(path.join(moved,'index.html')).href);

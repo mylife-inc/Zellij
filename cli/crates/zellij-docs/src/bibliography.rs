@@ -1,5 +1,6 @@
 //! Resolve numeric book citations once, before any web/print adapter runs.
 mod bibtex;
+pub(crate) mod csl;
 
 use crate::{Page, Publication, config, links, markdown};
 use camino::Utf8Path;
@@ -16,7 +17,10 @@ pub struct Bibliography {
     pub title: String,
     pub source: String,
     pub style: &'static str,
-    pub href: &'static str,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub href: Option<&'static str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub csl: Option<csl::Csl>,
     pub references: Vec<Reference>,
     #[serde(skip)]
     pub(crate) original: Vec<u8>,
@@ -35,6 +39,10 @@ pub struct Reference {
     pub url: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub link_text: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub formatted: Option<Vec<csl::Node>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub first_field: Option<Vec<csl::Node>>,
 }
 fn invalid(message: impl std::fmt::Display) -> Error {
     Error::InvalidArgument(format!("book bibliography: {message}"))
@@ -239,6 +247,8 @@ fn reference(value: &Value) -> Result<Reference> {
         anchor,
         url,
         link_text,
+        formatted: None,
+        first_field: None,
     })
 }
 pub(crate) fn prepare(
@@ -267,6 +277,31 @@ pub(crate) fn prepare(
         return Err(invalid("catalog exceeds 8 MiB"));
     }
     let original = fs::read(path)?;
+    if settings.style.is_some() {
+        let (csl, references) = csl::prepare(root, settings, &original)?;
+        let title = settings
+            .title
+            .as_ref()
+            .map_or("Bibliography", |t| t.0.as_str())
+            .to_owned();
+        if csl.has_bibliography {
+            pages.push(Page {
+                source: OUTPUT.into(),
+                output: OUTPUT.into(),
+                original: String::new(),
+                markdown: markdown::parse("", &title, false, false)?,
+            });
+        }
+        return Ok(Some(Bibliography {
+            title,
+            source: settings.source.clone(),
+            style: "csl",
+            href: csl.has_bibliography.then_some(OUTPUT),
+            references,
+            original,
+            csl: Some(csl),
+        }));
+    }
     let values: Value = if settings.source.ends_with(".bib") {
         bibtex::read(&original)
             .map_err(|e| invalid(format!("{}: {e}", settings.source)))?
@@ -311,7 +346,8 @@ pub(crate) fn prepare(
         title,
         source: settings.source.clone(),
         style: "numeric",
-        href: OUTPUT,
+        href: Some(OUTPUT),
+        csl: None,
         references,
         original,
     }))
@@ -472,6 +508,9 @@ fn reading_citations<'a>(events: &'a [Event<'_>]) -> Vec<&'a str> {
     out
 }
 pub(crate) fn resolve(book: &mut Publication, pages: &[Page]) -> Result<()> {
+    if book.bibliography.as_ref().is_some_and(|b| b.csl.is_some()) {
+        return csl::resolve(book, pages);
+    }
     let mut order = vec![];
     let mut seen = BTreeSet::new();
     for entry in &book.entries {
@@ -521,6 +560,9 @@ pub(crate) fn references(
     book: &Publication,
     page: &Page,
 ) -> Result<Vec<Event<'static>>> {
+    if book.bibliography.as_ref().is_some_and(|b| b.csl.is_some()) {
+        return csl::references(events, book, page);
+    }
     let mut out = vec![];
     let mut events = events.into_iter();
     while let Some(event) = events.next() {
@@ -564,6 +606,24 @@ pub(crate) fn references(
 }
 pub(crate) fn search(book: &Publication) -> String {
     let bib = book.bibliography.as_ref().unwrap();
+    if bib.csl.is_some() {
+        return format!(
+            "{} {}",
+            bib.title,
+            bib.references
+                .iter()
+                .map(|r| format!(
+                    "{} {}",
+                    r.first_field
+                        .as_ref()
+                        .map(|n| csl::plain(n))
+                        .unwrap_or_default(),
+                    r.text
+                ))
+                .collect::<Vec<_>>()
+                .join(" ")
+        );
+    }
     format!(
         "{} {}",
         bib.title,
@@ -584,6 +644,9 @@ pub(crate) fn html(book: &Publication) -> String {
     let escape = markdown::escape;
     if bib.references.is_empty() {
         return "<p>No references cited.</p>".into();
+    }
+    if bib.csl.is_some() {
+        return csl::bibliography_html(bib);
     }
     format!(
         "<ol class=\"zellij-bibliography\">{}</ol>",
@@ -613,6 +676,9 @@ pub(crate) fn tree(book: &Publication) -> Value {
     let bib = book.bibliography.as_ref().unwrap();
     if bib.references.is_empty() {
         return node("p", json!({}), vec![text("No references cited.")]);
+    }
+    if bib.csl.is_some() {
+        return csl::bibliography_tree(bib);
     }
     node(
         "ol",
