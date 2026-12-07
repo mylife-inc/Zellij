@@ -154,12 +154,18 @@ locked Wasm engine and its audited import functions. No arbitrary JS is accepted
 Further resource/isolation qualification, crash handling, process-level
 cancellation integration and independent review remain necessary for production.
 
-The ten tests exercise hash corruption, input links, host-file/environment/shell
+The tests exercise hash corruption, input links, host-file/environment/shell
 denial, unavailable Lua socket modules, oversized and initial virtual writes, console and
 guest-heap limits, endless-guest
 termination/recovery, nonzero TeX status and output preservation. Socket modules
 are unavailable in this format; this test does not claim to have made a socket
 connection and then observed network filtering.
+
+The 512 MiB Wasm bound caps both guest resize requests and the locked glue's
+geometric growth ceiling. A real Lua allocation/recovery regression reaches the
+boundary, releases its temporary data and completes a PDF; the resulting actual
+heap must remain within the cap. A missing reviewed glue hook is fatal. This is
+a guest-memory limit, not a limit on total process RSS.
 
 The console regressions lower the budget to 32 KiB for quick real-engine
 test; the normal cap remains 8 MiB. Budget violations notify the supervisor

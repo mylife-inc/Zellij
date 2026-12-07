@@ -34,6 +34,15 @@ sites pass; native matrix qualification and pack publication are still pending.
 This work is not in published rc.28. Import compatibility follows font acceptance;
 the universal-section syntax discussion remains ahead of its implementation.
 
+**2026-12-07: PDF heap boundary correction prepared**
+
+The subsequent [heap-boundary correction](specs/zellij-pdf-heap-boundary-2026-12-07.md)
+is implemented with a failing-before/passing-after real-compiler regression.
+The old adapter could reserve 552,861,696 bytes despite its 512 MiB request cap;
+the correction also bounds the glue's growth ceiling. Local compiler and
+reproducible-format checks pass; hosted qualification remains required. This
+does not increase resource limits or replace a published runtime.
+
 **2026-12-07: PDF font fidelity qualified and merged**
 
 The [font-shape record](specs/zellij-pdf-font-shapes-2026-12-07.md) retains the

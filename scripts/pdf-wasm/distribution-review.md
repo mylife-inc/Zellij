@@ -147,3 +147,20 @@ Only `probe.mjs` differed from the prior bound inputs before adding this review
 note. Refresh those two file hashes and the review date; preserve every source,
 component, license, notice and publication/retention condition. Full matching-
 source and paired-package verification remain mandatory before publication.
+
+## 7 December 2026 heap-boundary review
+
+The PDF-only adapter's `pass.mjs` now caps the locked Emscripten glue's own
+`getHeapMax` hook at the existing 512 MiB guest limit, in addition to bounding
+the requested resize and reported guest maximum. The glue's geometric growth
+could previously reserve extra capacity beyond a permitted request. A real
+Lua allocation/recovery regression observes 552,861,696 bytes with the old
+adapter and remains within 536,870,912 bytes with the correction. Missing hooks
+fail closed. The compiler bytes, imports, resource limits, source archives,
+dependencies, linked components and license scope are unchanged.
+
+Only `pass.mjs` differs from the prior bound inputs before adding this review
+note. Refresh those two file hashes while preserving all original sources,
+notices and publication/retention conditions. The existing PDF-only GPL-2.0-only
+authorization applies. Full source correspondence, format reproduction and
+paired-package checks remain required before publication.
