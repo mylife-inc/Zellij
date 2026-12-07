@@ -265,14 +265,19 @@ export function NavBarClient({ model }: { model: NavModel }) {
 
   const onOverflowChange = useCallback((previous: number, next: number) => {
     const focused = document.activeElement;
+    // A previous layout may have removed the focused control while its restore
+    // task is still queued. Carry that live intent into the newest layout;
+    // otherwise its obsolete count can never match the committing effect.
+    let restore = focusAfterResize.current !== null && focused === document.body;
     if (focused && menuBarRef.current?.contains(focused)) {
       const index = focused.closest<HTMLElement>('[data-nav-index]')?.dataset.navIndex;
-      if (index === 'more' || (index !== undefined && Number(index) >= next)) {
-        focusAfterResize.current = {
-          target: next < model.items.length ? 'more' : Math.min(previous, next - 1),
-          count: next,
-        };
-      }
+      restore ||= index === 'more' || (index !== undefined && Number(index) >= next);
+    }
+    if (restore) {
+      focusAfterResize.current = {
+        target: next < model.items.length ? 'more' : Math.min(previous, next - 1),
+        count: next,
+      };
     }
     closeMenu();
     cancelSwitch();
