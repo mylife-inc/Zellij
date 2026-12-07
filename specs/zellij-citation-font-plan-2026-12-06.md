@@ -2,7 +2,8 @@
 
 Status: native BibTeX input is implemented for the existing numeric presentation;
 it is qualified and merged through PR #298. [Custom CSL processing](zellij-custom-csl-2026-12-06.md)
-is now implemented and under hosted qualification. Broader fonts remain planned.
+is qualified and merged through PR #301. Broader fonts pass local feasibility;
+CLI integration remains next.
 None of this phase is in published rc.28.
 See [the BibTeX implementation record](zellij-bibtex-input-2026-12-06.md).
 
@@ -171,3 +172,16 @@ system-installed faces or variable-font conversion on the user's machine.
 Platform clarification: `file` identifies the native prototype as x86_64; the
 earlier Mac ARM label was incorrect. The size observation is for that isolated
 Mac Intel probe, not a measurement of the incremental CLI cost.
+
+## 7 December implementation checkpoint
+
+[Custom CSL integration](zellij-custom-csl-2026-12-06.md) is qualified and merged
+through PR #301, including the bounded original-input adapters and shared output
+model described above. Its exact supported boundaries and retained failures are
+recorded there. The earlier feasibility prose remains a dated design baseline.
+
+[Expanded font feasibility](zellij-font-feasibility-2026-12-07.md) now verifies
+four candidate families and 16 original faces in real cached PDF and offline
+browser loading. That record includes provenance, sizes and the current source
+integration map. Downloaded packs, shared selections, actual rich output and
+native-platform qualification are still to implement before the next candidate.

@@ -5,7 +5,7 @@ tests only. Keep third-party project identities, local case studies and delivery
 details out of tracked files, pull requests, release notes, logs and artifacts.
 External test projects are not Zellij deliverables or product backlog.
 
-Last refreshed: **2026-12-06**. Initial review baseline: local `main` at
+Last refreshed: **2026-12-07**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
 
 **2026-12-06: expanded required pre-1.0 work**
@@ -21,16 +21,30 @@ Keep the universal-section design discussion before its implementation and
 provider verification at the end. Preserve original failures and avoid claiming
 that later passing runs prove their cause or establish zero bugs.
 
-**2026-12-06: custom CSL implementation under qualification**
+**2026-12-07: custom CSL qualified and merged; font integration next**
 
-The [CSL implementation record](specs/zellij-custom-csl-2026-12-06.md) adds local
-styles/parents/locales, shared structured web/search/PDF formatting and occurrence-
-specific note handling. Numeric defaults remain unchanged. Fifteen focused tests,
-strict workspace Clippy, engine tests, typechecks and relocated browser checks pass.
-Date-boundary panics and unsupported range behavior in the selected dependencies
-are guarded before formatting; ranges/open/literal-only dates require the numeric
-presentation. Source/PDF hosted qualification and merge remain pending. No new
-candidate is published; broader downloadable fonts follow this work.
+The [CSL record](specs/zellij-custom-csl-2026-12-06.md) covers local styles,
+parents/locales, shared structured web/search/PDF formatting and occurrence-specific
+notes. PR #301 merges source `a626835` as `878ec15`, with identical trees. All 38
+source jobs and nine PDF jobs pass, including six native platforms and installer
+lifecycles. The Rust workspace passes 891 tests; upstream parser/processor suites
+pass 61/57. The actual Mac Intel archive passes style/locale/malformed-date and
+1,000-entry/5,000-citation checks with an empty PATH; compressed size is 11,259,336
+bytes. Numeric defaults remain unchanged. Custom styles reject unsupported date
+ranges/open/literal-only dates rather than losing information.
+
+The source browser report retains one flaky WebKit focus-fixture result (two
+failed attempts then a pass). The [separate fixture correction](specs/zellij-browser-frame-pause-2026-12-07.md)
+tracks callbacks before the test's pause; original traces and controlled evidence
+remain retained. Its hosted qualification is pending. Historical browser causes
+remain separate and unproven.
+
+The [expanded-font feasibility record](specs/zellij-font-feasibility-2026-12-07.md)
+proves 16 original static faces across Source Serif, Cormorant, IBM Plex Sans and
+IBM Plex Mono in offline cached PDF and Chromium/WebKit file pages. Download/cache
+integration, coordinated book/print settings, rich-site application and native
+qualification still require implementation. No new candidate is published; rc.28
+remains current.
 
 **2026-12-06: overflow focus retargeting qualified and merged**
 
