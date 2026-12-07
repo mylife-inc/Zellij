@@ -588,7 +588,7 @@ fn compile(
     } else {
         None
     };
-    let hosted_files = if hosted {
+    let mut hosted_files = if hosted {
         Some(hosted::emit(
             &config,
             &presentation,
@@ -601,6 +601,17 @@ fn compile(
         None
     };
     let mut files = BTreeMap::<Utf8PathBuf, Vec<u8>>::new();
+    if publication
+        .as_ref()
+        .and_then(|book| book.bibliography.as_ref())
+        .is_some_and(|bibliography| bibliography.source.ends_with(".bib"))
+    {
+        let notices = include_bytes!("../assets/bibtex-notices.txt").to_vec();
+        files.insert("_zellij/bibtex-notices.txt".into(), notices.clone());
+        if let Some(hosted) = &mut hosted_files {
+            hosted.insert("assets/bibtex-notices.txt".into(), notices);
+        }
+    }
     for ((index, page), events) in pages.iter().enumerate().zip(rewritten) {
         let mut body = String::new();
         let highlighted = diagnostics.capture(

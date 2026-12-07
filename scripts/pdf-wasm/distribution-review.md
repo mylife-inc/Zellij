@@ -106,3 +106,21 @@ Relevant original terms include [GPLv2 section 3](https://www.gnu.org/licenses/o
 [LPPL 1.3c](https://www.latex-project.org/lppl/lppl-1-3c/). The exact versions and
 component-specific notices are preserved in the package rather than replaced by
 these links or this review summary.
+
+
+## 6 December 2026 acquisition-metadata review
+
+The mutable upstream license-manifest URL began serving metadata for another
+engine release. Its immutable copy at the already-pinned upstream commit
+`1334ff2f6df172fbbb2dfee11dfafebc8b921817` is byte-identical to the reviewed
+3564-byte manifest (`2fcf3ab799a5542f3082154abb5b5e8f975357d5d52b43b5efc49d8ef346072b`).
+All five engine resources were independently downloaded and checked against
+their existing sizes and SHA-256 values. Only the manifest acquisition URL
+changes in `lock.json`; the engine release, compiler, format, source archive,
+packages, notices, linked components and granted permissions remain unchanged.
+
+This review refreshes the bound hash of `lock.json`, its derived runtime-lock
+fingerprints in the three source inventories, and this review record, preserving the 25 November component/source review and the owner's
+24 November PDF-only adapter authorization. Existing runtime/source releases
+are not rewritten. The full source/paired-package verifier remains required
+before new publication; checksum mismatches remain fatal, without retries.

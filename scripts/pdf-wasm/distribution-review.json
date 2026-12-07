@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "decision": "reviewed-for-paired-distribution",
-  "reviewedOn": "2026-11-25",
+  "reviewedOn": "2026-12-06",
   "conditions": [
     "Publish the exact matching source archive beside every runtime, with equivalent access and checksums.",
     "Retain matching source and notices while either release repository offers the runtime, including after sealing.",
@@ -11,13 +11,13 @@
   ],
   "inputs": {
     "files": {
-      "lock.json": "8c748563406d4843574f152d128791fd9de4c7e22a04cba8945c9a0b72014efa",
+      "lock.json": "5323610aed0bd31904d19dd3c399fc9d4ff6a0b3b2412ffe98689af7dfb5b6a9",
       "format-inputs.json": "c2b576c36bab08184facbaf6ebd7f9e6028f17b288f524a855771aa699215772",
       "font-inputs.json": "2397beecdfca33ec12231dd06dc09a03672f9eee080950c1b0e0b813085791eb",
       "source-policy.json": "fb32044709664feacb187b86ac30deb542c86ef6f068b43d1d5a8b4cecd307e5",
-      "sources.lock.json": "71462f5da128edb258650d457a006d7c7c69ab98802691d587b9bf63e9d5ebfc",
-      "format-sources.lock.json": "b6f8f9e1ab26b708edf52d226ed6ee1dc07dd665d129492ba5a5d8dac821b721",
-      "font-sources.lock.json": "a89e490ef6b32d1c1a23d8be8f2c5594b985498195d354aa3868b8dc71e61efc",
+      "sources.lock.json": "42068fe2701f24bfbec62c9724f7f0b6eae737d4bbdae9ddd1622cf929b47d87",
+      "format-sources.lock.json": "ec0d7fe37d20f3e8e71b0fd0a323ad110c6dcd612bc0fd5ebe8898aa5d0c54b0",
+      "font-sources.lock.json": "a357ce4352542a6535a82760e8146cdac4b30b60ba7d1ab5698f99a83126d62a",
       "LICENSE": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
       "LICENSE-SCOPE.md": "e2eaa65aeea6d1e4646a7542c4cf4a9098b0c47ba4a8ccc976eca2033b23511e",
       "NOTICE": "2854587a108db65fc4456c378c0ac3436412fafa5de3c1d6fa53644f00cbf431",
@@ -25,7 +25,7 @@
       "relink-proof.patch": "ee0f9e4f160375fc0d6a06f01aa1b8ab14d499b3e2f701ee970a3dfc5555b307",
       "relink-link-inputs.txt": "3bd48158d89d8a4aabee4685af82d5e25b799da12fd10ac2050d4675388fc9fc",
       "relink.mjs": "02449ba8fef179671da1f0d5ce445f873a697135b1833a373409aa1b9711e8ed",
-      "distribution-review.md": "4aeb417c8b05c4d31ba0418549c15524a06cd497f011fb3d6a4d77b46764ccdf",
+      "distribution-review.md": "ffe015ec7412419ffcac15bc4817e71ed255c2bb7e7984bbc2f4eb3bc3df4cf9",
       "release-notices.md": "5f57f6073a799fe3c02dd2a1082f5afc8305383389de5a555c7dae0c7f9d693f",
       "release-sources.md": "6c8b6726c0f79acbf43195eff6b63cd964de0e5d53524a0eadc54e9069f27c38",
       "bundle.mjs": "a77853078839417a2754100568656827f5180831cef6d93e3b66f99d4396d5ba",

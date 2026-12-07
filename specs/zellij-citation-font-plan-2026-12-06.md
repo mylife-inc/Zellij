@@ -1,12 +1,14 @@
 # Citation and font implementation notes — 6 December 2026
 
-Status: preparatory design and isolated native prototype only. These capabilities
-are required by the pre-1.0 roadmap, but are not integrated or released yet.
+Status: native BibTeX input is implemented for the existing numeric presentation;
+qualification is in progress. Custom CSL processing and broader fonts remain
+preparatory design/prototype work. None of this phase is in published rc.28.
+See [the BibTeX implementation record](zellij-bibtex-input-2026-12-06.md).
 
 ## Preserve the working book pipeline
 
 `zellij-core/src/book.rs` validates the manifest. `zellij-docs/src/bibliography.rs`
-currently accepts CSL-JSON and resolves numeric citations once in reading order.
+accepts CSL-JSON and BibTeX and resolves numeric citations once in reading order.
 Its results feed portable HTML, the hosted document tree, search and PDF TeX.
 `book.rs::revision` includes the original catalog bytes. Keep one resolution
 pass; independent browser and LaTeX citation processors would drift.

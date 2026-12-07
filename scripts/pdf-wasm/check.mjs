@@ -1,3 +1,4 @@
+import { useBibTeX } from '../fixtures/bibtex.mjs';
 // Repository-owned manuscripts only. Output is evidence, never a CLI release.
 import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
@@ -75,6 +76,10 @@ try {
     cpSync(`scripts/fixtures/${name}`, manuscript, { recursive: true });
     await check(name, manuscript);
   }
+  const bibtex = path.join(root, 'bibtex');
+  cpSync('scripts/fixtures/bibliography', bibtex, { recursive: true });
+  useBibTeX(bibtex);
+  await check('bibtex', bibtex);
   const links = path.join(root, 'link-layout');
   mkdirSync(path.join(links, 'content'), { recursive: true });
   writeFileSync(path.join(links, 'zel.yaml'), JSON.stringify({ version: 1, renderer: 'portable',
