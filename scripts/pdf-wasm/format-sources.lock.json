@@ -24,7 +24,7 @@
       "evidence": "The TeX Live 2012 final archives (revision 16864) retain the unchanged 3.3 source and documentation; source hashes and all four original component files are preserved. See specs/zellij-pdf-original-url-2026-11-24.md."
     }
   ],
-  "runtimeLockSha256": "0368bbeed9b098009cd24c3e3beb10ff818e4012133cb8b705c8f5450e2b2189",
+  "runtimeLockSha256": "dae4e1b73e7e26bca964ed5cac79cddff4613c8f227f3de3ea7720e16c819795",
   "policySha256": "73197c47b5092144dc6cef6d8b07816a232f2f5bd0cddc6bd88d024bfa550cbc",
   "metadata": [
     {

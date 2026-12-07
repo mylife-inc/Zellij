@@ -103,3 +103,14 @@ Compiler/format bytes, matching-source archive, approved terms, and checksum,
 retry and timeout enforcement remain unchanged. All nine existing download
 regressions pass. This corrects acquisition provenance; it does not accept the
 new upstream manifest or silently update the compiler.
+
+
+The next head `ef98f4f` exposes the expected stale-review gate in PDF run
+`47720204297`, job `146305858801`: the URL-only lock change also changes bound
+inventory fingerprints. Regeneration from the preserved original archives
+changes only `runtimeLockSha256` in each of the three source inventories. A dated
+acquisition review refreshes those hashes, the runtime lock and the explanatory
+review document; all component/source/license selections and conditions remain
+unchanged. Full archive-backed replay matches the resulting reviewed inventory
+exactly: 65 packages, 143 notices and 14 linked components. All 52 source-verifier
+failure tests pass. Neither failed run is represented as successful qualification.
