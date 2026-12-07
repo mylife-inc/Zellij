@@ -62,7 +62,7 @@ export async function compile(bundleRoot, inputRoot, output, { format, metadata,
       await writeFile(path.join(stage, `pass-${pass}.log`), result.log);
     }
     const text = new TextDecoder().decode(result.log);
-    if (text.includes('Some font shapes were not available')) {
+    if (text.includes('Some font shapes were not available') || text.includes('LaTeX Font Warning: Font shape')) {
       throw new Error('Requested PDF font shape is unavailable; choose a compatible font (for Latin small caps, set pdf.style.body-font: libertinus)');
     }
     for (const marker of ['Missing character:', 'Undefined control sequence', 'undefined references', 'undefined citations',

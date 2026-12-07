@@ -20,8 +20,8 @@ as having caught it.
 
 ## Correction
 
-The CLI finalization path and cached compiler adapter now reject the font-shape
-substitution summary. The error asks for a compatible font and identifies the
+The CLI finalization path and cached compiler adapter now reject individual
+font-shape substitution warnings as well as the final substitution summary. The error asks for a compatible font and identifies the
 existing Libertinus option for Latin small capitals. Failure happens before
 output publication; no web/PDF replacement occurs. Existing successful builds
 without substituted shapes retain their settings and typography.
@@ -64,3 +64,15 @@ Its missing-face substitution is rejected by the same finalization guard, rather
 than silently rendering ordinary weight. Native adapter and real cached-compiler
 negative cases cover this path. Oblique input, checked separately, is already
 rejected by the upstream CSL reader and is not claimed as supported.
+
+A further six-face prototype finds that italic small-cap substitution emits
+individual `LaTeX Font Warning: Font shape` diagnostics without the final summary.
+The original summary-only guard therefore still accepted that PDF. Its source,
+PDF/log hashes and six warnings are retained in the evidence record. Both guards
+and the independent PDF assertion now reject individual warnings too. A native
+CLI regression fails before and passes after, preserving the prior output. A real
+compiler regression uses the already included Libertinus files with the combined
+shape deliberately omitted; it verifies an individual warning, absence of the
+summary and rejection without publishing a partial PDF. No external font files
+are added to runtime or test distributions. This does not claim support for
+every combination of shapes in every font.

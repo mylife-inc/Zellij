@@ -5,7 +5,7 @@ import path from 'node:path';
 export function checkCslPdf(pdf,kind,captures) {
   const buildLog=path.join(path.dirname(pdf),'build.log');
   const log=readFileSync(existsSync(buildLog)?buildLog:path.join(path.dirname(pdf),'book.log'),'utf8');
-  assert(!log.includes('Some font shapes were not available'),'CSL formatting must not silently substitute font shapes');
+  assert(!log.includes('Some font shapes were not available') && !log.includes('LaTeX Font Warning: Font shape'),'CSL formatting must not silently substitute font shapes');
   execFileSync('qpdf',['--check',pdf]);
   const text=execFileSync('pdftotext',['-layout',pdf,'-'],{encoding:'utf8'});
   const words=text.replace(/\s+/g,' ');

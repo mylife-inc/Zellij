@@ -122,3 +122,27 @@ test('a typesetting error never becomes a successful partial PDF or replaces out
     assert(!existsSync(path.join(root, 'new-output')));
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
+
+test('an individual font-shape substitution rejects output even without a final summary', { timeout: 240_000 }, async () => {
+  const root = mkdtempSync(path.join(tmpdir(), 'zel-probe-font-shape-'));
+  try {
+    const input = path.join(root, 'input');
+    mkdirSync(path.join(input, 'fonts'), { recursive: true });
+    for (const name of ['LibertinusSerif-Regular.otf', 'LibertinusSerif-Italic.otf']) {
+      copyFileSync(new URL('../../cli/crates/zellij-docs/assets/print-fonts/libertinus/' + name, import.meta.url), path.join(input, 'fonts', name));
+    }
+    // Deliberately omit the combined shape from an otherwise usable family.
+    // LaTeX falls back to upright small caps and emits only an individual warning.
+    writeFileSync(path.join(input, 'book.tex'), String.raw`\documentclass{article}
+\usepackage{fontspec}
+\newfontfamily\subsetfont[Path=fonts/,UprightFont=LibertinusSerif-Regular.otf,ItalicFont=LibertinusSerif-Italic.otf,ItalicFeatures={SmallCapsFont={}}]{LibertinusSerif-Regular.otf}
+\begin{document}{\subsetfont\textsc{\textit{A combined shape.}}}\end{document}`);
+    const pass = await runPass(bundle, loadInputs(input));
+    const log = new TextDecoder().decode(pass.log);
+    assert(log.includes('LaTeX Font Warning: Font shape'));
+    assert(!log.includes('Some font shapes were not available'), 'The regression must cover the missing-summary path');
+    const output = path.join(root, 'output');
+    await assert.rejects(compile(bundleRoot, input, output), /font shape.*unavailable/i);
+    assert(!existsSync(output), 'A readable PDF with lost formatting must not be published');
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});

@@ -128,8 +128,10 @@ before new publication; checksum mismatches remain fatal, without retries.
 
 ## 7 December 2026 font-shape validation review
 
-The PDF-only adapter's `probe.mjs` now rejects the LaTeX summary indicating that
-requested font shapes were unavailable and substituted. This is an output-
+The PDF-only adapter's `probe.mjs` now rejects both the LaTeX summary and
+individual font-shape warnings indicating that requested shapes were unavailable
+and substituted. A real compiler case confirms that an individual warning can
+appear without the final summary. This is an output-
 validation change with an actionable font-selection diagnostic. It adds no
 compiler code, TeX resources, font programs, dependencies or linked libraries;
 it does not alter worker isolation, execution permissions or license scope.

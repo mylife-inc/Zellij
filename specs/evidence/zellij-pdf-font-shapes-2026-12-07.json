@@ -102,6 +102,42 @@
       "pdf_run": 47743508390,
       "docs_run": 47743508391,
       "finding": "superseded by the separately reproduced light-weight omission correction"
+    },
+    {
+      "head": "5b8cf91dd03bae5ebb532cbaeb16da4a0928c4da",
+      "source_run": 47744521491,
+      "pdf_run": 47744521492,
+      "docs_run": 47744521444,
+      "finding": "superseded after the no-summary font-shape warning was reproduced; source correspondence passed on this head; final full qualification remains mandatory"
     }
-  ]
+  ],
+  "individual_warning_follow_up": {
+    "scope": "local font-shape combination feasibility, not CLI integration",
+    "families": [
+      "source-serif",
+      "cormorant"
+    ],
+    "small_caps_faces": [
+      "regular",
+      "bold",
+      "italic",
+      "bold-italic",
+      "light",
+      "light-italic"
+    ],
+    "substitution": true,
+    "passes": 3,
+    "pdf_sha256": "0176ba8a766a30516598bcad3d6381999ac58c80e31a5f74dc01a09e6c4980a2",
+    "pdf_bytes": 22786,
+    "individual_warning_count": 6,
+    "final_summary_present": false,
+    "finding": "Six italic-small-cap requests substitute upright small caps; individual warnings occur without the final summary. Earlier summary-only guard misses this case.",
+    "log_sha256": "83b36a0104216c69c44d97d531bf006e7921fddd270c2cab0961e9681d5ca287",
+    "native_before": "one focused failure: old code returns success and publishes substituted PDF",
+    "native_after": "all 11 PDF export tests pass",
+    "real_compiler_regression": "pass: isolated individual warning, no final summary, compile rejects and leaves no output",
+    "source_package_tests": 52,
+    "clippy": "pass",
+    "positive_pdf_logs": "all three prior corrected PDFs contain neither individual nor summary substitution warnings"
+  }
 }
