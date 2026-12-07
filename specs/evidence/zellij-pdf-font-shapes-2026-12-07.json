@@ -1,0 +1,84 @@
+{
+  "original_source": "a62683504175e0439e16976283f67720e90250e2",
+  "original_run": 47736665373,
+  "original_artifact": 16024977639,
+  "finding": "All three accepted CSL PDFs contain font-shape substitution despite passing extracted-text/font-embedding checks.",
+  "original_samples": {
+    "author-date": {
+      "pdf_sha256": "aab5d12cec1647d63cab19e5b36769ef74c2fa249f6022d728839e13438f4366",
+      "log_sha256": "c1217b21449bd22ef4f918d10d48b9727aa42f5f5485baf893ba9425fbd59690",
+      "warnings": [
+        "LaTeX Font Warning: Font shape `TU/LatinModernRoman(0)/m/sc' undefined",
+        "(Font)              using `TU/LatinModernRoman(0)/m/n' instead on input line 70",
+        ".",
+        "",
+        "LaTeX Font Warning: Some font shapes were not available, defaults substituted.",
+        "",
+        ")",
+        ""
+      ]
+    },
+    "note": {
+      "pdf_sha256": "23d020ee0f80ac50b865374cc6a61bce4910f39f80232b001f3770f5a168484b",
+      "log_sha256": "d8bb36f7d724d41247e7fae16c05ef7c27f68ad0704a28494b5ed180189c1744",
+      "warnings": [
+        "LaTeX Font Warning: Font shape `TU/LatinModernRoman(0)/m/sc' undefined",
+        "(Font)              using `TU/LatinModernRoman(0)/m/n' instead on input line 80",
+        ".",
+        "",
+        "LaTeX Font Warning: Some font shapes were not available, defaults substituted.",
+        "",
+        ")",
+        ""
+      ]
+    },
+    "numeric": {
+      "pdf_sha256": "d76169becce5f8f6a497cc286ad24ebf68f8fcc348196f6e2411cbc32e22ba69",
+      "log_sha256": "30d8a5645a295b220bbce4f24c10aa73e6b2e0486f484e35960e6e92cd895f58",
+      "warnings": [
+        "LaTeX Font Warning: Font shape `TU/LatinModernRoman(0)/m/sc' undefined",
+        "(Font)              using `TU/LatinModernRoman(0)/m/n' instead on input line 74",
+        ".",
+        "",
+        "LaTeX Font Warning: Some font shapes were not available, defaults substituted.",
+        "",
+        ")",
+        ""
+      ]
+    }
+  },
+  "local_fixed": {
+    "author-date": {
+      "sha256": "0bebefe424a3507087195dc8e2d1cfdcda88e510d865ac9390337399162c704e",
+      "bytes": 20346,
+      "shape_substitution": false,
+      "text": "pass",
+      "embedded_subset_unicode_fonts": "pass"
+    },
+    "note": {
+      "sha256": "404816c4857465c0ced3656ee6e66371384ce0ac6f889c7cba74739a906dc7d2",
+      "bytes": 20786,
+      "shape_substitution": false,
+      "text": "pass",
+      "embedded_subset_unicode_fonts": "pass"
+    },
+    "numeric": {
+      "sha256": "c5f449a411437a0d2ffe78bf56164d442da69da90feb14f7b51382ca5acae0f5",
+      "bytes": 19284,
+      "shape_substitution": false,
+      "text": "pass",
+      "embedded_subset_unicode_fonts": "pass"
+    },
+    "sans_negative": {
+      "rejected": true,
+      "unpublished": true,
+      "log_sha256": "1fcb5c76b7639f1969251022387338419392fbdae00dbadc97db1587c8a11297"
+    }
+  },
+  "local_tests": {
+    "pdf_export": 11,
+    "clippy": "pass",
+    "visual": "Libertinus author-date bibliography small capitals verified",
+    "intermediate_failure": "An added failing-output case required both cleanup-count assertions to increase by one; first local run 10 passed/one failed, corrected run all 11 pass."
+  }
+}

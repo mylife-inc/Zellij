@@ -396,6 +396,11 @@ fn finish(
     stop: &AtomicBool,
 ) -> Result<zellij_docs::pdf::Prepared> {
     let text = String::from_utf8_lossy(&log);
+    if text.contains("Some font shapes were not available") {
+        return Err(failed(
+            "requested PDF font shape is unavailable; choose a compatible font (for Latin small caps, set pdf.style.body-font: libertinus)",
+        ));
+    }
     for marker in [
         "Missing character:",
         "Undefined control sequence",

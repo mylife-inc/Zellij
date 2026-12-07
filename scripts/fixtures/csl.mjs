@@ -18,6 +18,9 @@ book:
     source: references.json
     style: style.csl
     include-uncited: true
+pdf:
+  style:
+    body-font: libertinus
 `);
   copyFileSync(path.join(fixtures,kind+'.csl'),path.join(root,'content/style.csl'));
   copyFileSync(path.join(fixtures,'references.json'),path.join(root,'content/references.json'));

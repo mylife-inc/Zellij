@@ -547,6 +547,22 @@ bare-language `fr` locale. This controls citation terms and dates;
 book language and chapter labels are separate settings. Duplicate locale languages
 are rejected.
 
+**PDF fonts and small capitals.** A font must provide the shapes requested by
+its CSL style. For Latin text with small capitals, merge this into `zel.yaml`:
+
+```yaml
+pdf:
+  style:
+    body-font: libertinus
+```
+
+Libertinus is already included; this needs no font download or host installation.
+The default Latin Modern serif and sans choices do not provide the small-cap
+shape in the current PDF toolchain. Zellij rejects font-shape substitution and
+keeps the previous output instead of silently dropping the requested formatting.
+Web rendering is unchanged. Arabic print continues to use Amiri; do not select
+Libertinus for Arabic text.
+
 **Current input boundaries.** Custom styles allow 1–1,000 citable entries,
 5,000 citation occurrences and 10,000 cited items. Catalogs remain limited to
 8 MiB, with at most 64 people in each name field and 16 KiB per text field. Style/locale files are at most 1 MiB each; up to 16 external locale files

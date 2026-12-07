@@ -159,9 +159,18 @@ fn container_contract_receipt_cleanup_and_failure_preservation() {
         ("1", "clean"),
         ("0", "Missing character: lost glyph"),
         ("0", "Overfull \\hbox"),
+        (
+            "0",
+            "LaTeX Font Warning: Some font shapes were not available, defaults substituted.",
+        ),
     ] {
         let result = run(&["build", "--pdf"], exit, log);
         assert_eq!(result.status.code(), Some(3), "{result:?}");
+        if log.contains("font shapes") {
+            assert!(
+                String::from_utf8_lossy(&result.stderr).contains("pdf.style.body-font: libertinus")
+            );
+        }
         assert_eq!(before, fs::read(root.join("site/index.html")).unwrap());
         assert_eq!(
             pdf,
@@ -176,7 +185,7 @@ fn container_contract_receipt_cleanup_and_failure_preservation() {
             .unwrap()
             .lines()
             .count(),
-        5
+        6
     );
     // Cancel our own fixture child only after its runtime invocation starts.
     let mut child = command(root)
@@ -223,7 +232,7 @@ fn container_contract_receipt_cleanup_and_failure_preservation() {
             .unwrap()
             .lines()
             .count(),
-        6
+        7
     );
     // Each supported rootless runtime maps the caller to container UID/GID 0.
     // Explicit userns=host prevents custom per-container remapping of bind mounts.
