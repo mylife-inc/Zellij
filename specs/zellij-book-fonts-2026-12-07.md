@@ -128,6 +128,25 @@ label the feature as development source after rc.28.
 The [local evidence](evidence/zellij-book-fonts-local-2026-12-07.json) retains
 PDF identities and pass memory measurements without local filesystem paths.
 
+## Hosted Windows finding
+
+At `dd5cc669`, source run `47763503764`, Windows job `146443396481`
+failed the new configuration test because `Utf8Path::join` produced a backslash
+in the logical output `_zellij/book-fonts\fonts.css`. The existing publication
+validator correctly rejected it. Font output keys now use explicit forward
+slashes for both CSS and original-file entries; cache/source filesystem paths
+still use native joins. The existing failing Windows test is the regression.
+Hosted verification of the correction remains required.
+
+The same source run's rich-font fixture (job `146443396275`) checked every
+FontFace, including the engine's optional `local('Arial')` / `local('Times New
+Roman')` fallback declarations. Those local OS faces are absent on the Linux
+runner; they are not the downloaded fonts. The assertion now scopes errors to
+the explicitly selected families and still requires every requested real face
+to load, correct computed roles, no page errors and zero HTTP requests. The
+original failure is retained. Pinned archives reproduced successfully on this
+Linux runner before the browser fixture failed.
+
 ## Required qualification before acceptance
 
 Complete source checks and native Windows/macOS/Linux runs, actual installed

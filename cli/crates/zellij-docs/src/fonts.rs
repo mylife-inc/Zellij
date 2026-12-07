@@ -1,5 +1,5 @@
 //! Selected, verified font bytes. The publication library never downloads fonts.
-use camino::{Utf8Path, Utf8PathBuf};
+use camino::Utf8PathBuf;
 use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
 use zellij_core::{
@@ -132,7 +132,7 @@ pub(crate) fn web_files(
         if let Some(assets) = assets {
             for (name, bytes) in assets.files(family)? {
                 files.insert(
-                    Utf8Path::new(prefix).join(family.id()).join(name),
+                    format!("{prefix}/{}/{name}", family.id()).into(),
                     bytes.clone(),
                 );
             }
@@ -160,7 +160,8 @@ pub(crate) fn web_files(
             if role == "code" { "monospace" } else { "serif" }
         ));
     }
-    files.insert(Utf8Path::new(prefix).join("fonts.css"), css.into_bytes());
+    // These are publication paths, not host filesystem paths.
+    files.insert(format!("{prefix}/fonts.css").into(), css.into_bytes());
     Ok(files)
 }
 

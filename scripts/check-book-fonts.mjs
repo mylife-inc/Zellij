@@ -68,11 +68,12 @@ try {
         const container=page.locator('.zellij-book-typography');await container.waitFor();
         const values=await container.evaluate(async el=>{
           await document.fonts.ready;
-          const loaded=await Promise.all(['Source Serif 4','Cormorant','IBM Plex Mono'].map(f=>document.fonts.load(`16px "${f}"`)));
+          const selected=['Source Serif 4','Cormorant','IBM Plex Mono'];
+          const loaded=await Promise.all(selected.map(f=>document.fonts.load(`16px "${f}"`)));
           return {body:getComputedStyle(el).fontFamily,heading:getComputedStyle(el.querySelector('h1')).fontFamily,
             section:getComputedStyle(el.querySelector('h2')).fontFamily,code:getComputedStyle(el.querySelector('code')).fontFamily,
             loaded:loaded.map(faces=>faces.filter(f=>f.status==='loaded').length),
-            errors:[...document.fonts].filter(f=>f.status==='error').map(f=>f.family)};
+            errors:[...document.fonts].filter(f=>f.status==='error' && selected.includes(f.family.replace(/['"]/g,''))).map(f=>f.family)};
         });
         assert(values.body.includes('Source Serif 4'),JSON.stringify(values));assert(values.heading.includes('Cormorant'),JSON.stringify(values));
         assert(values.section.includes('Cormorant'),JSON.stringify(values));assert(values.code.includes('IBM Plex Mono'),JSON.stringify(values));

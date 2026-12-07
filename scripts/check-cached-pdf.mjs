@@ -130,8 +130,14 @@ try {
   const overridden = await json(path.join(fontBook,'site/_zellij/pdf/pdf.json'));
   assert.equal(overridden.revision,fontReceipt.revision);
   assert.notEqual(overridden.source_sha256,fontReceipt.source_sha256);
+  const lastPdf = await readFile(path.join(fontBook,'site/_zellij/pdf/book.pdf'));
+  const unsupportedStyle = path.join(fontBook,'content/style.csl');
+  await writeFile(unsupportedStyle,(await readFile(unsupportedStyle,'utf8')).replaceAll('font-weight="light"','font-weight="light" font-variant="small-caps"'));
+  await assert.rejects(run(['bp',fontBook,'--offline'],true),/font shape.*unavailable/i);
+  assert.deepEqual(await readFile(path.join(fontBook,'site/_zellij/pdf/book.pdf')),lastPdf);
+
   const evidence = { schemaVersion: 1, version, platform, publicDownloadVerified: Boolean(publicBase),
-    realRenderer: true, emptyPath: true, selectedFontPacks:true, offlineSelectedFonts:true, printFontOverridePreservesContentRevision:true, offlinePdfAndRichBuilds: true, privateNodeReused: true,
+    realRenderer: true, emptyPath: true, selectedFontPacks:true, offlineSelectedFonts:true, unsupportedFontShapePreservesOutput:true, printFontOverridePreservesContentRevision:true, offlinePdfAndRichBuilds: true, privateNodeReused: true,
     manifestSha256: sha(manifestBytes), ...pair };
   await mkdir(path.dirname(output), { recursive: true });
   await writeFile(output, JSON.stringify(evidence, null, 2) + '\n');
