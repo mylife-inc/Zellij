@@ -48,8 +48,10 @@ async function holdApplicationFrames(page: Page) {
     browserTimers.clearTimeout = handle => {
       if (handle !== undefined && handle < 0) pairedTimers.delete(handle); else clear(handle);
     };
-    const advance = () => new Promise<void>(resolve => request(() => request(time => {
-      for (const handle of [...callbacks.keys()]) {
+    const advance = (newestFirst = false) => new Promise<void>(resolve => request(() => request(time => {
+      const handles = [...callbacks.keys()];
+      if (newestFirst) handles.reverse();
+      for (const handle of handles) {
         const callback = callbacks.get(handle);
         callbacks.delete(handle);
         callback?.(time);
@@ -231,6 +233,33 @@ test.describe('measured overflow', () => {
       await expect(nav.locator('[data-zellij-navitem]:focus')).toHaveCount(1);
     });
   }
+
+  test('retargets overflow focus when a new measurement overtakes pending restoration', async ({ page }) => {
+    await page.setViewportSize({ width: 901, height: 900 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    await page.addStyleTag({ content: '.zellij-nav-link, .zellij-nav-probe-label { font-size: 1.25rem; }' });
+    const nav = page.getByRole('navigation', { name: 'Main', exact: true });
+    const more = nav.locator('[data-nav-index="more"] > button');
+    await expect(nav.locator('[data-nav-index]:not([data-nav-index="more"])')).toHaveCount(0);
+    await more.focus();
+    await expect(more).toBeFocused();
+    await holdApplicationFrames(page);
+    await page.setViewportSize({ width: 1600, height: 900 });
+    await page.evaluate(() =>
+      (window as unknown as { delayedFocusFrames: { advance(): Promise<void> } }).delayedFocusFrames.advance());
+    await expect(more).toHaveCount(0);
+    await expect(page.locator('body')).toBeFocused();
+    await page.setViewportSize({ width: 901, height: 900 });
+    // Let the second measurement run before the first layout's focus callback.
+    // React may register those callbacks in either order across native resizes.
+    await page.evaluate(() =>
+      (window as unknown as { delayedFocusFrames: { advance(newestFirst: boolean): Promise<void> } }).delayedFocusFrames.advance(true));
+    await expect(more).toHaveCount(1);
+    await page.evaluate(() =>
+      (window as unknown as { delayedFocusFrames: { release(): Promise<void> } }).delayedFocusFrames.release());
+    await expect(more).toBeFocused();
+  });
 
   test('reacts to larger text and retains nested destinations and external links', async ({ page }) => {
     await page.goto('/');

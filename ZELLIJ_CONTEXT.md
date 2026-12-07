@@ -21,6 +21,16 @@ Keep the universal-section design discussion before its implementation and
 provider verification at the end. Preserve original failures and avoid claiming
 that later passing runs prove their cause or establish zero bugs.
 
+**2026-12-06: additional overflow-focus race found during qualification**
+
+The [overflow retargeting record](specs/zellij-overflow-retarget-2026-12-06.md)
+preserves a first-attempt Chromium failure from BibTeX CI. A controlled ordering
+reproduces stale restoration intent in Chromium and WebKit; a source fix retargets
+that live intent to the newest layout while retaining user-focus cancellation.
+Focused checks pass; full navigation/source qualification and merge are pending.
+Do not report the original 559-pass/one-retry browser run as clean or equate this
+finding with proof of either older historical timing cause.
+
 **2026-12-06: native BibTeX input — qualification in progress**
 
 The [BibTeX record](specs/zellij-bibtex-input-2026-12-06.md) adds `.bib` catalogs
