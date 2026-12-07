@@ -56,3 +56,11 @@ The bounded input comparison confirms that only this validation file changed;
 the renewed review records its scope and retains all existing licensing/source
 conditions. It does not replace the full source-correspondence gate or authorize
 new font/compiler inputs. The initial failed run remains part of the record.
+
+A follow-up formatting regression also shows that accepted CSL light-weight text
+reaches web output but was omitted from TeX. The failing test is retained in the
+local before log; the PDF adapter now explicitly requests the light series.
+Its missing-face substitution is rejected by the same finalization guard, rather
+than silently rendering ordinary weight. Native adapter and real cached-compiler
+negative cases cover this path. Oblique input, checked separately, is already
+rejected by the upstream CSL reader and is not claimed as supported.

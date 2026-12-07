@@ -560,7 +560,10 @@ Libertinus is already included; this needs no font download or host installation
 The default Latin Modern serif and sans choices do not provide the small-cap
 shape in the current PDF toolchain. Zellij rejects font-shape substitution and
 keeps the previous output instead of silently dropping the requested formatting.
-Web rendering is unchanged. Arabic print continues to use Amiri; do not select
+Light-weight requests also remain explicit; the current four-face PDF families
+may reject them. Use a style requesting supported regular/bold weights in that
+case. Unsupported style attributes such as oblique text are rejected by the
+current CSL reader. Web rendering is unchanged. Arabic print continues to use Amiri; do not select
 Libertinus for Arabic text.
 
 **Current input boundaries.** Custom styles allow 1–1,000 citable entries,

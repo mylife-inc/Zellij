@@ -80,5 +80,28 @@
     "clippy": "pass",
     "visual": "Libertinus author-date bibliography small capitals verified",
     "intermediate_failure": "An added failing-output case required both cleanup-count assertions to increase by one; first local run 10 passed/one failed, corrected run all 11 pass."
-  }
+  },
+  "light_weight": {
+    "before_regression": "Accepted light weight absent from generated TeX; focused assertion fails.",
+    "fixed_csl_tests": 16,
+    "real_cached_negative": "rejected without output",
+    "log_sha256": "1fcb5c76b7639f1969251022387338419392fbdae00dbadc97db1587c8a11297"
+  },
+  "source_package_tests": 52,
+  "prior_qualification": [
+    {
+      "head": "15334eb5493e268d5ba01f9754516ce0375839b2",
+      "source_run": 47743112105,
+      "pdf_run": 47743111951,
+      "docs_run": 47743111916,
+      "finding": "stale adapter-review fingerprint after guard change; reviewed narrow scope and refreshed bound hashes"
+    },
+    {
+      "head": "f54ffda941ff4a7c50488d26f210d798d0244b2e",
+      "source_run": 47743508392,
+      "pdf_run": 47743508390,
+      "docs_run": 47743508391,
+      "finding": "superseded by the separately reproduced light-weight omission correction"
+    }
+  ]
 }

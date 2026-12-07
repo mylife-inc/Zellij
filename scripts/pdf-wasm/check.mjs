@@ -87,6 +87,13 @@ try {
   await assert.rejects(check('csl-unsupported-shape',unsupported),/font shape.*unavailable/i);
   assert(!existsSync(path.join(artifacts,'csl-unsupported-shape')),'An unsupported font shape must not publish a partial PDF');
   console.log('CSL unsupported font shape rejected before publication');
+  writeFileSync(unsupportedConfig,readFileSync(unsupportedConfig,'utf8').replace('body-font: serif','body-font: libertinus'));
+  const lightStyle=path.join(unsupported,'content/style.csl');
+  writeFileSync(lightStyle,readFileSync(lightStyle,'utf8').replace('font-style="italic"','font-style="italic" font-weight="light"').replace(' font-variant="small-caps"',''));
+  await assert.rejects(check('csl-unsupported-light',unsupported),/font shape.*unavailable/i);
+  assert(!existsSync(path.join(artifacts,'csl-unsupported-light')),'Light weight must not silently become regular');
+  console.log('CSL unsupported light face rejected before publication');
+
 
   const bibtex = path.join(root, 'bibtex');
   cpSync('scripts/fixtures/bibliography', bibtex, { recursive: true });
