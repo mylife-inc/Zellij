@@ -13,59 +13,83 @@ test.afterEach(async ({ page }, info) => {
   }
 });
 
-// Delay application work without stopping native resize/media delivery. A single
-// batch can commit the new menu while its focus-restoration task stays queued.
-// Hold a frame callback's paired timer too: this fixture controls callback order.
-async function holdApplicationFrames(page: Page) {
-  await page.evaluate(() => {
+// Install before navigation so a pause also captures work queued before hold().
+// Otherwise an already scheduled measurement can escape, leaving its restore
+// callback in the batch that was intended to run only the measurement.
+async function installApplicationFrameControl(page: Page) {
+  await page.addInitScript(() => {
     const request = window.requestAnimationFrame.bind(window);
     const cancel = window.cancelAnimationFrame.bind(window);
-    const callbacks = new Map<number, FrameRequestCallback>();
-    let held = true;
-    const render = () => { if (held) request(render); };
-    request(render);
+    const timeout = window.setTimeout.bind(window);
+    const clear = window.clearTimeout.bind(window);
+    const callbacks = new Map<number, { callback: FrameRequestCallback; native?: number }>();
+    const pairedTimers = new Map<number, { callback: TimerHandler; native?: number }>();
+    let held = false;
     let id = 0;
+    const run = (handle: number, time: number) => {
+      const task = callbacks.get(handle);
+      if (!task) return;
+      callbacks.delete(handle);
+      if (task.native !== undefined) cancel(task.native);
+      task.callback(time);
+    };
     window.requestAnimationFrame = callback => {
-      if (!held) return request(callback);
-      callbacks.set(--id, callback);
-      return id;
+      const handle = --id;
+      const task: { callback: FrameRequestCallback; native?: number } = { callback };
+      callbacks.set(handle, task);
+      if (!held) task.native = request(time => run(handle, time));
+      return handle;
     };
     window.cancelAnimationFrame = handle => {
-      if (handle < 0) callbacks.delete(handle);
-      else cancel(handle);
+      const task = callbacks.get(handle);
+      if (task?.native !== undefined) cancel(task.native);
+      if (handle < 0) callbacks.delete(handle); else cancel(handle);
     };
     const browserTimers: Window = window;
-    const timeout = browserTimers.setTimeout.bind(window);
-    const clear = browserTimers.clearTimeout.bind(window);
-    const pairedTimers = new Set<number>();
     browserTimers.setTimeout = (handler, delay, ...args) => {
-      if (held && typeof handler === 'function' && [...callbacks.values()].some(callback => callback === handler)) {
-        pairedTimers.add(--id);
-        return id;
+      if (typeof handler !== 'function' || ![...callbacks.values()].some(task => task.callback === handler)) {
+        return timeout(handler, delay, ...args);
       }
-      return timeout(handler, delay, ...args);
+      const handle = --id;
+      const task: { callback: TimerHandler; native?: number } = { callback: handler };
+      pairedTimers.set(handle, task);
+      if (!held) task.native = timeout(() => {
+        pairedTimers.delete(handle);
+        handler(...args);
+      }, delay);
+      return handle;
     };
     browserTimers.clearTimeout = handle => {
+      const task = handle === undefined ? undefined : pairedTimers.get(handle);
+      if (task?.native !== undefined) clear(task.native);
       if (handle !== undefined && handle < 0) pairedTimers.delete(handle); else clear(handle);
     };
+    const render = () => { if (held) request(render); };
     const advance = (newestFirst = false) => new Promise<void>(resolve => request(() => request(time => {
       const handles = [...callbacks.keys()];
       if (newestFirst) handles.reverse();
-      for (const handle of handles) {
-        const callback = callbacks.get(handle);
-        callbacks.delete(handle);
-        callback?.(time);
-      }
+      for (const handle of handles) run(handle, time);
       request(() => request(() => resolve()));
     })));
     const state = {
       events: 0,
+      hold: () => {
+        held = true;
+        for (const task of callbacks.values()) if (task.native !== undefined) cancel(task.native);
+        for (const task of pairedTimers.values()) if (task.native !== undefined) clear(task.native);
+        request(render);
+      },
       advance,
       release: () => { held = false; return advance(); },
     };
     (window as unknown as { delayedFocusFrames: typeof state }).delayedFocusFrames = state;
     matchMedia('(max-width: 900px)').addEventListener('change', () => state.events++);
   });
+}
+
+async function holdApplicationFrames(page: Page) {
+  await page.evaluate(() =>
+    (window as unknown as { delayedFocusFrames: { hold(): void } }).delayedFocusFrames.hold());
 }
 
 test('product navigation stays centered while controls stay at the viewport edge', async ({ page }) => {
@@ -132,7 +156,47 @@ test('company stays far left without shifting the product/menu center', async ({
 });
 
 test.describe('measured overflow', () => {
+  test.beforeEach(async ({ page }) => { await installApplicationFrameControl(page); });
   test.skip(({ isMobile }) => Boolean(isMobile), 'desktop keyboard and resize behavior');
+
+  test('holds measurement work queued before the application pause', async ({ page }) => {
+    await page.goto('/');
+    const before = await page.evaluate(async () => {
+      const state = window as unknown as {
+        delayedFocusFrames: { hold(): void; advance(): Promise<void> };
+        queuedLayoutProbe: { measurements: number; restorations: number };
+      };
+      state.queuedLayoutProbe = { measurements: 0, restorations: 0 };
+      let settled = false;
+      let frame: number;
+      let timer: number;
+      const measure = () => {
+        if (settled) return;
+        settled = true;
+        cancelAnimationFrame(frame);
+        clearTimeout(timer);
+        state.queuedLayoutProbe.measurements++;
+        requestAnimationFrame(() => { state.queuedLayoutProbe.restorations++; });
+      };
+      frame = requestAnimationFrame(measure);
+      timer = window.setTimeout(measure, 100);
+      state.delayedFocusFrames.hold();
+      // Let the real 100 ms backstop expire: neither pre-existing route may run.
+      await new Promise(resolve => setTimeout(resolve, 150));
+      return state.queuedLayoutProbe;
+    });
+    expect(before).toEqual({ measurements: 0, restorations: 0 });
+    const advance = () => page.evaluate(async () => {
+      const state = window as unknown as {
+        delayedFocusFrames: { advance(): Promise<void> };
+        queuedLayoutProbe: { measurements: number; restorations: number };
+      };
+      await state.delayedFocusFrames.advance();
+      return state.queuedLayoutProbe;
+    });
+    expect(await advance()).toEqual({ measurements: 1, restorations: 0 });
+    expect(await advance()).toEqual({ measurements: 1, restorations: 1 });
+  });
 
   test('moves trailing links into More and restores them when space returns', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });

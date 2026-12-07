@@ -1,0 +1,70 @@
+{
+  "source": "a62683504175e0439e16976283f67720e90250e2",
+  "run": 47736665347,
+  "artifact": 16024643494,
+  "artifact_sha256": "65921dce7f2abdb596a14fcc4877a35598701fd58293a6340883207da740d56b",
+  "original_browser": {
+    "startTime": "2026-12-07T02:41:13.475Z",
+    "duration": 300436.501,
+    "expected": 561,
+    "skipped": 179,
+    "unexpected": 0,
+    "flaky": 1
+  },
+  "failed_attempts": [
+    {
+      "file": "specs/evidence/browser-frame-pause-2026-12-07/initial-header-failure-state.json",
+      "sha256": "01f78d7a4bc38a62f56b7a2dc0561e0c32bba9d5d0b0ff5c0a2a3da31cd8e720",
+      "bytes": 7016
+    },
+    {
+      "file": "specs/evidence/browser-frame-pause-2026-12-07/initial-trace.zip",
+      "sha256": "f8e08ffbcd93189605f81ed261731484443aaec7740067ea66f237ad9afd7149",
+      "bytes": 330937
+    },
+    {
+      "file": "specs/evidence/browser-frame-pause-2026-12-07/retry1-header-failure-state.json",
+      "sha256": "09b010c73ca140609b13313ba63c6f857789c9058e98ee85c2a28e131f248573",
+      "bytes": 7016
+    },
+    {
+      "file": "specs/evidence/browser-frame-pause-2026-12-07/retry1-trace.zip",
+      "sha256": "07bc07c993e64f565d4b669f9af3940ffcffeace3782b5c79c398054d14006b3",
+      "bytes": 331020
+    }
+  ],
+  "controlled_before": {
+    "chromium": {
+      "before_advance": {
+        "measurement": 1,
+        "restoration": 0
+      },
+      "after_advance": {
+        "measurement": 1,
+        "restoration": 1
+      }
+    },
+    "webkit": {
+      "before_advance": {
+        "measurement": 1,
+        "restoration": 0
+      },
+      "after_advance": {
+        "measurement": 1,
+        "restoration": 1
+      }
+    }
+  },
+  "local_after": {
+    "focused_repeat": {
+      "passed": 40,
+      "retries": 0
+    },
+    "prequeued_fixture_regression": {
+      "passed": 2,
+      "retries": 0
+    },
+    "typecheck": "passed"
+  },
+  "limitation": "Controlled reproduction establishes a fixture defect. The original trace does not expose callbacks queued before interception and cannot independently establish the original failure mechanism."
+}
