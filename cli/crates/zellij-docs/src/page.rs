@@ -218,13 +218,20 @@ pub fn render(
                 })
                 .unwrap_or_default();
             let edition = book.manifest.edition;
-            let class = if edition.is_classic() {
+            let mut classes = Vec::new();
+            if !edition.is_classic() {
+                classes.extend([
+                    "zellij-book-edition".to_owned(),
+                    format!("zellij-book-{}", edition.as_str()),
+                ]);
+            }
+            if !book.manifest.typography.is_empty() {
+                classes.push("zellij-book-typography".into());
+            }
+            let class = if classes.is_empty() {
                 String::new()
             } else {
-                format!(
-                    " class=\"zellij-book-edition zellij-book-{}\"",
-                    edition.as_str()
-                )
+                format!(" class=\"{}\"", classes.join(" "))
             };
             (
                 metadata,
@@ -248,6 +255,14 @@ pub fn render(
     {
         edition_css.push_str(&format!(
             "<link rel=\"stylesheet\" href=\"{prefix}_zellij/book-language.css\">"
+        ));
+    }
+    if presentation
+        .book
+        .is_some_and(|b| !b.manifest.typography.is_empty())
+    {
+        edition_css.push_str(&format!(
+            "<link rel=\"stylesheet\" href=\"{prefix}_zellij/book-fonts/fonts.css\">"
         ));
     }
     let download = if presentation.pdf {

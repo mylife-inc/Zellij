@@ -52,11 +52,14 @@ impl Language {
         }
         if rtl
             && settings.style.as_ref().is_some_and(|s| {
-                s.body_font == Some(Font::Libertinus) || s.title_font == Some(Font::Libertinus)
+                [s.body_font, s.title_font, s.code_font]
+                    .into_iter()
+                    .flatten()
+                    .any(|f| f == Font::Libertinus || f.download().is_some())
             })
         {
             return Err(invalid(
-                "Arabic print uses Amiri; Libertinus does not contain Arabic glyphs",
+                "Arabic print uses Amiri; Libertinus does not contain Arabic glyphs, and the downloaded Latin families are also incompatible",
             ));
         }
         Ok(Self { name, rtl })

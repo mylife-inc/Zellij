@@ -615,26 +615,35 @@ pub(super) fn emit(
                 )],
             ));
         }
-        if let Some(book) = presentation.book
-            && !book.manifest.edition.is_classic()
-        {
-            let children = std::mem::take(body["children"].as_array_mut().unwrap());
-            body["children"] = json!([element(
-                "div",
-                json!({"className":["zellij-book-edition",format!("zellij-book-{}",book.manifest.edition.as_str())]}),
-                children
-            )]);
+        if let Some(book) = presentation.book {
+            let mut classes = Vec::new();
+            if !book.manifest.edition.is_classic() {
+                classes.extend([
+                    "zellij-book-edition".to_owned(),
+                    format!("zellij-book-{}", book.manifest.edition.as_str()),
+                ]);
+            }
+            if !book.manifest.typography.is_empty() {
+                classes.push("zellij-book-typography".into());
+            }
+            if !classes.is_empty() {
+                let children = std::mem::take(body["children"].as_array_mut().unwrap());
+                body["children"] = json!([element("div", json!({"className":classes}), children)]);
+            }
         }
-        json_file(
-            &mut files,
-            format!("manual/p{index}.zeldoc.json"),
-            json!({
-                "version":1, "title":page.markdown.title, "description":page.markdown.description,
-                "route":route(page), "text":page.markdown.text,
-                "headings":page.markdown.headings.iter().map(|h| json!({"id":h.id, "text":h.title, "depth":h.level as u8})).collect::<Vec<_>>(),
-                "body":body,
-            }),
-        )?;
+        let mut document = json!({
+            "version":1, "title":page.markdown.title, "description":page.markdown.description,
+            "route":route(page), "text":page.markdown.text,
+            "headings":page.markdown.headings.iter().map(|h| json!({"id":h.id, "text":h.title, "depth":h.level as u8})).collect::<Vec<_>>(),
+            "body":body,
+        });
+        if presentation
+            .book
+            .is_some_and(|b| !b.manifest.typography.is_empty())
+        {
+            document["fontStylesheet"] = json!("/_zellij/assets/book-fonts/fonts.css");
+        }
+        json_file(&mut files, format!("manual/p{index}.zeldoc.json"), document)?;
     }
     for (path, bytes) in assets {
         files.insert(format!("assets/portable/{path}").into(), bytes.clone());

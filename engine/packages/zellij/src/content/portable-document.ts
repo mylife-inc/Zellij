@@ -32,6 +32,7 @@ const node: z.ZodType<PortableNode> = z.lazy(() => z.union([
 ]));
 export const portableDocumentSchema = z.object({
   version: z.literal(1),
+  fontStylesheet: z.literal('/_zellij/assets/book-fonts/fonts.css').optional(),
   title: z.string().min(1), description: z.string(),
   route: z.string().startsWith('/'), text: z.string(),
   headings: z.array(z.object({ id: z.string().min(1), text: z.string(), depth: z.number().int().min(1).max(6) }).strict()),

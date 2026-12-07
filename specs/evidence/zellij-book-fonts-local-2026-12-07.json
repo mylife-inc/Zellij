@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "status": "local qualification; native matrix pending",
+  "platform": "darwin-x64",
+  "families": [
+    {
+      "id": "source-serif",
+      "pdfSha256": "8fe93213d659f23a1d55010fc0437792043d044c7ce8ff5954273f3d8529ae48",
+      "passes": [
+        {
+          "heapBytes": 340262912,
+          "pdfBytes": 24491
+        },
+        {
+          "heapBytes": 340262912,
+          "pdfBytes": 24829
+        },
+        {
+          "heapBytes": 340262912,
+          "pdfBytes": 24829
+        }
+      ],
+      "originalEmbeddedFaces": 6,
+      "unicodeExtraction": true
+    },
+    {
+      "id": "cormorant",
+      "pdfSha256": "7f794802527d5b9f5008e3077809d74844e1fc646d6c5dc79ca0dcf0fb640454",
+      "passes": [
+        {
+          "heapBytes": 340262912,
+          "pdfBytes": 26312
+        },
+        {
+          "heapBytes": 340262912,
+          "pdfBytes": 26673
+        },
+        {
+          "heapBytes": 324009984,
+          "pdfBytes": 26673
+        }
+      ],
+      "originalEmbeddedFaces": 6,
+      "unicodeExtraction": true
+    },
+    {
+      "id": "plex-sans",
+      "pdfSha256": "80c66586718b963076fe949f652312c7b98a398202f2adfce7e7910fd1cb30b9",
+      "passes": [
+        {
+          "heapBytes": 308543488,
+          "pdfBytes": 21153
+        },
+        {
+          "heapBytes": 308543488,
+          "pdfBytes": 21442
+        },
+        {
+          "heapBytes": 293797888,
+          "pdfBytes": 21442
+        }
+      ],
+      "originalEmbeddedFaces": 6,
+      "unicodeExtraction": true
+    },
+    {
+      "id": "plex-mono",
+      "pdfSha256": "276fdf1cf1e8b765ebc25ef0d41dcbd826d6546d2ea6370471253ced0470a9af",
+      "passes": [
+        {
+          "heapBytes": 340262912,
+          "pdfBytes": 21173
+        },
+        {
+          "heapBytes": 293797888,
+          "pdfBytes": 21449
+        },
+        {
+          "heapBytes": 293797888,
+          "pdfBytes": 21449
+        }
+      ],
+      "originalEmbeddedFaces": 6,
+      "unicodeExtraction": true
+    }
+  ],
+  "mixed": [
+    {
+      "case": "mixed",
+      "pdfSha256": "a3c5ff29781d86765cdc3c0a48c98828e5f72461608f93d38526721d324cd7dc",
+      "passes": [
+        {
+          "heapBytes": 373948416,
+          "pdfBytes": 29376
+        },
+        {
+          "heapBytes": 390856704,
+          "pdfBytes": 30867
+        },
+        {
+          "heapBytes": 357171200,
+          "pdfBytes": 30867
+        }
+      ]
+    },
+    {
+      "case": "overridden",
+      "pdfSha256": "e2fe24b79198c0dc0cf5817d162ec236c43312e0c3ee09844429484fd40a57bf",
+      "passes": [
+        {
+          "heapBytes": 374013952,
+          "pdfBytes": 26529
+        },
+        {
+          "heapBytes": 390856704,
+          "pdfBytes": 27592
+        },
+        {
+          "heapBytes": 373948416,
+          "pdfBytes": 27592
+        }
+      ]
+    }
+  ],
+  "browser": {
+    "engines": [
+      "chromium",
+      "webkit"
+    ],
+    "sites": [
+      "portable",
+      "classic",
+      "technical",
+      "study"
+    ],
+    "javaScript": [
+      true,
+      false
+    ],
+    "cases": 16,
+    "httpRequests": 0,
+    "pageErrors": 0,
+    "responsiveWidths": [
+      1280,
+      390
+    ],
+    "visualReview": [
+      "chromium study desktop",
+      "webkit technical phone",
+      "mixed PDF chapter"
+    ]
+  },
+  "retainedInitialFailures": [
+    "full-book default font renderer memory exhaustion",
+    "rich fixture route missing the intentional .html suffix",
+    "borrowed channel receiver in cache-test compilation",
+    "four engine timeouts and two provider-fixture failures during concurrent local suites"
+  ],
+  "independentChecks": {
+    "popplerText": true,
+    "popplerEmbeddingAndUnicode": true,
+    "qpdfLocal": false,
+    "qpdfLinuxCIRequired": true
+  },
+  "sourceChecks": {
+    "rust": {
+      "passed": 899,
+      "failed": 0,
+      "conditional": 5,
+      "testThreads": 2
+    },
+    "engine": {
+      "passed": 567,
+      "workers": 2
+    },
+    "typecheck": true,
+    "documentationValidation": true,
+    "workflowLint": true
+  }
+}

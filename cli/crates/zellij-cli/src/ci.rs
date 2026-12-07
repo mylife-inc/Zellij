@@ -86,6 +86,26 @@ pub(crate) fn generate(
             ));
         }
     }
+    let has_typography = site
+        .portable
+        .get("book")
+        .and_then(|book| book.get("typography"))
+        .is_some();
+    let new_print_fonts = site.pdf.style.as_ref().is_some_and(|style| {
+        style.code_font.is_some()
+            || [style.body_font, style.title_font]
+                .into_iter()
+                .flatten()
+                .any(|font| font.download().is_some())
+    });
+    if (has_typography || new_print_fonts)
+        && semver::Version::parse(version.trim_start_matches('v')).expect("validated version")
+            < semver::Version::parse("0.2.0-rc.29").expect("downloaded font release")
+    {
+        return Err(invalid(
+            "book.typography and expanded PDF fonts require CLI/engine 0.2.0-rc.29 or later; choose a compatible --zel-version (no workflow was written; generation does not verify release availability)",
+        ));
+    }
     if site.pdf.style.is_some() {
         let pinned = semver::Version::parse(version.trim_start_matches('v'))
             .map_err(|_| invalid("pdf.style requires an exact semantic CLI version"))?;

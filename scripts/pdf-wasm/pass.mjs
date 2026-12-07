@@ -189,8 +189,13 @@ context.Module = {
     for (const key of [...deny, 'Y', '$']) {
       if (typeof imports.a?.[key] !== 'function') throw new Error('PDF probe engine import mismatch');
     }
+    if (typeof context.getHeapMax !== 'function') throw new Error('PDF probe engine heap hook mismatch');
     // system(), socket operations and name resolution never reach host services.
     for (const key of deny) imports.a[key] = () => { context.setErrNo(52); return -1; };
+    // The locked glue rounds growth upward and reserves extra capacity. Bound
+    // its own ceiling as well as the guest request, otherwise a request below
+    // 512 MiB can still grow the real Wasm memory beyond that limit.
+    context.getHeapMax = () => heapLimit;
     const resize = imports.a.Y;
     imports.a.Y = size => size <= heapLimit ? resize(size) : 0;
     imports.a.$ = () => heapLimit;

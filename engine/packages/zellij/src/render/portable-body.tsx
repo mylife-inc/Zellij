@@ -1,4 +1,5 @@
 import type { Root } from 'hast';
+import { withBasePath } from '../content/paths';
 import { loadMermaid } from '@shebka/zellij/optional-mermaid';
 import { featureEnabled } from '../../feature-config.cjs';
 import { toJsxRuntime } from 'hast-util-to-jsx-runtime';
@@ -45,5 +46,6 @@ export async function PortableBody({ document, site }: { document: PortableDocum
     });
   });
   const tree = await unified().use(options.mdxOptions.rehypePlugins).run(input as Root);
-  return toJsxRuntime(tree as Root, { Fragment, jsx, jsxs, components: mdxComponents(site) });
+  const body = toJsxRuntime(tree as Root, { Fragment, jsx, jsxs, components: mdxComponents(site) });
+  return document.fontStylesheet ? <><link rel="stylesheet" href={withBasePath(document.fontStylesheet, site.config.basePath)} />{body}</> : body;
 }

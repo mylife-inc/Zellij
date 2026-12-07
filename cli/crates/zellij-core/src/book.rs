@@ -18,6 +18,8 @@ pub struct Manifest {
     pub direction: Direction,
     #[serde(default, skip_serializing_if = "Edition::is_classic")]
     pub edition: Edition,
+    #[serde(default, skip_serializing_if = "crate::fonts::Typography::is_empty")]
+    pub typography: crate::fonts::Typography,
     pub cover: Option<Cover>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub bibliography: Option<Bibliography>,
@@ -166,6 +168,18 @@ impl Manifest {
         if !language_tag(&self.language) {
             return Err(invalid(
                 "language must be a conventional language tag, such as en or fr-CA",
+            ));
+        }
+        if !self.typography.is_empty()
+            && (self.direction.as_str() == "rtl"
+                || self
+                    .language
+                    .split('-')
+                    .next()
+                    .is_some_and(|l| l.eq_ignore_ascii_case("ar")))
+        {
+            return Err(invalid(
+                "the downloaded book fonts currently support Latin typography; omit typography for Arabic/RTL books to retain Amiri",
             ));
         }
         if self.chapters.is_empty() {

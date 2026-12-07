@@ -99,6 +99,25 @@ test('guest heap exhaustion fails instead of growing without limit', { timeout: 
   }`)), /not enough memory|out of memory/);
 });
 
+test('recoverable guest exhaustion cannot overgrow the 512 MiB heap boundary', { timeout: 60_000 }, async () => {
+  // The real allocator requests progressively larger heaps. Catch its final
+  // refusal inside Lua, release the allocations and complete a PDF so the
+  // actual grown Wasm memory remains observable after the boundary is reached.
+  const result = await runPass(bundle, tex(`\\directlua{
+    local chunks = {}
+    local ok, message = pcall(function()
+      for i = 1, 1024 do chunks[i] = string.rep('x', 1048576) end
+    end)
+    assert(not ok and string.find(message, 'memory'))
+    chunks = nil
+    collectgarbage('collect')
+  }Recovered from a bounded allocation.`));
+  const limit = 512 * 1024 * 1024;
+  assert(result.heapBytes >= limit - 16 * 1024 * 1024, 'Exercise the actual heap boundary');
+  assert(result.heapBytes <= limit, `Guest memory grew to ${result.heapBytes} bytes`);
+  assert(Buffer.from(result.pdf).subarray(0, 5).equals(Buffer.from('%PDF-')));
+});
+
 test('an endless guest is terminated, and a later pass still works', { timeout: 60_000 }, async () => {
   await assert.rejects(runPass(bundle, tex('\\directlua{while true do end}'), 15_000), /timed out/);
   const result = await runPass(bundle, tex('Recovered after cancellation.'));
