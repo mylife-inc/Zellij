@@ -64,7 +64,16 @@
       "passed": 2,
       "retries": 0
     },
-    "typecheck": "passed"
+    "typecheck": "passed",
+    "navigation_suite": {
+      "passed": 80,
+      "retries": 0
+    }
   },
-  "limitation": "Controlled reproduction establishes a fixture defect. The original trace does not expose callbacks queued before interception and cannot independently establish the original failure mechanism."
+  "limitation": "Controlled reproduction establishes a fixture defect. The original trace does not expose callbacks queued before interception and cannot independently establish the original failure mechanism.",
+  "retained_intermediate_failure": {
+    "passed": 76,
+    "failed": 4,
+    "cause": "Earlier installation includes initial WebKit viewport transition; reset event counter at hold to retain original measurement interval."
+  }
 }

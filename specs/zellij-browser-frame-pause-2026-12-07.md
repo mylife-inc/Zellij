@@ -34,6 +34,9 @@ batches. No product timeout, retry setting or navigation behavior changes.
 
 Local validation: the new helper regression passes in Chromium and WebKit;
 the original retargeting case passes 40 repetitions with retries disabled;
-showcase TypeScript checking passes. Complete local navigation and hosted
-qualification results will be appended after they finish. This fixture finding
+all 80 desktop Chromium/WebKit header/drawer cases and showcase TypeScript
+checking pass. The first expanded run exposed an event-counter setup error
+(76 passes/four WebKit failures): installing earlier included the initial
+viewport transition. Resetting that counter at the pause preserves its original
+meaning and assertions. Hosted qualification remains pending. This fixture finding
 is separate from the previously retained historical frame/hydration observations.

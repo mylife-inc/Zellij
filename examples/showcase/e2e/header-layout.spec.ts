@@ -74,6 +74,7 @@ async function installApplicationFrameControl(page: Page) {
     const state = {
       events: 0,
       hold: () => {
+        state.events = 0;
         held = true;
         for (const task of callbacks.values()) if (task.native !== undefined) cancel(task.native);
         for (const task of pairedTimers.values()) if (task.native !== undefined) clear(task.native);
