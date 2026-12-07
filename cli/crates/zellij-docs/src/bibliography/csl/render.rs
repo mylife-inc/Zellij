@@ -254,6 +254,11 @@ pub fn latex(
                         s = format!("\\{cmd}{{{s}}}");
                     }
                 }
+                if classes.contains(&"csl-light") {
+                    // Retain the requested series. If the chosen family has no
+                    // light face, PDF finalization rejects its substitution.
+                    s = format!("{{\\fontseries{{l}}\\selectfont{{}}{s}}}");
+                }
                 // Terminate the control word explicitly: TeX otherwise consumes a
                 // whitespace-only leaf (for example the gap after a locator label).
                 format!("{{\\normalfont{{}}{s}}}")

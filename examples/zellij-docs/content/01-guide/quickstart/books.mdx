@@ -151,7 +151,18 @@ and bibliography appearance in both outputs. Note styles create footnotes and
 can render later occurrences as `Ibid.`. For a dependent journal style, a local
 parent is required; non-English terms can use a local locale file. Follow the
 [CSL setup and supported inputs](/cli/books#choose-a-local-csl-citation-style).
-Date ranges currently require the default numeric presentation.
+Date ranges currently require the default numeric presentation. For a Latin
+citation style that uses small capitals, also set the PDF body font:
+
+```yaml
+pdf:
+  style:
+    body-font: libertinus
+```
+
+This included font preserves small capitals without an extra download. If a
+selected font cannot supply a requested shape, PDF generation fails clearly and
+preserves the previous output. This print setting does not change the website.
 
 ## 4. Preview while writing
 

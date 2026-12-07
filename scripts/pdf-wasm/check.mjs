@@ -4,7 +4,7 @@ import { useBibTeX } from '../fixtures/bibtex.mjs';
 // Repository-owned manuscripts only. Output is evidence, never a CLI release.
 import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
-import { cpSync, mkdtempSync, rmSync, writeFileSync, readFileSync, mkdirSync } from 'node:fs';
+import { cpSync, mkdtempSync, rmSync, writeFileSync, readFileSync, mkdirSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { compile } from './probe.mjs';
@@ -80,6 +80,21 @@ try {
     await check(name, manuscript);
   }
   for(const kind of ['author-date','note','numeric']) {const manuscript=path.join(root,`csl-${kind}`);writeCslBook(manuscript,kind);await check(`csl-${kind}`,manuscript);}
+  // A readable PDF is insufficient if the selected face dropped CSL formatting.
+  const unsupported=path.join(root,'csl-unsupported-shape');writeCslBook(unsupported);
+  const unsupportedConfig=path.join(unsupported,'zel.yaml');
+  writeFileSync(unsupportedConfig,readFileSync(unsupportedConfig,'utf8').replace('body-font: libertinus','body-font: serif'));
+  await assert.rejects(check('csl-unsupported-shape',unsupported),/font shape.*unavailable/i);
+  assert(!existsSync(path.join(artifacts,'csl-unsupported-shape')),'An unsupported font shape must not publish a partial PDF');
+  console.log('CSL unsupported font shape rejected before publication');
+  writeFileSync(unsupportedConfig,readFileSync(unsupportedConfig,'utf8').replace('body-font: serif','body-font: libertinus'));
+  const lightStyle=path.join(unsupported,'content/style.csl');
+  writeFileSync(lightStyle,readFileSync(lightStyle,'utf8').replace('font-style="italic"','font-style="italic" font-weight="light"').replace(' font-variant="small-caps"',''));
+  await assert.rejects(check('csl-unsupported-light',unsupported),/font shape.*unavailable/i);
+  assert(!existsSync(path.join(artifacts,'csl-unsupported-light')),'Light weight must not silently become regular');
+  console.log('CSL unsupported light face rejected before publication');
+
+
   const bibtex = path.join(root, 'bibtex');
   cpSync('scripts/fixtures/bibliography', bibtex, { recursive: true });
   useBibTeX(bibtex);

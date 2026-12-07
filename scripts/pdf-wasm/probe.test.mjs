@@ -122,3 +122,28 @@ test('a typesetting error never becomes a successful partial PDF or replaces out
     assert(!existsSync(path.join(root, 'new-output')));
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
+
+test('an individual font-shape substitution rejects output even without a final summary', { timeout: 240_000 }, async () => {
+  const root = mkdtempSync(path.join(tmpdir(), 'zel-probe-font-shape-'));
+  try {
+    const input = path.join(root, 'input');
+    mkdirSync(input);
+    // A synthetic family maps available shapes to bundled Latin Modern faces.
+    // Its absent combined shape triggers a real compiler fallback without a
+    // summary. Keep this test runnable from the isolated PDF source archive.
+    writeFileSync(path.join(input, 'book.tex'), String.raw`\documentclass{article}
+\usepackage{fontspec}
+\DeclareFontFamily{TU}{zelsubset}{}
+\DeclareFontShape{TU}{zelsubset}{m}{n}{<->ssub*lmr/m/n}{}
+\DeclareFontShape{TU}{zelsubset}{m}{sc}{<->ssub*lmr/m/n}{}
+\DeclareFontShape{TU}{zelsubset}{m}{it}{<->ssub*lmr/m/it}{}
+\begin{document}\fontfamily{zelsubset}\selectfont\textsc{\textit{A combined shape.}}\end{document}`);
+    const pass = await runPass(bundle, loadInputs(input));
+    const log = new TextDecoder().decode(pass.log);
+    assert(log.includes('LaTeX Font Warning: Font shape'));
+    assert(!log.includes('Some font shapes were not available'), 'The regression must cover the missing-summary path');
+    const output = path.join(root, 'output');
+    await assert.rejects(compile(bundleRoot, input, output), /font shape.*unavailable/i);
+    assert(!existsSync(output), 'A readable PDF with lost formatting must not be published');
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});

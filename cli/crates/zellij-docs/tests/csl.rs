@@ -526,3 +526,35 @@ fn locale_case_and_regional_fallbacks_preserve_the_requested_terms() {
         );
     }
 }
+
+#[test]
+fn light_weight_reaches_pdf_without_silent_normalization() {
+    let tmp = tempfile::tempdir().unwrap();
+    let root = Utf8Path::from_path(tmp.path()).unwrap();
+    let source = fixture(root);
+    fs::write(
+        source.join("content/style.csl"),
+        STYLE.replace(
+            "font-style=\"italic\"",
+            "font-style=\"italic\" font-weight=\"light\"",
+        ),
+    )
+    .unwrap();
+    build(&source, &root.join("site"), BuildOptions::default()).unwrap();
+    let html = fs::read_to_string(root.join("site/bibliography.html")).unwrap();
+    assert!(html.contains("csl-light"));
+    let css = fs::read_to_string(root.join("site/_zellij/style.css")).unwrap();
+    assert!(css.contains(".csl-light{font-weight:300}"));
+    let hosted = root.join("hosted");
+    adapt_hosted(&source, &hosted).unwrap();
+    let all = fs::read_dir(hosted.join("manual"))
+        .unwrap()
+        .map(|entry| entry.unwrap().path())
+        .filter(|path| path.to_string_lossy().ends_with(".zeldoc.json"))
+        .map(|path| fs::read_to_string(path).unwrap())
+        .collect::<String>();
+    assert!(all.contains("csl-light"));
+    let text = tex(&source, &root.join("print"));
+    assert!(text.contains("\\textit{A careful argument}"));
+    assert!(text.contains("\\fontseries{l}\\selectfont{}"));
+}

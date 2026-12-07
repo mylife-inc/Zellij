@@ -69,6 +69,16 @@ try {
     const source=path.join(root,`csl-${kind}`);writeCslBook(source,kind);run(['build',source,'--pdf']);
     const printed=path.join(source,'site/_zellij/pdf'),capture=path.join(artifacts,`csl-${kind}`);
     cpSync(printed,capture,{recursive:true});checkCslPdf(path.join(capture,'book.pdf'),kind,capture);
+    if(kind==='author-date') {
+      const configFile=path.join(source,'zel.yaml'), config=readFileSync(configFile,'utf8');
+      const files=['index.html','_zellij/pdf/book.pdf','_zellij/pdf/pdf.json'];
+      const before=files.map(file=>readFileSync(path.join(source,'site',file)));
+      writeFileSync(configFile,config.replace('body-font: libertinus','body-font: serif'));
+      const failed=spawnSync(binary,['build',source,'--pdf'],{encoding:'utf8'});
+      assert.notEqual(failed.status,0);assert.match(failed.stderr,/font shape.*unavailable/);
+      files.forEach((file,i)=>assert.deepEqual(readFileSync(path.join(source,'site',file)),before[i]));
+      writeFileSync(configFile,config);
+    }
   }
   const equations = path.join(root,'equations');
   cpSync('scripts/fixtures/equations',equations,{recursive:true});
