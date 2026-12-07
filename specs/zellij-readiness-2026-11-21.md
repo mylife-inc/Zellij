@@ -7,15 +7,26 @@ section-syntax discussion, theme refinement and sidebar appearances. These are
 planned requirements ahead of stable 1.0; the earlier table describes the
 implemented contract and does not mark this new scope complete.
 
-Browser recovery subsequently lands through [PR #296](https://github.com/mylife-inc/Zellij/pull/296)
+Later 6 December: [native BibTeX catalogs](zellij-bibtex-input-2026-12-06.md)
+merge through PR #298 as `39e8f46`, matching qualified `27f43ce`. All 38 executable
+CI jobs and nine cached-PDF jobs pass. Its retained navigation retry leads to a
+[separate focus correction](zellij-overflow-retarget-2026-12-06.md): PR #299 merges
+as `d9801b1`, matching `4d3200b`, with all 38 executable jobs and 562 browser cases
+passing without retries. New malformed-date regressions, upstream compatibility,
+optimized builds and the actual Mac Intel archive pass. Local book/Quickstart
+docs distinguish this development input from published rc.28. Custom CSL styles
+and expanded fonts remain the next required implementation; the broader book
+phase is not complete. No new release or production deployment occurs.
+
+Earlier 6 December: browser recovery subsequently lands through [PR #296](https://github.com/mylife-inc/Zellij/pull/296)
 as `a471e34`, matching qualified `0e399a8`. All 38 executable source CI jobs and
 560 browser cases pass without retries; all six native packages and installer
 lifecycles pass. Original audit/stale-bundle failures remain recorded with their
 corrections. See the [recovery record](zellij-browser-recovery-2026-12-06.md).
 Historical native/hydration causes remain unproven, and rc.28 is unchanged.
-Next implementation: [citations and fonts](zellij-citation-font-plan-2026-12-06.md).
-The native prototype is preparatory; the expanded book features are not yet
-implemented in the CLI.
+At that point the [citation/font work](zellij-citation-font-plan-2026-12-06.md)
+was a preparatory native prototype; the later update above records the integrated
+BibTeX portion without marking custom styles or expanded fonts complete.
 
 Earlier 1 December: [rc.28 generated delivery](zellij-rc28-delivery-acceptance-2026-12-01.md)
 is complete. PR #294 merges as `61be5ea`, matching qualified `80ba450`; all six

@@ -1,7 +1,7 @@
 # Citation and font implementation notes — 6 December 2026
 
 Status: native BibTeX input is implemented for the existing numeric presentation;
-qualification is in progress. Custom CSL processing and broader fonts remain
+it is qualified and merged through PR #298. Custom CSL processing and broader fonts remain
 preparatory design/prototype work. None of this phase is in published rc.28.
 See [the BibTeX implementation record](zellij-bibtex-input-2026-12-06.md).
 
@@ -27,7 +27,7 @@ and CSL-JSON through `csl-json`. It parses user-supplied CSL and exposes a
 structured formatting tree. The isolated Rust prototype disables its archive,
 uses a repository-owned example style, and produces the same author-year
 citation from both formats, sorted references and structured italic text with
-an empty PATH. Its stripped Mac ARM probe executable is about 3.1 MB, which is
+an empty PATH. Its stripped Mac Intel probe executable is about 3.1 MB, which is
 not a measurement of the incremental cost in the actual CLI.
 
 Primary implementation references:
@@ -88,3 +88,85 @@ output, failed-update preservation, native platform checks and package size.
 Importer compatibility, Kie refinement and the joint universal-section syntax
 conversation follow in the owner's order. This note does not authorize a stable
 1.0 release or claim the historical browser causes have been resolved.
+
+## Integration details confirmed after native BibTeX input
+
+Keep the guarded `biblatex::Bibliography` available to the future style path.
+The numeric adapter's internal JSON projection intentionally contains only its
+current displayed fields; feeding that projection into CSL would discard fields
+such as editors, translators and entry-type semantics. Preserve original CSL-JSON
+objects and pass guarded BibLaTeX entries through Hayagriva's typed importer.
+Hayagriva's generic EntryLike bound is not exported from its private CSL module;
+use a shared local macro/dispatch path for its two concrete input types, or
+normalize through a fully specified, tested type mapping rather than dropping
+metadata just to simplify a generic helper.
+
+A style result needs a structured, bounded representation in the publication
+model: text and formatting, safe links, blocks/indent/alignment, and reference
+identity. `ElemMeta::Entry` identifies individual citation items after sorting;
+retain that mapping for links. Treat Typst `Markup` as inert text and handle
+`Transparent` locator nodes explicitly. Do not forward the processor's HTML
+writer into either web or TeX output. One occurrence record per citation is
+necessary: repeating the same marker can render differently under a note/ibid
+style. Preserve footnote reading order separately from document event order.
+
+Validate XML size, nesting, entities/DOCTYPE policy and macro graph work before
+rendering. Citationberg's macro lookup recursively searches other macros, so
+cycle detection and repeated-path budgets are needed for CSL too. Resolve local
+dependent styles and locale inputs under content-root guards, hash every input,
+and reject unresolved dependencies rather than fetching them. Styles without a
+bibliography need an explicit route/link policy rather than an empty broken page.
+These are implementation constraints and prototype observations, not shipped
+custom-style support.
+
+A second isolated release-mode prototype passes four synthetic behavior checks:
+repeated note citations become a title then `Ibid.`; a style with no bibliography
+returns no bibliography; sorted clusters retain original item identities
+(`ElemMeta::Entry` reports indices 1,0 after sorting); page locators survive; and
+hidden citation items contribute uncited entries without visible citation text.
+These checks exercise the library API, not Zellij's adapters or a shipped feature.
+The primary CSL 1.0.2 specification was checked at
+https://docs.citationstyles.org/en/stable/specification.html and the pinned API
+at https://docs.rs/hayagriva/0.10.1/hayagriva/.
+
+Concrete integration cautions from the current source:
+- `bibliography::references` currently expands each marker independently into
+  numeric pulldown-cmark events. Style output must be indexed by occurrence, not
+  only by reference ID or the raw marker string.
+- The reading-order pass follows footnote references, whereas rendering walks
+  event order. Preserve both identities. In note styles, a citation already
+  inside a footnote must not generate a nested footnote; share the final note
+  number with the processor. Link identities must survive cluster sorting and
+  collapsed numeric ranges.
+- The numeric adapter requires a title for accessibility and display. Some CSL
+  item types legitimately omit one; do not accidentally force numeric-only
+  validation or discard editor/translator/original-date metadata in style mode.
+- Keep numeric default serialization/revision unchanged. Add optional resolved
+  style inputs and output only when requested. Plain search text should derive
+  from the same styled tree as HTML/HAST/TeX.
+- A locale catalog is data with its own notices. Prefer a compact pinned default
+  locale and explicit local overrides to embedding thousands of style files.
+  Never resolve independent-parent URLs by silently fetching during a build.
+- After XML/graph bounds, still evaluate worst-case disambiguation and citation
+  counts. The existing 10,000-entry numeric limit alone is not evidence that all
+  style processing is acceptably bounded.
+
+Before implementing adapters, inspect the hosted validated-document schema as
+well as portable HTML/TeX. Prefer fixed CSL formatting classes/tags to passing
+raw style HTML or arbitrary inline CSS. Verify small capitals, sup/subscript,
+hanging indents and aligned bibliography labels in every output. Styles with no
+bibliography must not create links to nonexistent entries. Note numbering must
+share the ordinary Markdown footnote sequence, including citations already
+inside notes.
+
+For font integration, distinguish content revision from rendering inputs:
+`Publication.revision` currently excludes presentation overrides. Keep that
+contract while including selected font bytes/pack versions in the print/build
+fingerprint so a changed font cannot leave a stale PDF. `pdf::Font` and
+`print_language.rs` currently bind supported print faces; engine font stacks and
+WOFF2 assets live under `themes/`. New downloaded families must not rely on
+system-installed faces or variable-font conversion on the user's machine.
+
+Platform clarification: `file` identifies the native prototype as x86_64; the
+earlier Mac ARM label was incorrect. The size observation is for that isolated
+Mac Intel probe, not a measurement of the incremental CLI cost.

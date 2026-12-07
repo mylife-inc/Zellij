@@ -1,7 +1,7 @@
 # Native BibTeX bibliography input — 6 December 2026
 
-Status: source implementation; full source CI and merge are pending. Published
-v0.2.0-rc.28 does not include this change. This is the first integrated piece of
+Status: qualified and merged through [PR #298](https://github.com/mylife-inc/Zellij/pull/298).
+Published v0.2.0-rc.28 does not include this change. This is the first integrated piece of
 the required [citation/font phase](zellij-citation-font-plan-2026-12-06.md), not
 completion of custom CSL styles or broader fonts.
 
@@ -139,3 +139,39 @@ CI runs the upstream parser suite as well as the Zellij integration suite.
 Source head `2cbc2e3` starts CI `47720877730` and PDF feasibility `47720877724`;
 these pre-patch runs cannot qualify the corrected parser. Final source results
 must be recorded separately before merge.
+
+
+## Final source qualification and merge
+
+Source `27f43ceff955d075d2eb7b456b6247c0471798ce` passes all 38 executable
+jobs in CI `47722552214` (one conditional job skipped), all nine cached-PDF jobs
+in `47722552223`, and documentation workflow `47722552226` (production deploy
+skipped). This includes all six native packages, installer lifecycles, rich
+file browsing, prefixed Next images, Linux container/Podman PDFs and native
+cached-PDF/package-source parity. No failed job was retried to obtain this result.
+
+The showcase report retains 559 expected passes, one passing retry and 177
+conditional skips. Its first failure is a rapid-resize focus case in the
+unchanged navigation engine. It is **not** counted as a clean browser result;
+the [separate follow-up](zellij-overflow-retarget-2026-12-06.md) records the trace,
+controlled before/after reproduction and fix.
+
+PR #298 merges as `39e8f468ead7c80f7d07426be9926196d74f47c7`. Its tree
+`4d5080d4b339654fdb05f6345629df7a4ac987f4` exactly matches the qualified source;
+only the identical merge skips duplicate CI. The
+[machine-readable record](evidence/zellij-bibtex-input-2026-12-06.json) retains
+run/job results, failures, hashes, package checks and PDF evidence.
+
+The malformed-date regression also passes with release optimizations. The
+checksum-verified CI Mac Intel executable passes all nine previously panicking
+date cases with an empty tool PATH: malformed numeric fields return exit 2 and
+retain the prior export; permissive literal/signed dates build normally. Its
+archive is 10,194,827 bytes, 61,573 bytes larger than published rc.28. The inspected
+Mac ARM archive is 10,095,082 bytes, 65,176 bytes larger; it is not executed on
+the Intel host. Archive growth is approximately 0.6–0.7%, not the CLI cost of
+future custom CSL processing.
+
+The ARM64 container bibliography page has the same SHA-256 as the locally
+inspected cached-compiler page: `651d42dfa695f6aed41fa5b05b95c18b90137389426573eb03ab0823de260652`.
+The synthetic nine-page PDF and content revision match. No candidate, production
+deployment or provider verification occurs in this change.

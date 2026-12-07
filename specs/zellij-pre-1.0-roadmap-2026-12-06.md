@@ -43,8 +43,14 @@ Vercel remains deferred. WinGet catalog review is external. Future retirement or
 sealing requires a fresh inventory and preservation of required distributions,
 corresponding PDF sources, notices and failure history.
 
-Browser recovery is qualified and merged through PR #296; original native and
-hydration causes remain tracked. Next implementation is
-[citations and fonts](zellij-citation-font-plan-2026-12-06.md). A native prototype
-confirms ordinary-input feasibility; CLI integration and font delivery remain
-required. Later phases remain planned, not implemented.
+Browser recovery is qualified and merged through PR #296; the later
+[overflow-focus correction](zellij-overflow-retarget-2026-12-06.md) lands through
+PR #299 with 562 browser cases passing without retries. Original native and
+hydration causes remain tracked separately. [Native BibTeX input](zellij-bibtex-input-2026-12-06.md)
+is qualified and merged through PR #298, covering the existing numeric web/PDF
+presentation. This completes one part of the book phase.
+
+Next implementation is [custom citation styles and expanded fonts](zellij-citation-font-plan-2026-12-06.md).
+The native style prototype remains preparatory; integrated CSL output adapters
+and font delivery are still required. Later phases remain planned, not implemented.
+Rc.28 remains the published candidate.

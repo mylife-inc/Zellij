@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-06",
+  "status": "qualified-and-merged",
+  "source": "4d3200b9e6d8a46f2b2c294dd4e74c5b471c8b15",
+  "pullRequest": 299,
+  "currentRelease": "v0.2.0-rc.28",
+  "baseline": "27f43ceff955d075d2eb7b456b6247c0471798ce",
+  "original": {
+    "runId": 47722552214,
+    "artifactId": 16018840455,
+    "reportSha256": "91cb83341861a02bc9702a89a25c13eee33c1214961587c2524bd427d439c20a",
+    "stats": {
+      "startTime": "2026-12-07T00:30:07.763Z",
+      "duration": 367393.471,
+      "expected": 559,
+      "skipped": 177,
+      "unexpected": 0,
+      "flaky": 1
+    },
+    "failures": [
+      {
+        "file": "header-layout.spec.ts",
+        "title": "restores overflow focus for the final 901px width after two queued resizes",
+        "project": "desktop",
+        "results": [
+          {
+            "status": "failed",
+            "retry": 0,
+            "error": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('navigation', { name: 'Main', exact: true }).locator('[data-zellij-navitem]:focus')\nExpected: 1\nReceived: 0\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveCount\" with timeout 5000ms\n  - waiting for getByRole('navigation', { name: 'Main', exact: true }).locator('[data-zellij-navitem]:focus')\n    14 \u00d7 locator resolved to 0 elements\n       - unexpected value \"0\"\n"
+          },
+          {
+            "status": "passed",
+            "retry": 1,
+            "error": ""
+          }
+        ]
+      }
+    ],
+    "stateSha256": "b92c4b4f5afc1b7abc28ca8d63c8f82fc83abf588c498b2aebf7d72a9b97ea56",
+    "traceSha256": "d884bdab1f23cca263ff6d9e18a5333078b4563dfbd81bfbfef4a4c8549231aa",
+    "observed": {
+      "active": {
+        "tag": "BODY",
+        "id": "",
+        "class": "",
+        "role": null,
+        "label": null
+      },
+      "viewport": {
+        "width": 901,
+        "height": 900
+      },
+      "navigationMeasured": "true",
+      "navigationItems": [
+        "more"
+      ],
+      "fonts": "loaded",
+      "frameTimes": [
+        5854,
+        5870.7
+      ]
+    }
+  },
+  "local": {
+    "controlledOrderingLogs": {
+      "before": {
+        "sha256": "b94d695ca47a218677fc0898a12c38fc0b2488979f9441a30075d89e1742210d",
+        "result": "two failed, retries disabled"
+      },
+      "after": {
+        "sha256": "d0c425602232f81c71089051ce883b28151d7b552b2865cae8cded0a510e9c8b",
+        "result": "two passed, retries disabled"
+      },
+      "navigation": {
+        "sha256": "0ced6699d2b72b5fc84820722ec958b426c1a1c108b7d601121cc6aad7736265",
+        "result": "78 passed, retries disabled"
+      }
+    },
+    "unitTests": 567,
+    "workspaceTypecheck": "passed"
+  },
+  "browser": {
+    "runId": 47724663570,
+    "artifactId": 16018648241,
+    "reportSha256": "fa415165e4f157bba7029b8f3cec7f1d79a10c8a9c29f42744d4e2f924d3abc8",
+    "stats": {
+      "startTime": "2026-12-07T00:48:57.029Z",
+      "duration": 395755.717,
+      "expected": 562,
+      "skipped": 179,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "runnerErrors": 0
+  },
+  "limits": "The controlled ordering proves a stale-intent race. The original CI trace does not capture the private request ref; neither it nor passing runs establish causes for older native/hydration findings.",
+  "merge": "d9801b12070c5df60ac4c6f3b95d1afa5cc8ca48",
+  "tree": "713656c58f2095bd7aff2805ad118b007e813f88",
+  "runs": [
+    {
+      "runId": 47724663570,
+      "source": "4d3200b9e6d8a46f2b2c294dd4e74c5b471c8b15",
+      "conclusion": "success",
+      "originalResponseSha256": "906859539452bbf5f56dc16994afdbcc789e6dad18f510541bbb875b997b03ac",
+      "jobs": [
+        {
+          "name": "Website and book templates",
+          "conclusion": "success"
+        },
+        {
+          "name": "CLI",
+          "conclusion": "success"
+        },
+        {
+          "name": "Rich website without HTTP",
+          "conclusion": "success"
+        },
+        {
+          "name": "Engine",
+          "conclusion": "success"
+        },
+        {
+          "name": "Showcase end to end",
+          "conclusion": "success"
+        },
+        {
+          "name": "Native images (arm64)",
+          "conclusion": "success"
+        },
+        {
+          "name": "Native images (amd64)",
+          "conclusion": "success"
+        },
+        {
+          "name": "Portable docs (macos-latest)",
+          "conclusion": "success"
+        },
+        {
+          "name": "Portable docs (windows-latest)",
+          "conclusion": "success"
+        },
+        {
+          "name": "Embedded schema is current",
+          "conclusion": "success"
+        },
+        {
+          "name": "websites / Websites (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-packages / Windows preparation locks",
+          "conclusion": "success"
+        },
+        {
+          "name": "next-pdf / Next PDF (ubuntu-24.04-arm)",
+          "conclusion": "success"
+        },
+        {
+          "name": "next-pdf / Next PDF (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "name": "websites / Websites (ubuntu-24.04-arm)",
+          "conclusion": "success"
+        },
+        {
+          "name": "book-pdf / LuaLaTeX (ubuntu-latest, docker)",
+          "conclusion": "success"
+        },
+        {
+          "name": "book-pdf / LuaLaTeX (ubuntu-latest, podman)",
+          "conclusion": "success"
+        },
+        {
+          "name": "Portable docs (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "name": "book-pdf / LuaLaTeX (ubuntu-24.04-arm, docker)",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-packages / Compile shared rich renderer",
+          "conclusion": "success"
+        },
+        {
+          "name": "Combined image manifests",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-packages / Package and install (x86_64-apple-darwin)",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-packages / Package and install (aarch64-unknown-linux-gnu)",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-packages / Package and install (x86_64-unknown-linux-gnu)",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-packages / Package and install (aarch64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-packages / Package and install (x86_64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-packages / Package and install (aarch64-apple-darwin)",
+          "conclusion": "success"
+        },
+        {
+          "name": "Rich standalone file website",
+          "conclusion": "success"
+        },
+        {
+          "name": "scoop / Scoop (aarch64-pc-windows-msvc, pwsh)",
+          "conclusion": "success"
+        },
+        {
+          "name": "scoop / Scoop (x86_64-pc-windows-msvc, powershell.exe)",
+          "conclusion": "success"
+        },
+        {
+          "name": "scoop / Scoop (x86_64-pc-windows-msvc, pwsh)",
+          "conclusion": "success"
+        },
+        {
+          "name": "homebrew / Homebrew (macos-15)",
+          "conclusion": "success"
+        },
+        {
+          "name": "homebrew / Homebrew (ubuntu-24.04-arm)",
+          "conclusion": "success"
+        },
+        {
+          "name": "homebrew / Homebrew (macos-15-intel)",
+          "conclusion": "success"
+        },
+        {
+          "name": "homebrew / Homebrew (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "name": "scoop / Scoop (aarch64-pc-windows-msvc, powershell.exe)",
+          "conclusion": "success"
+        },
+        {
+          "name": "winget / WinGet lifecycle (aarch64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "name": "winget / WinGet lifecycle (x86_64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "name": "winget / WinGet binary (${{ matrix.target }})",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "runId": 47724663495,
+      "source": "4d3200b9e6d8a46f2b2c294dd4e74c5b471c8b15",
+      "conclusion": "success",
+      "originalResponseSha256": "3d88564b71c2bfd2749bc646e4a555176a62b948a452baaf006ff1ff889ce313",
+      "jobs": [
+        {
+          "name": "Validate and build documentation",
+          "conclusion": "success"
+        },
+        {
+          "name": "Publish production documentation",
+          "conclusion": "skipped"
+        }
+      ]
+    }
+  ]
+}

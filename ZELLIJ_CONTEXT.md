@@ -21,17 +21,19 @@ Keep the universal-section design discussion before its implementation and
 provider verification at the end. Preserve original failures and avoid claiming
 that later passing runs prove their cause or establish zero bugs.
 
-**2026-12-06: additional overflow-focus race found during qualification**
+**2026-12-06: overflow focus retargeting qualified and merged**
 
 The [overflow retargeting record](specs/zellij-overflow-retarget-2026-12-06.md)
 preserves a first-attempt Chromium failure from BibTeX CI. A controlled ordering
 reproduces stale restoration intent in Chromium and WebKit; a source fix retargets
 that live intent to the newest layout while retaining user-focus cancellation.
-Focused checks pass; full navigation/source qualification and merge are pending.
-Do not report the original 559-pass/one-retry browser run as clean or equate this
-finding with proof of either older historical timing cause.
+PR #299 merges qualified `4d3200b` as `d9801b1`, with identical trees. All 38
+executable CI jobs and 562 browser cases pass with zero retries (179 conditional
+skips). All 78 local desktop navigation cases and 567 engine tests pass. The
+original 559-pass/one-retry report remains retained; this does not prove either
+older historical timing cause.
 
-**2026-12-06: native BibTeX input — qualification in progress**
+**2026-12-06: native BibTeX input — qualified and merged**
 
 The [BibTeX record](specs/zellij-bibtex-input-2026-12-06.md) adds `.bib` catalogs
 alongside CSL-JSON to the shared numeric bibliography pipeline. String macros,
@@ -41,6 +43,10 @@ date-input panics and preserves child publication dates through inheritance.
 Validation precedes output replacement.
 Website, hosted document trees, search and PDF share the same reference registry.
 The books reference and Quickstart distinguish development source from rc.28.
+PR #298 merges source `27f43ce` as `39e8f46`, with identical trees. All 38
+executable source CI jobs and nine native PDF jobs pass; a retained navigation
+retry is tracked in the separate overflow follow-up. Native date-boundary tests
+also pass with release optimizations and the actual CI Mac Intel archive.
 Custom CSL styles and broader fonts are the next implementation pieces, not
 completed capabilities. No new candidate or stable release is included here.
 
