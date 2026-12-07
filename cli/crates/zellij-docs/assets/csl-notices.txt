@@ -1308,3 +1308,7 @@ SPDX-License-Identifier: Unicode-3.0
 
 Portions of ICU4X may have been adapted from ICU4C and/or ICU4J.
 ICU 1.8.1 to ICU 57.1 © 1995-2016 International Business Machines Corporation and others.
+
+Zellij uses a local Hayagriva 0.10.1 year-suffix index fix. Original notices
+above are unchanged; patch provenance is in csl-provenance.json and source
+cli/vendor/hayagriva/ZELLIJ-PATCHES.md. Local changes retain repository terms.

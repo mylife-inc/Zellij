@@ -403,6 +403,12 @@ jobs:
         run: cargo test --locked -p biblatex
         working-directory: cli
 
+      - name: Patched CSL processor retains upstream unit compatibility
+        run: cargo test --locked --manifest-path vendor/hayagriva/Cargo.toml --lib --features csl-json
+        working-directory: cli
+        env:
+          CARGO_TARGET_DIR: target
+
       - name: Native CLI supports its minimum Rust version
         working-directory: cli
         run: |

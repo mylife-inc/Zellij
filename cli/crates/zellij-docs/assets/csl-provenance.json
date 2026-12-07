@@ -1,5 +1,5 @@
 {
-  "processor": "hayagriva 0.10.1; bundled style archive disabled",
+  "processor": "hayagriva 0.10.1 with the recorded year-suffix index patch; bundled style archive disabled",
   "locale": {
     "source": "hayagriva 0.10.1/tests/data/locales-en-US.xml",
     "sha256": "bd505e928ecc77bc4ea77436fc7236e0600d0d0de8a8b9d9c242c585bc1c4c0f",
@@ -286,5 +286,14 @@
         "LICENSE"
       ]
     }
-  ]
+  ],
+  "processorPatch": {
+    "path": "cli/vendor/hayagriva/ZELLIJ-PATCHES.md",
+    "upstreamManifest": "cli/vendor/hayagriva/UPSTREAM.json",
+    "files": {
+      "src/csl/mod.rs": "53c0438378dc5d4dc6620f34b252ebd38866eb4fdaece9ca1883a04a24df09a2",
+      "src/csl/taxonomy.rs": "6234a0d59f18b6f24a62dde832dc686f9950b8a6e40d7e611ef4affa50ee7da3",
+      "Cargo.toml": "424e32f4742013ab6e1865bc8ea14ca427a323c1c359490dfc197bdbaf4ee959"
+    }
+  }
 }

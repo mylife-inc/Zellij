@@ -43,7 +43,7 @@ expansion budgets, with a combined style/work cap. Output has a weighted 16 MiB
 formatting budget. DTD/entity declarations, missing macros, unsafe paths/links
 and missing local dependencies fail before replacing the last output.
 
-Two dependency defects were reproduced during integration:
+Dependency defects were reproduced during integration:
 
 - CSL-JSON `raw: 2024-00` panics at citationberg 0.7.0's unchecked month subtraction.
   Empty date-parts and negative month/day boundaries also reach unsafe reader
@@ -52,7 +52,7 @@ Two dependency defects were reproduced during integration:
 - A valid JSON date range reaches Hayagriva's explicit `ranges are not supported`
   panic. Its BibLaTeX importer instead keeps one range endpoint. Custom mode now
   rejects both ranges and open dates explicitly, preserving data and output.
-  The upstream libraries are not patched or claimed to support date ranges.
+  Date-range support is not patched into or claimed for the upstream libraries.
 
 A later test caught a literal BibTeX date bypassing a typed-date-only guard;
 custom mode now rejects unrepresentable literal dates as well. These failures
@@ -64,9 +64,18 @@ word consumed the whitespace-only leaf between a locator label and its number
 original extracted-text assertion remains unchanged and guards the actual PDF.
 Source run `47733273496` on `35a6d63` reproduced it in the container PDF suite.
 
+The first 1,000-entry/5,000-occurrence stress run completed, but inspecting its
+results found only 256 unique year suffixes. Hayagriva stores the suffix index in
+`u8`, wrapping entry 257 back to `a`. A recorded local patch retains `usize`
+through index assignment and letter conversion. The new regression checks all
+1,000 distinct outputs, boundary suffixes and repeated occurrences for both
+BibTeX and CSL-JSON. Original package hashes, notices, test data and the small
+patch scope are retained under `cli/vendor/hayagriva`; the large bundled style
+archive remains disabled in the distributed CLI. Date guards remain separate.
+
 ## Verification to date
 
-- Thirteen focused native tests cover all adapters, occurrence identity, note
+- Fourteen focused native tests cover all adapters, occurrence identity, note
   order, disambiguation, local dependencies/revisions, path/graph guards,
   unsupported dates and original-output preservation.
 - The full workspace passes after a retained first-run timeout in the existing
@@ -77,10 +86,11 @@ Source run `47733273496` on `35a6d63` reproduced it in the container PDF suite.
 - Portable and rich relocated file sites pass in Chromium/WebKit with scripts
   on/off and blocked HTTP requests. Synthetic author–date, note and numeric
   styles check actual formatting, keyboard links and narrow layouts.
-- Cached LuaHBTeX produces author–date and note PDFs with an empty PATH. Final
-  numeric PDF, extracted-text/visual checks and hosted native qualification are
-  still being completed. Local qpdf is absent; the hosted PDF suite retains its
-  mandatory qpdf checks.
+- Cached LuaHBTeX produces author–date, note and numeric PDFs with an empty PATH.
+  Extracted text, embedded/subset/Unicode fonts and visual checks pass locally
+  after the spacing fix. Local qpdf is absent; hosted PDF qualification retains
+  mandatory qpdf checks. The upstream Art History style also builds successfully
+  against the synthetic manuscript.
 - The books reference and Quickstart explain local style selection, dependencies,
   locators, notes and limitations, explicitly as development after rc.28.
 

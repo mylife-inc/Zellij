@@ -20,6 +20,7 @@ on:
       - cli/Cargo.toml
       - cli/Cargo.lock
       - cli/vendor/biblatex/**
+      - cli/vendor/hayagriva/**
       - cli/crates/zellij-docs/src/bibliography.rs
       - cli/crates/zellij-docs/src/bibliography/**
       - scripts/fixtures/bibliography/**

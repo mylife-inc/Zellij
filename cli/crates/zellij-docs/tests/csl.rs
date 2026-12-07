@@ -398,3 +398,80 @@ fn style_paths_cannot_escape_the_content_root() {
     std::os::unix::fs::symlink(root.join("outside.csl"), source.join("content/style.csl")).unwrap();
     assert!(!check(&source, true).ok);
 }
+
+#[test]
+fn a_thousand_ambiguous_works_have_unique_suffixes_and_stable_repeats() {
+    fn plain(nodes: &Value) -> String {
+        nodes
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|node| {
+                node.get("value")
+                    .and_then(Value::as_str)
+                    .map(str::to_owned)
+                    .unwrap_or_else(|| plain(&node["children"]))
+            })
+            .collect()
+    }
+    let tmp = tempfile::tempdir().unwrap();
+    let root = Utf8Path::from_path(tmp.path()).unwrap();
+    let source = fixture(root);
+    let style = STYLE.replace(
+        "<citation>",
+        "<citation disambiguate-add-year-suffix=\"true\">",
+    );
+    fs::write(source.join("content/style.csl"), style).unwrap();
+    let catalog = (0..1000)
+        .map(|i| {
+            json!({
+                "id": format!("r{i:04}"), "type":"book", "title":format!("Volume {i:04}"),
+                "author":[{"family":"Shared","given":"One"}], "issued":{"date-parts":[[2024]]}
+            })
+        })
+        .collect::<Vec<_>>();
+    fs::write(
+        source.join("content/references.json"),
+        serde_json::to_vec(&catalog).unwrap(),
+    )
+    .unwrap();
+    let manuscript = "# One\n\n".to_owned()
+        + &(0..1000)
+            .map(|i| format!("Reference [@r{i:04}].\n\n"))
+            .collect::<String>();
+    fs::write(source.join("content/chapters/one.md"), manuscript).unwrap();
+    fs::write(
+        source.join("content/two.md"),
+        "# Two\n\nAgain [@r0000]. Again [@r0999].\n",
+    )
+    .unwrap();
+    let original_yaml = fs::read_to_string(source.join("zel.yaml")).unwrap();
+    for bibtex in [false, true] {
+        if bibtex {
+            fs::write(
+                source.join("zel.yaml"),
+                original_yaml.replace("references.json", "references.bib"),
+            )
+            .unwrap();
+            let data = (0..1000).map(|i| format!("@book{{r{i:04},title={{Volume {i:04}}},author={{Shared, One}},year={{2024}}}}\n")).collect::<String>();
+            fs::write(source.join("content/references.bib"), data).unwrap();
+        }
+        let book = publication(&source);
+        let citations = book["bibliography"]["csl"]["citations"].as_array().unwrap();
+        let values = citations
+            .iter()
+            .map(|c| plain(&c["content"]))
+            .collect::<Vec<_>>();
+        assert_eq!(values.len(), 1002);
+        let unique = values[..1000]
+            .iter()
+            .collect::<std::collections::BTreeSet<_>>();
+        assert_eq!(unique.len(), 1000, "suffix index wrapped; BibTeX={bibtex}");
+        assert_eq!(values[0], "(Shared, 2024a)");
+        assert_eq!(values[255], "(Shared, 2024iv)");
+        assert_eq!(values[256], "(Shared, 2024iw)");
+        assert_eq!(values[999], "(Shared, 2024all)");
+        assert_eq!(values[1000], values[0]);
+        assert_eq!(values[1001], values[999]);
+    }
+}

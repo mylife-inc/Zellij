@@ -10,3 +10,6 @@ scripts/install.ps1 text eol=lf
 templates/** text=auto eol=lf
 # PDF packages and source receipts must have identical script/notice/recipe bytes.
 scripts/pdf-wasm/** text=auto eol=lf
+
+# Preserve the pinned citation processor bytes, including original whitespace.
+cli/vendor/hayagriva/** text=auto eol=lf -whitespace linguist-vendored=true
