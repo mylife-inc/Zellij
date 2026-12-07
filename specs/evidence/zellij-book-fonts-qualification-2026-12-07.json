@@ -1,0 +1,651 @@
+{
+  "schemaVersion": 1,
+  "source": "57cabc6428b214345e192eab859614d755391962",
+  "sourceRun": 47764174622,
+  "pdfRun": 47764174523,
+  "docsRun": 47764174529,
+  "sourceJobs": [
+    {
+      "id": 146445533719,
+      "name": "Engine",
+      "conclusion": "success"
+    },
+    {
+      "id": 146445533970,
+      "name": "CLI",
+      "conclusion": "success"
+    },
+    {
+      "id": 146445533972,
+      "name": "Native images (arm64)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146445534014,
+      "name": "native-packages / Windows preparation locks",
+      "conclusion": "success"
+    },
+    {
+      "id": 146445534026,
+      "name": "Rich website without HTTP",
+      "conclusion": "success"
+    },
+    {
+      "id": 146445534060,
+      "name": "Portable docs (ubuntu-latest)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146445534082,
+      "name": "Showcase end to end",
+      "conclusion": "success"
+    },
+    {
+      "id": 146445534098,
+      "name": "Website and book templates",
+      "conclusion": "success"
+    },
+    {
+      "id": 146445534102,
+      "name": "book-pdf / LuaLaTeX (ubuntu-latest, podman)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146445534106,
+      "name": "Embedded schema is current",
+      "conclusion": "success"
+    },
+    {
+      "id": 146445534111,
+      "name": "Native images (amd64)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146445534194,
+      "name": "next-pdf / Next PDF (ubuntu-latest)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146445534209,
+      "name": "book-pdf / LuaLaTeX (ubuntu-24.04-arm, docker)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146445534221,
+      "name": "websites / Websites (ubuntu-latest)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146445534224,
+      "name": "Portable docs (windows-latest)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146445534255,
+      "name": "Portable docs (macos-latest)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146445534258,
+      "name": "websites / Websites (ubuntu-24.04-arm)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146445534259,
+      "name": "next-pdf / Next PDF (ubuntu-24.04-arm)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146445534281,
+      "name": "book-pdf / LuaLaTeX (ubuntu-latest, docker)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146445937934,
+      "name": "native-packages / Compile shared rich renderer",
+      "conclusion": "success"
+    },
+    {
+      "id": 146446873453,
+      "name": "Combined image manifests",
+      "conclusion": "success"
+    },
+    {
+      "id": 146447602311,
+      "name": "native-packages / Package and install (aarch64-unknown-linux-gnu)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146447602335,
+      "name": "native-packages / Package and install (x86_64-pc-windows-msvc)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146447602377,
+      "name": "native-packages / Package and install (aarch64-apple-darwin)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146447602378,
+      "name": "native-packages / Package and install (x86_64-apple-darwin)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146447602453,
+      "name": "native-packages / Package and install (aarch64-pc-windows-msvc)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146447602617,
+      "name": "native-packages / Package and install (x86_64-unknown-linux-gnu)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146458957691,
+      "name": "Rich standalone file website",
+      "conclusion": "success"
+    },
+    {
+      "id": 146458957756,
+      "name": "scoop / Scoop (aarch64-pc-windows-msvc, powershell.exe)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146458957770,
+      "name": "homebrew / Homebrew (ubuntu-24.04-arm)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146458957777,
+      "name": "homebrew / Homebrew (macos-15-intel)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146458957786,
+      "name": "homebrew / Homebrew (macos-15)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146458957790,
+      "name": "scoop / Scoop (aarch64-pc-windows-msvc, pwsh)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146458957805,
+      "name": "scoop / Scoop (x86_64-pc-windows-msvc, pwsh)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146458957806,
+      "name": "scoop / Scoop (x86_64-pc-windows-msvc, powershell.exe)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146458957820,
+      "name": "homebrew / Homebrew (ubuntu-latest)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146458958152,
+      "name": "winget / WinGet lifecycle (aarch64-pc-windows-msvc)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146458958205,
+      "name": "winget / WinGet lifecycle (x86_64-pc-windows-msvc)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146458961262,
+      "name": "winget / WinGet binary (${{ matrix.target }})",
+      "conclusion": "skipped"
+    }
+  ],
+  "pdfJobs": [
+    {
+      "id": 146445411652,
+      "name": "Compile PDF companion renderer",
+      "conclusion": "success"
+    },
+    {
+      "id": 146445411966,
+      "name": "PDF source correspondence",
+      "conclusion": "success"
+    },
+    {
+      "id": 146445671407,
+      "name": "Offline LuaHBTeX (windows-latest)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146445671431,
+      "name": "Offline LuaHBTeX (macos-15-intel)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146445671483,
+      "name": "Offline LuaHBTeX (ubuntu-24.04-arm)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146445671489,
+      "name": "Offline LuaHBTeX (windows-11-arm)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146445671635,
+      "name": "Offline LuaHBTeX (macos-latest)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146445671683,
+      "name": "Offline LuaHBTeX (ubuntu-latest)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146460963904,
+      "name": "PDF package and source parity",
+      "conclusion": "success"
+    }
+  ],
+  "release": {
+    "id": 471928342,
+    "tag": "zellij-fonts-v1",
+    "url": "https://github.com/mylife-inc/releases/releases/tag/zellij-fonts-v1",
+    "prerelease": true,
+    "assets": [
+      {
+        "id": 844354682,
+        "name": "font-catalog.json",
+        "bytes": 11208,
+        "digest": "sha256:a4f007e66f7482f965d8b8b1d1b6b2192dcfb13f74d3979a0e182fcba6067f6b"
+      },
+      {
+        "id": 844354688,
+        "name": "README.md",
+        "bytes": 1560,
+        "digest": "sha256:06ea24e5ce0608beb51942441e76cc03ae4e10f033ded81828c166557d0ea9a7"
+      },
+      {
+        "id": 844354691,
+        "name": "SHA256SUMS",
+        "bytes": 954,
+        "digest": "sha256:b83832b3e9833b44edbbbba28dcc6548861bd0b7a2d36b57cb5880e0acf3c81f"
+      },
+      {
+        "id": 844354684,
+        "name": "zel-font-cormorant-v1.tar.gz",
+        "bytes": 1069764,
+        "digest": "sha256:d92342c93b379dea9b710bbc06fc887a20bf70bc710b1b1559f2e00321cd88b7"
+      },
+      {
+        "id": 844354703,
+        "name": "zel-font-cormorant-v1.tar.gz.sha256",
+        "bytes": 95,
+        "digest": "sha256:c4bd488ac531f4f5495bc9ffa3cdfd12682021fd2843adbf2bba920de3fa569a"
+      },
+      {
+        "id": 844354724,
+        "name": "zel-font-plex-mono-v1.tar.gz",
+        "bytes": 374814,
+        "digest": "sha256:9db9941ed839a7a8762b17d395e028495518c8ff25931c5f81b50180bebcfd31"
+      },
+      {
+        "id": 844354725,
+        "name": "zel-font-plex-mono-v1.tar.gz.sha256",
+        "bytes": 95,
+        "digest": "sha256:4e6ca85b3065b2863b633ac2020a684516e226cc138ba3e25247f241ef2ca487"
+      },
+      {
+        "id": 844354729,
+        "name": "zel-font-plex-sans-v1.tar.gz",
+        "bytes": 502011,
+        "digest": "sha256:5b911c17ab861d283e544c660582fa8e0fac873834796fd0402617f6fcc0d5eb"
+      },
+      {
+        "id": 844354744,
+        "name": "zel-font-plex-sans-v1.tar.gz.sha256",
+        "bytes": 95,
+        "digest": "sha256:2eec6ef2fea71cc64d7c3b5d9221ed0d84f6b720aa40d77873940c452aee602d"
+      },
+      {
+        "id": 844354743,
+        "name": "zel-font-source-serif-v1.tar.gz",
+        "bytes": 716834,
+        "digest": "sha256:71ee6cf91b67bcad5b1ae2211baf8b224716036d18a0166e67f82a3f4d641a63"
+      },
+      {
+        "id": 844354787,
+        "name": "zel-font-source-serif-v1.tar.gz.sha256",
+        "bytes": 98,
+        "digest": "sha256:14bf26c2d617ade55a75b82931f237839ddeec1b5db37a0b3e1feb58a3d41a05"
+      }
+    ]
+  },
+  "merge": {
+    "commit": "39726c28f77ce06e4aad09e0f3aa2b910c096ddd",
+    "tree": "ee0004a5d008e59459f82168ba931846e9694add",
+    "qualifiedTreeIdentical": true
+  },
+  "browser": {
+    "expected": 564,
+    "skipped": 181,
+    "flaky": 0,
+    "unexpected": 0,
+    "errors": 0,
+    "artifactId": 16035852448,
+    "sha256": "95944babd772895f233fba8b52565c2fa6e45afd76cfc4483ae497713a20717a"
+  },
+  "publicAcquisition": {
+    "source": "57cabc6428b214345e192eab859614d755391962",
+    "nativeArchiveSha256": "419ca47b84e14b4018f3174977c6b6396d7fbdebd69cbe1f51b1a1370c2ba3c2",
+    "emptyPath": true,
+    "defaultPublicFontUrl": true,
+    "anonymousArchives": [
+      {
+        "id": "source-serif",
+        "bytes": 716834,
+        "sha256": "71ee6cf91b67bcad5b1ae2211baf8b224716036d18a0166e67f82a3f4d641a63"
+      },
+      {
+        "id": "cormorant",
+        "bytes": 1069764,
+        "sha256": "d92342c93b379dea9b710bbc06fc887a20bf70bc710b1b1559f2e00321cd88b7"
+      },
+      {
+        "id": "plex-sans",
+        "bytes": 502011,
+        "sha256": "5b911c17ab861d283e544c660582fa8e0fac873834796fd0402617f6fcc0d5eb"
+      },
+      {
+        "id": "plex-mono",
+        "bytes": 374814,
+        "sha256": "9db9941ed839a7a8762b17d395e028495518c8ff25931c5f81b50180bebcfd31"
+      }
+    ],
+    "selectedOnly": true,
+    "offlineReuse": true,
+    "printOnlyIsolation": true,
+    "receipts": [
+      {
+        "revision": "sha256:8ac619c1ab8278af36eec5108389f46be25c0a388e0ce862fd27ca3cc545037d",
+        "sourceSha256": "699a7e20c5fd6a74dca3872b9f61b172ad6a7ee555e8de2a9019b6d1e23437b5",
+        "pdfSha256": "324853cc8130d25bf4c6aed4ea11da893149ed24e8facf9daba0ac5d2fd40c60",
+        "backend": "luahbtex-wasm"
+      },
+      {
+        "revision": "sha256:8ac619c1ab8278af36eec5108389f46be25c0a388e0ce862fd27ca3cc545037d",
+        "sourceSha256": "699a7e20c5fd6a74dca3872b9f61b172ad6a7ee555e8de2a9019b6d1e23437b5",
+        "pdfSha256": "6da07df786a4778ff3a7f96eb55e1cd93399079abcbba68f52e2c3a42659ca74",
+        "backend": "luahbtex-wasm"
+      },
+      {
+        "revision": "sha256:8ac619c1ab8278af36eec5108389f46be25c0a388e0ce862fd27ca3cc545037d",
+        "sourceSha256": "362267a08f9532e5b62d0350c3ce1e0072260284793cca80a81fdcf2c4ec7a0e",
+        "pdfSha256": "7b36293d1da0554ceded4b688c77474f3a5ba28df96499992b00a9039d163e74",
+        "backend": "luahbtex-wasm"
+      }
+    ]
+  },
+  "windowsPdfInspection": [
+    {
+      "platform": "windows-x64",
+      "family": "source-serif",
+      "pdfSha256": "077abb91535fa4686c6c639af909702ee2406372580d204a16a2497bb1f2e361",
+      "originalFaces": [
+        "SourceSerif4-Bold",
+        "SourceSerif4-Regular",
+        "SourceSerif4-It",
+        "SourceSerif4-BoldIt",
+        "SourceSerif4-Light",
+        "SourceSerif4-LightIt"
+      ],
+      "embedded": true,
+      "unicode": true,
+      "textVerified": true
+    },
+    {
+      "platform": "windows-x64",
+      "family": "cormorant",
+      "pdfSha256": "dc3d44bb18e52549ab14864a3c1909e69fd2abeebf7b97f4d4701cbea3973ed5",
+      "originalFaces": [
+        "Cormorant-Bold",
+        "Cormorant-Regular",
+        "Cormorant-Italic",
+        "Cormorant-BoldItalic",
+        "Cormorant-Light",
+        "Cormorant-LightItalic"
+      ],
+      "embedded": true,
+      "unicode": true,
+      "textVerified": true
+    },
+    {
+      "platform": "windows-x64",
+      "family": "plex-sans",
+      "pdfSha256": "05a10cec7afab3ed014290818a64306eaaba152a389a408b240886e9f59cba17",
+      "originalFaces": [
+        "IBMPlexSans-Bold",
+        "IBMPlexSans",
+        "IBMPlexSans-Italic",
+        "IBMPlexSans-BoldItalic",
+        "IBMPlexSans-Light",
+        "IBMPlexSans-LightItalic"
+      ],
+      "embedded": true,
+      "unicode": true,
+      "textVerified": true
+    },
+    {
+      "platform": "windows-x64",
+      "family": "plex-mono",
+      "pdfSha256": "3d0ef089e7571e94b2ecc83a5634f38dc4a1fee2a21f9ea6548d8b85b6e293c8",
+      "originalFaces": [
+        "IBMPlexMono-Bold",
+        "IBMPlexMono",
+        "IBMPlexMono-Italic",
+        "IBMPlexMono-BoldItalic",
+        "IBMPlexMono-Light",
+        "IBMPlexMono-LightItalic"
+      ],
+      "embedded": true,
+      "unicode": true,
+      "textVerified": true
+    },
+    {
+      "platform": "windows-arm",
+      "family": "source-serif",
+      "pdfSha256": "935646b67a29201814e998f88c68e18475e17d798646290bc1706ea08dd76042",
+      "originalFaces": [
+        "SourceSerif4-Bold",
+        "SourceSerif4-Regular",
+        "SourceSerif4-It",
+        "SourceSerif4-BoldIt",
+        "SourceSerif4-Light",
+        "SourceSerif4-LightIt"
+      ],
+      "embedded": true,
+      "unicode": true,
+      "textVerified": true
+    },
+    {
+      "platform": "windows-arm",
+      "family": "cormorant",
+      "pdfSha256": "a050be18020ea3a029eec2052fefd5b7e7d441cf3ddd5b5448a5d59482552ef0",
+      "originalFaces": [
+        "Cormorant-Bold",
+        "Cormorant-Regular",
+        "Cormorant-Italic",
+        "Cormorant-BoldItalic",
+        "Cormorant-Light",
+        "Cormorant-LightItalic"
+      ],
+      "embedded": true,
+      "unicode": true,
+      "textVerified": true
+    },
+    {
+      "platform": "windows-arm",
+      "family": "plex-sans",
+      "pdfSha256": "e77cfb0ed7e0fd2697cf9084ee8088af4e9b8617d400a3fe66fd66a4f0fb8bcd",
+      "originalFaces": [
+        "IBMPlexSans-Bold",
+        "IBMPlexSans",
+        "IBMPlexSans-Italic",
+        "IBMPlexSans-BoldItalic",
+        "IBMPlexSans-Light",
+        "IBMPlexSans-LightItalic"
+      ],
+      "embedded": true,
+      "unicode": true,
+      "textVerified": true
+    },
+    {
+      "platform": "windows-arm",
+      "family": "plex-mono",
+      "pdfSha256": "dfaa87072778b935e3d979563b916d66eeca5849f03cc59d97921d8cb9d0e50a",
+      "originalFaces": [
+        "IBMPlexMono-Bold",
+        "IBMPlexMono",
+        "IBMPlexMono-Italic",
+        "IBMPlexMono-BoldItalic",
+        "IBMPlexMono-Light",
+        "IBMPlexMono-LightItalic"
+      ],
+      "embedded": true,
+      "unicode": true,
+      "textVerified": true
+    }
+  ],
+  "linuxPdfComparison": [
+    {
+      "name": "font-source-serif",
+      "comparison": {
+        "pages": 4,
+        "normalizedTextSha256": "48d2ffb37484acaa9269fde58018dd73016575fe16720d4edac240a062fbb407",
+        "identicalRasterSha256": [
+          "a0126f65c36f178806cc01c150f0bd1c5f77e575ea634e70b1a9d1307a6ed350",
+          "4b49b57c1abe52b02b3f9d821efc762afe0eb18f6943cbcaeb467bbbe350b2c1",
+          "e14139849ddc0fedd6bf7d8dbf5c40a96bd056150b951f54d327e0eb383fcaca",
+          "5062fc99e7d38e134ed42570dc647a1d3dc1dd382e422a3a85112b04eff14b7b"
+        ]
+      },
+      "fonts": {
+        "originalFaces": [
+          "SourceSerif4-Bold",
+          "SourceSerif4-Regular",
+          "SourceSerif4-It",
+          "SourceSerif4-BoldIt",
+          "SourceSerif4-Light",
+          "SourceSerif4-LightIt"
+        ],
+        "embedded": true,
+        "unicode": true,
+        "textVerified": true
+      }
+    },
+    {
+      "name": "font-cormorant",
+      "comparison": {
+        "pages": 4,
+        "normalizedTextSha256": "0ccd2210a55adbdc4353eec0fb45173dba495d4fd7008e4b0328c60351937840",
+        "identicalRasterSha256": [
+          "bfe124ab28f3cc6962f8ca78b3b9d4639dcfd3043bd67fb749d379ce6ecdc344",
+          "21150fb5c0a1e5e62c18a4a14e65e2b8f1294475441c3128a4d375f3a8c92ff0",
+          "ad12a4ba7ca01f3dbc243f35d93d64cc0a6987b0c2e97599424d8c1331c4ad59",
+          "bf1b0077859fe104a1382afb45d71c014afbebba094b4ad6db0a3662bd336aff"
+        ]
+      },
+      "fonts": {
+        "originalFaces": [
+          "Cormorant-Bold",
+          "Cormorant-Regular",
+          "Cormorant-Italic",
+          "Cormorant-BoldItalic",
+          "Cormorant-Light",
+          "Cormorant-LightItalic"
+        ],
+        "embedded": true,
+        "unicode": true,
+        "textVerified": true
+      }
+    },
+    {
+      "name": "font-plex-sans",
+      "comparison": {
+        "pages": 4,
+        "normalizedTextSha256": "7c89d109a83695d5f8e8a1462a6943e2e88848782fb3cb350a9b2b0abb592aa0",
+        "identicalRasterSha256": [
+          "bbd6101e2761822f81f3c41d24130ff2ca0a609bec7f210c2905b9a7cddc0eac",
+          "ba6aa2f44c227315a6027189001cae182285076555808f08f5f75c75c8a7d970",
+          "f79bf1164addec45501de99cb21a4ffee5b2aed31558880ba1adef08de48aa73",
+          "b36ceace2accb44b1319573f55d9e24bbee6f283c954a4626f7cab655d347dab"
+        ]
+      },
+      "fonts": {
+        "originalFaces": [
+          "IBMPlexSans-Bold",
+          "IBMPlexSans",
+          "IBMPlexSans-Italic",
+          "IBMPlexSans-BoldItalic",
+          "IBMPlexSans-Light",
+          "IBMPlexSans-LightItalic"
+        ],
+        "embedded": true,
+        "unicode": true,
+        "textVerified": true
+      }
+    },
+    {
+      "name": "font-plex-mono",
+      "comparison": {
+        "pages": 4,
+        "normalizedTextSha256": "a5404280398edc32741d7f3012e0400b474138938d704d9b4b75b6e82cc91ffd",
+        "identicalRasterSha256": [
+          "45c7689fda9c9ce4cc7fe0441ac155457990d0556a62e68728d77908fbfd459a",
+          "72f55bb0687a3f02aeddfbe1074800c876a951a0b3c53ffa17eeebf6e41b6eed",
+          "e3ae10dec61ccb071d3052a5902636861c67dd0ef89e75b0bed094f1f53c229f",
+          "f51544f1f81d59f9604a72574d7647de1dadbc97b6efe0b51b4c656c395ec6ac"
+        ]
+      },
+      "fonts": {
+        "originalFaces": [
+          "IBMPlexMono-Bold",
+          "IBMPlexMono",
+          "IBMPlexMono-Italic",
+          "IBMPlexMono-BoldItalic",
+          "IBMPlexMono-Light",
+          "IBMPlexMono-LightItalic"
+        ],
+        "embedded": true,
+        "unicode": true,
+        "textVerified": true
+      }
+    }
+  ],
+  "localWatch": {
+    "emptyPath": true,
+    "offline": true,
+    "changedSelection": true,
+    "corruptCachePreserved": true,
+    "recoveredOnEdit": true,
+    "cleanShutdown": true
+  },
+  "nativeArchive": {
+    "platform": "darwin-x64",
+    "bytes": 11303128,
+    "sha256": "419ca47b84e14b4018f3174977c6b6396d7fbdebd69cbe1f51b1a1370c2ba3c2"
+  },
+  "localLogs": [
+    {
+      "name": "zellij-font-native-archive-check.log",
+      "bytes": 448,
+      "sha256": "e96d50e1827d1623aa7f1bb329112d49e3c15cc8bd8e2e6a95953eec787af03e"
+    },
+    {
+      "name": "zellij-font-public-check.log",
+      "bytes": 1555,
+      "sha256": "0ca8f774969a23a2ccb5418bc4d0b3b75abdd6586c2a08f1c04cce096fee2d8d"
+    }
+  ]
+}
