@@ -58,6 +58,12 @@ A later test caught a literal BibTeX date bypassing a typed-date-only guard;
 custom mode now rejects unrepresentable literal dates as well. These failures
 are retained in local qualification logs, not hidden by the final passing cases.
 
+The first compiled author–date PDF exposed a renderer defect: a TeX control
+word consumed the whitespace-only leaf between a locator label and its number
+(`pp.42–44`). The renderer now explicitly terminates that control word. The
+original extracted-text assertion remains unchanged and guards the actual PDF.
+Source run `47733273496` on `35a6d63` reproduced it in the container PDF suite.
+
 ## Verification to date
 
 - Thirteen focused native tests cover all adapters, occurrence identity, note

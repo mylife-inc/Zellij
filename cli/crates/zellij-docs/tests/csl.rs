@@ -73,6 +73,10 @@ fn one_formatted_registry_drives_all_outputs() {
     assert!(tex.contains("\\textit{A careful argument}"));
     assert!(tex.contains("\\textsc{Eve Editor}"));
     assert!(tex.contains("42–44"));
+    assert!(
+        tex.contains("{\\normalfont{} }"),
+        "standalone locator space: {tex}"
+    );
     assert!(!tex.contains("zellij-resolved-csl:"));
 }
 #[test]

@@ -134,7 +134,7 @@ fn dates(value: &mut Value) -> Result<()> {
                     for (i, part) in date.split('-').enumerate() {
                         if part.is_empty() || !part.bytes().all(|b| b.is_ascii_digit()) {
                             return Err(invalid(
-                                "CSL raw dates support ISO year[-month[-day]], optional ~ and a two-date / range",
+                                "CSL raw dates require ISO year[-month[-day]] with optional ~; ranges require the numeric presentation",
                             ));
                         }
                         let n: i64 = part

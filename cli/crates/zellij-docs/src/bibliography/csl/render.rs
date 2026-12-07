@@ -254,7 +254,9 @@ pub fn latex(
                         s = format!("\\{cmd}{{{s}}}");
                     }
                 }
-                format!("{{\\normalfont {s}}}")
+                // Terminate the control word explicitly: TeX otherwise consumes a
+                // whitespace-only leaf (for example the gap after a locator label).
+                format!("{{\\normalfont{{}}{s}}}")
             }
             Node::Group {
                 display,
