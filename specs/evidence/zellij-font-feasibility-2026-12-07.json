@@ -1,0 +1,626 @@
+{
+  "purpose": "font feasibility, not CLI implementation",
+  "fontFaces": 16,
+  "fontBytes": 2900032,
+  "selectedFamilyTarGzipBytes": {
+    "plex-sans": 329354,
+    "source-serif": 477548,
+    "cormorant": 717541,
+    "plex-mono": 250908
+  },
+  "pdfSha256": "e17ae2c4bc66ad65bec77f54848f1e9942436b84106013faa30e239ceeb97b52",
+  "pdfBytes": 66593,
+  "platform": "macOS Intel",
+  "runtime": "published rc.28 cached LuaHBTeX resources with current adapter",
+  "verified": [
+    "three offline passes",
+    "16 faces embedded/subset/Unicode",
+    "French/German/Spanish text extraction",
+    "Cormorant body visual inspection",
+    "all 16 original OTF faces loaded in Chromium/WebKit from file:// with zero HTTP"
+  ],
+  "pending": [
+    "CLI settings and download cache",
+    "matching web appearance",
+    "native platform matrix",
+    "missing-glyph/failed-update preservation",
+    "publication",
+    "Explicit handling of unsupported small-cap font shapes without silent substitution"
+  ],
+  "downloads": [
+    {
+      "name": "source-serif",
+      "url": "https://github.com/adobe-fonts/source-serif/releases/download/4.005R/source-serif-4.005_Desktop.zip",
+      "bytes": 17634695,
+      "sha256": "549fdb8f9a682bd06944298621404969f6de77c2e422ff3b8244a1dcd6a0c425"
+    },
+    {
+      "name": "cormorant",
+      "url": "https://github.com/CatharsisFonts/Cormorant/releases/download/v4.002/Cormorant_Essentials_v4.002.zip",
+      "bytes": 2906753,
+      "sha256": "a64e2a00705ca9f0063f19062697530264e436e1e2d0bb4336df1cae85c0c7e4"
+    },
+    {
+      "name": "plex-sans",
+      "url": "https://github.com/IBM/plex/releases/download/%40ibm/plex-sans%401.3.6/ibm-plex-sans.zip",
+      "bytes": 10159915,
+      "sha256": "a52bd405930040a6bfdb5c8aff67f1b7205538999986e2186d8f8895ca6a5de1"
+    },
+    {
+      "name": "plex-mono",
+      "url": "https://github.com/IBM/plex/releases/download/%40ibm/plex-mono%402.5.0/ibm-plex-mono.zip",
+      "bytes": 6940652,
+      "sha256": "6d23f01257663d8cc49a0d64c22ced630b79e0e2a0ac08a0da86e9a38bbc481c"
+    }
+  ],
+  "selectedFaces": [
+    {
+      "family": "source-serif",
+      "path": "SourceSerif4-Regular.otf",
+      "bytes": 241392,
+      "sha256": "edf160d0d584deee8a3bb2c3371b2a7624ca63580fbe02c57c1f4c91e84d8787"
+    },
+    {
+      "family": "source-serif",
+      "path": "SourceSerif4-Bold.otf",
+      "bytes": 251844,
+      "sha256": "f5fb9a7b1611353fdfebcf8b1e46c7d9108470f25999b841816d8b643b1856ff"
+    },
+    {
+      "family": "source-serif",
+      "path": "SourceSerif4-It.otf",
+      "bytes": 169132,
+      "sha256": "f8062257f4693e438a8e317c9fe2b4393f0d4eed84d897edcbfd733c30a1c1a1"
+    },
+    {
+      "family": "source-serif",
+      "path": "SourceSerif4-BoldIt.otf",
+      "bytes": 175576,
+      "sha256": "ebb5394e1e11e09480619c9bb10f020aded9530833edcbdb735a4702ae6fa09e"
+    },
+    {
+      "family": "cormorant",
+      "path": "Cormorant-Regular.otf",
+      "bytes": 339616,
+      "sha256": "f3b5515f2e343cc0ec6367db7bcfad083cd20a3e68e929281d78da41174a2fb4"
+    },
+    {
+      "family": "cormorant",
+      "path": "Cormorant-Bold.otf",
+      "bytes": 337988,
+      "sha256": "1fad737bfae24c4c8e9bbb8091b9b754b4b93a6537648d6e4769cd1865db7556"
+    },
+    {
+      "family": "cormorant",
+      "path": "Cormorant-Italic.otf",
+      "bytes": 214952,
+      "sha256": "83cadb926c0137bd01ea8f46e011dff838d72e31e691ec82b2ba0c3f3ed6987a"
+    },
+    {
+      "family": "cormorant",
+      "path": "Cormorant-BoldItalic.otf",
+      "bytes": 213364,
+      "sha256": "19d77ca0729f97f7b750282d571936b984069cb13e8dbfa6d21040147fcf47f1"
+    },
+    {
+      "family": "plex-sans",
+      "path": "IBMPlexSans-Regular.otf",
+      "bytes": 141380,
+      "sha256": "ddbbb4cf24c2d4297cb9ba36dd00c27cea3e9065bfb1777809c49ae18809da93"
+    },
+    {
+      "family": "plex-sans",
+      "path": "IBMPlexSans-Bold.otf",
+      "bytes": 144852,
+      "sha256": "ccc611754dfd57859d66e75cd530e3d23aa94bba1a6ce34913ee6d98818b4899"
+    },
+    {
+      "family": "plex-sans",
+      "path": "IBMPlexSans-Italic.otf",
+      "bytes": 148416,
+      "sha256": "d53c7dd829098aba22956eb51d502d5df459b3b241827fc6c05ecfa3c4578f35"
+    },
+    {
+      "family": "plex-sans",
+      "path": "IBMPlexSans-BoldItalic.otf",
+      "bytes": 150556,
+      "sha256": "ca79a477072cd68cfd97977929a12b469b4db01f523a479da80202e3a80df2eb"
+    },
+    {
+      "family": "plex-mono",
+      "path": "IBMPlexMono-Regular.otf",
+      "bytes": 89052,
+      "sha256": "372fe8f8a459baef84ee346b0a478084e80c46bd299a0c27bcb0f3412f5a9d28"
+    },
+    {
+      "family": "plex-mono",
+      "path": "IBMPlexMono-Bold.otf",
+      "bytes": 91776,
+      "sha256": "27a69e26eb871f52431f45fef5e938acd45e752d9132faaf38aa4a045168b3b6"
+    },
+    {
+      "family": "plex-mono",
+      "path": "IBMPlexMono-Italic.otf",
+      "bytes": 94568,
+      "sha256": "71a52792168111d6ed4263151fee8a2de652bd3623846ac14ad9d4234294d119"
+    },
+    {
+      "family": "plex-mono",
+      "path": "IBMPlexMono-BoldItalic.otf",
+      "bytes": 95568,
+      "sha256": "f94a7d994e5aed3364744a9f9b047f1151a5bf69e380d2ff9abd4da51412f726"
+    }
+  ],
+  "specimenSourceSha256": "ec5605d9bfb3e371ecd34139af2348cb316b20a9825cdcb1573db8dd21e24549",
+  "prototypeLicenseFiles": [
+    {
+      "family": "cormorant",
+      "sha256": "60700d351cac4650c51f3f9db318d2a420f8b45052dba2715eb5fec41f0f6956",
+      "bytes": 4387
+    },
+    {
+      "family": "plex-mono",
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+      "bytes": 4456
+    },
+    {
+      "family": "plex-sans",
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+      "bytes": 4456
+    },
+    {
+      "family": "source-serif",
+      "sha256": "75784a295293a8992f5a8d99210566e0064a012e6dab6731305e3787f15896c7",
+      "bytes": 4492
+    }
+  ],
+  "smallCapsProbe": {
+    "pdf_sha256": "703acfdb69fa8e4aaf03a9cc564abed40bbab414ed64f6c1ded11848a3e35cf9",
+    "log_sha256": "031cc8b8f91983ea16771b361a5702460e013f41b8bcb17e611f6eba7f84816d",
+    "source_sha256": "a9ee175f9f03a322bc62672be0a53b3f7b2c8a8fa18f52cf34d2e1cd5cfba5c3",
+    "small_caps": {
+      "source-serif": "no font-shape substitution warning",
+      "cormorant": "no font-shape substitution warning",
+      "plex-sans": "small caps replaced with normal shape",
+      "plex-mono": "small caps replaced with normal shape"
+    },
+    "warnings": [
+      "(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 8.",
+      "(Font)              `operators' in the math version `normal' on input line 8.",
+      "(Font)                  OT1/cmr/m/n --> TU/lmr/m/n on input line 8.",
+      "(Font)              `operators' in the math version `bold' on input line 8.",
+      "(Font)                  OT1/cmr/bx/n --> TU/lmr/m/n on input line 8.",
+      "(Font)                  TU/lmr/m/n --> TU/lmr/m/n on input line 8.",
+      "(Font)                  OT1/cmr/m/it --> TU/lmr/m/it on input line 8.",
+      "(Font)                  OT1/cmr/bx/n --> TU/lmr/b/n on input line 8.",
+      "(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 8.",
+      "(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 8.",
+      "(Font)                  TU/lmr/m/n --> TU/lmr/b/n on input line 8.",
+      "(Font)                  OT1/cmr/bx/it --> TU/lmr/b/it on input line 8.",
+      "(Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 8.",
+      "(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 8.",
+      "LaTeX Font Warning: Font shape `TU/IBMPlexSans-Regular.otf(0)/m/sc' undefined",
+      "(Font)              using `TU/IBMPlexSans-Regular.otf(0)/m/n' instead on input",
+      "LaTeX Font Warning: Font shape `TU/IBMPlexMono-Regular.otf(0)/m/sc' undefined",
+      "(Font)              using `TU/IBMPlexMono-Regular.otf(0)/m/n' instead on input"
+    ],
+    "scope": "Local prototype only; not shipped font support. Small-cap visual validation and implementation policy remain required."
+  },
+  "six_face_follow_up": {
+    "scope": "local six-face family feasibility, not CLI integration",
+    "platform": "macOS Intel",
+    "faces": 24,
+    "font_bytes": 4350276,
+    "pdf": {
+      "bytes": 93699,
+      "sha256": "47383e0565fea19134a6c7417623cb112473227a160164cd720e12c3eba355c3",
+      "passes": 3,
+      "embedded_subset_unicode_faces": 26,
+      "requested_family_faces": 24,
+      "supporting_latin_modern_faces": 2,
+      "substitution": false,
+      "text": "French, German, Spanish and four light/light-italic specimens preserved"
+    },
+    "packs": {
+      "source-serif": {
+        "bytes": 718944,
+        "sha256": "b04c7207c6bfeae2878e066c4f6a48820d7a1be4029c156f6a5aecff373f8d40"
+      },
+      "cormorant": {
+        "bytes": 1070300,
+        "sha256": "456b56b9e734f9c3bed609fc361435ca109b07bc26b4eeab53ddafaf4f9ee8a6"
+      },
+      "plex-sans": {
+        "bytes": 503861,
+        "sha256": "9a54c961192ce3c0e3a22cf06019a3aa00ceec5e311969d549c1a4e370b7f702"
+      },
+      "plex-mono": {
+        "bytes": 374976,
+        "sha256": "d9a951f7dcbb6c7a39c96459ddd9e65d9650a894e0f4f12f819b6f9e280de3e6"
+      }
+    },
+    "browser": {
+      "chromium": {
+        "fonts": [
+          {
+            "family": "Proof source-serif",
+            "weight": "300",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof source-serif",
+            "weight": "300",
+            "style": "italic",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof cormorant",
+            "weight": "300",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof cormorant",
+            "weight": "300",
+            "style": "italic",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof plex-sans",
+            "weight": "300",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof plex-sans",
+            "weight": "300",
+            "style": "italic",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof plex-mono",
+            "weight": "300",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof plex-mono",
+            "weight": "300",
+            "style": "italic",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof source-serif",
+            "weight": "400",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof source-serif",
+            "weight": "700",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof source-serif",
+            "weight": "400",
+            "style": "italic",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof source-serif",
+            "weight": "700",
+            "style": "italic",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof cormorant",
+            "weight": "400",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof cormorant",
+            "weight": "700",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof cormorant",
+            "weight": "400",
+            "style": "italic",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof cormorant",
+            "weight": "700",
+            "style": "italic",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof plex-sans",
+            "weight": "400",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof plex-sans",
+            "weight": "700",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof plex-sans",
+            "weight": "400",
+            "style": "italic",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof plex-sans",
+            "weight": "700",
+            "style": "italic",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof plex-mono",
+            "weight": "400",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof plex-mono",
+            "weight": "700",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof plex-mono",
+            "weight": "400",
+            "style": "italic",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof plex-mono",
+            "weight": "700",
+            "style": "italic",
+            "status": "loaded"
+          }
+        ],
+        "httpRequests": [],
+        "errors": []
+      },
+      "webkit": {
+        "fonts": [
+          {
+            "family": "Proof source-serif",
+            "weight": "300",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof source-serif",
+            "weight": "300",
+            "style": "italic",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof cormorant",
+            "weight": "300",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof cormorant",
+            "weight": "300",
+            "style": "italic",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof plex-sans",
+            "weight": "300",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof plex-sans",
+            "weight": "300",
+            "style": "italic",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof plex-mono",
+            "weight": "300",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof plex-mono",
+            "weight": "300",
+            "style": "italic",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof source-serif",
+            "weight": "400",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof source-serif",
+            "weight": "700",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof source-serif",
+            "weight": "400",
+            "style": "italic",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof source-serif",
+            "weight": "700",
+            "style": "italic",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof cormorant",
+            "weight": "400",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof cormorant",
+            "weight": "700",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof cormorant",
+            "weight": "400",
+            "style": "italic",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof cormorant",
+            "weight": "700",
+            "style": "italic",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof plex-sans",
+            "weight": "400",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof plex-sans",
+            "weight": "700",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof plex-sans",
+            "weight": "400",
+            "style": "italic",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof plex-sans",
+            "weight": "700",
+            "style": "italic",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof plex-mono",
+            "weight": "400",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof plex-mono",
+            "weight": "700",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof plex-mono",
+            "weight": "400",
+            "style": "italic",
+            "status": "loaded"
+          },
+          {
+            "family": "Proof plex-mono",
+            "weight": "700",
+            "style": "italic",
+            "status": "loaded"
+          }
+        ],
+        "httpRequests": [],
+        "errors": []
+      }
+    },
+    "new_faces": [
+      {
+        "family": "source-serif",
+        "path": "SourceSerif4-Light.otf",
+        "upstream_member": "source-serif-4.005_Desktop/OTF/SourceSerif4-Light.otf",
+        "bytes": 246032,
+        "sha256": "4128f8b2af440ca367c0c42fec1c32ccce7bc45dc1672af997518300e5e53d3c"
+      },
+      {
+        "family": "source-serif",
+        "path": "SourceSerif4-LightIt.otf",
+        "upstream_member": "source-serif-4.005_Desktop/OTF/SourceSerif4-LightIt.otf",
+        "bytes": 173476,
+        "sha256": "f8ade752fd54e49d7f69150c21092a27a88ee690330873fcf84d033971d1cccc"
+      },
+      {
+        "family": "cormorant",
+        "path": "Cormorant-Light.otf",
+        "upstream_member": "Cormorant_Essentials_v4.002/Cormorant-Light.otf",
+        "bytes": 337608,
+        "sha256": "525838a69f3707b7e1fddf3f9a627ae6fdc7506a409429ea0c799dd5e1e791be"
+      },
+      {
+        "family": "cormorant",
+        "path": "Cormorant-LightItalic.otf",
+        "upstream_member": "Cormorant_Essentials_v4.002/Cormorant-LightItalic.otf",
+        "bytes": 212048,
+        "sha256": "fbfbd953ec708a66d88e37d3f6234422058da13d18af765c8e12829b4f70b003"
+      },
+      {
+        "family": "plex-sans",
+        "path": "IBMPlexSans-Light.otf",
+        "upstream_member": "ibm-plex-sans/fonts/complete/otf/IBMPlexSans-Light.otf",
+        "bytes": 144432,
+        "sha256": "e5ed1f100161ff404f82334f7e1a6372bb698de9aafe673caef5f0f2759b5c21"
+      },
+      {
+        "family": "plex-sans",
+        "path": "IBMPlexSans-LightItalic.otf",
+        "upstream_member": "ibm-plex-sans/fonts/complete/otf/IBMPlexSans-LightItalic.otf",
+        "bytes": 152300,
+        "sha256": "294bb70ae695edb1ad4d07c4ca97e12af909d46d5d494c24137a8c8446280eed"
+      },
+      {
+        "family": "plex-mono",
+        "path": "IBMPlexMono-Light.otf",
+        "upstream_member": "ibm-plex-mono/fonts/complete/otf/IBMPlexMono-Light.otf",
+        "bytes": 89408,
+        "sha256": "49d8ea0f0d71b9a9940caa2755a514d9102ec4b400872477749e321aac57659f"
+      },
+      {
+        "family": "plex-mono",
+        "path": "IBMPlexMono-LightItalic.otf",
+        "upstream_member": "ibm-plex-mono/fonts/complete/otf/IBMPlexMono-LightItalic.otf",
+        "bytes": 94940,
+        "sha256": "5f0435dbc2824320f4924183ea2a8f82001bc1a58108cd1a564adfeb7f523d8a"
+      }
+    ]
+  },
+  "combined_shape_boundary": {
+    "scope": "local font-shape combination feasibility, not CLI integration",
+    "families": [
+      "source-serif",
+      "cormorant"
+    ],
+    "small_caps_faces": [
+      "regular",
+      "bold",
+      "italic",
+      "bold-italic",
+      "light",
+      "light-italic"
+    ],
+    "substitution": true,
+    "passes": 3,
+    "pdf_sha256": "0176ba8a766a30516598bcad3d6381999ac58c80e31a5f74dc01a09e6c4980a2",
+    "pdf_bytes": 22786,
+    "individual_warning_count": 6,
+    "final_summary_present": false,
+    "finding": "Six italic-small-cap requests substitute upright small caps; individual warnings occur without the final summary. Earlier summary-only guard misses this case.",
+    "log_sha256": "83b36a0104216c69c44d97d531bf006e7921fddd270c2cab0961e9681d5ca287"
+  }
+}

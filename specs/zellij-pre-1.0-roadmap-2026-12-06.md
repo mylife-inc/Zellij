@@ -50,8 +50,12 @@ hydration causes remain tracked separately. [Native BibTeX input](zellij-bibtex-
 is qualified and merged through PR #298, covering the existing numeric web/PDF
 presentation. This completes one part of the book phase.
 
-Next implementation is [custom citation styles and expanded fonts](zellij-citation-font-plan-2026-12-06.md).
-[Native custom CSL adapters](zellij-custom-csl-2026-12-06.md) are implemented and
-under hosted qualification; font delivery remains required. Later phases remain
+[Native custom CSL adapters](zellij-custom-csl-2026-12-06.md) are qualified and
+merged through PR #301. Its retained browser retry leads to the separately
+qualified fixture correction in PR #302 (564 expected browser outcomes and zero
+retries). The [PDF font-shape follow-up](zellij-pdf-font-shapes-2026-12-07.md)
+qualifies through PR #303, correcting the gap in the earlier font-fidelity
+assertions with all 38 source/nine PDF jobs passing. Next is [expanded font delivery](zellij-font-feasibility-2026-12-07.md):
+local PDF/browser feasibility passes; CLI/configuration integration remains required. Later phases remain
 planned, not implemented.
 Rc.28 remains the published candidate.

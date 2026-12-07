@@ -1,0 +1,455 @@
+{
+  "pr": 301,
+  "branch": "codex/custom-csl-20261207",
+  "head": "a62683504175e0439e16976283f67720e90250e2",
+  "base": "b428c03e0c3c8ccf76a012d734f2eb2e6dec77de",
+  "runs": {
+    "source": 47736665347,
+    "pdf": 47736665373,
+    "docs": 47736665344
+  },
+  "prior_heads": [
+    {
+      "head": "35a6d633296d49ce69690df5eca257073b2d610a",
+      "source": 47733273496,
+      "pdf": 47733273491,
+      "docs": 47733273368,
+      "finding": "compiled PDF loses whitespace-only locator leaf; original assertion retained; superseded runs cancelled"
+    },
+    {
+      "head": "abc712cbad3263307b7ca8a3c35b87c248ef27f8",
+      "source": 47733910087,
+      "pdf": 47733910151,
+      "docs": 47733910123,
+      "finding": "1000-item stress completed but only 256 unique suffixes; upstream u8 wrap; superseded runs cancelled"
+    },
+    {
+      "head": "9337a24de3a7e787e360cef84b28f68f71cc3031",
+      "source": 47734888476,
+      "pdf": 47734888411,
+      "docs": 47734889399,
+      "finding": "accepted mixed-case French locale silently falls back to English; focused regression fails; superseded runs cancelled",
+      "browser": {
+        "artifact": 16023059519,
+        "zip_sha256": "5e79d2520a0bbe5d27a8c3d74a348bb97b04a49817d82a7d5794f3c153b31b4d",
+        "expected": 562,
+        "skipped": 179,
+        "flaky": 0,
+        "unexpected": 0,
+        "errors": []
+      }
+    }
+  ],
+  "local": {
+    "focusedTests": 15,
+    "upstreamUnitTests": 57,
+    "clippy": "pass",
+    "scale": {
+      "entries": 1000,
+      "occurrences": 5000,
+      "uniqueDisambiguatedCitations": 1000,
+      "seconds": 7.42,
+      "binary": "local debug"
+    },
+    "localizedPdf": {
+      "sha256": "5f76c38050af42b99b40c89284dfe7fc28bf14e08546ca3f7959df27b8b4d138",
+      "emptyPath": true,
+      "textAssertion": "Alpha, 2024, feuillets 42\u201344"
+    }
+  },
+  "browser": {
+    "artifact": 16024643494,
+    "zip_sha256": "65921dce7f2abdb596a14fcc4877a35598701fd58293a6340883207da740d56b",
+    "expected": 561,
+    "flaky": 1,
+    "failed_attempts": 2,
+    "skipped": 179,
+    "unexpected": 0,
+    "errors": [],
+    "followup_pr": 302
+  },
+  "native_tests": {
+    "workspace": {
+      "passed": 891,
+      "failed": 0,
+      "ignored": 5,
+      "reports": 66
+    },
+    "biblatex": {
+      "passed": 61,
+      "failed": 0,
+      "ignored": 0,
+      "reports": 2
+    },
+    "hayagriva": {
+      "passed": 57,
+      "failed": 0,
+      "ignored": 0,
+      "reports": 1
+    }
+  },
+  "native_mac_package": {
+    "scale": {
+      "entries": 1000,
+      "occurrences": 5000,
+      "unique_citations": 1000
+    },
+    "styles": {
+      "author-date": {
+        "build_seconds": 0.052,
+        "files": 94
+      },
+      "note": {
+        "build_seconds": 0.048,
+        "files": 94
+      },
+      "numeric": {
+        "build_seconds": 0.054,
+        "files": 94
+      }
+    },
+    "invalid_date": {
+      "rejected": true,
+      "prior_output_preserved": true,
+      "stderr": "error: book bibliography: CSL item \"a\": book bibliography: CSL date year must be nonzero -9999..9999, month 1..12 and day 1..31"
+    },
+    "archive": {
+      "bytes": 11259336,
+      "sha256": "65bdd4f31c9a60357f032331b3066396ddd6544858a4790e8f03e7ee80bd89e2",
+      "executable_bytes": 22576384,
+      "increase_from_bibtex_archive": 1064509,
+      "increase_from_rc28_archive": 1126082
+    },
+    "regional_locale": {
+      "requested": "FR-ca",
+      "local": "fr-fR",
+      "text": "feuillets",
+      "native_optimized": "passed"
+    }
+  },
+  "pdf_sample": {
+    "artifact": 16024977639,
+    "archive_sha256": "c82e9e075e80b8360e662c993b5a15c0ca4d4a8939d1c96e3be163818a2c560b",
+    "platform": "macOS ARM64",
+    "csl": {
+      "author-date": {
+        "pdf_sha256": "aab5d12cec1647d63cab19e5b36769ef74c2fa249f6022d728839e13438f4366",
+        "bytes": 23457,
+        "passes": 3,
+        "format_sha256": "d94612e32609313f591f7e39d7cae4a94e9cd2a284781db279befcec14a5adfd",
+        "execution": {
+          "kind": "rust-process",
+          "node": "v24.22.3"
+        }
+      },
+      "note": {
+        "pdf_sha256": "23d020ee0f80ac50b865374cc6a61bce4910f39f80232b001f3770f5a168484b",
+        "bytes": 33824,
+        "passes": 3,
+        "format_sha256": "d94612e32609313f591f7e39d7cae4a94e9cd2a284781db279befcec14a5adfd",
+        "execution": {
+          "kind": "rust-process",
+          "node": "v24.22.3"
+        }
+      },
+      "numeric": {
+        "pdf_sha256": "d76169becce5f8f6a497cc286ad24ebf68f8fcc348196f6e2411cbc32e22ba69",
+        "bytes": 23594,
+        "passes": 3,
+        "format_sha256": "d94612e32609313f591f7e39d7cae4a94e9cd2a284781db279befcec14a5adfd",
+        "execution": {
+          "kind": "rust-process",
+          "node": "v24.22.3"
+        }
+      }
+    }
+  },
+  "pdf_workflow": "success: 9 jobs",
+  "hosted": {
+    "runs": {
+      "47736665347": {
+        "id": 47736665347,
+        "head": "a62683504175e0439e16976283f67720e90250e2",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47736665347"
+      },
+      "47736665373": {
+        "id": 47736665373,
+        "head": "a62683504175e0439e16976283f67720e90250e2",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47736665373"
+      },
+      "47736665344": {
+        "id": 47736665344,
+        "head": "a62683504175e0439e16976283f67720e90250e2",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "url": "https://github.com/mylife-inc/Zellij/actions/runs/47736665344"
+      }
+    },
+    "jobs": {
+      "source": [
+        {
+          "id": 146358517426,
+          "name": "Engine",
+          "conclusion": "success"
+        },
+        {
+          "id": 146358517624,
+          "name": "Portable docs (windows-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146358517630,
+          "name": "Embedded schema is current",
+          "conclusion": "success"
+        },
+        {
+          "id": 146358517640,
+          "name": "Portable docs (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146358517648,
+          "name": "websites / Websites (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146358517665,
+          "name": "Native images (arm64)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146358517704,
+          "name": "Rich website without HTTP",
+          "conclusion": "success"
+        },
+        {
+          "id": 146358517706,
+          "name": "book-pdf / LuaLaTeX (ubuntu-latest, podman)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146358517713,
+          "name": "Website and book templates",
+          "conclusion": "success"
+        },
+        {
+          "id": 146358517719,
+          "name": "Portable docs (macos-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146358517730,
+          "name": "book-pdf / LuaLaTeX (ubuntu-latest, docker)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146358517736,
+          "name": "Showcase end to end",
+          "conclusion": "success"
+        },
+        {
+          "id": 146358517754,
+          "name": "next-pdf / Next PDF (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146358517781,
+          "name": "book-pdf / LuaLaTeX (ubuntu-24.04-arm, docker)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146358517785,
+          "name": "CLI",
+          "conclusion": "success"
+        },
+        {
+          "id": 146358517794,
+          "name": "next-pdf / Next PDF (ubuntu-24.04-arm)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146358517814,
+          "name": "native-packages / Windows preparation locks",
+          "conclusion": "success"
+        },
+        {
+          "id": 146358517851,
+          "name": "websites / Websites (ubuntu-24.04-arm)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146358517892,
+          "name": "Native images (amd64)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146360046629,
+          "name": "native-packages / Compile shared rich renderer",
+          "conclusion": "success"
+        },
+        {
+          "id": 146360343682,
+          "name": "native-packages / Package and install (x86_64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146360343684,
+          "name": "native-packages / Package and install (aarch64-apple-darwin)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146360343688,
+          "name": "native-packages / Package and install (aarch64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146360343696,
+          "name": "native-packages / Package and install (x86_64-apple-darwin)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146360343704,
+          "name": "native-packages / Package and install (aarch64-unknown-linux-gnu)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146360343731,
+          "name": "native-packages / Package and install (x86_64-unknown-linux-gnu)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146360754887,
+          "name": "Combined image manifests",
+          "conclusion": "success"
+        },
+        {
+          "id": 146367666650,
+          "name": "Rich standalone file website",
+          "conclusion": "success"
+        },
+        {
+          "id": 146367666792,
+          "name": "scoop / Scoop (aarch64-pc-windows-msvc, powershell.exe)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146367666830,
+          "name": "homebrew / Homebrew (macos-15)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146367666836,
+          "name": "homebrew / Homebrew (macos-15-intel)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146367666846,
+          "name": "homebrew / Homebrew (ubuntu-24.04-arm)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146367666856,
+          "name": "scoop / Scoop (x86_64-pc-windows-msvc, powershell.exe)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146367666873,
+          "name": "homebrew / Homebrew (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146367666878,
+          "name": "scoop / Scoop (aarch64-pc-windows-msvc, pwsh)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146367667152,
+          "name": "scoop / Scoop (x86_64-pc-windows-msvc, pwsh)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146367667260,
+          "name": "winget / WinGet lifecycle (aarch64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146367667305,
+          "name": "winget / WinGet lifecycle (x86_64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146367668715,
+          "name": "winget / WinGet binary (${{ matrix.target }})",
+          "conclusion": "skipped"
+        }
+      ],
+      "pdf": [
+        {
+          "id": 146358183900,
+          "name": "Compile PDF companion renderer",
+          "conclusion": "success"
+        },
+        {
+          "id": 146358184284,
+          "name": "PDF source correspondence",
+          "conclusion": "success"
+        },
+        {
+          "id": 146358513680,
+          "name": "Offline LuaHBTeX (windows-11-arm)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146358513693,
+          "name": "Offline LuaHBTeX (macos-15-intel)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146358513728,
+          "name": "Offline LuaHBTeX (ubuntu-24.04-arm)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146358513755,
+          "name": "Offline LuaHBTeX (windows-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146358513760,
+          "name": "Offline LuaHBTeX (macos-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146358513774,
+          "name": "Offline LuaHBTeX (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 146368377114,
+          "name": "PDF package and source parity",
+          "conclusion": "success"
+        }
+      ]
+    }
+  },
+  "merge": {
+    "commit": "878ec15ed528337355c2528a798d27d332d468d0",
+    "tree": "392b773c90a8b4f325649c56c86e4fec87bc4621",
+    "matches_qualified_source": true
+  },
+  "subsequent_font_fidelity_finding": {
+    "pr": 303,
+    "source": "7f937018cf0888ad45f5b400f41c7e66353ad7b1",
+    "merge": "29df91c6d92aea342a2a827fa93aa980e427532e",
+    "record": "specs/zellij-pdf-font-shapes-2026-12-07.md",
+    "original_pdf_substitution": true,
+    "note": "Original text/embedding acceptance did not establish small-cap fidelity; original evidence retained."
+  }
+}

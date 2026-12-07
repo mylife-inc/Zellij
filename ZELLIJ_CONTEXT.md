@@ -5,7 +5,7 @@ tests only. Keep third-party project identities, local case studies and delivery
 details out of tracked files, pull requests, release notes, logs and artifacts.
 External test projects are not Zellij deliverables or product backlog.
 
-Last refreshed: **2026-12-06**. Initial review baseline: local `main` at
+Last refreshed: **2026-12-07**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
 
 **2026-12-06: expanded required pre-1.0 work**
@@ -21,16 +21,49 @@ Keep the universal-section design discussion before its implementation and
 provider verification at the end. Preserve original failures and avoid claiming
 that later passing runs prove their cause or establish zero bugs.
 
-**2026-12-06: custom CSL implementation under qualification**
+**2026-12-07: PDF font fidelity qualified and merged**
 
-The [CSL implementation record](specs/zellij-custom-csl-2026-12-06.md) adds local
-styles/parents/locales, shared structured web/search/PDF formatting and occurrence-
-specific note handling. Numeric defaults remain unchanged. Fifteen focused tests,
-strict workspace Clippy, engine tests, typechecks and relocated browser checks pass.
-Date-boundary panics and unsupported range behavior in the selected dependencies
-are guarded before formatting; ranges/open/literal-only dates require the numeric
-presentation. Source/PDF hosted qualification and merge remain pending. No new
-candidate is published; broader downloadable fonts follow this work.
+The [font-shape record](specs/zellij-pdf-font-shapes-2026-12-07.md) retains the
+previously missed small-cap substitutions, omitted light-weight TeX formatting
+and a real individual warning without a final summary. Both PDF paths now reject
+substitution before publishing; Latin citation fixtures use the already included
+Libertinus family. Source `7f93701` merges through PR #303 as `29df91c`,
+with identical trees. All 38 executable source jobs and nine PDF jobs pass on
+attempt 1. The browser report has 564 expected outcomes, 181 conditional skips
+and zero retries/errors. Actual Windows PDFs pass independent text/font/log
+inspection. Quickstart and the books reference document compatibility and
+limitations. The standalone compiler regression fails before and passes after
+without requiring the full repository. Expanded font download/configuration
+remains next; published rc.28 is unchanged.
+
+**2026-12-07: custom CSL qualified and merged; font integration next**
+
+The [CSL record](specs/zellij-custom-csl-2026-12-06.md) covers local styles,
+parents/locales, shared structured web/search/PDF formatting and occurrence-specific
+notes. PR #301 merges source `a626835` as `878ec15`, with identical trees. All 38
+source jobs and nine PDF jobs pass, including six native platforms and installer
+lifecycles. The Rust workspace passes 891 tests; upstream parser/processor suites
+pass 61/57. The actual Mac Intel archive passes style/locale/malformed-date and
+1,000-entry/5,000-citation checks with an empty PATH; compressed size is 11,259,336
+bytes. Numeric defaults remain unchanged. Custom styles reject unsupported date
+ranges/open/literal-only dates rather than losing information.
+
+The source browser report retains one flaky WebKit focus-fixture result (two
+failed attempts then a pass). The [separate fixture correction](specs/zellij-browser-frame-pause-2026-12-07.md)
+tracks callbacks before the test's pause; original traces and controlled evidence
+remain retained. PR #302 merges qualified `a558b075` as `e9c90eb`, with identical
+trees. All 38 executable jobs pass; its full browser report has 564 expected
+outcomes, 181 conditional skips and zero retries/errors. Historical browser
+causes remain separate and unproven.
+
+The [expanded-font feasibility record](specs/zellij-font-feasibility-2026-12-07.md)
+proves 24 original static faces across Source Serif, Cormorant, IBM Plex Sans and
+IBM Plex Mono in offline cached PDF and Chromium/WebKit file pages. A separate
+combined italic/small-cap specimen exposes unsupported faces and the need to
+reject individual font warnings even without a final summary. Download/cache
+integration, coordinated book/print settings, rich-site application and native
+qualification still require implementation. No new candidate is published; rc.28
+remains current.
 
 **2026-12-06: overflow focus retargeting qualified and merged**
 
