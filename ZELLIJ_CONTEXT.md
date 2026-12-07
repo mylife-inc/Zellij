@@ -44,10 +44,12 @@ The retained memory measurements exposed an existing guest-growth overshoot;
 failing-before/passing-after compiler regression and renewed source review.
 [PR #307](https://github.com/mylife-inc/Zellij/pull/307) begins importer work by
 preserving literal quoted/list code. The memory fix is now qualified; importer
-qualification is still pending. Nested Material mapping and broader plugin compatibility remain
+qualification is still pending. Its first hosted run exposes fresh-install
+Shiki dependency drift; exact 4.4.1 pins retain the repository-tested family
+and pass the actual generated-app lifecycle locally. Nested Material mapping and broader plugin compatibility remain
 next; the universal-section discussion still precedes its implementation.
 
-**2026-12-07: PDF heap boundary correction qualified**
+**2026-12-07: PDF heap boundary correction qualified and merged**
 
 The subsequent [heap-boundary correction](specs/zellij-pdf-heap-boundary-2026-12-07.md)
 is implemented with a failing-before/passing-after real-compiler regression.
@@ -57,7 +59,9 @@ reproducible-format checks pass. Source `fa088ff1` passes all 38 source jobs
 and nine PDF jobs on attempt 1, including the real boundary test on all six
 native platforms. Its verified browser report has 564 expected cases and zero
 retries/errors. Integration with main adds context/spec records only. This does
-not increase resource limits or replace a published runtime.
+not increase resource limits or replace a published runtime. PR #306 merges
+record-integrated `dc6ee4d5` as `47c22cb0` with identical trees.
+The font documentation is deployed by successful production run `47771322119`.
 
 **2026-12-07: imported quoted-code preservation prepared**
 
