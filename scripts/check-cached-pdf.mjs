@@ -1,5 +1,6 @@
 // Real compiler + real renderer acceptance; child CLI has no system tools.
 import assert from 'node:assert/strict';
+import {writeFontBook} from './fixtures/book-fonts.mjs';
 import { spawn, execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { createReadStream } from 'node:fs';
@@ -44,6 +45,10 @@ try {
         sums += await readFile(path.join(dir, name + '.sha256'), 'utf8');
       }
     }
+    if (process.env.ZELLIJ_FONT_PACKAGES) {
+      const fonts = JSON.parse(await readFile(path.join(repo,'cli/crates/zellij-core/assets/font-catalog.json'),'utf8'));
+      for (const f of fonts.families) assets.set(f.archive,path.resolve(process.env.ZELLIJ_FONT_PACKAGES,f.archive));
+    }
     server = createServer((req, res) => {
       requests.push(req.url);
       const name = req.url.slice(1);
@@ -56,14 +61,15 @@ try {
     base = `http://127.0.0.1:${server.address().port}`;
   }
   const env = { ...process.env, PATH: path.join(root, 'empty'), ZELLIJ_HOME: home,
-    ZEL_PDF_BASE_URL: base, ZEL_ENGINE_BASE_URL: base };
+    ZEL_PDF_BASE_URL: base, ZEL_ENGINE_BASE_URL: base,
+    ...(!publicBase && process.env.ZELLIJ_FONT_PACKAGES ? {ZELLIJ_FONT_BASE_URL:base} : {}) };
   for (const name of ['ZEL_PDF_BACKEND', 'GH_TOKEN', 'GITHUB_TOKEN', 'ZEL_ENGINE_CACHE', 'NODE_OPTIONS', 'NODE_PATH', 'ZEL_INSECURE_SKIP_CHECKSUM']) delete env[name];
   await mkdir(env.PATH);
   async function run(args, offline = false) {
     return new Promise((resolve, reject) => {
       // Unreachable overrides ensure offline commands cannot silently fetch a package.
       const child = spawn(binary, args, { env: offline ? { ...env,
-        ZEL_PDF_BASE_URL: 'http://127.0.0.1:1', ZEL_ENGINE_BASE_URL: 'http://127.0.0.1:1' } : env,
+        ZEL_PDF_BASE_URL: 'http://127.0.0.1:1', ZEL_ENGINE_BASE_URL: 'http://127.0.0.1:1', ZELLIJ_FONT_BASE_URL:'http://127.0.0.1:1' } : env,
         windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
       let text = '', timedOut = false;
       const timer = setTimeout(() => { timedOut = true; child.kill('SIGKILL'); }, 180_000);
@@ -107,8 +113,25 @@ try {
   assert((await json(path.join(rich, 'site/_zellij/file/manifest.json'))).pages > 0);
   assert.deepEqual(await json(path.join(rendererCache, 'manifest.json')), renderer, 'PDF and rich web reuse the same renderer');
   assert.equal(requests.length, beforeOffline);
+  const fontBook = path.join(root,'font-book');writeFontBook(fontBook);
+  await run(['bp',fontBook]);
+  const fontReceipt = await json(path.join(fontBook,'site/_zellij/pdf/pdf.json'));
+  assert.match(fontReceipt.source_sha256,/^[a-f0-9]{64}$/);
+  const fontRequests = requests.length;
+  await run(['bp',fontBook,'--offline'],true);
+  const fontOffline = await json(path.join(fontBook,'site/_zellij/pdf/pdf.json'));
+  assert.equal(fontOffline.source_sha256,fontReceipt.source_sha256);
+  assert.equal(fontOffline.revision,fontReceipt.revision);
+  assert.equal(requests.length,fontRequests);
+  const fontConfig = await json(path.join(fontBook,'zel.yaml'));
+  fontConfig.pdf={style:{'body-font':'plex-sans'}};
+  await writeFile(path.join(fontBook,'zel.yaml'),JSON.stringify(fontConfig));
+  await run(['bp',fontBook]);
+  const overridden = await json(path.join(fontBook,'site/_zellij/pdf/pdf.json'));
+  assert.equal(overridden.revision,fontReceipt.revision);
+  assert.notEqual(overridden.source_sha256,fontReceipt.source_sha256);
   const evidence = { schemaVersion: 1, version, platform, publicDownloadVerified: Boolean(publicBase),
-    realRenderer: true, emptyPath: true, offlinePdfAndRichBuilds: true, privateNodeReused: true,
+    realRenderer: true, emptyPath: true, selectedFontPacks:true, offlineSelectedFonts:true, printFontOverridePreservesContentRevision:true, offlinePdfAndRichBuilds: true, privateNodeReused: true,
     manifestSha256: sha(manifestBytes), ...pair };
   await mkdir(path.dirname(output), { recursive: true });
   await writeFile(output, JSON.stringify(evidence, null, 2) + '\n');

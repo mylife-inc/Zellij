@@ -115,6 +115,7 @@ fn inspection_aliases_keep_structured_output_and_generation() {
     for (full, short) in [
         (vec!["list", "sections"], vec!["sections"]),
         (vec!["list", "themes"], vec!["themes"]),
+        (vec!["list", "fonts"], vec!["fonts"]),
         (vec!["list", "formats"], vec!["formats"]),
         (vec!["list", "targets"], vec!["targets"]),
         (vec!["context"], vec!["ctx"]),

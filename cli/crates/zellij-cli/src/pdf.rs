@@ -69,10 +69,14 @@ pub(crate) fn standalone(args: &crate::args::PdfArgs) -> Result<()> {
             }
         })?;
     let stop = crate::preview::signals()?;
+    let fonts = crate::font_package::resolve(&source, true, args.offline, &stop)?;
     let prepared = zellij_docs::pdf::prepare(
         &source,
         &output,
-        zellij_docs::BuildOptions::default(),
+        zellij_docs::BuildOptions {
+            fonts: Some(&fonts),
+            ..Default::default()
+        },
         false,
     )?;
     let report = typeset(prepared, args.offline, &stop)?.publish()?;
@@ -108,7 +112,13 @@ pub(crate) fn prepare_site(
     let configured = Site::load(source)?.configured;
     let before = zellij_docs::watch::Snapshot::site(source, configured)?;
     let site = Site::load(source)?;
-    let prepared = if pdf.unwrap_or(site.pdf.enabled) {
+    let enabled = pdf.unwrap_or(site.pdf.enabled);
+    let fonts = crate::font_package::resolve(source, enabled, offline, stop)?;
+    let options = zellij_docs::BuildOptions {
+        fonts: Some(&fonts),
+        ..options
+    };
+    let prepared = if enabled {
         let prepared = zellij_docs::pdf::prepare(source, output, options, true)?;
         typeset(prepared, offline, stop).map(PreparedSite::Pdf)
     } else {
@@ -160,11 +170,22 @@ pub(crate) fn adapt_hosted_to(
     options: zellij_docs::BuildOptions<'_>,
 ) -> Result<zellij_docs::HostedReport> {
     let site = Site::load(source)?;
-    if !site.pdf.enabled {
-        return zellij_docs::adapt_hosted_with_options(source, output, options);
-    }
     let before = zellij_docs::watch::Snapshot::site(source, site.configured)?;
     let stop = crate::preview::signals()?;
+    let fonts = crate::font_package::resolve(source, site.pdf.enabled, false, &stop)?;
+    let options = zellij_docs::BuildOptions {
+        fonts: Some(&fonts),
+        ..options
+    };
+    if !site.pdf.enabled {
+        let report = zellij_docs::adapt_hosted_with_options(source, output, options)?;
+        if zellij_docs::watch::Snapshot::site(source, site.configured)? != before {
+            return Err(failed(
+                "content changed during preparation; retry after saving",
+            ));
+        }
+        return Ok(report);
+    }
     let prepared = zellij_docs::pdf::prepare_hosted(source, output, options)?;
     let features = prepared.features.clone();
     let prepared = typeset(prepared, false, &stop)?;
@@ -449,7 +470,7 @@ fn finish(
     )?;
     fs::write(prepared.destination.join("book.pdf"), &pdf)?;
     fs::write(prepared.destination.join("build.log"), log)?;
-    let mut receipt = serde_json::json!({"schema_version":1,"template":prepared.source.template,"revision":prepared.source.revision,"settings":prepared.source.settings,"pdf_sha256":format!("{:x}",Sha256::digest(&pdf))});
+    let mut receipt = serde_json::json!({"schema_version":1,"template":prepared.source.template,"revision":prepared.source.revision,"settings":prepared.source.settings,"source_sha256":prepared.source.fingerprint(),"pdf_sha256":format!("{:x}",Sha256::digest(&pdf))});
     receipt
         .as_object_mut()
         .unwrap()

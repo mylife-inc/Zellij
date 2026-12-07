@@ -21,6 +21,19 @@ Keep the universal-section design discussion before its implementation and
 provider verification at the end. Preserve original failures and avoid claiming
 that later passing runs prove their cause or establish zero bugs.
 
+**2026-12-07: coordinated book fonts in implementation**
+
+The [font integration record](specs/zellij-book-fonts-2026-12-07.md) covers optional
+shared body/heading/code choices, separate PDF overrides and immutable original
+font packs under ZELLIJ_HOME. The library remains network-free; the CLI resolves
+verified files before output preparation and on rebuilds. Source Serif, Cormorant,
+Plex Sans and Plex Mono use six original faces each, downloaded separately from
+the executable. The actual full-book compiler required the existing HarfBuzz
+path to avoid a retained memory failure. Local mixed-font PDFs and rich file
+sites pass; native matrix qualification and pack publication are still pending.
+This work is not in published rc.28. Import compatibility follows font acceptance;
+the universal-section syntax discussion remains ahead of its implementation.
+
 **2026-12-07: PDF font fidelity qualified and merged**
 
 The [font-shape record](specs/zellij-pdf-font-shapes-2026-12-07.md) retains the

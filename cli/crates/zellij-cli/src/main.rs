@@ -26,6 +26,7 @@ mod doctor;
 mod eject;
 mod features;
 mod fly;
+mod font_package;
 mod formatting;
 mod github_pages;
 mod images;
@@ -95,6 +96,7 @@ fn main() {
         Command::List(ListTarget::Sections) => list_sections(cli.json),
         Command::List(ListTarget::Presets) => list_presets(cli.json),
         Command::List(ListTarget::Themes) => list_themes(cli.json),
+        Command::List(ListTarget::Fonts) => list_fonts(cli.json),
         Command::Explain { ref section_type } => explain(section_type, cli.json),
         Command::Context { ref file } => write_context(file.as_deref(), cli.json),
         Command::Detect { ref dir } => detect(dir, cli.json),
@@ -206,6 +208,7 @@ fn main() {
                 name: name.as_deref(),
                 theme: theme.as_deref(),
                 features,
+                ..Default::default()
             },
             platform,
             hosted_options: &overrides.options(features),
@@ -1115,5 +1118,25 @@ fn detect(dir: &str, as_json: bool) -> zellij_core::Result<()> {
         zellij_core::reportln!("{:<12} {}  ({strength})", converter.id(), converter.label());
     }
 
+    Ok(())
+}
+
+fn list_fonts(as_json: bool) -> zellij_core::Result<()> {
+    let catalog = zellij_core::fonts::catalog();
+    if as_json {
+        return print_json(&serde_json::to_value(catalog).map_err(std::io::Error::other)?);
+    } else {
+        for pack in &catalog.families {
+            zellij_core::reportln!(
+                "  {:14} {} — six faces, {} KiB download",
+                pack.id.id(),
+                pack.name,
+                pack.bytes.div_ceil(1024)
+            );
+        }
+        zellij_core::reportln!(
+            "Set book.typography.body/heading/code; print-only overrides use pdf.style.body-font/title-font/code-font. Existing PDF choices: serif, sans, libertinus, amiri."
+        );
+    }
     Ok(())
 }

@@ -1,3 +1,5 @@
+import {checkFontPdf} from '../check-font-pdf.mjs';
+import {writeFontBook} from '../fixtures/book-fonts.mjs';
 import {checkCslPdf} from '../check-csl-pdf.mjs';
 import {writeCslBook} from '../fixtures/csl.mjs';
 import { useBibTeX } from '../fixtures/bibtex.mjs';
@@ -51,7 +53,7 @@ async function check(name, manuscript) {
     const baseline = path.join(artifacts, name + '-native');
     // Keep the independent comparison on the container compiler even when the
     // CLI defaults (or the calling environment) select the cached Wasm backend.
-    execFileSync(zel, ['pdf', manuscript, '--pdf-backend', 'container', '--out', baseline], { stdio: 'pipe', timeout: 600_000 });
+    execFileSync(zel, ['pdf', manuscript, '--pdf-backend', 'container', '--out', baseline], { stdio: 'pipe', timeout: 600_000, env: name.startsWith('font-') ? {...process.env,ZELLIJ_HOME:path.join(root,'font-home')} : process.env });
     result.comparison = compare(path.join(baseline, 'book.pdf'), path.join(artifacts, name, 'book.pdf'));
     if (name === 'link-layout') {
       const annotations = execFileSync('pdfinfo', ['-url', path.join(output, 'book.pdf')], { encoding: 'utf8', timeout: 30_000 });
@@ -66,6 +68,7 @@ async function check(name, manuscript) {
       result.linkDestinationsVerified = true;
     }
   }
+  if(name.startsWith('font-') && process.env.ZEL_PDF_PROBE_BASELINE === '1') result.fonts=checkFontPdf(path.join(output,'book.pdf'),name.slice(5),output);
   if(name.startsWith('csl-') && process.env.ZEL_PDF_PROBE_BASELINE === '1') checkCslPdf(path.join(output,'book.pdf'),name.slice(4),output);
   results.push({ name, ...result });
   writeFileSync(path.join(artifacts, 'acceptance.json'), JSON.stringify({
@@ -78,6 +81,11 @@ try {
     const manuscript = path.join(root, name);
     cpSync(`scripts/fixtures/${name}`, manuscript, { recursive: true });
     await check(name, manuscript);
+  }
+  assert(process.env.ZELLIJ_FONT_TEST_ROOT,'Prepare original book fonts before the PDF matrix');
+  cpSync(process.env.ZELLIJ_FONT_TEST_ROOT,path.join(root,'font-home/cache/fonts/zellij-fonts-v1'),{recursive:true});
+  for(const family of ['source-serif','cormorant','plex-sans','plex-mono']) {
+    const manuscript=path.join(root,`font-${family}`);writeFontBook(manuscript,{body:family,heading:family,code:family});await check(`font-${family}`,manuscript);
   }
   for(const kind of ['author-date','note','numeric']) {const manuscript=path.join(root,`csl-${kind}`);writeCslBook(manuscript,kind);await check(`csl-${kind}`,manuscript);}
   // A readable PDF is insufficient if the selected face dropped CSL formatting.

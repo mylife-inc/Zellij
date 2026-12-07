@@ -63,6 +63,8 @@ pub struct Style {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub title_font: Option<Font>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub code_font: Option<Font>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub chapter_style: Option<crate::book::Edition>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub line_spacing: Option<LineSpacing>,
@@ -105,14 +107,40 @@ pub enum Font {
     Sans,
     Libertinus,
     Amiri,
+    #[serde(rename = "source-serif")]
+    SourceSerif,
+    Cormorant,
+    #[serde(rename = "plex-sans")]
+    PlexSans,
+    #[serde(rename = "plex-mono")]
+    PlexMono,
 }
 impl Font {
+    pub fn download(self) -> Option<crate::fonts::Family> {
+        use crate::fonts::Family;
+        match self {
+            Self::SourceSerif => Some(Family::SourceSerif),
+            Self::Cormorant => Some(Family::Cormorant),
+            Self::PlexSans => Some(Family::PlexSans),
+            Self::PlexMono => Some(Family::PlexMono),
+            _ => None,
+        }
+    }
+    pub fn from_family(f: crate::fonts::Family) -> Self {
+        match f {
+            crate::fonts::Family::SourceSerif => Self::SourceSerif,
+            crate::fonts::Family::Cormorant => Self::Cormorant,
+            crate::fonts::Family::PlexSans => Self::PlexSans,
+            crate::fonts::Family::PlexMono => Self::PlexMono,
+        }
+    }
     pub fn latex(self) -> &'static str {
         match self {
             Self::Serif => "\\rmfamily",
             Self::Sans => "\\sffamily",
             Self::Libertinus => "\\zellibertinus",
             Self::Amiri => "\\zelamiri",
+            other => other.download().expect("downloaded family").latex(),
         }
     }
     pub fn default_family(self) -> &'static str {
@@ -121,6 +149,7 @@ impl Font {
             Self::Sans => "\\sfdefault",
             Self::Libertinus => "zelLibertinus",
             Self::Amiri => "zelAmiri",
+            other => other.download().expect("downloaded family").latex_family(),
         }
     }
 }

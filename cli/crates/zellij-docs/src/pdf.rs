@@ -15,6 +15,22 @@ pub struct Source {
     pub template: String,
     pub settings: zellij_core::pdf::Settings,
 }
+impl Source {
+    /// Exact print inputs, including selected font bytes and TeX configuration.
+    /// Unlike the content revision, this changes for print-only overrides.
+    pub fn fingerprint(&self) -> String {
+        use sha2::{Digest, Sha256};
+        let mut hash = Sha256::new();
+        hash.update(b"zellij-print-inputs-v1");
+        for (path, bytes) in &self.files {
+            hash.update((path.as_str().len() as u64).to_be_bytes());
+            hash.update(path.as_str().as_bytes());
+            hash.update((bytes.len() as u64).to_be_bytes());
+            hash.update(bytes);
+        }
+        format!("{:x}", hash.finalize())
+    }
+}
 pub struct Prepared {
     stage: StaticOutput,
     pub source: Source,
@@ -116,6 +132,7 @@ fn prepare_output(
         None,
         layout == Output::Hosted,
         true,
+        true,
     )?;
     let stage = StaticOutput::prepare(&compiled.root, output)?;
     if layout != Output::Standalone {
@@ -159,6 +176,7 @@ pub fn check(source: &SiteInput) -> Result<()> {
         None,
         false,
         true,
+        false,
     )?;
     Ok(())
 }
@@ -530,6 +548,7 @@ pub(crate) fn compose(
     rewritten: &[Vec<Event<'static>>],
     assets: &BTreeMap<Utf8PathBuf, Vec<u8>>,
     settings: &zellij_core::pdf::Settings,
+    selected_fonts: Option<&crate::fonts::Assets>,
 ) -> Result<Source> {
     settings.validate()?;
     let m = &book.manifest;
@@ -550,11 +569,7 @@ pub(crate) fn compose(
         "\\usepackage{hyperref,bookmark}",
         &format!("{}\\usepackage{{hyperref,bookmark}}", language.preamble()),
     );
-    let fonts = settings
-        .style
-        .as_ref()
-        .map(|s| [s.body_font, s.title_font])
-        .unwrap_or([None, None]);
+    let fonts = crate::fonts::print_roles(&m.typography, settings);
     for (font, folder, assets, options, family, command) in [
         (
             zellij_core::pdf::Font::Amiri,
@@ -592,6 +607,22 @@ pub(crate) fn compose(
                 }
             ));
         }
+    }
+    for family in fonts
+        .into_iter()
+        .flatten()
+        .filter_map(zellij_core::pdf::Font::download)
+        .collect::<BTreeSet<_>>()
+    {
+        if let Some(selected) = selected_fonts {
+            for (name, bytes) in selected.files(family)? {
+                w.files.insert(
+                    format!("fonts/{}/{name}", family.id()).into(),
+                    bytes.clone(),
+                );
+            }
+        }
+        out.push_str(&crate::fonts::tex(family));
     }
     if language.rtl {
         let options = crate::print_language::AMIRI_OPTIONS;
@@ -636,12 +667,6 @@ pub(crate) fn compose(
                 &color[1..]
             ));
         }
-        if let Some(font) = style.body_font {
-            out.push_str(&format!(
-                "\\renewcommand{{\\familydefault}}{{{}}}\n",
-                font.default_family()
-            ));
-        }
         if let Some(spacing) = style.line_spacing {
             out.push_str(&format!("\\linespread{{{}}}\n", spacing.latex()));
         }
@@ -652,11 +677,50 @@ pub(crate) fn compose(
             ));
         }
     }
-    let title_font = settings
-        .style
-        .as_ref()
-        .and_then(|s| s.title_font)
-        .map_or("", |f| f.latex());
+    if let Some(font) = fonts[0] {
+        out.push_str(&format!(
+            "\\renewcommand{{\\familydefault}}{{{}}}\n",
+            font.default_family()
+        ));
+    }
+    if let Some(font) = fonts[2] {
+        out.push_str(&format!(
+            "\\renewcommand{{\\ttdefault}}{{{}}}\n",
+            font.default_family()
+        ));
+    }
+    let title_font = fonts[1].map_or("", |f| f.latex());
+    if m.typography.heading.is_some() && !title_font.is_empty() {
+        // Standard book-class spacing, with the configured family applied to
+        // section headings too. Styling stays outside text/bookmark arguments.
+        out.push_str("\\makeatletter\n");
+        for (command, level, size, before, after) in [
+            (
+                "section",
+                1,
+                "Large",
+                "-3.5ex \\@plus -1ex \\@minus -.2ex",
+                "2.3ex \\@plus .2ex",
+            ),
+            (
+                "subsection",
+                2,
+                "large",
+                "-3.25ex \\@plus -1ex \\@minus -.2ex",
+                "1.5ex \\@plus .2ex",
+            ),
+            (
+                "subsubsection",
+                3,
+                "normalsize",
+                "-3.25ex \\@plus -1ex \\@minus -.2ex",
+                "1.5ex \\@plus .2ex",
+            ),
+        ] {
+            out.push_str(&format!("\\renewcommand\\{command}{{\\@startsection{{{command}}}{{{level}}}{{\\z@}}{{{before}}}{{{after}}}{{\\normalfont\\{size}{title_font}\\bfseries}}}}\n"));
+        }
+        out.push_str("\\makeatother\n");
+    }
     out = out.replace("@TITLE_FONT@", title_font);
     let chapters = book.entries.iter().filter(|e| e.kind == "chapter").count();
     if chapters >= 100 {

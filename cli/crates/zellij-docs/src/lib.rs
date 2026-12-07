@@ -20,6 +20,7 @@ mod equations;
 mod statements;
 pub use equations::Equation;
 pub use statements::{Statement, StatementKind};
+pub mod fonts;
 mod hosted;
 mod links;
 mod markdown;
@@ -35,6 +36,7 @@ include!(concat!(env!("OUT_DIR"), "/fonts.rs"));
 
 #[derive(Default, Clone, Copy)]
 pub struct BuildOptions<'a> {
+    pub fonts: Option<&'a fonts::Assets>,
     pub name: Option<&'a str>,
     pub theme: Option<&'a str>,
     pub features: Option<zellij_core::features::Features>,
@@ -217,6 +219,7 @@ pub fn check(source: impl Into<SiteInput>, strict: bool) -> CheckReport {
         None,
         false,
         false,
+        false,
     );
     let pages = compiled.as_ref().ok().map(|site| site.pages);
     let book = compiled.as_ref().ok().and_then(|site| site.book.clone());
@@ -264,7 +267,15 @@ pub(crate) fn prepare_layout(
 ) -> Result<PreparedBuild> {
     let source = source.into();
     let mut diagnostics = Diagnostics::new(source.root());
-    let compiled = compile(&source, options, &mut diagnostics, configured, false, false)?;
+    let compiled = compile(
+        &source,
+        options,
+        &mut diagnostics,
+        configured,
+        false,
+        false,
+        true,
+    )?;
     let stage = StaticOutput::prepare(&compiled.root, output)?;
     let writes: Vec<_> = compiled
         .files
@@ -288,6 +299,7 @@ fn compile(
     configured: Option<bool>,
     hosted: bool,
     print: bool,
+    require_fonts: bool,
 ) -> Result<CompiledSite> {
     let selected = diagnostics.capture(
         source.root().canonicalize_utf8().map_err(Error::from),
@@ -336,6 +348,9 @@ fn compile(
         Code::Configuration,
         Some(config_file),
     )?;
+    if require_fonts && let Some(book) = &config.book {
+        fonts::require(&book.typography, &site.pdf, print, options.fonts)?;
+    }
     if let Some(features) = options.features {
         config.markdown.math = features.maths;
         config.markdown.mermaid = features.diagrams;
@@ -584,6 +599,7 @@ fn compile(
             &rewritten,
             &assets,
             &site.pdf,
+            options.fonts,
         )?)
     } else {
         None
@@ -748,6 +764,18 @@ fn compile(
         format!("window.ZELLIJ_SEARCH={data};\n").into_bytes(),
     );
     if let Some(book) = &publication {
+        files.extend(fonts::web_files(
+            &book.manifest.typography,
+            options.fonts,
+            "_zellij/book-fonts",
+        )?);
+        if let Some(hosted) = &mut hosted_files {
+            hosted.extend(fonts::web_files(
+                &book.manifest.typography,
+                options.fonts,
+                "assets/book-fonts",
+            )?);
+        }
         if book
             .manifest
             .language
@@ -839,7 +867,7 @@ pub fn adapt_hosted_with_options(
 ) -> Result<HostedReport> {
     let source = source.into();
     let mut diagnostics = Diagnostics::new(source.root());
-    let compiled = compile(&source, options, &mut diagnostics, None, true, false)?;
+    let compiled = compile(&source, options, &mut diagnostics, None, true, false, true)?;
     files::disjoint(&compiled.root, output)?;
     files::empty_directory(output)?;
     let writes: Vec<_> = compiled

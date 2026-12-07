@@ -46,6 +46,7 @@ it('rejects executable tags, properties, URL schemes and expression nodes in gen
     expect(portableDocumentSchema.safeParse({...document, body:{type:'root', children:[bad]}}).success).toBe(false);
   }
   expect(portableDocumentSchema.safeParse({...document,version:2}).success).toBe(false);
+  for (const fontStylesheet of ['https://example.test/style.css', '/untrusted.css', 'javascript:alert(1)']) expect(portableDocumentSchema.safeParse({...document,fontStylesheet}).success).toBe(false);
 });
 
 it('loads and renders native trees with metadata, assets, safe literals, navigation labels and external links', async () => {
@@ -89,5 +90,8 @@ it('loads and renders native trees with metadata, assets, safe literals, navigat
     expect(html.match(/<p\b[^>]*class="zellij-statement-qed"[^>]*>/)?.[0]).toContain('aria-hidden="true"');
     expect(html).toContain('literal');
     expect(html).not.toContain('<script>');
+    const typography = portableDocumentSchema.parse({...page.portable!, fontStylesheet:'/_zellij/assets/book-fonts/fonts.css'});
+    const withFonts = renderToStaticMarkup(await PortableBody({document:typography,site}));
+    expect(withFonts).toContain('rel="stylesheet" href="/products/docs/_zellij/assets/book-fonts/fonts.css"');
   } finally { await rm(root,{recursive:true,force:true}); }
 }, 30000);

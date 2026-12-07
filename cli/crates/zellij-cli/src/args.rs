@@ -63,6 +63,7 @@ shortcuts! {
         Sections => ("sections", "list sections", Command::List(ListTarget::Sections));
         Presets => ("presets", "list presets", Command::List(ListTarget::Presets));
         Themes => ("themes", "list themes", Command::List(ListTarget::Themes));
+        Fonts => ("fonts", "list fonts", Command::List(ListTarget::Fonts));
         Formats => ("formats", "list formats", Command::List(ListTarget::Formats));
         Targets => ("targets", "list targets", Command::List(ListTarget::Targets));
     }
@@ -674,6 +675,8 @@ pub(crate) enum ListTarget {
     Sections,
     /// Every theme.
     Themes,
+    /// Downloadable book/PDF font families and their supported faces.
+    Fonts,
     /// Every documentation format `convert` recognises.
     Formats,
     /// Everything `build` can produce.

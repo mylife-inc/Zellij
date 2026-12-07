@@ -15,7 +15,7 @@ zel list formats
 zel list targets
 ```
 
-Four inventories. Each answers a question you would otherwise answer by reading
+These inventories each answer a question you would otherwise answer by reading
 documentation that might describe a different version of the tool than the one
 you have.
 
@@ -98,13 +98,25 @@ What [`zel build`](/cli/build) can produce. Without an explicit target, build
 selects `file` for discovered structured Zellij content and `portable` for
 a plain Markdown folder. `image` must be requested explicitly.
 
+## `zel list fonts`
+
+**Development source after rc.28.** `zel fonts` is the short form. Lists the optional book font families and
+their compressed download sizes. It reads the catalog built into the CLI and
+does not download fonts. Use the IDs with `book.typography.body`, `heading` and
+`code`, or with the PDF-only font settings. See [book fonts](/cli/books#shared-book-fonts).
+
+`zel list fonts --json` returns the pinned catalog: `format`, `release` and a
+`families` array. Each family includes its `id`, `name`, `version`, archive name,
+size and SHA-256, original upstream archive identity, and the exact font/license
+file inventory. Select by ID; do not rely on array order.
+
 ## Machine-readable
 
 ```bash title="terminal"
 zel list sections --json
 ```
 
-All four lists support `--json`. Stdout contains one object with the matching
+All lists support `--json`. Stdout contains one object with the matching
 array; errors go to stderr and return a nonzero exit code.
 
 | Command | Array | Fields on each entry |

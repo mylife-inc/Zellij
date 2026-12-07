@@ -172,6 +172,7 @@ const CASES: &[Case] = &[
     ("sections", "list sections", &[], &[]),
     ("presets", "list presets", &[], &[]),
     ("themes", "list themes", &[], &[]),
+    ("fonts", "list fonts", &[], &[]),
     ("formats", "list formats", &[], &[]),
     ("targets", "list targets", &[], &[]),
     ("ctx", "context", &[], &["reference.json"]),
