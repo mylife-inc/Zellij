@@ -9,7 +9,6 @@
 use camino::Utf8PathBuf;
 use zellij_core::yaml::string as yaml_string;
 
-use crate::material::demote_material;
 use crate::mdx::make_mdx_safe;
 use crate::model::{DocTree, Entry};
 use crate::{Conversion, OutputFile, Unmapped};
@@ -174,7 +173,20 @@ pub fn emit(
         page.push_str("---\n\n");
         // Material's own syntax first: `!!! note` and `{ .md-button }` are not
         // Markdown, and escaping them for MDX only prints them into the page.
-        page.push_str(make_mdx_safe(&demote_material(body)).trim_start_matches('\n'));
+        let first_line = raw[..raw.len() - body.len()]
+            .bytes()
+            .filter(|b| *b == b'\n')
+            .count()
+            + 1;
+        let material = crate::material::normalize_at(body, first_line)
+            .map_err(|error| zellij_core::Error::InvalidArgument(format!("{source}: {error}")))?;
+        if material.simplified_blocks {
+            conversion.unmapped.push(Unmapped {
+                source: source.clone(),
+                reason: "Material callouts, tabs or details were converted to readable blockquotes; theme styling and tab/collapse interactions require manual review.".into(),
+            });
+        }
+        page.push_str(make_mdx_safe(&material.markdown).trim_start_matches('\n'));
 
         conversion.files.push(OutputFile {
             path: Utf8PathBuf::from(format!(
@@ -427,6 +439,28 @@ mod tests {
                 .notes
                 .iter()
                 .any(|note| note.contains("not a conversion"))
+        );
+    }
+    #[test]
+    fn material_reports_interaction_loss_and_errors_name_the_source() {
+        let converted = emit(&tree(), |_| Some("!!! note\n    Body\n".into())).unwrap();
+        let reports: Vec<_> = converted
+            .unmapped
+            .iter()
+            .filter(|item| item.reason.contains("tab/collapse"))
+            .collect();
+        assert_eq!(reports.len(), 2);
+        assert_eq!(reports[0].source, Utf8PathBuf::from("index.md"));
+        let mut nested = String::new();
+        for depth in 0..33 {
+            nested.push_str(&format!("{}!!! note\n", "    ".repeat(depth)));
+        }
+        let error = emit(&tree(), |_| Some(nested.clone()))
+            .unwrap_err()
+            .to_string();
+        assert!(
+            error.contains("index.md:") && error.contains("32-level"),
+            "{error}"
         );
     }
 }

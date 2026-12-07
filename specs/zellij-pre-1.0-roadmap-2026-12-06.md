@@ -65,8 +65,8 @@ qualified on all 38 source/nine PDF jobs and merged as `47c22cb0`.
 Importer compatibility begins in PR #307
 with preservation of literal quoted/list code and a fresh-install Shiki pin,
 qualified on all 38 source jobs. Nested Material structure and explicit
-interaction-loss reporting are implemented in PR #309 with qualification
-running. MkDocs configuration inheritance, stricter navigation preflight and
+interaction-loss reporting qualify in PR #309 with all 38 source jobs passing
+on attempt 1; all 914 local workspace tests also pass. MkDocs configuration inheritance, stricter navigation preflight and
 broader plugin support remain next. Later visual and section phases remain
 planned, not implemented.
 Rc.28 remains the published candidate.

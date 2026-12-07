@@ -3,7 +3,7 @@
 
 use crate::{
     AssetPolicy, Conversion, ConvertOptions, LinkedAsset, OutputAsset, Unmapped, emit::slug_for,
-    material::demote_material, model::DocTree,
+    model::DocTree,
 };
 use camino::{Utf8Path, Utf8PathBuf};
 use pulldown_cmark::{Event, LinkType, Options, Parser, Tag, TagEnd};
@@ -614,7 +614,14 @@ pub(crate) fn rewrite(
     }
     for (source, raw) in documents {
         let body = crate::frontmatter::parse(raw, source)?.body;
-        let body = demote_material(body);
+        let first_line = raw[..raw.len() - body.len()]
+            .bytes()
+            .filter(|b| *b == b'\n')
+            .count()
+            + 1;
+        let body = crate::material::normalize_at(body, first_line)
+            .map_err(|error| zellij_core::Error::InvalidArgument(format!("{source}: {error}")))?
+            .markdown;
         let rewritten = resolver.markdown(source, &body)?;
         let output = Utf8PathBuf::from(format!(
             "01-guide/{}.mdx",

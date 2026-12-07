@@ -1,6 +1,6 @@
 # Imported quoted code — 7 December 2026
 
-Status: source `068e59fb` is qualified; merge recording follows.
+Status: source `068e59fb` is qualified and merged through PR #307.
 This is the first focused correction in the ordered importer compatibility
 phase, not a claim of complete generator/plugin support.
 
@@ -40,8 +40,8 @@ code for MkDocs, Docusaurus, VitePress, Jekyll YAML/TOML and Hugo, alongside the
 existing Sphinx coverage. Routes, headings, search, asset bytes and linked-asset
 checks continue to pass. All fixtures are synthetic/repository-owned.
 
-Hosted source/installer/image/browser checks remain required; no candidate or
-public runtime is changed by this correction.
+Hosted checks were required after this local checkpoint and now pass as recorded
+below. No candidate or public runtime is changed by this correction.
 
 The [evidence record](evidence/zellij-import-code-preservation-2026-12-07.json)
 retains the native archive identity and local before/after log fingerprints.
@@ -61,7 +61,7 @@ existing tested 4.4.1 versions. No locked package is upgraded. The actual fresh
 app check asserts the installed versions against the repository lock before
 checking, building, typechecking and exercising navigation/reload/assets/search.
 That complete check passes locally after the pins; hosted qualification of the
-corrected source is still required.
+corrected source was still required at this checkpoint and is recorded below.
 
 ## Hosted qualification
 
@@ -77,3 +77,7 @@ The actual CI Mac Intel archive independently passes the complete conversion/MDX
 suite against the six Markdown variants and Sphinx. Its archive is 11,303,975
 bytes and both the API artifact digest and packaged checksum are verified.
 No new CLI candidate or public runtime is published by this PR.
+
+PR #307 merges record-integrated `f99c2f26c8abbe6100afae92755a88dc6664679e`
+as `430c59c7af4f9e5fba6e8a79f7a169c0256c8fe7`, with identical trees
+`598d8367523f92577f2f74daa3e6cf240a933017`.
