@@ -1,6 +1,6 @@
 # Imported quoted code — 7 December 2026
 
-Status: local implementation and verification; hosted qualification pending.
+Status: source `068e59fb` is qualified; merge recording follows.
 This is the first focused correction in the ordered importer compatibility
 phase, not a claim of complete generator/plugin support.
 
@@ -62,3 +62,18 @@ app check asserts the installed versions against the repository lock before
 checking, building, typechecking and exercising navigation/reload/assets/search.
 That complete check passes locally after the pins; hosted qualification of the
 corrected source is still required.
+
+## Hosted qualification
+
+Corrected source `068e59fb204f7a3b314f77ae2ec6b43b67a472e0` passes all 38
+executable jobs in run `47775884717` on attempt 1 (one conditional WinGet skip).
+This includes all native packages, generated native/container apps, Homebrew,
+Scoop, WinGet and direct-file rich website acceptance. The verified browser
+artifact has 564 expected cases, 181 conditional skips and zero retries/errors.
+Both documentation-validation runs pass. The duplicate run created during base
+retargeting was superseded; the earlier four npm failures remain above.
+
+The actual CI Mac Intel archive independently passes the complete conversion/MDX
+suite against the six Markdown variants and Sphinx. Its archive is 11,303,975
+bytes and both the API artifact digest and packaged checksum are verified.
+No new CLI candidate or public runtime is published by this PR.

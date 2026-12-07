@@ -44,10 +44,26 @@ The retained memory measurements exposed an existing guest-growth overshoot;
 failing-before/passing-after compiler regression and renewed source review.
 [PR #307](https://github.com/mylife-inc/Zellij/pull/307) begins importer work by
 preserving literal quoted/list code. The memory fix is now qualified; importer
-qualification is still pending. Its first hosted run exposes fresh-install
-Shiki dependency drift; exact 4.4.1 pins retain the repository-tested family
-and pass the actual generated-app lifecycle locally. Nested Material mapping and broader plugin compatibility remain
-next; the universal-section discussion still precedes its implementation.
+qualification now passes after exact Shiki 4.4.1 pins correct a retained
+fresh-install dependency drift failure. Nested Material mapping is implemented
+in PR #309 with qualification running; broader plugin compatibility remains next; the universal-section discussion still precedes its implementation.
+
+**2026-12-07: imported literal code and fresh-app installs qualified**
+
+[PR #307](https://github.com/mylife-inc/Zellij/pull/307) qualifies source `068e59fb`
+with all 38 executable jobs passing on attempt 1. Quoted/list code retains
+copyable braces, redirections and literal attributes. Fresh apps now use the
+repository-tested Shiki 4.4.1 family after four retained npm 4.6.1 acquisition
+failures. The browser report has 564 expected cases and zero retries/errors.
+The actual 11,303,975-byte Mac archive independently passes the real conversion
+suite. See the [preservation record](specs/zellij-import-code-preservation-2026-12-07.md).
+
+[PR #309](https://github.com/mylife-inc/Zellij/pull/309) implements nested Material
+structure and explicit interaction-loss reporting; all 914 local workspace
+tests pass (five existing ignored), with hosted qualification still running.
+Broader plugin/configuration support remains next: a synthetic MkDocs INHERIT
+case currently returns success with no imported pages, and malformed nav/snippet
+cases need explicit handling. No new candidate is published; rc.28 stays current.
 
 **2026-12-07: PDF heap boundary correction qualified and merged**
 
