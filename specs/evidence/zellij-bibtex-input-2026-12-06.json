@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-06",
+  "status": "qualified-and-merged",
+  "source": "27f43ceff955d075d2eb7b456b6247c0471798ce",
+  "merge": "39e8f468ead7c80f7d07426be9926196d74f47c7",
+  "tree": "4d5080d4b339654fdb05f6345629df7a4ac987f4",
+  "pullRequest": 298,
+  "currentRelease": "v0.2.0-rc.28",
+  "scope": "Native BibTeX input into the existing numeric bibliography; custom CSL and broader fonts remain unimplemented.",
+  "runs": [
+    {
+      "runId": 47722552214,
+      "source": "27f43ceff955d075d2eb7b456b6247c0471798ce",
+      "conclusion": "success",
+      "originalResponseSha256": "352b070032a7bf068bdb1ef2e71b61174dca45dc5252c7d83202c9368ca67666",
+      "jobs": [
+        {
+          "name": "Engine",
+          "conclusion": "success"
+        },
+        {
+          "name": "Native images (arm64)",
+          "conclusion": "success"
+        },
+        {
+          "name": "next-pdf / Next PDF (ubuntu-24.04-arm)",
+          "conclusion": "success"
+        },
+        {
+          "name": "book-pdf / LuaLaTeX (ubuntu-24.04-arm, docker)",
+          "conclusion": "success"
+        },
+        {
+          "name": "book-pdf / LuaLaTeX (ubuntu-latest, podman)",
+          "conclusion": "success"
+        },
+        {
+          "name": "book-pdf / LuaLaTeX (ubuntu-latest, docker)",
+          "conclusion": "success"
+        },
+        {
+          "name": "websites / Websites (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "name": "Native images (amd64)",
+          "conclusion": "success"
+        },
+        {
+          "name": "Rich website without HTTP",
+          "conclusion": "success"
+        },
+        {
+          "name": "Showcase end to end",
+          "conclusion": "success"
+        },
+        {
+          "name": "Portable docs (macos-latest)",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-packages / Windows preparation locks",
+          "conclusion": "success"
+        },
+        {
+          "name": "Embedded schema is current",
+          "conclusion": "success"
+        },
+        {
+          "name": "CLI",
+          "conclusion": "success"
+        },
+        {
+          "name": "Portable docs (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "name": "next-pdf / Next PDF (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "name": "Website and book templates",
+          "conclusion": "success"
+        },
+        {
+          "name": "Portable docs (windows-latest)",
+          "conclusion": "success"
+        },
+        {
+          "name": "websites / Websites (ubuntu-24.04-arm)",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-packages / Compile shared rich renderer",
+          "conclusion": "success"
+        },
+        {
+          "name": "Combined image manifests",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-packages / Package and install (x86_64-apple-darwin)",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-packages / Package and install (x86_64-unknown-linux-gnu)",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-packages / Package and install (x86_64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-packages / Package and install (aarch64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-packages / Package and install (aarch64-unknown-linux-gnu)",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-packages / Package and install (aarch64-apple-darwin)",
+          "conclusion": "success"
+        },
+        {
+          "name": "Rich standalone file website",
+          "conclusion": "success"
+        },
+        {
+          "name": "homebrew / Homebrew (macos-15)",
+          "conclusion": "success"
+        },
+        {
+          "name": "scoop / Scoop (x86_64-pc-windows-msvc, powershell.exe)",
+          "conclusion": "success"
+        },
+        {
+          "name": "homebrew / Homebrew (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "name": "homebrew / Homebrew (macos-15-intel)",
+          "conclusion": "success"
+        },
+        {
+          "name": "scoop / Scoop (aarch64-pc-windows-msvc, pwsh)",
+          "conclusion": "success"
+        },
+        {
+          "name": "homebrew / Homebrew (ubuntu-24.04-arm)",
+          "conclusion": "success"
+        },
+        {
+          "name": "scoop / Scoop (x86_64-pc-windows-msvc, pwsh)",
+          "conclusion": "success"
+        },
+        {
+          "name": "scoop / Scoop (aarch64-pc-windows-msvc, powershell.exe)",
+          "conclusion": "success"
+        },
+        {
+          "name": "winget / WinGet lifecycle (x86_64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "name": "winget / WinGet lifecycle (aarch64-pc-windows-msvc)",
+          "conclusion": "success"
+        },
+        {
+          "name": "winget / WinGet binary (${{ matrix.target }})",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "runId": 47722552223,
+      "source": "27f43ceff955d075d2eb7b456b6247c0471798ce",
+      "conclusion": "success",
+      "originalResponseSha256": "9c13265318bb901d6dc0ffa5844c9ff0cdb9b58eea6c1475e13deaef062d44e9",
+      "jobs": [
+        {
+          "name": "Compile PDF companion renderer",
+          "conclusion": "success"
+        },
+        {
+          "name": "PDF source correspondence",
+          "conclusion": "success"
+        },
+        {
+          "name": "Offline LuaHBTeX (macos-latest)",
+          "conclusion": "success"
+        },
+        {
+          "name": "Offline LuaHBTeX (ubuntu-24.04-arm)",
+          "conclusion": "success"
+        },
+        {
+          "name": "Offline LuaHBTeX (macos-15-intel)",
+          "conclusion": "success"
+        },
+        {
+          "name": "Offline LuaHBTeX (windows-11-arm)",
+          "conclusion": "success"
+        },
+        {
+          "name": "Offline LuaHBTeX (windows-latest)",
+          "conclusion": "success"
+        },
+        {
+          "name": "Offline LuaHBTeX (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "name": "PDF package and source parity",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "runId": 47722552226,
+      "source": "27f43ceff955d075d2eb7b456b6247c0471798ce",
+      "conclusion": "success",
+      "originalResponseSha256": "a3859de725fde510a72d7f3b916144c00158b17c4b431d61d1bebc5979854081",
+      "jobs": [
+        {
+          "name": "Validate and build documentation",
+          "conclusion": "success"
+        },
+        {
+          "name": "Publish production documentation",
+          "conclusion": "skipped"
+        }
+      ]
+    }
+  ],
+  "browser": {
+    "runId": 47722552214,
+    "artifactId": 16018840455,
+    "originalReportSha256": "91cb83341861a02bc9702a89a25c13eee33c1214961587c2524bd427d439c20a",
+    "stats": {
+      "startTime": "2026-12-07T00:30:07.763Z",
+      "duration": 367393.471,
+      "expected": 559,
+      "skipped": 177,
+      "unexpected": 0,
+      "flaky": 1
+    },
+    "runnerErrors": 0,
+    "note": "One retained navigation retry; separate controlled reproduction and fix in PR #299."
+  },
+  "local": {
+    "coreDocumentTests": 120,
+    "upstreamParserTestsIncludingDoctest": 60,
+    "clippy": "passed",
+    "documentation": {
+      "routes": 61,
+      "examples": 33,
+      "deep": true,
+      "strict": true
+    },
+    "debugBoundaryRegression": {
+      "before": "nine parser panics and one incorrect inherited publication year",
+      "after": "passed"
+    },
+    "optimizedBoundaryRegression": {
+      "passed": 1,
+      "filtered": 6,
+      "logSha256": "725bf56503956438ab2f453b997dc2dfa156a4ea7087b0e1c0cafec4ad3e060f"
+    },
+    "packagedMacIntel": {
+      "source": "27f43ceff955d075d2eb7b456b6247c0471798ce",
+      "archiveSha256": "52f1bad93cefad308ee2466067d504f27c2e78418d6682178282ea3b0608074b",
+      "archiveBytes": 10194827,
+      "releasedRc28ArchiveBytes": 10133254,
+      "differenceBytes": 61573,
+      "binaryBytes": 19847928,
+      "cases": [
+        {
+          "fields": "year=2024,month=0",
+          "exit": 2,
+          "previousExportPreserved": true
+        },
+        {
+          "fields": "year=2024,month={\u0661}",
+          "exit": 2,
+          "previousExportPreserved": true
+        },
+        {
+          "fields": "year=2024,month={January 999999}",
+          "exit": 2,
+          "previousExportPreserved": true
+        },
+        {
+          "fields": "date={12345X}",
+          "exit": 0
+        },
+        {
+          "fields": "date={2024-00-XX}",
+          "exit": 0
+        },
+        {
+          "fields": "date={\u0662\u0660}",
+          "exit": 0
+        },
+        {
+          "fields": "date={2024-\u0661-01}",
+          "exit": 0
+        },
+        {
+          "fields": "year={- 2024}",
+          "exit": 0
+        },
+        {
+          "fields": "year={+ 2024}",
+          "exit": 0
+        }
+      ]
+    },
+    "packagedMacArmSize": {
+      "platform": "aarch64-apple-darwin",
+      "candidateArchiveBytes": 10095082,
+      "publishedRc28ArchiveBytes": 10029906,
+      "differenceBytes": 65176,
+      "sha256": "c1b900d070743dd30aa64d2e549ca52236f8fa54b4dc22bf0e64b02d2c003539",
+      "executedLocally": false,
+      "localHost": "x86_64"
+    },
+    "portableBrowserChecks": "Chromium/WebKit relocated files, JavaScript enabled and disabled, no HTTP",
+    "richRendererChecks": {
+      "renderer": "published rc.28 with the new Rust hosted adapter",
+      "browserResults": [
+        {
+          "browser": "chromium",
+          "widths": [
+            1280,
+            390
+          ],
+          "errors": [],
+          "network": []
+        },
+        {
+          "browser": "webkit",
+          "widths": [
+            1280,
+            390
+          ],
+          "errors": [],
+          "network": []
+        }
+      ]
+    }
+  },
+  "pdfEvidence": {
+    "runId": 47722552214,
+    "artifact": "book-pdf-ubuntu-24.04-arm-docker",
+    "pages": 9,
+    "metadata": {
+      "backend": "lualatex",
+      "pdf_sha256": "036e54850ff6b01614f6538fc920d802984636bc3657fb28ae3d75ad374265cd",
+      "revision": "sha256:7a4a458103cc70c03fd18f7f25ff664536c3ee09831fed0693427fb227026876",
+      "schema_version": 1,
+      "settings": {
+        "enabled": false,
+        "font-size": 11,
+        "paper": "a5"
+      },
+      "template": "classic-v1",
+      "toolchain_image": "docker.io/pandoc/latex:3.11-ubuntu@sha256:24cd38c7f0e9f7020cb3faaa5122eca719f5e72039f45d15b699bb3168055d44"
+    },
+    "bibliographyPagePngSha256": "651d42dfa695f6aed41fa5b05b95c18b90137389426573eb03ab0823de260652",
+    "matchesLocalCachedCompilerPage": true
+  },
+  "retainedFailures": [
+    {
+      "source": "28ff8aa",
+      "runId": 47719345561,
+      "reason": "Upstream mutable LICENSE-MANIFEST.json no longer matched its existing checksum; acquisition rejected before compilation.",
+      "logSha256": "9d2eabbb3a12fa8ecd84d4ea17f79493658c2494ed629df40b5b8d6cbd2ee6d0"
+    },
+    {
+      "source": "ef98f4f",
+      "runId": 47720204297,
+      "reason": "URL-only runtime lock update invalidated bound inventory/review fingerprints; original archive replay subsequently refreshed those fingerprints.",
+      "logSha256": "e02778993cc043c47f3edbfdda3c3b21750e670718c112878520d7714ad111bf"
+    },
+    {
+      "source": "2cbc2e3",
+      "runs": [
+        47720877730,
+        47720877724
+      ],
+      "reason": "Superseded and cancelled after date-boundary and inheritance defects were reproduced before merge."
+    }
+  ],
+  "provenanceReplay": {
+    "packages": 65,
+    "notices": 143,
+    "linkedComponents": 14,
+    "sourceVerifierTests": 52,
+    "downloadTests": 9,
+    "compilerSourceAndTermsUnchanged": true
+  }
+}
