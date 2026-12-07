@@ -55,7 +55,14 @@ merged through PR #301. Its retained browser retry leads to the separately
 qualified fixture correction in PR #302 (564 expected browser outcomes and zero
 retries). The [PDF font-shape follow-up](zellij-pdf-font-shapes-2026-12-07.md)
 qualifies through PR #303, correcting the gap in the earlier font-fidelity
-assertions with all 38 source/nine PDF jobs passing. Next is [expanded font delivery](zellij-font-feasibility-2026-12-07.md):
-local PDF/browser feasibility passes; CLI/configuration integration remains required. Later phases remain
+assertions with all 38 source/nine PDF jobs passing.
+[Expanded font delivery](zellij-book-fonts-2026-12-07.md) is now qualified and
+merged through PR #305 with all 38 source/nine PDF jobs passing. Four immutable
+original font packs are published separately from the CLI; the actual Mac
+package verifies anonymous acquisition and offline PDF reuse. An existing
+guest-memory growth defect found during that work is corrected in PR #306,
+with hosted qualification pending. Importer compatibility begins in PR #307
+with preservation of literal quoted/list code; nested Material blocks and
+broader plugin support remain next. Later visual and section phases remain
 planned, not implemented.
 Rc.28 remains the published candidate.

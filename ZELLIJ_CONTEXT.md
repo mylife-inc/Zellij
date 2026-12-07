@@ -21,7 +21,7 @@ Keep the universal-section design discussion before its implementation and
 provider verification at the end. Preserve original failures and avoid claiming
 that later passing runs prove their cause or establish zero bugs.
 
-**2026-12-07: coordinated book fonts in implementation**
+**2026-12-07: coordinated book fonts qualified and merged**
 
 The [font integration record](specs/zellij-book-fonts-2026-12-07.md) covers optional
 shared body/heading/code choices, separate PDF overrides and immutable original
@@ -29,19 +29,35 @@ font packs under ZELLIJ_HOME. The library remains network-free; the CLI resolves
 verified files before output preparation and on rebuilds. Source Serif, Cormorant,
 Plex Sans and Plex Mono use six original faces each, downloaded separately from
 the executable. The actual full-book compiler required the existing HarfBuzz
-path to avoid a retained memory failure. Local mixed-font PDFs and rich file
-sites pass; native matrix qualification and pack publication are still pending.
-This work is not in published rc.28. Import compatibility follows font acceptance;
-the universal-section syntax discussion remains ahead of its implementation.
+path to avoid a retained memory failure. PR #305 merges qualified `57cabc64`
+as `39726c28`, with identical trees. All 38 source jobs and nine PDF jobs pass
+on attempt 1; the browser report has 564 expected cases and zero retries/errors.
+Actual Windows PDFs retain all six original faces per family; Linux container
+and cached output have identical extracted text and page rasters. The immutable
+`mylife-inc/releases` font release `zellij-fonts-v1` is public. Its anonymous
+archives and the actual Mac Intel package pass selected-only acquisition,
+offline PDF reuse and print-override revision isolation with an empty PATH.
+The Quickstart and references are updated; published CLI rc.28 is unchanged.
 
-**2026-12-07: PDF heap boundary correction prepared**
+The retained memory measurements exposed an existing guest-growth overshoot;
+[PR #306](https://github.com/mylife-inc/Zellij/pull/306) corrects it with a real
+failing-before/passing-after compiler regression and renewed source review.
+[PR #307](https://github.com/mylife-inc/Zellij/pull/307) begins importer work by
+preserving literal quoted/list code. The memory fix is now qualified; importer
+qualification is still pending. Nested Material mapping and broader plugin compatibility remain
+next; the universal-section discussion still precedes its implementation.
+
+**2026-12-07: PDF heap boundary correction qualified**
 
 The subsequent [heap-boundary correction](specs/zellij-pdf-heap-boundary-2026-12-07.md)
 is implemented with a failing-before/passing-after real-compiler regression.
 The old adapter could reserve 552,861,696 bytes despite its 512 MiB request cap;
 the correction also bounds the glue's growth ceiling. Local compiler and
-reproducible-format checks pass; hosted qualification remains required. This
-does not increase resource limits or replace a published runtime.
+reproducible-format checks pass. Source `fa088ff1` passes all 38 source jobs
+and nine PDF jobs on attempt 1, including the real boundary test on all six
+native platforms. Its verified browser report has 564 expected cases and zero
+retries/errors. Integration with main adds context/spec records only. This does
+not increase resource limits or replace a published runtime.
 
 **2026-12-07: imported quoted-code preservation prepared**
 
