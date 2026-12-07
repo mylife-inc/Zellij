@@ -124,3 +124,24 @@ fingerprints in the three source inventories, and this review record, preserving
 24 November PDF-only adapter authorization. Existing runtime/source releases
 are not rewritten. The full source/paired-package verifier remains required
 before new publication; checksum mismatches remain fatal, without retries.
+
+
+## 7 December 2026 font-shape validation review
+
+The PDF-only adapter's `probe.mjs` now rejects the LaTeX summary indicating that
+requested font shapes were unavailable and substituted. This is an output-
+validation change with an actionable font-selection diagnostic. It adds no
+compiler code, TeX resources, font programs, dependencies or linked libraries;
+it does not alter worker isolation, execution permissions or license scope.
+
+The CLI also rejects this condition, and synthetic citation samples select the
+already included, unchanged Libertinus fonts for small capitals. They enter the
+compiler as generated document inputs, as before; the distributed compiler's
+resource inventory is unchanged. Original default-font warning logs and local
+failing/passing specimens are retained in the Zellij font-shape implementation
+record. The owner's existing PDF-only GPL-2.0-only authorization still applies.
+
+Only `probe.mjs` differed from the prior bound inputs before adding this review
+note. Refresh those two file hashes and the review date; preserve every source,
+component, license, notice and publication/retention condition. Full matching-
+source and paired-package verification remain mandatory before publication.

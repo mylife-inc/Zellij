@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "decision": "reviewed-for-paired-distribution",
-  "reviewedOn": "2026-12-06",
+  "reviewedOn": "2026-12-07",
   "conditions": [
     "Publish the exact matching source archive beside every runtime, with equivalent access and checksums.",
     "Retain matching source and notices while either release repository offers the runtime, including after sealing.",
@@ -25,12 +25,12 @@
       "relink-proof.patch": "ee0f9e4f160375fc0d6a06f01aa1b8ab14d499b3e2f701ee970a3dfc5555b307",
       "relink-link-inputs.txt": "3bd48158d89d8a4aabee4685af82d5e25b799da12fd10ac2050d4675388fc9fc",
       "relink.mjs": "02449ba8fef179671da1f0d5ce445f873a697135b1833a373409aa1b9711e8ed",
-      "distribution-review.md": "ffe015ec7412419ffcac15bc4817e71ed255c2bb7e7984bbc2f4eb3bc3df4cf9",
+      "distribution-review.md": "a057fab5be754338bb791b717238e0301a1e158e923e2b868bd5968a426801a0",
       "release-notices.md": "5f57f6073a799fe3c02dd2a1082f5afc8305383389de5a555c7dae0c7f9d693f",
       "release-sources.md": "6c8b6726c0f79acbf43195eff6b63cd964de0e5d53524a0eadc54e9069f27c38",
       "bundle.mjs": "a77853078839417a2754100568656827f5180831cef6d93e3b66f99d4396d5ba",
       "pass.mjs": "d05abcf71de8a380d790448aec5a78d461096fe7f79e72fadf998bff606739b9",
-      "probe.mjs": "1231c885c9ab1ec3ebdf9a1b24064e8bfd5d0dc43be69342274abd5abbfea3e7",
+      "probe.mjs": "387daa8da9c9b6e0d4a64af4cfd12fd3a89fac55f9ccde6ce64ff531a1cabc28",
       "process.mjs": "db9f810ca99b718bb83e6cb7318226e5d4cdcc467c3d2514d047050d91b72712",
       "compact.py": "66cd9e32f44df87c182ea5725dad92911e998f535344b1b523e7e34e744580c7",
       "distribution-inputs.json": "c2353d3b103cf405ad44b10016d1731d6c575efadfe8045ab1b7c052d27aa916",

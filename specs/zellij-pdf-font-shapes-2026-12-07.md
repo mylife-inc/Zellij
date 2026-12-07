@@ -49,3 +49,10 @@ leaves no output directory. The final author–date bibliography was inspected:
 Local qpdf is absent; the hosted suites retain mandatory qpdf and independent
 native-versus-cached comparisons. Hosted source and PDF outcomes will be appended
 after qualification. Broader font download/configuration work remains next.
+
+The first hosted PDF run (`47743111951`, source `15334eb5`) correctly rejects a
+stale adapter distribution-review fingerprint after the `probe.mjs` change.
+The bounded input comparison confirms that only this validation file changed;
+the renewed review records its scope and retains all existing licensing/source
+conditions. It does not replace the full source-correspondence gate or authorize
+new font/compiler inputs. The initial failed run remains part of the record.
