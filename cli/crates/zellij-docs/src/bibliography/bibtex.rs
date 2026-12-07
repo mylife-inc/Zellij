@@ -179,7 +179,7 @@ fn reference_cost(
     Ok((cost, height, bytes))
 }
 
-fn parsed(bytes: &[u8]) -> Result<Bibliography> {
+pub(super) fn parsed(bytes: &[u8]) -> Result<Bibliography> {
     let text =
         std::str::from_utf8(bytes).map_err(|e| problem(format!("catalog must be UTF-8: {e}")))?;
     let mut raw = RawBibliography::parse(text.trim_start_matches('\u{feff}')).map_err(problem)?;

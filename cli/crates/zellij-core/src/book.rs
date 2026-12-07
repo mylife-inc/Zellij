@@ -41,6 +41,14 @@ pub struct TermCatalog {
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields, rename_all = "kebab-case")]
 pub struct Bibliography {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub style: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub style_parent: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub locale: Option<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub locales: Vec<String>,
     #[serde(deserialize_with = "text")]
     pub source: String,
     pub title: Option<Text>,
@@ -172,6 +180,41 @@ impl Manifest {
                 return Err(invalid(
                     "bibliography.source must name a local CSL-JSON .json or BibTeX .bib file within content/",
                 ));
+            }
+            if let Some(style) = &bib.style {
+                files::relative_path(Utf8Path::new(style))?;
+                if !style.ends_with(".csl") {
+                    return Err(invalid("bibliography.style must name a local .csl file"));
+                }
+            } else if bib.style_parent.is_some() || bib.locale.is_some() || !bib.locales.is_empty()
+            {
+                return Err(invalid(
+                    "bibliography style-parent, locale and locales require style",
+                ));
+            }
+            if let Some(parent) = &bib.style_parent {
+                files::relative_path(Utf8Path::new(parent))?;
+                if !parent.ends_with(".csl") {
+                    return Err(invalid(
+                        "bibliography.style-parent must name a local .csl file",
+                    ));
+                }
+            }
+            if bib.locale.as_ref().is_some_and(|l| !language_tag(l)) {
+                return Err(invalid(
+                    "bibliography.locale must be a conventional language tag",
+                ));
+            }
+            if bib.locales.len() > 16 {
+                return Err(invalid(
+                    "at most 16 bibliography locale files are supported",
+                ));
+            }
+            for locale in &bib.locales {
+                files::relative_path(Utf8Path::new(locale))?;
+                if !locale.ends_with(".xml") {
+                    return Err(invalid("bibliography.locales must name local .xml files"));
+                }
             }
             ids.insert("bibliography".into());
         }

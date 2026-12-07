@@ -259,7 +259,11 @@ pub(crate) fn text(events: &[Event<'_>], book: &Publication) -> Result<String> {
     let mut visible = vec![];
     let mut events = events.iter();
     while let Some(event) = events.next() {
-        if matches!(event, Event::Start(Tag::BlockQuote(None)))
+        if let Some(cite) = crate::bibliography::csl::token(event, book) {
+            visible.push(Event::Text(
+                crate::bibliography::csl::plain(&cite.content).into(),
+            ));
+        } else if matches!(event, Event::Start(Tag::BlockQuote(None)))
             && let Some(h) = header(events.as_slice())?
         {
             for _ in 0..h.consumed {

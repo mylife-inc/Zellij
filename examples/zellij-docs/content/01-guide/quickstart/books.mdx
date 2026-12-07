@@ -122,8 +122,36 @@ development source, while published rc.28 still uses CSL-JSON.
 The bibliography is generated automatically. No BibTeX/Biber installation is
 needed. See [supported BibTeX fields and limits](/cli/books#use-a-bibtex-catalog)
 if the validator reports an unsupported entry or macro. This uses Zellij's
-numeric citation presentation; selecting APA, Chicago or another CSL style is
-still upcoming work.
+numeric citation presentation by default. The development source also accepts
+local CSL styles as described below.
+
+### Choose the citation style for your book
+
+This also requires the development source after rc.28. Save your chosen
+independent `.csl` file at `content/styles/my-style.csl`. Add one setting to
+the existing bibliography block; keep its catalog and the rest of your book:
+
+```yaml
+book:
+  bibliography:
+    source: references.bib
+    style: styles/my-style.csl
+```
+
+Continue writing citations as `[@key]` or `[@key, pp. 42–44]`. Then run:
+
+```sh
+zel check
+zel b
+zel pdf
+```
+
+The style determines author–date, numeric or note formatting, reference order,
+and bibliography appearance in both outputs. Note styles create footnotes and
+can render later occurrences as `Ibid.`. For a dependent journal style, a local
+parent is required; non-English terms can use a local locale file. Follow the
+[CSL setup and supported inputs](/cli/books#choose-a-local-csl-citation-style).
+Date ranges currently require the default numeric presentation.
 
 ## 4. Preview while writing
 

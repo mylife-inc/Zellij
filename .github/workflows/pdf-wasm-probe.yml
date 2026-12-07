@@ -20,10 +20,15 @@ on:
       - cli/Cargo.toml
       - cli/Cargo.lock
       - cli/vendor/biblatex/**
+      - cli/vendor/hayagriva/**
       - cli/crates/zellij-docs/src/bibliography.rs
       - cli/crates/zellij-docs/src/bibliography/**
       - scripts/fixtures/bibliography/**
       - scripts/fixtures/bibtex.mjs
+      - scripts/check-csl-pdf.mjs
+      - scripts/fixtures/csl.mjs
+      - scripts/fixtures/csl/**
+      - cli/crates/zellij-docs/assets/csl*
       - cli/crates/zellij-docs/examples/pdf_probe_inputs.rs
       - cli/crates/zellij-core/src/process.rs
       - cli/crates/zellij-core/src/process/**

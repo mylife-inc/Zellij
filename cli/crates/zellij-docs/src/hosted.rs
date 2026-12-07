@@ -110,6 +110,12 @@ fn tree(
         push(stack, node);
     }
     while let Some(event) = events.next() {
+        if let Some(cite) = book.and_then(|b| crate::bibliography::csl::token(event, b)) {
+            for node in crate::bibliography::csl::tree(&cite.content) {
+                push(&mut stack, node);
+            }
+            continue;
+        }
         match event {
             Event::Start(Tag::BlockQuote(kind)) => {
                 let statement = if kind.is_none()
@@ -230,7 +236,11 @@ fn tree(
                     Tag::Item => ("li".into(), json!({})),
                     Tag::FootnoteDefinition(id) => {
                         let next = footnotes.len() + 1;
-                        let n = *footnotes.entry(id.to_string()).or_insert(next);
+                        let n = book
+                            .and_then(|b| {
+                                crate::bibliography::csl::note_number(b, page.output.as_str(), id)
+                            })
+                            .unwrap_or_else(|| *footnotes.entry(id.to_string()).or_insert(next));
                         let mut node = element(
                             "div",
                             json!({"id":id.as_ref(), "className":["footnote-definition"]}),
@@ -361,7 +371,11 @@ fn tree(
             }
             Event::FootnoteReference(id) => {
                 let next = footnotes.len() + 1;
-                let n = *footnotes.entry(id.to_string()).or_insert(next);
+                let n = book
+                    .and_then(|b| {
+                        crate::bibliography::csl::note_number(b, page.output.as_str(), id)
+                    })
+                    .unwrap_or_else(|| *footnotes.entry(id.to_string()).or_insert(next));
                 push(
                     &mut stack,
                     element(

@@ -1,8 +1,9 @@
 # Citation and font implementation notes — 6 December 2026
 
 Status: native BibTeX input is implemented for the existing numeric presentation;
-it is qualified and merged through PR #298. Custom CSL processing and broader fonts remain
-preparatory design/prototype work. None of this phase is in published rc.28.
+it is qualified and merged through PR #298. [Custom CSL processing](zellij-custom-csl-2026-12-06.md)
+is now implemented and under hosted qualification. Broader fonts remain planned.
+None of this phase is in published rc.28.
 See [the BibTeX implementation record](zellij-bibtex-input-2026-12-06.md).
 
 ## Preserve the working book pipeline

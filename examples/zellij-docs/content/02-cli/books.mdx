@@ -64,7 +64,7 @@ Unknown edition names fail validation and preserve the previous export.
 
 PDF remains opt-in. Candidate rc.28 includes print design
 settings and the multilingual support described below. Custom TeX execution,
-automatic indexing and alternate citation styles remain
+automatic indexing remains
 separate work. The new starters contain original sample writing and an explicitly
 illustrative bibliography entry; replace these with your own content and sources.
 
@@ -338,8 +338,9 @@ ID, add a `citation-key` field and cite that alias; the original ID remains in
 Inline/fenced code and escaped brackets (`\[@literal]`) remain literal. Markers
 inside existing Markdown link labels and image alt text also remain literal.
 Citation markers cannot supply heading text or act as Markdown reference-link
-or image definitions. Bare `@id`, author-in-text citations, automatic locator
-translation and user-selected CSL styles are not implemented.
+or image definitions. Bare `@id` and author-in-text citations are not implemented.
+The default numeric presentation keeps locators literal; custom styles below
+provide styled citations and localized locator labels.
 Ordinary non-book Markdown is unchanged.
 
 The generated `bibliography.html` follows the appendices in navigation and PDF
@@ -448,7 +449,8 @@ This does not run a `.bst` style, BibTeX/Biber executable, arbitrary LaTeX macro
 or a complete BibLaTeX document. `@preamble`, `@set` and `ids` aliases are rejected
 with an explicit error. Other fields can be parsed but are not displayed by the
 numeric presentation; in particular, this is not yet a full editor/translator
-or citation-style formatter. Use Unicode for custom TeX macro output.
+or external citation-style program. Use Unicode for custom TeX macro output.
+For a native custom presentation, select a local CSL style below.
 
 The existing 8 MiB/10,000-entry limit applies. Parsing additionally bounds string
 and reference nesting to 32 levels, fields to 256 per entry, parents to 32 per
@@ -457,6 +459,116 @@ reference inheritance to 100,000 visits and 64 MiB of estimated work. These are
 work budgets, not promises about accepted raw file size. Duplicate fields/macros,
 unsafe links, invalid keys and malformed files fail before replacing output.
 Parser dependency notices accompany generated `.bib` books.
+
+### Choose a local CSL citation style
+
+<Callout type="info" title="Development source after rc.28">
+Custom CSL styles require the upcoming candidate. Published rc.28 provides the
+numeric presentation only. Use matching CLI and renderer versions for rich or
+Next output.
+</Callout>
+
+Keep your `.json` or `.bib` catalog and `[@key]` markers. Save an independent
+Citation Style Language file as `content/styles/my-style.csl`, then add `style`
+to the existing bibliography block:
+
+```yaml
+book:
+  # Keep your title, authors and reading order.
+  bibliography:
+    source: references.bib
+    style: styles/my-style.csl
+    include-uncited: true
+```
+
+Run `zel check`, `zel b`, `zel pdf` or `zel bp` as usual. Style processing is native
+and offline; it needs no BibTeX/Biber process, JavaScript runtime or citation
+service. The selected style controls citation text, sorting, disambiguation,
+name/date formatting and bibliography entries. A single resolved formatting tree
+feeds portable HTML, rich/Next documents, search and PDF. Italic/bold text, small
+capitals, superscripts/subscripts, underlines, hanging indents and aligned labels
+are retained. Raw HTML, TeX and Typst-looking catalog text remains inert.
+
+The implementation uses Hayagriva 0.10.1 with its large bundled style archive
+disabled. Supply the actual `.csl` file; names such as `apa` are not download
+shortcuts. Support follows that processor's CSL implementation and the input
+boundaries below. This does not promise identical output from every CSL engine.
+
+**Locators.** `[@vale2024, pp. 42–44]` supplies a page locator; the style chooses
+its localized label. Recognized prefixes are `p.`, `pp.`, `ch.`, `chap.`, `sec.`,
+`§`, `vol.`, `para.` and `line `. Full words such as `chapter ` and `pages `
+also work. An unlabelled locator is a page. The default
+numeric presentation continues to display locator text literally.
+
+**Note styles.** A style with `class="note"` turns citations in prose into
+footnotes. A citation already inside an authored footnote stays inside that
+note. Authored and generated notes share one sequence across the book; repeated
+references to an authored note retain its number. Definitions appear after each
+web page's prose in reading order, while PDF uses page footnotes. Repeated
+citation markers resolve separately, allowing styles to produce `Ibid.` and
+first-reference note numbers. Nested or unreferenced footnote definitions fail
+validation. IDs beginning `_zel-csl-` are reserved.
+
+**Styles without a bibliography.** Citations still render, but no bibliography
+page, contents entry or citation-to-bibliography links are generated. Remove
+manually authored links to that absent page.
+
+**Dependent styles.** Save the independent parent locally and identify it
+explicitly. Its style ID must match the child's `independent-parent` link:
+
+```yaml
+book:
+  bibliography:
+    source: references.json
+    style: styles/journal.csl
+    style-parent: styles/parent.csl
+```
+
+The parent must be independent. Remote links in style metadata are identifiers;
+Zellij never fetches them. An independent style must not set `style-parent`.
+
+**Locales.** The unmodified English US fallback is included with attribution.
+To select another language, supply its local CSL locale file:
+
+```yaml
+book:
+  bibliography:
+    source: references.json
+    style: styles/my-style.csl
+    locale: fr-FR
+    locales: [styles/locales-fr-FR.xml]
+```
+
+An explicit `locale` overrides a dependent style's locale, then the independent
+style's default. Otherwise English US is used. Non-English selections require a
+matching local or embedded style locale. Language-tag casing is normalized.
+A regional selection such as `fr-CA` can use local `fr-FR` fallback data or a
+bare-language `fr` locale. This controls citation terms and dates;
+book language and chapter labels are separate settings. Duplicate locale languages
+are rejected.
+
+**Current input boundaries.** Custom styles allow 1–1,000 citable entries,
+5,000 citation occurrences and 10,000 cited items. Catalogs remain limited to
+8 MiB, with at most 64 people in each name field and 16 KiB per text field. Style/locale files are at most 1 MiB each; up to 16 external locale files
+are accepted. XML nesting, macros, expanded work and formatted output are bounded.
+Doctypes, entity declarations, cyclic/missing macros, unsafe paths and unsafe
+rendered source URLs fail validation. Line spacing supports 1–8 and entry spacing
+0–8. The previous completed output is preserved after an error.
+
+Custom styles accept single dates with nonzero years from -9999 through 9999,
+months 1–12 and days 1–31. CSL-JSON `raw` dates use ISO `year[-month[-day]]`, with
+optional `~` for approximation; `date-parts` is also accepted. Date ranges and
+open-ended BibTeX dates are rejected because the processor cannot retain them.
+Use the default numeric presentation when you need those dates. Literal-only
+dates, CSL-M extensions, author-in-text/suppress-author syntax, arbitrary
+markup and executable TeX macros are not implemented.
+
+The style, parent, locale and original catalog bytes all contribute to the
+publication revision. Editing any of them invalidates a stale PDF. Omitting
+`style` preserves the established numeric presentation and revision behavior.
+Generated sites include the processor/data notices; the English fallback is
+shipped unchanged. Broader downloadable font families remain a separate next step.
+
 
 ## Glossary and index
 

@@ -1,0 +1,43 @@
+[
+  {
+    "id": "a",
+    "type": "book",
+    "title": "A careful argument",
+    "author": [
+      {
+        "family": "Alpha",
+        "given": "Ann"
+      }
+    ],
+    "editor": [
+      {
+        "family": "Editor",
+        "given": "Eve"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    }
+  },
+  {
+    "id": "z",
+    "type": "book",
+    "title": "Zed's <script> & argument",
+    "author": [
+      {
+        "family": "Zulu"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    }
+  }
+]

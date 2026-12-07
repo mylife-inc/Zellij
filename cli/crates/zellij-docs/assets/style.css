@@ -26,3 +26,15 @@ dialog{width:min(42rem,calc(100vw - 2rem));max-height:80dvh;padding:1.5rem;borde
 
 /* Shared glossary and subject-index backmatter. */
 .zellij-terms{list-style:none!important;padding-left:0!important}.zellij-terms>li{margin:1.5em 0;overflow-wrap:anywhere}.zellij-terms .zellij-term-child{margin-left:1.5em}.zellij-terms .zellij-term-name{margin-bottom:.25em}.zellij-term-occurrences{font-size:.9em}
+
+/* Structured CSL output: fixed classes, with no authored HTML/CSS execution. */
+.zellij-csl-text{font-style:normal;font-weight:400;font-variant:normal;text-decoration:none;vertical-align:baseline}
+.zellij-csl-text.csl-italic{font-style:italic}.zellij-csl-text.csl-bold{font-weight:700}.zellij-csl-text.csl-light{font-weight:300}.zellij-csl-text.csl-small-caps{font-variant:small-caps}.zellij-csl-text.csl-underline{text-decoration:underline}.zellij-csl-text.csl-sup{vertical-align:super;font-size:.8em}.zellij-csl-text.csl-sub{vertical-align:sub;font-size:.8em}
+.csl-block{display:block}.csl-indent{display:block;padding-inline-start:2em}.csl-left-margin{float:inline-start;min-width:2em}.csl-right-inline{display:block;margin-inline-start:2em}
+.zellij-csl-bibliography{list-style:none!important;padding:0!important}.zellij-csl-bibliography>li{overflow-wrap:anywhere;scroll-margin-top:6rem;line-height:calc(1.5 * var(--csl-lines,1));margin:calc(1em * var(--csl-space,1)) 0}.csl-hanging>li{padding-inline-start:2em;text-indent:-2em}.csl-aligned>li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1em;padding:0;text-indent:0}.csl-aligned .csl-entry-content{min-width:0}.csl-first-field{white-space:nowrap}
+.csl-lines-1{--csl-lines:1}.csl-lines-2{--csl-lines:2}.csl-lines-3{--csl-lines:3}.csl-lines-4{--csl-lines:4}.csl-lines-5{--csl-lines:5}.csl-lines-6{--csl-lines:6}.csl-lines-7{--csl-lines:7}.csl-lines-8{--csl-lines:8}
+.csl-space-0{--csl-space:0}.csl-space-1{--csl-space:1}.csl-space-2{--csl-space:2}.csl-space-3{--csl-space:3}.csl-space-4{--csl-space:4}.csl-space-5{--csl-space:5}.csl-space-6{--csl-space:6}.csl-space-7{--csl-space:7}.csl-space-8{--csl-space:8}
+
+.zellij-csl-bibliography.csl-aligned{display:grid;grid-template-columns:fit-content(25%) minmax(0,1fr);column-gap:1em}.csl-aligned>li{grid-column:1/-1;grid-template-columns:subgrid;column-gap:1em}.csl-aligned .csl-first-field{white-space:normal;overflow-wrap:anywhere}.csl-align-margin{position:relative}.csl-align-margin>li{position:relative;display:block;padding:0}.csl-align-margin .csl-first-field{position:absolute;inset-inline-end:calc(100% + .5em)}
+
+.zellij-csl-bibliography.csl-align-margin{padding-inline-start:3em!important}.csl-align-margin .csl-first-field{width:2.5em}

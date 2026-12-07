@@ -183,7 +183,7 @@ fn tex(s: &str) -> String {
         })
         .collect()
 }
-fn link_text(s: &str) -> String {
+pub(crate) fn link_text(s: &str) -> String {
     // A visible URL is otherwise one unbreakable word inside \href. Keep the
     // destination untouched and add discretionary breaks only to URL labels.
     if !["https://", "http://", "mailto:", "tel:"]
@@ -255,6 +255,16 @@ impl Writer<'_> {
         let mut cell = 0;
         let mut external_link = false;
         while i < events.len() {
+            if let Some(cite) = crate::bibliography::csl::token(&events[i], self.book) {
+                out.push_str(&crate::bibliography::csl::latex(
+                    &cite.content,
+                    crate::bibliography::csl::bibliography_page(self.book),
+                    tex,
+                    label,
+                ));
+                i += 1;
+                continue;
+            }
             match &events[i] {
                 Event::Start(Tag::FootnoteDefinition(_)) => {
                     while i < events.len()
@@ -466,7 +476,14 @@ impl Writer<'_> {
                     let anchor = format!("fn{}", label(page, id));
                     if self.notes.insert((page, id.to_string())) {
                         out.push_str(&format!(
-                            "\\footnote{{\\hypertarget{{{}}}{{}}\\label{{{anchor}}}{}}}",
+                            "\\footnote{}{{\\hypertarget{{{}}}{{}}\\label{{{anchor}}}{}}}",
+                            crate::bibliography::csl::note_number(
+                                self.book,
+                                self.pages[page].output.as_str(),
+                                id
+                            )
+                            .map(|n| format!("[{n}]"))
+                            .unwrap_or_default(),
                             label(page, id),
                             self.body(page, note, footnotes, true)?
                         ));
@@ -733,6 +750,15 @@ pub(crate) fn compose(
             ));
             if book.bibliography.as_ref().unwrap().references.is_empty() {
                 out.push_str("No references cited.\\par\n");
+            }
+            if let Some(bib) = book.bibliography.as_ref().filter(|b| b.csl.is_some()) {
+                out.push_str(&crate::bibliography::csl::bibliography_latex(
+                    bib,
+                    entry.index,
+                    tex,
+                    label,
+                ));
+                continue;
             }
             for reference in &book
                 .bibliography
