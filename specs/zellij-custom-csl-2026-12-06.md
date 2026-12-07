@@ -73,9 +73,17 @@ BibTeX and CSL-JSON. Original package hashes, notices, test data and the small
 patch scope are retained under `cli/vendor/hayagriva`; the large bundled style
 archive remains disabled in the distributed CLI. Date guards remain separate.
 
+A locale regression also reproduced silent English labels when accepted language
+tags differed only in casing. Codes are now canonicalized before processor lookup.
+Regional locales use the processor's primary-dialect fallback; embedded and
+external bare-language files are handled explicitly. A failing-before/passing-
+after regression checks mixed casing, French Canadian fallback and local versus
+embedded terms. No remote locale download or fallback on a missing requested
+language is introduced.
+
 ## Verification to date
 
-- Fourteen focused native tests cover all adapters, occurrence identity, note
+- Fifteen focused native tests cover all adapters, occurrence identity, note
   order, disambiguation, local dependencies/revisions, path/graph guards,
   unsupported dates and original-output preservation.
 - The full workspace passes after a retained first-run timeout in the existing

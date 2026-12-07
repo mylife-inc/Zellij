@@ -541,7 +541,9 @@ book:
 
 An explicit `locale` overrides a dependent style's locale, then the independent
 style's default. Otherwise English US is used. Non-English selections require a
-matching local or embedded style locale. This controls citation terms and dates;
+matching local or embedded style locale. Language-tag casing is normalized.
+A regional selection such as `fr-CA` can use local `fr-FR` fallback data or a
+bare-language `fr` locale. This controls citation terms and dates;
 book language and chapter labels are separate settings. Duplicate locale languages
 are rejected.
 

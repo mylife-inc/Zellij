@@ -25,7 +25,7 @@ that later passing runs prove their cause or establish zero bugs.
 
 The [CSL implementation record](specs/zellij-custom-csl-2026-12-06.md) adds local
 styles/parents/locales, shared structured web/search/PDF formatting and occurrence-
-specific note handling. Numeric defaults remain unchanged. Fourteen focused tests,
+specific note handling. Numeric defaults remain unchanged. Fifteen focused tests,
 strict workspace Clippy, engine tests, typechecks and relocated browser checks pass.
 Date-boundary panics and unsupported range behavior in the selected dependencies
 are guarded before formatting; ranges/open/literal-only dates require the numeric

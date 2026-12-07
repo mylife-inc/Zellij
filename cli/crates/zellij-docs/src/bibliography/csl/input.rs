@@ -139,6 +139,38 @@ fn xml(bytes: &[u8], root_name: &str) -> Result<usize> {
     }
     Ok(work)
 }
+// The processor compares locale codes literally. Canonicalize authored casing
+// before lookup so accepted BCP-47 variants cannot silently select English.
+fn canonical(code: &mut LocaleCode) -> Result<()> {
+    if !zellij_core::book::language_tag(&code.0) {
+        return Err(invalid("invalid CSL locale language tag"));
+    }
+    let mut extension = false;
+    code.0 = code
+        .0
+        .split('-')
+        .enumerate()
+        .map(|(i, part)| {
+            extension |= i > 0 && part.len() == 1;
+            if i == 0 || extension {
+                part.to_ascii_lowercase()
+            } else if part.len() == 4 && part.bytes().all(|b| b.is_ascii_alphabetic()) {
+                let mut s = part.to_ascii_lowercase();
+                s[..1].make_ascii_uppercase();
+                s
+            } else if part.len() == 2
+                || (part.len() == 3 && part.bytes().all(|b| b.is_ascii_digit()))
+            {
+                part.to_ascii_uppercase()
+            } else {
+                part.to_ascii_lowercase()
+            }
+        })
+        .collect::<Vec<_>>()
+        .join("-");
+    Ok(())
+}
+
 impl Inputs {
     pub fn load(root: &Utf8Path, settings: &zellij_core::book::Bibliography) -> Result<Self> {
         let name = settings.style.as_ref().expect("custom style");
@@ -147,7 +179,7 @@ impl Inputs {
         let parsed = Style::from_xml(std::str::from_utf8(&bytes).unwrap())
             .map_err(|e| invalid(format!("{name}: {e}")))?;
         let mut inputs = BTreeMap::from([(name.clone(), bytes)]);
-        let (style, dependent_locale) = match parsed {
+        let (mut style, dependent_locale) = match parsed {
             Style::Independent(style) => {
                 if settings.style_parent.is_some() {
                     return Err(invalid(
@@ -171,29 +203,49 @@ impl Inputs {
                 (style, child.default_locale)
             }
         };
-        let locale = settings
+        let mut locale = settings
             .locale
             .as_ref()
             .map(|s| LocaleCode(s.clone()))
             .or(dependent_locale)
             .or_else(|| style.default_locale.clone())
             .unwrap_or_else(|| LocaleCode("en-US".into()));
-        if !zellij_core::book::language_tag(&locale.0) {
-            return Err(invalid("invalid CSL locale language tag"));
+        canonical(&mut locale)?;
+        for embedded in &mut style.locale {
+            if let Some(code) = &mut embedded.lang {
+                canonical(code)?;
+            }
         }
-        let mut locales = vec![];
+        let mut locales: Vec<Locale> = vec![];
         let mut seen = BTreeSet::new();
         for name in &settings.locales {
             let bytes = read(root, name)?;
             xml(&bytes, "locale").map_err(|e| invalid(format!("{name}: {e}")))?;
-            let file = LocaleFile::from_xml(std::str::from_utf8(&bytes).unwrap())
+            let mut file = LocaleFile::from_xml(std::str::from_utf8(&bytes).unwrap())
                 .map_err(|e| invalid(format!("{name}: {e}")))?;
+            canonical(&mut file.lang).map_err(|e| invalid(format!("{name}: {e}")))?;
             if !seen.insert(file.lang.0.to_ascii_lowercase()) {
                 return Err(invalid("duplicate CSL locale language"));
             }
             locales.push(file.into());
             inputs.insert(name.clone(), bytes);
         }
+        // CSL external lookup uses a primary dialect (fr-FR for fr-CA), whereas
+        // embedded locales use the bare language. Honor a supplied bare-language
+        // file as that dialect only when no explicit dialect file was supplied.
+        let mut aliases = vec![];
+        for file in &locales {
+            if let Some(code) = &file.lang
+                && !code.0.contains('-')
+                && let Some(fallback) = code.fallback()
+                && seen.insert(fallback.0.to_ascii_lowercase())
+            {
+                let mut alias = file.clone();
+                alias.lang = Some(fallback);
+                aliases.push(alias);
+            }
+        }
+        locales.extend(aliases);
         // Include the original, attributed English fallback as data, without the
         // processor's large bundled style archive.
         let fallback = include_bytes!("../../../assets/csl-locales-en-US.xml");
@@ -205,19 +257,26 @@ impl Inputs {
             );
         }
         inputs.insert("@zellij/locales-en-US.xml".into(), fallback.to_vec());
-        if !locale
+        let fallback = locale.fallback();
+        let base = locale
             .0
             .split('-')
             .next()
-            .is_some_and(|l| l.eq_ignore_ascii_case("en"))
-            && !seen.contains(&locale.0.to_ascii_lowercase())
-            && !seen.contains(locale.0.split('-').next().unwrap())
-            && !style.locale.iter().any(|l| {
-                l.lang
+            .filter(|s| s.len() == 2)
+            .map(|s| LocaleCode(s.into()));
+        let has_external = locales.iter().any(|l| {
+            l.lang.as_ref() == Some(&locale)
+                || fallback
                     .as_ref()
-                    .is_some_and(|s| s.0.eq_ignore_ascii_case(&locale.0))
-            })
-        {
+                    .is_some_and(|code| l.lang.as_ref() == Some(code))
+        });
+        let has_embedded = style.locale.iter().any(|l| {
+            l.lang.as_ref() == Some(&locale)
+                || base
+                    .as_ref()
+                    .is_some_and(|code| l.lang.as_ref() == Some(code))
+        });
+        if !locale.is_english() && !has_external && !has_embedded {
             return Err(invalid(format!(
                 "CSL locale {} requires a matching local locale file (bibliography.locales) or an embedded style locale",
                 locale.0

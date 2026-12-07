@@ -475,3 +475,54 @@ fn a_thousand_ambiguous_works_have_unique_suffixes_and_stable_repeats() {
         assert_eq!(values[1001], values[999]);
     }
 }
+
+#[test]
+fn locale_case_and_regional_fallbacks_preserve_the_requested_terms() {
+    let tmp = tempfile::tempdir().unwrap();
+    let root = Utf8Path::from_path(tmp.path()).unwrap();
+    let source = fixture(root);
+    let original = fs::read_to_string(source.join("zel.yaml")).unwrap();
+    for (selected, supplied, embedded) in [
+        ("FR-fr", "fr-fR", false),
+        ("fr-CA", "fr-FR", false),
+        ("fr-CA", "FR", false),
+        ("fr-CA", "FR", true),
+    ] {
+        let terms = r#"<terms><term name="page" form="short"><single>feuillet</single><multiple>feuillets</multiple></term></terms>"#;
+        let locale = format!(
+            r#"<locale xmlns="http://purl.org/net/xbiblio/csl" version="1.0" xml:lang="{supplied}">{terms}</locale>"#
+        );
+        let style = if embedded {
+            STYLE.replace("<citation>", &format!("{locale}<citation>"))
+        } else {
+            STYLE.into()
+        };
+        fs::write(source.join("content/style.csl"), style).unwrap();
+        fs::write(source.join("content/fr.xml"), &locale).unwrap();
+        let config = original.replace(
+            "style: style.csl",
+            &format!(
+                "style: style.csl\n    locale: {selected}{}",
+                if embedded {
+                    ""
+                } else {
+                    "\n    locales: [fr.xml]"
+                }
+            ),
+        );
+        fs::write(source.join("zel.yaml"), config).unwrap();
+        let book = publication(&source);
+        assert!(
+            book["bibliography"]["csl"]["citations"]
+                .to_string()
+                .contains("feuillets"),
+            "selected={selected}, supplied={supplied}, embedded={embedded}"
+        );
+        assert!(
+            book["bibliography"]["csl"]["locale"]
+                .as_str()
+                .unwrap()
+                .starts_with("fr-")
+        );
+    }
+}
