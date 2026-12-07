@@ -142,6 +142,7 @@ values = {description = 'Inherited collection description'}
   await write('docs/index.md', `---\nsidebar_position: 0\n---\n# Welcome {#welcome}\n\n[Install **now**][install]\n\n[Stable install](02-Setup/APIReference.md#stable-install)\n\n[Reference title](02-Setup/APIReference.md#reference)\n\n[Setext](02-Setup/APIReference.md#setext)\n\n[Café](03-Caf%C3%A9/index.md)\n\n![Diagram][logo]\n\n[Download](<media/Q3 Report.pdf>)\n\n[install]: 02-Setup/APIReference.md?view=all#install "Install guide"\n[logo]: media/logo.svg\n\n${format === 'docusaurus' ? '![Static](/img/static.svg)\n' : ''}\n\n\`\`\`\`md\n\`\`\`\n# Literal {#literal}\n!!! note\n\`\`\`\`\n`);
   await writeFile(path.join(source, `docs/02-Setup/APIReference.${configured ? 'mdx' : 'md'}`), `\n[Website home](${['vitepress', 'jekyll'].includes(format) ? '../index.html' : '../../'}?from=relative#welcome)\n`, { flag: 'a' });
   await writeFile(path.join(source, 'docs/index.md'), '\n> ```text\n> run {value} < input\n> [Button](target){ .md-button }\n> ```\n', {flag:'a'});
+  await writeFile(path.join(source, 'docs/index.md'), '\n' + await readFile(path.join(repo, 'scripts/fixtures/material-nested.md'), 'utf8'), {flag:'a'});
   const sourcePageUrl = configured ? '/manual/docs/Public/API' : `/manual/02-Setup/APIReference${['vitepress', 'jekyll'].includes(format) ? '.html' : '/'}`;
   const sourceAssetUrl = configured ? '/manual/img/static.svg' : '/manual/media/logo.svg';
   // VitePress has no site-origin setting. Absolute URLs stay external.
@@ -160,7 +161,9 @@ values = {description = 'Inherited collection description'}
     await writeFile(cafe, '---\nweight: 2\n---\n' + await readFile(cafe, 'utf8') + '\n![Bundle](chart.svg)\n');
     await write('docs/03-Café/chart.svg', asset);
   }
-  execFileSync(zel, [configured && mode === '--export' ? 'migrate' : 'convert', source, '--out', destination, '--from', format, '--layout', configured ? 'site' : 'content', '--assets', 'copy', ...(!configured && mode === '--export' ? ['--validate'] : [])], { stdio: 'inherit' });
+  const conversionReport = execFileSync(zel, [configured && mode === '--export' ? 'migrate' : 'convert', source, '--out', destination, '--from', format, '--layout', configured ? 'site' : 'content', '--assets', 'copy', ...(!configured && mode === '--export' ? ['--validate'] : [])], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
+  process.stdout.write(conversionReport);
+  assert(conversionReport.includes('tab/collapse interactions require manual review'));
   // A non-empty deployment prefix exercises the ordinary Markdown image path.
   await writeFile(path.join(content, 'site.yaml'), '\nbasePath: /products/docs\n', { flag: 'a' });
   execFileSync(process.execPath, [path.join(repo, 'engine/packages/zellij/bin/zellij.mjs'), 'check', content], { stdio: 'inherit' });
@@ -191,6 +194,31 @@ values = {description = 'Inherited collection description'}
     .replaceAll('&quot;', '"').replaceAll('&#x27;', "'").replaceAll('&amp;', '&'));
   assert(codeBlocks.some(code => code.includes('run {value} < input\n[Button](target){ .md-button }')),
     `${format}: quoted code must retain copyable commands and literal attributes`);
+  // Inspect the real MDX HTML's container hierarchy, not just source strings.
+  const ancestryAt = (phrase) => {
+    const at = home.indexOf(phrase);
+    assert(at >= 0, `${format}: missing nested Material text: ${phrase}`);
+    const stack = [];
+    for (const match of home.slice(0, at).matchAll(/<(\/?)(blockquote|ol|ul|li)\b[^>]*>/g)) {
+      if (match[1]) assert.equal(stack.pop(), match[2]);
+      else stack.push(match[2]);
+    }
+    return stack;
+  };
+  assert.deepEqual(ancestryAt('Grandchild step'), ['blockquote', 'ol', 'li', 'ul', 'li', 'ul', 'li']);
+  assert.deepEqual(ancestryAt('Warning — Nested warning'), ['blockquote', 'blockquote']);
+  assert.deepEqual(ancestryAt('Nested choice'), ['blockquote', 'blockquote', 'blockquote', 'ul', 'li', 'ul', 'li']);
+  assert.deepEqual(ancestryAt('Windows choice'), ['blockquote', 'blockquote', 'blockquote', 'ol', 'li']);
+  assert.deepEqual(ancestryAt('Outside the Material blocks.'), []);
+  assert.deepEqual(ancestryAt('Sibling body.'), ['blockquote']);
+  assert.match(home, /<blockquote[^>]*>\s*<p>Titleless body stays titleless\.<\/p>/);
+  assert(home.includes('Keep {timeout} below &lt;limit&gt;.'));
+  assert(home.includes(`href="${referenceUrl}#stable-install">Nested reference</a>`));
+  assert(home.includes('alt="Nested diagram"'));
+  assert(codeBlocks.some(code => code.includes('nested-run {value} < input\n[Button](target){ .md-button }\n!!! literal-code-marker')));
+  assert(!home.includes('???') && !home.includes('=== &quot;macOS&quot;'));
+  const homeIndex = indexGuidePage(site.guidePages.find(page => page.route === '/guide'));
+  assert(homeIndex.some(entry => entry.text.includes('Collapsed source content stays readable and searchable.')));
   if (format === 'docusaurus') {
     assert.deepEqual(sidebar, [{ kind: 'group', label: 'Documentation', children: [
       { kind: 'link', label: 'Documentation overview', route: '/guide/Overview' },
@@ -653,4 +681,22 @@ Searchable installation with **strong** and \`\`inline_{code}\`\`.
   }
   await checkLinkedAssets('sphinx', source, content, site);
   console.log('sphinx: reStructuredText navigation, inline/local CSV tables, nested lists, substitutions, literalinclude excerpts, parsed includes, references, literal code/HTML, search, headings and assets verified.');
+}
+
+// Conversion validates the whole document plan before touching its destination.
+{
+  const source = path.join(root, 'material-depth-source');
+  await mkdir(path.join(source, 'docs'), {recursive:true});
+  await writeFile(path.join(source, 'mkdocs.yml'), 'site_name: Depth fixture\nnav: [index.md]\n');
+  await writeFile(path.join(source, 'docs/index.md'), '---\ntitle: Depth fixture\n---\n\n' + Array.from({length:33}, (_,depth) => '    '.repeat(depth) + '!!! note\n').join(''));
+  for (const args of [[], ['--dry-run']]) {
+    const output = path.join(root, args.length ? 'depth-dry-output' : 'depth-output');
+    assert.throws(() => execFileSync(zel, ['cv', source, '--out', output, '--from', 'mkdocs', ...args], {encoding:'utf8', stdio:'pipe'}), error => {
+      assert.equal(error.status, 2);
+      assert.match(error.stderr, /index\.md:.*32-level nesting limit at line 37/);
+      return true;
+    });
+    await assert.rejects(stat(output), {code:'ENOENT'});
+  }
+  console.log('material-depth: real and dry-run conversions reject excessive nesting before writing output.');
 }

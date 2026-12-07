@@ -73,6 +73,16 @@ CLI/MDX integration pass locally; the same rendered-code test fails against the
 earlier CLI archive. Hosted qualification remains required. Nested Material
 block mapping and broader plugin support remain separate work.
 
+**2026-12-07: nested Material import structure — implementation in progress**
+
+The [nested import record](specs/zellij-import-nested-material-2026-12-07.md)
+retains a rendered failure in which list nesting flattened and inner callouts
+remained literal. A bounded recursive conversion removes one container's
+indentation at a time, preserving nested lists/fenced code, titleless bodies,
+links/assets and readable details/tab content. Per-page reports explicitly name
+the loss of Material styling and tab/collapse interaction. Hosted qualification
+is required before merging; this is not full generator/plugin compatibility.
+
 **2026-12-07: PDF font fidelity qualified and merged**
 
 The [font-shape record](specs/zellij-pdf-font-shapes-2026-12-07.md) retains the

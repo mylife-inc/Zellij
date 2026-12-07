@@ -145,6 +145,53 @@ redirections and example Material attribute lists stay literal in the code
 readers copy. Ordinary prose still receives the escaping MDX needs. This does
 not add interactive Material tabs, collapsible panels or general plugin execution.
 
+## Material callouts, tabs and details
+
+Development source after `0.2.0-rc.28` preserves nested Material blocks as
+ordinary Markdown blockquotes. Supported openers are `!!! type`,
+`=== "Tab title"`, `??? type` and `???+ type`, with optional quoted callout
+or details titles. Indent each body by four columns beyond its opener;
+tabs advance to four-column stops. Nested lists keep their indentation,
+code fences retain literal commands, and links/images use the normal route
+and asset conversion rules.
+
+````markdown title="Source Material Markdown"
+!!! note "Before you start"
+
+    1. Review the setup.
+        - Check the platform requirements.
+
+    ??? tip "An optional step"
+
+        This content remains visible and searchable after conversion.
+
+    === "macOS"
+
+        ```sh
+        run {value} < input
+        ```
+
+    === "Windows"
+
+        Follow the Windows instructions.
+````
+
+`!!! note ""` keeps its body without inventing a title. Adjacent tabs and
+callouts remain separate blocks in reading order. The importer accepts up to
+32 nested Material containers; deeper input fails with the source filename and
+line before writing any destination, including with `--dry-run`.
+
+**Review the conversion report.** It names each page whose Material blocks were
+simplified. All tab/details content becomes visible; interactive tab switching,
+linked tab groups, generated tab anchors, collapsed/open state, icons and theme
+classes are not reproduced. Custom extensions, and directives placed on the
+same line after a Markdown list or blockquote prefix, still require manual
+migration. No Python, source plugins or theme code is executed. This is
+structural content preservation, not full Material compatibility.
+
+See the source syntax for [Material admonitions](https://squidfunk.github.io/mkdocs-material/reference/admonitions/)
+and [content tabs](https://squidfunk.github.io/mkdocs-material/reference/content-tabs/).
+
 ## VitePress imports
 
 ```bash title="terminal"

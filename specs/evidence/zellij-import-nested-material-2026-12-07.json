@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "baseline": "068e59fb204f7a3b314f77ae2ec6b43b67a472e0",
+  "preFixCliSource": "90b311e70fd4fd081d88bfcfd3c31a281d5b0c51",
+  "converterSourcesEqualThroughBaseline": true,
+  "before": [
+    "unit assertion fails: nested list indentation and inner callout lost",
+    "real CLI/MDX assertion fails: grandchild rendered at wrong list depth"
+  ],
+  "after": [
+    "108 converter tests pass",
+    "real CLI/MDX fixture passes six Markdown variants and existing Sphinx cases",
+    "914 Rust workspace tests pass, five existing ignored"
+  ],
+  "pending": [
+    "Final source-line diagnostic check with front matter",
+    "Hosted source/native/image/browser qualification"
+  ],
+  "logs": [
+    {
+      "name": "zellij-nested-material-before.log",
+      "bytes": 1329,
+      "sha256": "d13d8a97c0afcbc074c583f37b064ad53d264d1c68093d0b4fb3150fc09cdabe"
+    },
+    {
+      "name": "zellij-nested-material-rendered-before.log",
+      "bytes": 1560,
+      "sha256": "e97d2abda00e8e16728d119e82f654f6f39598865b30a7ef8f2e33f9c01e2a0f"
+    },
+    {
+      "name": "zellij-nested-material-rendered-final.log",
+      "bytes": 27723,
+      "sha256": "37ee643ce64d47325a9254b7617275dc3ea70a5884a5922b186046684af86015"
+    },
+    {
+      "name": "zellij-nested-material-workspace-initial.log",
+      "bytes": 92470,
+      "sha256": "6c9b946ff1010fa6e5e2241f11b308fc74ec70f7bc659b9a0bd0fd5bfadda1fd"
+    },
+    {
+      "name": "zellij-nested-material-clippy.log",
+      "bytes": 193,
+      "sha256": "a568b54303232b7d859fda7a275d51df3dcbf34b5e77aa22dd85d363245072a4"
+    },
+    {
+      "name": "zellij-nested-material-docs.log",
+      "bytes": 330,
+      "sha256": "917f2590943bfe8203a45dc988597e6963e928f2fb596ea9ad164700d8aa2a3c"
+    }
+  ]
+}
