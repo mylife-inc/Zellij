@@ -79,6 +79,14 @@ try {
     assert.match(await readFile(path.join(starter, 'docs/zellij/content/site.yaml'), 'utf8'), /Wizard starter/);
   }
   npm(['install', '--no-audit', '--no-fund']);
+  // Generated apps have no repository lockfile. Their actual installation must
+  // retain the tested highlighter family instead of drifting to a new release.
+  const tested = JSON.parse(await readFile(path.join(repo, 'package-lock.json'), 'utf8'));
+  for (const name of ['shiki', '@shikijs/rehype', '@shikijs/transformers']) {
+    const installed = JSON.parse(await readFile(path.join(app, 'node_modules', name, 'package.json'), 'utf8'));
+    assert.equal(installed.version, tested.packages[`node_modules/${name}`].version,
+      `Fresh generated app must use the tested ${name}`);
+  }
   assert(!(await lstat(path.join(app, 'node_modules/@shebka/zellij'))).isSymbolicLink(), 'install-links must copy the engine');
   npm(['run', 'check', '--', '--deep', '--strict']);
   // Same installed bundle checks the with-docs selector without a second install.

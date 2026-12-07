@@ -56,6 +56,31 @@
       "name": "zellij-import-code-rendered-final.log",
       "bytes": 25682,
       "sha256": "07fe2f9467ab623558a2b515476430a11d849066ef5a9529ba26765547c0e9a9"
+    },
+    {
+      "name": "zellij-pinned-generated-app.log",
+      "bytes": 4195,
+      "sha256": "e892248e7dbc083c79b400609e60f4250c84221021c581ebf7b0afca33c45f45"
+    },
+    {
+      "name": "zellij-import-pinned-engine-build.log",
+      "bytes": 75626,
+      "sha256": "21ebea084ce520fe565a3255f0edb7457b642a459222ff53488fd45d0cd59aca"
     }
-  ]
+  ],
+  "freshInstallFinding": {
+    "source": "90b311e70fd4fd081d88bfcfd3c31a281d5b0c51",
+    "run": 47770870919,
+    "success": 34,
+    "failure": "ETARGET for coupled @shikijs packages at 4.6.1 during fresh npm installation",
+    "conditionalSkip": 1,
+    "failedJobs": [
+      146467354000,
+      146467354087,
+      146467354101,
+      146467354122
+    ],
+    "testedVersion": "4.4.1",
+    "after": "fresh generated app install, content checks, production build, typecheck and browser lifecycle pass locally"
+  }
 }

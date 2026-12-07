@@ -45,3 +45,20 @@ public runtime is changed by this correction.
 
 The [evidence record](evidence/zellij-import-code-preservation-2026-12-07.json)
 retains the native archive identity and local before/after log fingerprints.
+
+## Fresh-install qualification finding
+
+Source `90b311e7` passes 905 local Rust workspace tests (five existing ignored)
+and 34 hosted source jobs. Four jobs in run `47770870919` fail during a fresh
+npm installation: generated native apps, both Next PDF image architectures and
+the CLI's generated Next image. The common failure is `ETARGET` for coupled
+`@shikijs` packages at 4.6.1. The engine's caret ranges permit a newer family
+than the repository lockfile, which already pins 4.4.1. This is distinct from
+the converter regression; the failing run remains part of the record.
+
+The engine now pins `shiki`, `@shikijs/rehype` and `@shikijs/transformers` to the
+existing tested 4.4.1 versions. No locked package is upgraded. The actual fresh
+app check asserts the installed versions against the repository lock before
+checking, building, typechecking and exercising navigation/reload/assets/search.
+That complete check passes locally after the pins; hosted qualification of the
+corrected source is still required.
