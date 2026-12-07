@@ -25,7 +25,8 @@ async function run(exe,args,expect=0,extra={}) {
 const hash=b=>createHash('sha256').update(b).digest('hex');
 try {
   const source=path.join(root,'book');writeFontBook(source);
-  assert.deepEqual(JSON.parse((await run(binary,['fonts','--json'])).out),catalog);
+  const listed=structuredClone(catalog);for(const family of listed.families) family.files=family.files.map(f=>({weight:null,italic:false,small_caps:false,...f}));
+  assert.deepEqual(JSON.parse((await run(binary,['fonts','--json'])).out),listed);
   assert((await run(binary,['fonts','--quiet'])).out.includes('source-serif'));assert.deepEqual(requests,[]);
   await run(binary,['pdf',source,'--check','--offline']);assert.deepEqual(requests,[]);
   await run(binary,['build',source,'--offline'],2);assert.deepEqual(requests,[]);

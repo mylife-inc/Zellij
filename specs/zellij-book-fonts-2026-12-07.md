@@ -110,6 +110,10 @@ label the feature as development source after rc.28.
   routes intentionally retain `.html`, so the correct path is
   `one.html/index.html`. Only the fixture changed; all eight browser/site cases
   then passed.
+- A later listing assertion initially compared the sparse input catalog with
+  serialized records without accounting for null/default fields on license
+  entries. The fixture now compares the normalized schema; font identities and
+  runtime behavior are unchanged.
 - An initial cache-test compilation failed because a channel receiver was
   borrowed across threads; transferring ownership fixed the test harness.
 - One local concurrent full-suite attempt had four 30-second engine test
