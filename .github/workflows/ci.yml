@@ -388,6 +388,9 @@ jobs:
         working-directory: cli
       - run: cargo test --workspace
         working-directory: cli
+      - name: Patched bibliography parser retains upstream compatibility
+        run: cargo test --locked -p biblatex
+        working-directory: cli
 
       - name: Native CLI supports its minimum Rust version
         working-directory: cli

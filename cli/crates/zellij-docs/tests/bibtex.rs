@@ -367,3 +367,81 @@ fn dates_and_tex_looking_metadata_remain_inert_text() {
     assert!(!tex.contains("\\input{secret}"));
     assert!(tex.contains("textbackslash"));
 }
+
+#[test]
+fn malformed_dates_never_panic_or_replace_a_complete_export() {
+    let tmp = tempfile::tempdir().unwrap();
+    let source = fixture(Utf8Path::from_path(tmp.path()).unwrap(), true);
+    let out = source.join("site");
+    build(&source, &out, BuildOptions::default()).unwrap();
+    let before = fs::read(out.join("bibliography.html")).unwrap();
+    let cases = [
+        ("date={12345X}", true),
+        ("date={2024-00-XX}", true),
+        ("date={٢٠}", true),
+        ("date={2024-١-01}", true),
+        ("year={- 2024}", true),
+        ("year={+ 2024}", true),
+        ("year=2024, month=0", false),
+        ("year=2024, month={١}", false),
+        ("year=2024, month={January 999999}", false),
+        ("year=2024, month={January 0}", false),
+        ("year=2024, month={January 32}", false),
+    ];
+    let mut panics = vec![];
+    for (fields, valid) in cases {
+        set_catalog(
+            &source,
+            &format!("@book{{bad,title={{Boundary}}, {fields}}}"),
+        );
+        let checked = std::panic::catch_unwind(|| check(&source, true));
+        let Ok(report) = checked else {
+            panics.push(fields);
+            continue;
+        };
+        assert_eq!(report.ok, valid, "{fields}: {:?}", report.diagnostics);
+        if !valid {
+            assert!(build(&source, &out, BuildOptions::default()).is_err());
+            assert_eq!(fs::read(out.join("bibliography.html")).unwrap(), before);
+        }
+    }
+    assert!(
+        panics.is_empty(),
+        "date input crashed the parser: {panics:?}"
+    );
+}
+
+#[test]
+fn explicit_dates_win_over_crossref_and_chained_xdata() {
+    let tmp = tempfile::tempdir().unwrap();
+    let source = fixture(Utf8Path::from_path(tmp.path()).unwrap(), true);
+    set_catalog(
+        &source,
+        r#"
+@collection{parent,title={Parent},date={2025-06-01}}
+@incollection{ownyear,title={Own year},year={2022},crossref={parent}}
+@incollection{owndate,title={Own date},date={2021-03-01},crossref={parent}}
+@incollection{noown,title={Inherited},crossref={parent}}
+@book{chain,title={Chained},xdata={middle}}
+@xdata{middle,year={2020},month={April},xdata={base}}
+@xdata{base,date={2025-06-01}}
+@book{ownxdata,title={Own xdata date},year={2019},xdata={middle}}
+@book{ordered,title={First parent wins},xdata={base,middle}}
+"#,
+    );
+    let book = publication(&source);
+    let refs = book["bibliography"]["references"].as_array().unwrap();
+    for (id, year) in [
+        ("ownyear", "2022"),
+        ("owndate", "2021"),
+        ("noown", "2025"),
+        ("chain", "2020"),
+        ("ownxdata", "2019"),
+        ("ordered", "2025"),
+    ] {
+        let text = refs.iter().find(|r| r["id"] == id).unwrap()["text"]
+            .as_str()
+            .unwrap();
+        assert!(text.contains(year), "{id}: expected {year}, found {text}");
+    }
+}

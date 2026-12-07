@@ -13,6 +13,11 @@ members = [
   "crates/zellij-docs",
 ]
 
+exclude = ["vendor/biblatex"]
+
+[patch.crates-io]
+biblatex = { path = "vendor/biblatex" }
+
 [workspace.package]
 version = "0.2.0-rc.28"
 edition = "2024"

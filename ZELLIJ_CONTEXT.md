@@ -26,7 +26,9 @@ that later passing runs prove their cause or establish zero bugs.
 The [BibTeX record](specs/zellij-bibtex-input-2026-12-06.md) adds `.bib` catalogs
 alongside CSL-JSON to the shared numeric bibliography pipeline. String macros,
 Unicode/accents and bounded crossref/xdata inheritance are native Rust; URLs and
-citation keys retain literal hyphens. Validation precedes output replacement.
+citation keys retain literal hyphens. A pinned vendored parser patch prevents
+date-input panics and preserves child publication dates through inheritance.
+Validation precedes output replacement.
 Website, hosted document trees, search and PDF share the same reference registry.
 The books reference and Quickstart distinguish development source from rc.28.
 Custom CSL styles and broader fonts are the next implementation pieces, not

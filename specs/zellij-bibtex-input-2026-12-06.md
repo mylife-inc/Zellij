@@ -114,3 +114,28 @@ review document; all component/source/license selections and conditions remain
 unchanged. Full archive-backed replay matches the resulting reviewed inventory
 exactly: 65 packages, 143 notices and 14 linked components. All 52 source-verifier
 failure tests pass. Neither failed run is represented as successful qualification.
+
+
+## Parser boundary findings before merge
+
+Late dependency review at `2cbc2e3` adds two failing regressions: nine date
+inputs panic in the upstream parser, and a child's explicit 2022 year becomes
+2025 after inheritance. Inputs cover oversized uncertain years, zero months,
+non-ASCII numeric digits, whitespace after year signs and overflowing inline
+days. These are failures in the new, unreleased BibTeX path; earlier fixture
+success does not establish safety for arbitrary catalogs.
+
+The pinned parser is now vendored with its original archive/file hashes and
+license notices. Two small source patches validate numeric boundaries before
+arithmetic/conversion and preserve explicit publication dates through nested
+crossref/xdata. `cli/vendor/biblatex/ZELLIJ-PATCHES.md` records scope and terms.
+The other imported files remain unchanged. Existing permissive `date` literals
+remain inert text; malformed numeric month/day fields fail validation, preserving
+the prior completed export. All 120 core/document tests and 60 upstream parser/doc tests pass locally.
+An initial upstream check caught changed empty-field diagnostic precedence;
+the patch preserves that behavior and the unchanged upstream test now passes.
+CI runs the upstream parser suite as well as the Zellij integration suite.
+
+Source head `2cbc2e3` starts CI `47720877730` and PDF feasibility `47720877724`;
+these pre-patch runs cannot qualify the corrected parser. Final source results
+must be recorded separately before merge.

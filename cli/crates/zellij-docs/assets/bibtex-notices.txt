@@ -6,6 +6,8 @@ The CLI embeds this file and exports it with books that use .bib input.
 
 ===== biblatex-0.12.0 =====
 https://crates.io/crates/biblatex/0.12.0
+The included parser has local date-safety and inheritance fixes; see
+cli/vendor/biblatex/ZELLIJ-PATCHES.md in the matching Zellij source.
 
 Permission is hereby granted, free of charge, to any
 person obtaining a copy of this software and associated

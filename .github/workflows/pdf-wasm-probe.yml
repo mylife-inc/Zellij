@@ -19,6 +19,11 @@ on:
       - scripts/standalone-runtime.json
       - cli/Cargo.toml
       - cli/Cargo.lock
+      - cli/vendor/biblatex/**
+      - cli/crates/zellij-docs/src/bibliography.rs
+      - cli/crates/zellij-docs/src/bibliography/**
+      - scripts/fixtures/bibliography/**
+      - scripts/fixtures/bibtex.mjs
       - cli/crates/zellij-docs/examples/pdf_probe_inputs.rs
       - cli/crates/zellij-core/src/process.rs
       - cli/crates/zellij-core/src/process/**

@@ -429,8 +429,11 @@ example:
 `crossref` and `xdata` can refer to entries later in the same catalog. Inheritance
 uses the entry-type rules of the native parser; `@xdata` entries supply metadata
 without appearing in the bibliography. Parent entries of ordinary types remain
-citable. Explicit child fields take precedence. Missing parents and cycles are
-errors; no remote catalogs are fetched.
+citable. Explicit child fields take precedence. Publication date is one value:
+an explicit `date` or `year` keeps its own components instead of acquiring a
+conflicting parent date. This also applies to intermediate `@xdata` entries;
+otherwise the first available parent supplies the date. Missing parents and
+cycles are errors; no remote catalogs are fetched.
 
 Displayed fields are `title`, `author`, `date` (or `year`/`month`/`day`),
 `journaltitle`/`journal`/`booktitle`, `publisher`/`institution`/`school`/`organization`,
