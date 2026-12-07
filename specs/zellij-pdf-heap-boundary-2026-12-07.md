@@ -1,6 +1,6 @@
 # Cached PDF heap boundary — 7 December 2026
 
-Status: implemented and locally verified; hosted qualification remains required.
+Status: qualified through [PR #306](https://github.com/mylife-inc/Zellij/pull/306).
 No candidate or existing runtime asset is replaced.
 
 ## Finding and reproduction
@@ -44,5 +44,22 @@ original-source cache passes without substituting or downloading another input.
 The [evidence record](evidence/zellij-pdf-heap-boundary-2026-12-07.json) retains the
 local proof identities and generation receipts.
 The full native/platform, matching-source, format reproduction and PDF comparison
-matrix remains required. Passing tests do not establish a hard OS memory quota
+matrix now passes. Passing tests do not establish a hard OS memory quota
 or close unrelated historical browser findings.
+
+## Hosted qualification
+
+Source `fa088ff1fd98bd49b37cd9f1ba6065947bc30e79` passes all 38 executable jobs
+in [source CI 47767260661](https://github.com/mylife-inc/Zellij/actions/runs/47767260661)
+and all nine jobs in [PDF CI 47767259327](https://github.com/mylife-inc/Zellij/actions/runs/47767259327),
+on attempt 1. All six native platforms pass the real allocation/recovery
+regression, repeated format/font generation, exact source/runtime correspondence,
+installed cache/offline lifecycles and full PDF specimens. Linux additionally
+compares every generated page and text against the container backend.
+
+The checksum-verified browser report contains 564 expected cases, 181 conditional
+skips, zero retries or unexpected results and no runner errors. Artifact
+`16036447777` has SHA-256 `a4fcd6fd6853df2acd5d877d43a09b2a384ea0da2c5ef9360f1eda4ed7d2f83e`.
+Integrating the font qualification records from main changes only context/spec
+records; compiler, source-review, workflow and test bytes remain identical to
+the qualified source. No published runtime is replaced by this merge.
