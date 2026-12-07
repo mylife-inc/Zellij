@@ -2325,3 +2325,60 @@ fn multilingual_pdf_workflows_require_rc10_before_writing() {
         assert_eq!(previous, fs::read(root.join(path)).unwrap());
     }
 }
+
+#[test]
+fn expanded_fonts_require_compatible_pins_without_replacing_workflows() {
+    for (book, print) in [
+        (", typography: {}", "{}"),
+        (", typography: {body: source-serif}", "{}"),
+        ("", "{body-font: plex-sans}"),
+        ("", "{title-font: cormorant}"),
+        ("", "{code-font: serif}"),
+    ] {
+        let temp = tempfile::tempdir().unwrap();
+        let root = temp.path();
+        repo(root);
+        site(
+            root,
+            "docs/zellij",
+            &format!(
+                "book: {{version: 1, title: Book, authors: [Author], chapters: [{{id: next, source: next.md}}]{book}}}\npdf: {{enabled: false, style: {print}}}\n"
+            ),
+        );
+        for (system, file) in [
+            ("github", ".github/workflows/docs.yml"),
+            ("gitlab", ".gitlab-ci.yml"),
+            ("circle", ".circleci/config.yml"),
+        ] {
+            let result = run(
+                root,
+                &["ci", "--system", system, "--zel-version", "0.2.0-rc.28"],
+                2,
+            );
+            assert!(
+                String::from_utf8_lossy(&result.stderr)
+                    .contains("expanded PDF fonts require CLI/engine 0.2.0-rc.29")
+            );
+            assert!(!root.join(file).exists());
+            run(
+                root,
+                &["ci", "--system", system, "--zel-version", "0.2.0-rc.29"],
+                0,
+            );
+            let before = fs::read(root.join(file)).unwrap();
+            run(
+                root,
+                &[
+                    "ci",
+                    "--system",
+                    system,
+                    "--zel-version",
+                    "0.2.0-rc.28",
+                    "--force",
+                ],
+                2,
+            );
+            assert_eq!(before, fs::read(root.join(file)).unwrap());
+        }
+    }
+}

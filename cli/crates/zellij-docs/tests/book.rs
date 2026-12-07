@@ -161,6 +161,7 @@ fn revision_is_location_and_presentation_independent_but_tracks_content() {
             name: Some("Another name"),
             theme: Some("cupertino"),
             features: None,
+            ..Default::default()
         },
     )
     .unwrap();

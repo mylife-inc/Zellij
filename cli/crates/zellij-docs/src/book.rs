@@ -298,6 +298,11 @@ impl Publication {
             &mut hash,
             &serde_json::to_vec(&self.manifest).map_err(|e| invalid(e.to_string()))?,
         );
+        for family in self.manifest.typography.families().collect::<BTreeSet<_>>() {
+            add(&mut hash, family.id().as_bytes());
+            add(&mut hash, family.pack().version.as_bytes());
+            add(&mut hash, family.pack().sha256.as_bytes());
+        }
         for entry in &self.entries {
             let page = &pages[entry.index];
             add(&mut hash, page.source.as_str().as_bytes());

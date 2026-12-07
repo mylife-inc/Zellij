@@ -225,6 +225,7 @@ impl Watcher {
                         name: options.name.as_deref(),
                         theme: options.theme.as_deref(),
                         features: options.features,
+                        ..Default::default()
                     },
                     Some(configured),
                 )?;

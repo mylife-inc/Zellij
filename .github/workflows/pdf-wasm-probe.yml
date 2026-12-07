@@ -26,6 +26,17 @@ on:
       - scripts/fixtures/bibliography/**
       - scripts/fixtures/bibtex.mjs
       - scripts/check-csl-pdf.mjs
+      - scripts/fixtures/book-fonts.mjs
+      - scripts/check-font-pdf.mjs
+      - scripts/fonts/**
+      - cli/crates/zellij-core/src/fonts.rs
+      - cli/crates/zellij-core/src/book.rs
+      - cli/crates/zellij-core/src/pdf.rs
+      - cli/crates/zellij-core/assets/font-catalog.json
+      - cli/crates/zellij-docs/src/fonts.rs
+      - cli/crates/zellij-docs/src/print_language.rs
+      - cli/crates/zellij-docs/examples/support/**
+      - cli/crates/zellij-cli/src/font_package.rs
       - scripts/fixtures/csl.mjs
       - scripts/fixtures/csl/**
       - cli/crates/zellij-docs/assets/csl*
@@ -95,6 +106,8 @@ jobs:
       ZEL_PDF_PROBE_BUNDLE: ${{ github.workspace }}/test-results/pdf-wasm-bundle
       ZEL_PDF_FORMAT_INPUTS: ${{ github.workspace }}/test-results/pdf-format-inputs
       ZEL_PDF_FONT_INPUTS: ${{ github.workspace }}/test-results/pdf-font-inputs
+      ZELLIJ_FONT_TEST_ROOT: ${{ github.workspace }}/test-results/book-font-assets
+      ZELLIJ_FONT_PACKAGES: ${{ github.workspace }}/test-results/font-packages
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -178,6 +191,8 @@ jobs:
           path: dist/standalone-engine
       - name: Package the real private Node and website renderer
         run: node scripts/package-standalone-engine.mjs
+      - name: Reproduce immutable original book-font packs
+        run: python scripts/fonts/package.py --sources test-results/font-originals --out test-results/font-packages --assets test-results/book-font-assets
       - name: Verify the real compiler/source pair and offline PDF and rich builds
         run: node scripts/check-cached-pdf.mjs
       - name: Install maintainer PDF comparison tools

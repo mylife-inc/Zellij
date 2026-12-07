@@ -560,9 +560,10 @@ Libertinus is already included; this needs no font download or host installation
 The default Latin Modern serif and sans choices do not provide the small-cap
 shape in the current PDF toolchain. Zellij rejects font-shape substitution and
 keeps the previous output instead of silently dropping the requested formatting.
-Light-weight requests also remain explicit; the current four-face PDF families
-may reject them. Use a style requesting supported regular/bold weights in that
-case. Unsupported style attributes such as oblique text are rejected by the
+Light-weight requests also remain explicit; the included four-face PDF families
+may reject them. The optional six-face families below support light and
+light-italic text. Small-cap combinations depend on the selected family; a
+six-face pack does not promise every OpenType feature. Unsupported style attributes such as oblique text are rejected by the
 current CSL reader. Web rendering is unchanged. Arabic print continues to use Amiri; do not select
 Libertinus for Arabic text.
 
@@ -586,7 +587,8 @@ The style, parent, locale and original catalog bytes all contribute to the
 publication revision. Editing any of them invalidates a stale PDF. Omitting
 `style` preserves the established numeric presentation and revision behavior.
 Generated sites include the processor/data notices; the English fallback is
-shipped unchanged. Broader downloadable font families remain a separate next step.
+shipped unchanged. See [shared book fonts](#shared-book-fonts) for optional
+downloadable families.
 
 
 ## Glossary and index
@@ -859,17 +861,19 @@ selected edition's existing print design. These overrides affect PDF output;
 | Setting | Values and effect |
 | --- | --- |
 | `accent` | A quoted six-digit `"#RRGGBB"` color for accents, rules and links. Choose a dark color for the white paper background. |
-| `body-font` | `serif`, `sans`, `libertinus` or `amiri`. Ordinary section headings follow the body family. See the language/font section below. |
-| `title-font` | `serif`, `sans`, `libertinus` or `amiri` for the cover title, chapter openings and unnumbered openings such as Contents. Their size, weight and italic treatment still follow the chosen design. |
+| `body-font` | `serif`, `sans`, `libertinus` or `amiri`; development source also accepts the four downloadable families below. Overrides the shared body choice for PDF. |
+| `title-font` | The same named choices for the cover title, chapter openings and Contents. Also overrides ordinary section headings when `book.typography.heading` is set. Their size, weight and italic treatment still follow the chosen design. |
+| `code-font` | Development source: the same named choices for code, overriding `book.typography.code` for PDF. Prefer `plex-mono` for a fixed-width face. |
 | `chapter-style` | `classic`, `technical` or `study`, independently of the cover and web edition. Applies to numbered and unnumbered chapter openings. |
 | `line-spacing` | `normal`, `relaxed` or `spacious`: baseline multipliers of 1, 1.15 or 1.3. |
 | `margins` | Optional `left`, `right`, `top`, `bottom`, each an integer from 15 to 40 millimeters. Omitted sides retain 20, 18, 20 and 22 mm respectively. |
 
-Math retains Latin Modern Math. English/LTR code retains Latin Modern Mono;
-Arabic print uses the Arabic font for text, including code glyphs. Only the four
-named choices above are accepted: system font names, file paths, raw TeX and
-custom preambles are not style values. Additional fonts are bundled and licensed;
-Zellij does not install fonts or tools on the host. A different font, spacing or margin can
+Math retains Latin Modern Math. With no code override, English/LTR code retains
+Latin Modern Mono; Arabic print uses the Arabic font for text, including code
+glyphs. Only the documented names are accepted: system font names, file paths,
+raw TeX and custom preambles are not style values. Existing named fonts are
+included; the new optional families use verified downloads. Zellij does not
+install fonts or tools on the host. A different font, spacing or margin can
 change pagination; overly wide content still fails with the normal typesetting
 diagnostic and preserves the previous export.
 
@@ -878,7 +882,8 @@ Use `zel pdf my-book --check` for native validation, then `zel pdf my-book` or
 static exports, static images and Next images. Watch mode rebuilds after style
 edits even when the manuscript content revision stays the same. `pdf.json`
 records the selected settings and the actual PDF hash separately from that
-content revision.
+content revision. Development source also records `source_sha256`, a fingerprint
+of the exact TeX, assets, font bytes and notices used for that PDF.
 
 Any explicit `pdf.style`, including `{}` or a disabled PDF, requires a generated
 CI pin of rc.10 or later. `zel ci` rejects an older pin before writing a workflow;
@@ -920,7 +925,7 @@ rejected. Other languages remain usable in web-only books; PDF generation gives
 an explanation instead of silently selecting English. Missing glyphs still fail
 actual typesetting. `zel pdf --check` does not typeset or prove glyph coverage.
 
-The `body-font` and `title-font` choices are:
+The existing `body-font` and `title-font` choices are:
 
 | Choice | Print typeface |
 | --- | --- |
@@ -930,8 +935,8 @@ The `body-font` and `title-font` choices are:
 | `amiri` | Bundled Amiri 1.003, with regular, bold, italic and bold italic faces; also usable for Latin text. |
 
 Both font sets use the SIL Open Font License. Their versions, source URLs,
-checksums and notices are pinned in Zellij. There is no font download during a
-book build and no font installation on the host. Named print choices do not
+checksums and notices are pinned in Zellij. These existing choices need no
+additional font download and no font installation on the host. Named print choices do not
 change the web theme; Arabic selects Amiri independently for readable web text.
 All three book editions and the other `pdf.style` settings remain available.
 
@@ -939,6 +944,92 @@ Configured multilingual PDFs require an rc.10-or-later generated CI pin.
 The optional PDF toolchain remains isolated, and serving images do not acquire
 LaTeX. Custom font paths, arbitrary system font names and additional scripts are
 not supported by this increment.
+
+### Shared book fonts
+
+**Development source after rc.28; planned for the next candidate.** Choose fonts
+once for both the reading website and PDF. Add `typography` to the existing
+`book` block, keeping the title, authors, chapters and other settings:
+
+```yaml
+book:
+  typography:
+    body: source-serif
+    heading: cormorant
+    code: plex-mono
+```
+
+```sh
+zel list fonts
+zel b                 # Website, including local font files
+zel pdf               # PDF with the same role choices
+zel bp --offline      # Both outputs, using an already prepared cache
+```
+
+Each role is optional. Omitted roles keep the edition's existing font choice;
+omitting `typography` entirely or using `{}` preserves the previous output.
+`heading` covers chapter and section headings. `code` covers inline and block
+code. The selected fonts apply to classic, technical and study editions,
+including rich exports of the book. The website keeps its theme colors; changing
+theme does not replace an explicitly selected book font.
+
+| ID | Typeface | Version | Compressed download |
+| --- | --- | --- | --- |
+| `source-serif` | Source Serif 4 | 4.005R | 701 KiB |
+| `cormorant` | Cormorant | 4.002 | 1,045 KiB |
+| `plex-sans` | IBM Plex Sans | 1.3.6 | 491 KiB |
+| `plex-mono` | IBM Plex Mono | 2.5.0 | 367 KiB |
+
+Every pack contains six unchanged original faces: regular, italic, bold,
+bold italic, light and light italic, plus its original license. A build acquires
+only selected families, verifies the fixed checksums and stores them under
+`$ZELLIJ_HOME/cache/fonts/zellij-fonts-v1/<family>`; the default home is
+`~/Dev/config/zellij`. No font installation, Docker, Python or system Node.js is
+needed. These bytes are separate from the CLI and compiler downloads. Reused
+cache files are verified on every build. Interrupted downloads do not leave a
+partial installed pack. A corrupt cache gives a diagnostic identifying the
+folder to inspect, and the previous completed output is retained.
+
+Generated websites contain the selected fonts and notices, with relative asset
+paths. Share the entire `site/` folder: moved double-click copies do not contact
+a font service. PDFs embed the used faces. The immutable pack version is
+independent of the CLI version; referenced packs are retained when old CLI
+installation assets are retired.
+
+`zel check` and `zel pdf --check` validate configuration without downloading
+fonts. They cannot prove glyph coverage. Build once while connected to prepare
+the cache, then use `--offline` to forbid downloads. An optional
+`ZELLIJ_FONT_BASE_URL` can point to a mirror of the exact pinned archives (HTTPS,
+or loopback HTTP for local testing); it cannot change their expected hashes.
+
+To change only the PDF, keep the shared choices and add overrides:
+
+```yaml
+pdf:
+  style:
+    body-font: plex-sans
+    title-font: source-serif
+    code-font: plex-mono
+```
+
+Print-only overrides do not alter web fonts or the manuscript content revision.
+The PDF's `source_sha256` changes with its exact print inputs. `book.typography`
+changes do affect the content revision, including the chosen pack identities.
+Watch mode rereads the settings on each build.
+
+These four shared families currently target Latin books. Arabic/RTL books must
+omit `typography` to retain Amiri; incompatible print choices are rejected.
+The English, French, German and Spanish print rules above still apply. Other
+scripts, custom font files, variable-font axes and arbitrary OpenType feature
+settings are not supported. Small capitals are distinct from the six weight/style
+faces: unsupported combinations, such as italic small capitals in a font that
+lacks them, fail PDF generation instead of silently losing formatting.
+
+Generated workflows using `book.typography`, `pdf.style.code-font` or the new
+print families require an rc.29-or-later pin. Generation rejects older pins
+before writing, even with PDF disabled. A future pin prepares a workflow;
+it does not publish or verify that release's availability. Published rc.28
+cannot read these new settings.
 
 ### Static publication and CI
 

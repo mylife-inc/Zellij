@@ -164,6 +164,33 @@ This included font preserves small capitals without an extra download. If a
 selected font cannot supply a requested shape, PDF generation fails clearly and
 preserves the previous output. This print setting does not change the website.
 
+### Give your book its own typography
+
+The development source after rc.28 adds optional fonts shared by the website
+and PDF. Run `zel list fonts` to see the available families, then merge this
+excerpt into your existing `book` block:
+
+```yaml
+book:
+  typography:
+    body: source-serif
+    heading: cormorant
+    code: plex-mono
+```
+
+Run `zel b` to download these three small, verified font packs and generate the
+website. Open `site/index.html` to review the result, then run `zel pdf` for the
+matching print fonts. The fonts are stored under `$ZELLIJ_HOME` and copied into
+the generated website, so the whole `site/` folder remains usable offline.
+After the first build, `zel bp --offline` rebuilds both outputs without downloads.
+No system font installation is needed.
+
+Choose `plex-sans` for a sans-serif body, or omit any role to keep the edition's
+existing choice. Keep Arabic books on their default Amiri fonts. To choose a
+different font only for print, see [shared book fonts and PDF overrides](/cli/books#shared-book-fonts).
+These settings are not in published rc.28 yet; existing templates continue to
+work without them.
+
 ## 4. Preview while writing
 
 ```sh

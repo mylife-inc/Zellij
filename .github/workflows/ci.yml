@@ -320,13 +320,22 @@ jobs:
         run: node scripts/check-app-scaffold.mjs
       - name: Native output works directly from disk without networking
         run: node scripts/check-portable.mjs
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Selected font downloads, offline cache and double-click typography
+        run: |
+          python scripts/fonts/package.py --sources test-results/font-originals --out test-results/font-packages
+          node scripts/check-book-fonts.mjs
       - name: Book reading order and offline responsive publication
         run: node scripts/check-book.mjs
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: book-preview-${{ matrix.os }}
-          path: test-results/book/
+          path: |
+            test-results/book/
+            test-results/book-fonts/
           retention-days: 7
       - name: Native HTTP preview, watch/reload, browser launch and console shutdown
         run: node scripts/check-preview.mjs
@@ -361,6 +370,17 @@ jobs:
           node scripts/build-standalone-engine.mjs
           node scripts/prepare-standalone-test-cache.mjs "$RUNNER_TEMP/current-renderer"
           printf 'ZEL_ENGINE_CACHE=%s\n' "$RUNNER_TEMP/current-renderer" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Coordinated fonts render in all rich book editions without HTTP
+        env:
+          ZELLIJ_TEST_RICH_FONTS: '1'
+        run: |
+          python scripts/fonts/package.py --sources test-results/font-originals --out test-results/font-packages
+          cargo build --locked --manifest-path cli/Cargo.toml -p zellij-docs --example hosted_probe_inputs
+          npx playwright install --with-deps webkit
+          node scripts/check-book-fonts.mjs
       - name: Rich CSL bibliography and note styles work offline
         run: |
           cargo build --locked --manifest-path cli/Cargo.toml -p zellij-docs --example hosted_probe_inputs
@@ -370,7 +390,9 @@ jobs:
         if: always()
         with:
           name: csl-rich-previews
-          path: test-results/csl-rich/
+          path: |
+            test-results/csl-rich/
+            test-results/book-fonts/
           retention-days: 7
       - name: Export templates and verify pages, palettes, keyboard and no-JavaScript layouts
         run: node scripts/check-site-templates.mjs cli/target/debug/zel "$RUNNER_TEMP/site-template-exports" --build --browser

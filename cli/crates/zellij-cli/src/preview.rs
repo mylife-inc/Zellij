@@ -90,6 +90,7 @@ pub fn view(dir: Option<&SiteInput>, options: ViewOptions<'_>) -> Result<()> {
             name: options.name,
             theme: options.theme,
             features: options.features,
+            ..Default::default()
         },
         options.pdf,
         options.offline,
@@ -133,6 +134,7 @@ pub fn view(dir: Option<&SiteInput>, options: ViewOptions<'_>) -> Result<()> {
                         name: name.as_deref(),
                         theme: theme.as_deref(),
                         features,
+                        ..Default::default()
                     },
                     pdf,
                     offline,
