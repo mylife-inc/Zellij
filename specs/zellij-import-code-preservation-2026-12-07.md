@@ -40,8 +40,8 @@ code for MkDocs, Docusaurus, VitePress, Jekyll YAML/TOML and Hugo, alongside the
 existing Sphinx coverage. Routes, headings, search, asset bytes and linked-asset
 checks continue to pass. All fixtures are synthetic/repository-owned.
 
-Hosted source/installer/image/browser checks remain required; no candidate or
-public runtime is changed by this correction.
+Hosted checks were required after this local checkpoint and now pass as recorded
+below. No candidate or public runtime is changed by this correction.
 
 The [evidence record](evidence/zellij-import-code-preservation-2026-12-07.json)
 retains the native archive identity and local before/after log fingerprints.
@@ -61,7 +61,7 @@ existing tested 4.4.1 versions. No locked package is upgraded. The actual fresh
 app check asserts the installed versions against the repository lock before
 checking, building, typechecking and exercising navigation/reload/assets/search.
 That complete check passes locally after the pins; hosted qualification of the
-corrected source is still required.
+corrected source was still required at this checkpoint and is recorded below.
 
 ## Hosted qualification
 

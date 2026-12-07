@@ -45,7 +45,7 @@ creating a destination. Existing quoted-code and Sphinx coverage remain active.
 Unit cases also cover mixed indentation, CRLF/no final newline, unclosed fenced
 containers, blank code whitespace and source examples that must not trigger
 conversion diagnostics. Hosted source, native installer/image and browser
-checks remain required.
+checks were the remaining gate at this local checkpoint and now pass below.
 
 ## Remaining importer priorities
 
