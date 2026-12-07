@@ -72,9 +72,34 @@ revision-only differences in parity assertions, and escaped URL handling. These
 were fixed before qualification; no runtime deadline or retry policy changed.
 A direct `--target file` attempt on a portable manifest correctly rejects the
 renderer mismatch; this change does not add a new portable-to-rich CLI route.
-The existing Next-image adapter supplies hosted book coverage instead.
+The existing Next-image adapter supplies hosted book coverage instead. A local
+check additionally uses that same library adapter, then the published rc.28 rich
+renderer with an empty tool PATH/offline mode: six routes retain citation links
+and all four entries after relocation, in Chromium and WebKit at 1280/390 pixels,
+with zero browser errors or attempted network requests.
 
 Full CI also exercises the new `.bib` source through a prefixed Next image and
 adds real PDF acceptance on Linux x64/ARM64 and rootless Podman. The optional
 Wasm manuscript suite includes an additional BibTeX case. Do not infer those
 results from local checks; record the actual source run before merging.
+
+## Upstream metadata drift found during qualification
+
+The first source head `28ff8aa` starts CI `47719345569` and PDF feasibility
+`47719345561`. The latter rejects `LICENSE-MANIFEST.json` during pinned-input
+acquisition, before compilation (first observed job `146303373864`). The mutable
+upstream Pages URL returns 3564 bytes with SHA-256
+`29d208149b62325261c87b260f24d5599fdc74a3ea8be6df0e0dfcb87f4b61e3`, instead of the
+reviewed `2fcf3ab799a5542f3082154abb5b5e8f975357d5d52b43b5efc49d8ef346072b`.
+Its `correspondingSource` now points to upstream engine
+`2026-6890bd20ebd9bc85`, while this toolchain intentionally retains
+`2026-f5d94438a7c75a23`.
+
+The immutable `public/wasmtex/2026/LICENSE-MANIFEST.json` at the already-pinned
+upstream commit `1334ff2f6df172fbbb2dfee11dfafebc8b921817` matches the original
+3564-byte SHA-256 exactly. Only that download URL changes. Independent downloads
+verify all five engine entries against their existing byte lengths and hashes.
+Compiler/format bytes, matching-source archive, approved terms, and checksum,
+retry and timeout enforcement remain unchanged. All nine existing download
+regressions pass. This corrects acquisition provenance; it does not accept the
+new upstream manifest or silently update the compiler.

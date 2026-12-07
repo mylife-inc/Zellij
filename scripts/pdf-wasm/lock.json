@@ -31,7 +31,7 @@
       "name": "LICENSE-MANIFEST.json",
       "bytes": 3564,
       "sha256": "2fcf3ab799a5542f3082154abb5b5e8f975357d5d52b43b5efc49d8ef346072b",
-      "url": "https://corca-ai.github.io/wasmtex/wasmtex/2026/LICENSE-MANIFEST.json"
+      "url": "https://raw.githubusercontent.com/corca-ai/wasmtex/1334ff2f6df172fbbb2dfee11dfafebc8b921817/public/wasmtex/2026/LICENSE-MANIFEST.json"
     },
     {
       "name": "BUILD-RECEIPT.luahbtex.json",
