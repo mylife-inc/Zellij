@@ -54,7 +54,8 @@ presentation. This completes one part of the book phase.
 merged through PR #301. Its retained browser retry leads to the separately
 qualified fixture correction in PR #302 (564 expected browser outcomes and zero
 retries). The [PDF font-shape follow-up](zellij-pdf-font-shapes-2026-12-07.md)
-records a gap in the earlier font-fidelity assertions. Next is [expanded font delivery](zellij-font-feasibility-2026-12-07.md):
+qualifies through PR #303, correcting the gap in the earlier font-fidelity
+assertions with all 38 source/nine PDF jobs passing. Next is [expanded font delivery](zellij-font-feasibility-2026-12-07.md):
 local PDF/browser feasibility passes; CLI/configuration integration remains required. Later phases remain
 planned, not implemented.
 Rc.28 remains the published candidate.

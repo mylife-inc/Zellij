@@ -1,7 +1,6 @@
 # PDF font-shape preservation — 7 December 2026
 
-Status: implemented and locally verified; hosted qualification pending. No new
-candidate or font pack is published.
+Status: qualified and merged through [PR #303](https://github.com/mylife-inc/Zellij/pull/303). No new candidate or font pack is published.
 
 ## Finding
 
@@ -47,8 +46,8 @@ leaves no output directory. The final author–date bibliography was inspected:
 ![Libertinus bibliography with real small capitals](evidence/zellij-csl-small-capitals-2026-12-07.png)
 
 Local qpdf is absent; the hosted suites retain mandatory qpdf and independent
-native-versus-cached comparisons. Hosted source and PDF outcomes will be appended
-after qualification. Broader font download/configuration work remains next.
+native-versus-cached comparisons. Hosted source and PDF outcomes are recorded
+below. Broader font download/configuration work remains next.
 
 The first hosted PDF run (`47743111951`, source `15334eb5`) correctly rejects a
 stale adapter distribution-review fingerprint after the `probe.mjs` change.
@@ -79,3 +78,31 @@ resources so the packaged test also works outside the full checkout. The origina
 real Source Serif/Cormorant reproduction remains retained. No external font files
 are added to runtime or test distributions. This does not claim support for
 every combination of shapes in every font.
+
+## Hosted qualification and merge
+
+Source `7f937018cf0888ad45f5b400f41c7e66353ad7b1` passes all 38 executable source jobs
+in [CI 47748675443](https://github.com/mylife-inc/Zellij/actions/runs/47748675443)
+(one conditional skip) and all nine jobs in
+[cached-PDF 47748675451](https://github.com/mylife-inc/Zellij/actions/runs/47748675451)
+on attempt 1. The Rust workspace passes 892 tests with five existing ignored cases.
+The hosted qualification covers all six native targets, installer/cache/offline
+lifecycles, source correspondence, mandatory hosted qpdf/text/font comparisons
+and matching package receipts. Documentation workflow `47748675452` passes
+validation with production publication skipped.
+
+The checksum-verified browser report has 564 expected outcomes, 181 conditional
+skips, zero retries or unexpected outcomes and no runner errors. Actual Windows
+x64 author–date, note and numeric PDFs are independently downloaded and inspected:
+expected text is preserved, Libertinus is embedded with Unicode maps, and neither
+individual nor summary font-substitution warnings occurs. Original failures and
+superseded heads remain in the evidence record.
+
+The self-contained compiler regression also fails against the original summary-
+only adapter (`5b8cf91`) and passes with the final adapter, using only the source
+package's listed programs and verified compiler resources. It needs no CLI
+checkout or external font fixtures.
+
+PR #303 merges as `29df91c6d92aea342a2a827fa93aa980e427532e`. Its tree `c3eefc68e7efa8687e66723c2391cfb520ca543d`
+is identical to the qualified source; only the identical merge skips duplicate
+CI. This does not ship expanded font choices or a new CLI candidate.

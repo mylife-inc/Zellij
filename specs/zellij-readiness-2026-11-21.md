@@ -22,6 +22,13 @@ formatting findings and corrections. [Expanded fonts](zellij-font-feasibility-20
 feasibility but remain the next required implementation. The broader book
 phase is not complete. No new release or production deployment occurs.
 
+7 December follow-up: [PDF font fidelity](zellij-pdf-font-shapes-2026-12-07.md)
+qualifies and merges through PR #303 as `29df91c`, matching `7f93701`.
+All 38 executable source jobs, nine PDF jobs and 564 browser cases pass without
+retries. Individual/summary substitution warnings fail before publication and
+light-weight CSL requests remain explicit. The expanded-font prototypes are still
+not CLI integration; broader font delivery is the next implementation step.
+
 Earlier 6 December: browser recovery subsequently lands through [PR #296](https://github.com/mylife-inc/Zellij/pull/296)
 as `a471e34`, matching qualified `0e399a8`. All 38 executable source CI jobs and
 560 browser cases pass without retries; all six native packages and installer

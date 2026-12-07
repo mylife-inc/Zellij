@@ -183,7 +183,7 @@ model described above. Its exact supported boundaries and retained failures are
 recorded there. The earlier feasibility prose remains a dated design baseline.
 
 [Expanded font feasibility](zellij-font-feasibility-2026-12-07.md) now verifies
-four candidate families and 16 original faces in real cached PDF and offline
-browser loading. That record includes provenance, sizes and the current source
+four candidate families and 24 original faces in real cached PDF and offline
+browser loading, retaining the initial 16-face proof and combined-shape limits. That record includes provenance, sizes and the current source
 integration map. Downloaded packs, shared selections, actual rich output and
 native-platform qualification are still to implement before the next candidate.

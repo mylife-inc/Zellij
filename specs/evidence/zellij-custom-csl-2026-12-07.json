@@ -443,5 +443,13 @@
     "commit": "878ec15ed528337355c2528a798d27d332d468d0",
     "tree": "392b773c90a8b4f325649c56c86e4fec87bc4621",
     "matches_qualified_source": true
+  },
+  "subsequent_font_fidelity_finding": {
+    "pr": 303,
+    "source": "7f937018cf0888ad45f5b400f41c7e66353ad7b1",
+    "merge": "29df91c6d92aea342a2a827fa93aa980e427532e",
+    "record": "specs/zellij-pdf-font-shapes-2026-12-07.md",
+    "original_pdf_substitution": true,
+    "note": "Original text/embedding acceptance did not establish small-cap fidelity; original evidence retained."
   }
 }

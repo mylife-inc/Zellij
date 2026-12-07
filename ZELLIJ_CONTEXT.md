@@ -21,6 +21,21 @@ Keep the universal-section design discussion before its implementation and
 provider verification at the end. Preserve original failures and avoid claiming
 that later passing runs prove their cause or establish zero bugs.
 
+**2026-12-07: PDF font fidelity qualified and merged**
+
+The [font-shape record](specs/zellij-pdf-font-shapes-2026-12-07.md) retains the
+previously missed small-cap substitutions, omitted light-weight TeX formatting
+and a real individual warning without a final summary. Both PDF paths now reject
+substitution before publishing; Latin citation fixtures use the already included
+Libertinus family. Source `7f93701` merges through PR #303 as `29df91c`,
+with identical trees. All 38 executable source jobs and nine PDF jobs pass on
+attempt 1. The browser report has 564 expected outcomes, 181 conditional skips
+and zero retries/errors. Actual Windows PDFs pass independent text/font/log
+inspection. Quickstart and the books reference document compatibility and
+limitations. The standalone compiler regression fails before and passes after
+without requiring the full repository. Expanded font download/configuration
+remains next; published rc.28 is unchanged.
+
 **2026-12-07: custom CSL qualified and merged; font integration next**
 
 The [CSL record](specs/zellij-custom-csl-2026-12-06.md) covers local styles,
