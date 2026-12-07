@@ -1,5 +1,22 @@
 //! Keep quoted examples intact when a longer fence contains shorter fences.
 
+use pulldown_cmark::{CodeBlockKind, Event, Parser, Tag};
+
+/// Full source spans include fences nested in Markdown blockquotes and lists.
+/// Indented blocks are excluded because MDX treats those as ordinary prose.
+pub(crate) fn fenced_ranges(source: &str) -> Vec<std::ops::Range<usize>> {
+    Parser::new(source)
+        .into_offset_iter()
+        .filter_map(|(event, range)| {
+            matches!(
+                event,
+                Event::Start(Tag::CodeBlock(CodeBlockKind::Fenced(_)))
+            )
+            .then_some(range)
+        })
+        .collect()
+}
+
 #[derive(Default)]
 pub(crate) struct Fence(Option<(char, usize)>);
 

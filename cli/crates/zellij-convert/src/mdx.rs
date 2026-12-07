@@ -245,9 +245,23 @@ pub fn make_mdx_safe(source: &str) -> String {
 pub(crate) fn make_mdx_safe_in_context(source: &str, document: &str) -> String {
     let mut out = String::with_capacity(source.len());
     let mut fence = crate::fences::Fence::default();
+    // Markdown containers may put `>` or list markers before a fence. Locate
+    // real fenced blocks with the parser so their copied commands remain
+    // literal. Indented Markdown code is deliberately excluded: MDX treats it
+    // as prose, so leaving braces unescaped there would lose content.
+    let mut fenced = crate::fences::fenced_ranges(source).into_iter().peekable();
+    let mut offset = 0;
 
-    for line in source.lines() {
-        if fence.contains(line) {
+    for chunk in source.split_inclusive('\n') {
+        let line = chunk.strip_suffix('\n').unwrap_or(chunk);
+        let line = line.strip_suffix('\r').unwrap_or(line);
+        while fenced.peek().is_some_and(|range| range.end <= offset) {
+            fenced.next();
+        }
+        let parsed_code = fenced
+            .peek()
+            .is_some_and(|range| range.start < offset + chunk.len());
+        if fence.contains(line) || parsed_code {
             // Code is quoted verbatim by definition. Escaping inside a fence
             // would put backslashes into commands people copy and run.
             out.push_str(line);
@@ -255,6 +269,7 @@ pub(crate) fn make_mdx_safe_in_context(source: &str, document: &str) -> String {
             out.push_str(&escape_line(line, document));
         }
         out.push('\n');
+        offset += chunk.len();
     }
 
     out
@@ -442,6 +457,39 @@ mod tests {
         assert_eq!(
             make_mdx_safe("use `{placeholder}` here\n"),
             "use `{placeholder}` here\n"
+        );
+    }
+
+    #[test]
+    fn quoted_fenced_commands_keep_literal_braces_and_redirects() {
+        let source = "> Instructions {prose}.\n>\n> ```sh\n> run {value} < input\n> ```\n>\n> After {prose}.\n\nOutside {text}.\n";
+        let expected = "> Instructions \\{prose\\}.\n>\n> ```sh\n> run {value} < input\n> ```\n>\n> After \\{prose\\}.\n\nOutside \\{text\\}.\n";
+        assert_eq!(make_mdx_safe(source), expected);
+    }
+
+    #[test]
+    fn nested_quoted_fenced_code_is_literal() {
+        for source in [
+            "> Outer.\n>\n> > ~~~text\n> > {value} <tag>\n> > ```\n> > ~~~\n",
+            "- Example.\n\n  ```sh\n  run {value} < input\n  ```\n",
+        ] {
+            assert_eq!(make_mdx_safe(source), source);
+        }
+    }
+
+    #[test]
+    fn indented_text_still_escapes_mdx_expressions() {
+        assert_eq!(
+            make_mdx_safe("Example.\n\n    run {value} < input\n"),
+            "Example.\n\n    run \\{value\\} &lt; input\n"
+        );
+    }
+
+    #[test]
+    fn quoted_fences_with_crlf_preserve_commands_and_escape_following_prose() {
+        assert_eq!(
+            make_mdx_safe("> ```sh\r\n> run {value} < input\r\n> ```\r\n\r\nAfter {text}."),
+            "> ```sh\n> run {value} < input\n> ```\n\nAfter \\{text\\}.\n"
         );
     }
 

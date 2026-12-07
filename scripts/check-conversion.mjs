@@ -141,6 +141,7 @@ values = {description = 'Inherited collection description'}
   await write('docs/media/Q3 Report.pdf', pdf);
   await write('docs/index.md', `---\nsidebar_position: 0\n---\n# Welcome {#welcome}\n\n[Install **now**][install]\n\n[Stable install](02-Setup/APIReference.md#stable-install)\n\n[Reference title](02-Setup/APIReference.md#reference)\n\n[Setext](02-Setup/APIReference.md#setext)\n\n[Café](03-Caf%C3%A9/index.md)\n\n![Diagram][logo]\n\n[Download](<media/Q3 Report.pdf>)\n\n[install]: 02-Setup/APIReference.md?view=all#install "Install guide"\n[logo]: media/logo.svg\n\n${format === 'docusaurus' ? '![Static](/img/static.svg)\n' : ''}\n\n\`\`\`\`md\n\`\`\`\n# Literal {#literal}\n!!! note\n\`\`\`\`\n`);
   await writeFile(path.join(source, `docs/02-Setup/APIReference.${configured ? 'mdx' : 'md'}`), `\n[Website home](${['vitepress', 'jekyll'].includes(format) ? '../index.html' : '../../'}?from=relative#welcome)\n`, { flag: 'a' });
+  await writeFile(path.join(source, 'docs/index.md'), '\n> ```text\n> run {value} < input\n> [Button](target){ .md-button }\n> ```\n', {flag:'a'});
   const sourcePageUrl = configured ? '/manual/docs/Public/API' : `/manual/02-Setup/APIReference${['vitepress', 'jekyll'].includes(format) ? '.html' : '/'}`;
   const sourceAssetUrl = configured ? '/manual/img/static.svg' : '/manual/media/logo.svg';
   // VitePress has no site-origin setting. Absolute URLs stay external.
@@ -185,6 +186,11 @@ values = {description = 'Inherited collection description'}
   assert.equal(reference.title, 'Authored reference title');
   assert.equal(reference.description, 'Authored reference description');
   const sidebar = site.guides[0].sidebar;
+  const codeBlocks = [...home.matchAll(/<pre\b[^>]*>([\s\S]*?)<\/pre>/g)].map(match => match[1]
+    .replace(/<[^>]*>/g, '').replaceAll('&lt;', '<').replaceAll('&gt;', '>')
+    .replaceAll('&quot;', '"').replaceAll('&#x27;', "'").replaceAll('&amp;', '&'));
+  assert(codeBlocks.some(code => code.includes('run {value} < input\n[Button](target){ .md-button }')),
+    `${format}: quoted code must retain copyable commands and literal attributes`);
   if (format === 'docusaurus') {
     assert.deepEqual(sidebar, [{ kind: 'group', label: 'Documentation', children: [
       { kind: 'link', label: 'Documentation overview', route: '/guide/Overview' },

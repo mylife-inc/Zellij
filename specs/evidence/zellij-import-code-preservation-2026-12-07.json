@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "baseline": "e5ec85c6",
+  "earlierNativeArchive": {
+    "source": "57cabc6428b214345e192eab859614d755391962",
+    "run": 47764174622,
+    "artifact": 16037795132,
+    "artifactSha256": "1ab857c1aacafccd3da5284b6f89882e6d43b10606f1d8b331c9bed4b22a9f55",
+    "archiveSha256": "419ca47b84e14b4018f3174977c6b6396d7fbdebd69cbe1f51b1a1370c2ba3c2"
+  },
+  "converterTests": 98,
+  "beforeRenderedResult": "failed quoted MkDocs code assertion",
+  "afterRenderedResult": "passed full conversion/MDX integration suite",
+  "logs": [
+    {
+      "name": "zellij-import-code-before.log",
+      "bytes": 2217,
+      "sha256": "77edb6327cab8e43a2cee7362cd479bf84c5258aab8faf78bdfbb1c1cee65622"
+    },
+    {
+      "name": "zellij-import-code-after.log",
+      "bytes": 8350,
+      "sha256": "0a29464b04eba9558674efb626cf84ad4558ce707aad31dee17441bef4f41cb9"
+    },
+    {
+      "name": "zellij-import-code-rendered-before.log",
+      "bytes": 1419,
+      "sha256": "6dff03a7ca900f8aa2a790be92eb5ab9cd1a038295d3b5489c25c0214c314f0f"
+    },
+    {
+      "name": "zellij-import-code-rendered.log",
+      "bytes": 25238,
+      "sha256": "885cb87d9da5f9eca60962cbae4b45da26819c93af6b8bbdff4d6f9a9ffe3d15"
+    },
+    {
+      "name": "zellij-import-code-clippy.log",
+      "bytes": 1031,
+      "sha256": "4c326ac726bb7cf5e302b6237ec28f92a545bd41585aea9e2460652e7065d07c"
+    },
+    {
+      "name": "zellij-import-code-docs.log",
+      "bytes": 330,
+      "sha256": "41995bb4fd0f28f40a8d435dc3f166fcf78edbefccbf65695b8fe735ad77d8c3"
+    }
+  ]
+}

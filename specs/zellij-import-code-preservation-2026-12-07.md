@@ -1,0 +1,40 @@
+# Imported quoted code — 7 December 2026
+
+Status: local implementation and verification; hosted qualification pending.
+This is the first focused correction in the ordered importer compatibility
+phase, not a claim of complete generator/plugin support.
+
+## Finding and correction
+
+The shared import pipeline recognized fences only after whitespace. A `>`
+container prefix hid a fence from both Material normalization and MDX escaping.
+Consequently a quoted command such as `run {value} < input` gained literal
+backslashes and an HTML entity in its displayed code. A Material attribute list
+inside a quoted code example was also removed as though it were prose styling.
+
+The existing CommonMark parser now identifies full fenced-code source spans,
+including blockquotes and lists. Both transformations retain those spans
+verbatim while preserving their existing plain-fence behavior. Prose still
+receives MDX escaping. CRLF inputs retain their existing LF normalization.
+
+Indented Markdown blocks are deliberately not treated as MDX code: a direct
+MDX compiler check shows that unescaped braces there can lose displayed text.
+Converting indented code into an explicit fence is a separate compatibility
+task. Nested Material callouts/lists, collapsible details and interactive tabs
+also still need the structural mapping already identified in the roadmap.
+
+## Verification
+
+A focused quoted-command regression fails before the correction. The actual
+Mac Intel CI archive from source `57cabc64` also fails the new rendered-code
+assertion on its first MkDocs import; the corrected source passes that same
+integration suite. All 98
+converter tests pass afterward, including nested/long fences, list containers,
+CRLF and preservation of prose escaping. Strict converter Clippy and formatting
+pass. The real CLI conversion/MDX integration suite verifies rendered copyable
+code for MkDocs, Docusaurus, VitePress, Jekyll YAML/TOML and Hugo, alongside the
+existing Sphinx coverage. Routes, headings, search, asset bytes and linked-asset
+checks continue to pass. All fixtures are synthetic/repository-owned.
+
+Hosted source/installer/image/browser checks remain required; no candidate or
+public runtime is changed by this correction.

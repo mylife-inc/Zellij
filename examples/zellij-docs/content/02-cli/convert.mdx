@@ -139,6 +139,12 @@ zel list formats
 Converters are plugins compiled into the binary, so `zel list formats` prints
 what your build can actually read.
 
+Development source after `0.2.0-rc.28` preserves fenced code inside Markdown
+blockquotes and lists through conversion and MDX rendering. Braces, shell
+redirections and example Material attribute lists stay literal in the code
+readers copy. Ordinary prose still receives the escaping MDX needs. This does
+not add interactive Material tabs, collapsible panels or general plugin execution.
+
 ## VitePress imports
 
 ```bash title="terminal"

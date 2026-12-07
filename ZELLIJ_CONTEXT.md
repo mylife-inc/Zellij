@@ -21,6 +21,16 @@ Keep the universal-section design discussion before its implementation and
 provider verification at the end. Preserve original failures and avoid claiming
 that later passing runs prove their cause or establish zero bugs.
 
+**2026-12-07: imported quoted-code preservation prepared**
+
+The importer phase begins with [quoted-code preservation](specs/zellij-import-code-preservation-2026-12-07.md):
+the shared pipeline used to escape command braces/redirections and strip literal
+Material attributes inside quoted fences. Parser-derived fenced spans now
+protect both normalization and MDX escaping. All 98 converter tests and real
+CLI/MDX integration pass locally; the same rendered-code test fails against the
+earlier CLI archive. Hosted qualification remains required. Nested Material
+block mapping and broader plugin support remain separate work.
+
 **2026-12-07: PDF font fidelity qualified and merged**
 
 The [font-shape record](specs/zellij-pdf-font-shapes-2026-12-07.md) retains the
