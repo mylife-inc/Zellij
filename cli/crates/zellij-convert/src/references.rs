@@ -287,17 +287,15 @@ impl Resolver<'_> {
             {
                 // A unique extensionless document or directory index is safe;
                 // competing candidates are reported instead of guessed.
-                let candidates = [
-                    relative.with_extension("md"),
-                    relative.with_extension("mdx"),
-                    relative.with_extension("markdown"),
-                    relative.join("index.md"),
-                    relative.join("index.mdx"),
-                    relative.join("index.markdown"),
-                ];
-                routes = candidates
+                routes = crate::MARKDOWN_EXTENSIONS
                     .iter()
-                    .filter_map(|p| self.routes.get(p))
+                    .flat_map(|ext| {
+                        [
+                            relative.with_extension(ext),
+                            relative.join(format!("index.{ext}")),
+                        ]
+                    })
+                    .filter_map(|p| self.routes.get(&p))
                     .collect();
             }
             // Exact local files (including HTML downloads) retain their source
@@ -308,13 +306,8 @@ impl Resolver<'_> {
                 .map(|p| contained_path(&self.tree.root, p))
                 .transpose()?
                 .is_some_and(|p| p.is_file());
-            let markdown_file = decode(path).is_some_and(|path| {
-                Utf8Path::new(&path).extension().is_some_and(|extension| {
-                    ["md", "mdx", "markdown"]
-                        .iter()
-                        .any(|known| extension.eq_ignore_ascii_case(known))
-                })
-            });
+            let markdown_file =
+                decode(path).is_some_and(|path| crate::is_markdown(Utf8Path::new(&path)));
             if !local_file
                 && !markdown_file
                 && let Some(urls) = self.source_urls
@@ -363,11 +356,7 @@ impl Resolver<'_> {
             return Ok(url.to_owned());
         }
         // Do not publish unlisted documents as downloadable assets.
-        if relative.extension().is_some_and(|extension| {
-            ["md", "mdx", "markdown"]
-                .iter()
-                .any(|known| extension.eq_ignore_ascii_case(known))
-        }) {
+        if crate::is_markdown(&relative) {
             self.report(
                 source,
                 url,

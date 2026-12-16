@@ -1,85 +1,90 @@
 //! MkDocs.
 //!
-//! The easiest of the formats and so the one that proves the plugin boundary:
-//! everything here is about reading `mkdocs.yml`, and nothing about Zellij.
+//! Resolve local configuration, navigation and snippets before emitting pages.
+
+mod config;
+mod snippets;
 
 use camino::{Utf8Path, Utf8PathBuf};
+use config::invalid;
 use serde_yaml_ng::Value;
 use walkdir::WalkDir;
+use zellij_core::{Result, files};
 
 use crate::model::{DocTree, Entry};
 use crate::{Confidence, Conversion, ConvertOptions, Converter, emit::emit};
 
-/// MkDocs configuration is YAML with Python in it.
-///
-/// `!!python/name:material.extensions.emoji.twemoji` and friends are perfectly
-/// ordinary in a Material theme config, and a YAML parser that has never heard
-/// of Python rejects the whole document over them. Since none of it is
-/// navigation, the tags are stripped before parsing rather than supported.
-fn strip_python_tags(source: &str) -> String {
-    source
-        .lines()
-        .map(|line| match line.find("!!python/") {
-            Some(index) => {
-                let (before, _) = line.split_at(index);
-                format!("{before}\"\"")
-            }
-            None => line.to_owned(),
-        })
-        .collect::<Vec<_>>()
-        .join("\n")
+fn navigation(value: Option<&Value>) -> Result<Vec<Entry>> {
+    match value {
+        None | Some(Value::Null) => Ok(Vec::new()),
+        Some(Value::Sequence(entries)) => parse_entries(entries, "nav", 0),
+        _ => Err(invalid("nav must be a list of pages or groups")),
+    }
 }
 
-/// Reads one `nav:` entry.
-///
-/// MkDocs allows three shapes, and a real config mixes them:
-///
-/// ```yaml
-/// nav:
-///   - index.md                    # a bare path
-///   - Home: index.md              # a labelled page
-///   - Guides:                     # a group
-///     - guides/install.md
-/// ```
-fn parse_entry(value: &Value) -> Option<Entry> {
-    match value {
-        Value::String(path) => Some(Entry::Page {
-            label: None,
-            source: Utf8PathBuf::from(path),
-        }),
-
-        Value::Mapping(mapping) => {
-            let (key, child) = mapping.iter().next()?;
-            let label = key.as_str()?.to_owned();
-
-            match child {
-                // `Label: path.md`, or `Label: https://…` for a link out.
-                Value::String(target) => {
-                    if target.starts_with("http://") || target.starts_with("https://") {
-                        Some(Entry::Foreign {
-                            label,
-                            target: target.clone(),
-                        })
-                    } else {
-                        Some(Entry::Page {
-                            label: Some(label),
-                            source: Utf8PathBuf::from(target),
-                        })
-                    }
-                }
-
-                // `Label:` followed by a list is a group.
-                Value::Sequence(items) => Some(Entry::Group {
-                    label,
-                    items: items.iter().filter_map(parse_entry).collect(),
-                }),
-
-                _ => None,
-            }
-        }
-
-        _ => None,
+fn parse_entries(entries: &[Value], location: &str, depth: usize) -> Result<Vec<Entry>> {
+    if depth > 64 {
+        return Err(invalid(format!("{location}: navigation exceeds 64 groups")));
     }
+    entries
+        .iter()
+        .enumerate()
+        .map(|(index, value)| {
+            let at = format!("{location}[{index}]");
+            let (label, target) = match value {
+                Value::String(_) => (None, value),
+                Value::Mapping(map) if map.len() == 1 => {
+                    let (key, target) = map.iter().next().unwrap();
+                    let Value::String(label) = key else {
+                        return Err(invalid(format!("{at}: expected a text label")));
+                    };
+                    if label.trim().is_empty() {
+                        return Err(invalid(format!("{at}: expected a nonempty label")));
+                    }
+                    (Some(label.clone()), target)
+                }
+                _ => {
+                    return Err(invalid(format!(
+                        "{at}: expected a page path or exactly one labelled entry"
+                    )));
+                }
+            };
+            match target {
+                Value::String(path) if !path.trim().is_empty() => {
+                    // Labelled website navigation can lead outside the docs
+                    // prefix. These are report-only links, never local reads.
+                    if path.starts_with("http://")
+                        || path.starts_with("https://")
+                        || (label.is_some()
+                            && (path.starts_with('/')
+                                || path.ends_with('/')
+                                || path.starts_with('#')
+                                || path.starts_with("mailto:")))
+                    {
+                        return Ok(Entry::Foreign {
+                            label: label.unwrap_or_else(|| path.clone()),
+                            target: path.clone(),
+                        });
+                    }
+                    let source = Utf8PathBuf::from(path.strip_prefix("./").unwrap_or(path));
+                    files::relative_path(&source).map_err(|e| invalid(format!("{at}: {e}")))?;
+                    if !crate::is_markdown(&source) {
+                        return Err(invalid(format!(
+                            "{at}: expected a Markdown page or a website link"
+                        )));
+                    }
+                    Ok(Entry::Page { label, source })
+                }
+                Value::Sequence(items) => Ok(Entry::Group {
+                    label: label.expect("unlabelled entries are strings"),
+                    items: parse_entries(items, &at, depth + 1)?,
+                }),
+                _ => Err(invalid(format!(
+                    "{at}: expected a nonempty page path or a list of child entries"
+                ))),
+            }
+        })
+        .collect()
 }
 
 fn config_path(source: &Utf8Path) -> Option<Utf8PathBuf> {
@@ -122,42 +127,21 @@ impl Converter for MkDocs {
             path: source.to_owned(),
         })?;
 
-        let config =
-            zellij_core::files::contained_path(source, Utf8Path::new(config.file_name().unwrap()))?;
-        let raw = std::fs::read_to_string(&config)?;
-        let parsed: Value = serde_yaml_ng::from_str(&strip_python_tags(&raw)).map_err(|err| {
-            zellij_core::Error::NoEngine {
-                reason: format!("{config} is not valid YAML: {err}"),
-            }
-        })?;
-
-        // `docs_dir` is configurable; `docs` is the default.
-        let docs_dir = parsed
-            .get("docs_dir")
-            .and_then(Value::as_str)
-            .unwrap_or("docs");
-        let root = if docs_dir == "." {
-            source.to_owned()
-        } else {
-            zellij_core::files::contained_path(source, Utf8Path::new(docs_dir))?
-        };
-
-        let nav: Vec<Entry> = parsed
-            .get("nav")
-            .and_then(Value::as_sequence)
-            .map(|entries| entries.iter().filter_map(parse_entry).collect())
-            .unwrap_or_default();
-
+        let parsed = config::load(source, config.file_name().unwrap())?;
+        let nav = navigation(parsed.get("nav"))?;
+        let docs_dir = config::string(&parsed, "docs_dir")?.unwrap_or("docs");
+        let root = config::local_path(source, docs_dir)?;
+        if !root.is_dir() {
+            return Err(invalid(format!(
+                "docs_dir {docs_dir} is missing or is not a directory"
+            )));
+        }
+        let mut notes = Vec::new();
+        let snippet_options = config::inventory(&parsed, &mut notes)?;
         let mut tree = DocTree {
             output_sources: Default::default(),
-            site_name: parsed
-                .get("site_name")
-                .and_then(Value::as_str)
-                .map(str::to_owned),
-            description: parsed
-                .get("site_description")
-                .and_then(Value::as_str)
-                .map(str::to_owned),
+            site_name: config::string(&parsed, "site_name")?.map(str::to_owned),
+            description: config::string(&parsed, "site_description")?.map(str::to_owned),
             root: root.clone(),
             nav,
             routes: Default::default(),
@@ -167,23 +151,28 @@ impl Converter for MkDocs {
         // A config with no `nav:` is legal — MkDocs then derives one from the
         // folder. Deriving the same way is better than converting nothing.
         let derived = tree.nav.is_empty();
-        let listed: Vec<String> = tree
-            .pages()
-            .iter()
-            .map(|path| path.as_str().to_owned())
-            .collect();
-
+        let listed: std::collections::BTreeSet<_> = tree.pages().into_iter().cloned().collect();
         for entry in WalkDir::new(&root)
             .sort_by_file_name()
             .into_iter()
-            .flatten()
+            .filter_entry(|e| {
+                e.depth() == 0
+                    || !e
+                        .file_name()
+                        .eq_ignore_ascii_case(std::ffi::OsStr::new(".git"))
+            })
         {
-            let path = match Utf8PathBuf::from_path_buf(entry.path().to_path_buf()) {
-                Ok(path) => path,
-                Err(_) => continue,
-            };
-
-            if !path.as_str().ends_with(".md") && !path.as_str().ends_with(".markdown") {
+            let entry = entry.map_err(|e| invalid(format!("cannot read docs_dir: {e}")))?;
+            if entry.file_type().is_dir() {
+                continue;
+            }
+            let path = Utf8Path::from_path(entry.path())
+                .ok_or_else(|| invalid("docs_dir contains a non-UTF-8 path"))?;
+            if !crate::is_markdown(path)
+                || path
+                    .extension()
+                    .is_some_and(|ext| ext.eq_ignore_ascii_case("mdx"))
+            {
                 continue;
             }
 
@@ -201,7 +190,7 @@ impl Converter for MkDocs {
                     .join("/"),
             );
 
-            if listed.contains(&relative.as_str().to_owned()) {
+            if listed.contains(&relative) {
                 continue;
             }
 
@@ -215,30 +204,36 @@ impl Converter for MkDocs {
             }
         }
 
-        let documents = crate::read_documents(&tree)?;
+        let mut documents = std::collections::BTreeMap::new();
+        for relative in tree.pages() {
+            if documents.contains_key(relative) {
+                continue;
+            }
+            let path = files::contained_path(&root, relative)?;
+            if !path.try_exists()? {
+                return Err(invalid(format!(
+                    "nav page {relative} was not found in docs_dir. Export generated pages before importing."
+                )));
+            }
+            documents.insert(relative.clone(), config::read(&path, usize::MAX)?);
+        }
+        if documents.is_empty() {
+            return Err(invalid(
+                "no Markdown pages selected. Check docs_dir, nav and generated pages",
+            ));
+        }
+        if let Some(settings) = snippet_options {
+            snippets::expand(source, &root, settings, &mut documents)?;
+        }
         let mut conversion = emit(&tree, |relative| documents.get(relative).cloned())?;
-        let site_url = parsed
-            .get("site_url")
-            .filter(|value| !value.is_null())
-            .map(|value| {
-                value.as_str().ok_or_else(|| {
-                    zellij_core::Error::InvalidArgument("mkdocs site_url must be a string".into())
-                })
-            })
-            .transpose()?;
+        conversion.notes.extend(notes);
+        let site_url = config::string(&parsed, "site_url")?;
         let mut urls = crate::source_urls::SourceUrls::from_site_url(site_url)?;
-        let directories = parsed
-            .get("use_directory_urls")
-            .map(|value| {
-                value.as_bool().ok_or_else(|| {
-                    zellij_core::Error::InvalidArgument(
-                        "mkdocs use_directory_urls must be a boolean".into(),
-                    )
-                })
-            })
-            .transpose()?
-            .unwrap_or(true)
-            && site_url != Some("");
+        let directories = match parsed.get("use_directory_urls") {
+            Some(Value::Bool(enabled)) => *enabled,
+            None => true,
+            _ => return Err(invalid("use_directory_urls must be a boolean")),
+        } && site_url != Some("");
         for source in documents.keys().chain(tree.orphans.iter()) {
             let parent = source.parent().unwrap_or(Utf8Path::new(""));
             let name = source.file_stem().unwrap();
@@ -276,8 +271,7 @@ impl Converter for MkDocs {
 
         if derived {
             conversion.notes.push(
-                "mkdocs.yml declared no `nav:`, so the sidebar was derived from the folder, \
-                 in the order MkDocs itself would have used."
+                "The configuration had no nonempty `nav:`, so the sidebar was derived from the folder in filename order."
                     .into(),
             );
         }
@@ -293,6 +287,10 @@ inventory::submit! {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn parse_entry(value: &Value) -> Result<Entry> {
+        Ok(parse_entries(std::slice::from_ref(value), "nav", 0)?.remove(0))
+    }
 
     fn value(yaml: &str) -> Value {
         serde_yaml_ng::from_str(yaml).unwrap()
@@ -343,12 +341,12 @@ mod tests {
 
     #[test]
     fn survives_the_python_tags_a_material_config_carries() {
-        // Without stripping, one of these fails the whole document — and the
-        // navigation, which is what the conversion is actually after, is
-        // nowhere near them.
-        let raw = "site_name: Acme\nmarkdown_extensions:\n  - pymdownx.emoji:\n      emoji_index: !!python/name:material.extensions.emoji.twemoji\nnav:\n  - index.md\n";
-        let parsed: Value = serde_yaml_ng::from_str(&strip_python_tags(raw)).unwrap();
-        assert_eq!(parsed.get("site_name").unwrap().as_str(), Some("Acme"));
+        let raw = "site_name: \"Acme !!python/text\"\nmarkdown_extensions:\n  - pymdownx.emoji:\n      emoji_index: !!python/name:material.extensions.emoji.twemoji\nnav:\n  - index.md\n";
+        let parsed: Value = serde_yaml_ng::from_str(raw).unwrap();
+        assert_eq!(
+            parsed.get("site_name").unwrap().as_str(),
+            Some("Acme !!python/text")
+        );
         assert!(parsed.get("nav").is_some());
     }
 }

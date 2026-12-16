@@ -129,7 +129,7 @@ zel list formats
 
 | Format | Read from | |
 | --- | --- | --- |
-| MkDocs | `mkdocs.yml` | The `nav` tree, `site_name`, `site_description`, `docs_dir` |
+| MkDocs | `mkdocs.yml` or `mkdocs.yaml` | Navigation, site metadata, document roots and source URLs. Development builds also read inherited settings and local snippets. |
 | Docusaurus | `sidebars.js`, `.ts`, `.cjs` or `.json` | Categories, doc entries, links and nesting — when declarative |
 | VitePress | `.vitepress/config.js`, `.ts`, `.mjs` or `.mts` | Literal config, `srcDir`, nested/multiple sidebars, Markdown links and referenced assets |
 | Jekyll | `_config.yml`, `_config.yaml` or `_config.toml` | Markdown pages, output collections, scoped defaults, navigation data, source URLs and eligible assets |
@@ -144,6 +144,123 @@ blockquotes and lists through conversion and MDX rendering. Braces, shell
 redirections and example Material attribute lists stay literal in the code
 readers copy. Ordinary prose still receives the escaping MDX needs. This does
 not add interactive Material tabs, collapsible panels or general plugin execution.
+
+## Import a MkDocs project with shared content
+
+Development source after `0.2.0-rc.28` can follow local `INHERIT` files and
+expand configured `pymdownx.snippets` before converting the Markdown. Point
+`zel cv` at the directory containing the main configuration. Run the preview
+first to review the selected pages, omitted files and plugin notes.
+
+```bash title="terminal"
+zel cv ./mkdocs-source --out ./manual --layout site --dry-run
+zel cv ./mkdocs-source --out ./manual --layout site
+zel check ./manual --deep
+zel build ./manual
+```
+
+For example, put the site settings in a shared file and select the pages
+in the main configuration.
+
+```yaml title="mkdocs-source/settings/base.yml"
+docs_dir: manual
+plugins: [search]
+markdown_extensions:
+  pymdownx.snippets:
+    base_path:
+      - !relative
+      - !relative $docs_dir/fragments
+      - !relative $config_dir/shared
+```
+
+```yaml title="mkdocs-source/mkdocs.yml"
+INHERIT: settings/base.yml
+site_name: Workshop
+nav:
+  - Home: index.md
+  - Guides:
+      - First steps: guides/start.md
+markdown_extensions:
+  pymdownx.snippets:
+    dedent_subsections: true
+```
+
+Create `manual/index.md` with a heading. In the first guide, include a shared
+paragraph and a single region of a sample program.
+
+````markdown title="mkdocs-source/manual/guides/start.md"
+# First steps
+
+--8<-- "intro.md"
+
+```js
+--8<-- "demo.js:greeting"
+```
+````
+
+```markdown title="mkdocs-source/manual/fragments/intro.md"
+Welcome to the workshop. [Return home](../index.md).
+```
+
+```js title="mkdocs-source/shared/demo.js"
+// --8<-- [start:greeting]
+console.log("Hello from the workshop")
+// --8<-- [end:greeting]
+```
+
+The imported guide contains the paragraph and one copyable line of JavaScript.
+The link in the fragment resolves from `manual/guides/start.md`. The fragment
+itself is outside the explicit navigation, so it does not get its own page.
+Expansion happens during conversion. To pick up later changes to the original
+fragments, convert again into an empty destination.
+
+### How paths and navigation work
+
+Each `INHERIT` path resolves from the file declaring it. Mappings merge by
+key. Child lists replace parent lists, including `nav` and lists of extensions.
+The final `docs_dir` and ordinary snippet bases resolve from the main project.
+The example looks in the current page's directory first, then the fragments
+folder under `docs_dir`, then the shared folder beside `mkdocs.yml`. The first
+match wins. Nested snippets keep the original page as their starting point.
+
+Without `nav`, or with `nav: null` or `nav: []`, Zellij discovers `.md`,
+`.markdown`, `.mdown`, `.mkdn` and `.mkd` files in filename order. Use explicit
+navigation to keep drafts or Markdown fragments out of the sidebar.
+Each entry must be a page path or a single labelled page, link or group.
+The report lists external links and labelled website paths such as `/bugs/`
+for placement in `menu.yaml`. Malformed entries, missing pages, empty imports
+and inheritance cycles stop conversion before writing files. A location such
+as `nav[1][0]` means the first item in the second group or entry.
+
+### Snippet options and limits
+
+- Enable `pymdownx.snippets` in `markdown_extensions` as a list item or mapping.
+  Without the extension, snippet examples stay literal.
+- Use `--8<-- "demo.js:2:4,7:7"` for inclusive line ranges, or put unquoted
+  paths on separate lines between two standalone `--8<--` markers. A negative
+  bound counts from the end. A final newline contributes an empty last line.
+- Prefix a marker with `;` to show it literally, including inside code fences.
+  A path beginning with `;` in a multiline block is skipped.
+- Set `auto_append: [footer.md]` to append a fragment to every selected page.
+  Set `dedent_subsections: true` to remove common indentation from a region
+  or line selection.
+- Supply trusted, local UTF-8 files inside the source project. Snippet paths
+  cannot contain hidden or parent components. Symlinks, unrestricted bases
+  and URL downloads are rejected. Missing snippets fail even with
+  `check_paths: false` to prevent incomplete imports.
+- A project can use up to 32 configuration files (8 MiB total), 32 nested
+  snippet levels and 10,000 inclusions. Reading, selecting and expanding
+  snippets each have a separate 64 MiB budget. A snippet or selection can
+  contain at most one million lines.
+
+Zellij reads configuration as data. It never executes Python, plugins or hooks.
+The report names configured plugins and extensions and suggests what to review.
+Materialize generated API pages and expand macros before importing. Replace
+environment-dependent settings used for paths or navigation with literal values.
+
+See [MkDocs configuration inheritance](https://www.mkdocs.org/user-guide/configuration/#configuration-inheritance)
+and [PyMdown Snippets](https://facelessuser.github.io/pymdown-extensions/extensions/snippets/)
+for the original syntax.
 
 ## Material callouts, tabs and details
 
