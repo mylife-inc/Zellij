@@ -103,6 +103,12 @@ fn bad_navigation_cannot_drop_entries_or_fall_back_to_discovery() {
     write(root, "source/docs/unlisted.md", "# Unlisted");
     for (config, reason) in [
         ("nav: [42]", "nav[0]"),
+        ("nav: [https://example.test/]", "no Markdown pages"),
+        ("plugins: [false]", "plugins[0]"),
+        (
+            "markdown_extensions: [pymdownx.snippets, pymdownx.snippets]",
+            "only once",
+        ),
         ("nav: {Home: index.md}", "nav"),
         ("nav: [index.md, {Group: [index.md, false]}]", "nav[1]"),
         ("nav: [{Home: index.md, Extra: unlisted.md}]", "nav[0]"),
@@ -241,6 +247,7 @@ fn snippet_failures_are_atomic_and_local() {
         ("--8<-- \"https://example.test/secret\"", "index.md"),
         ("--8<-- \"lines.txt:missing\"", "section"),
         ("--8<-- \"lines.txt:2:1\"", "range"),
+        ("--8<-- \"lines.txt:1:9\"", "range"),
         ("--8<--\nlines.txt", "unterminated"),
         ("--8<-- \".git/config\"", "index.md"),
         ("--8<-- \".env\"", "hidden"),
@@ -454,4 +461,28 @@ fn mkdocs_alternate_extensions_use_page_routes_and_cannot_leak_as_assets() {
     assert!(report.contains("draft.mkdn"), "{report}");
     assert!(!root.join("output/assets/imported/docs/draft.mkdn").exists());
     assert!(!root.join("output/01-guide/draft.mdx").exists());
+}
+
+#[test]
+fn a_leading_included_separator_does_not_replace_page_metadata() {
+    let tmp = tempfile::tempdir().unwrap();
+    let root = tmp.path();
+    write(
+        root,
+        "source/mkdocs.yml",
+        "nav: [index.md]\nmarkdown_extensions: [pymdownx.snippets]\n",
+    );
+    write(
+        root,
+        "source/docs/index.md",
+        "\u{feff}--8<-- \"intro.txt\"\r\n\r\n# Original title\r\n",
+    );
+    write(root, "source/intro.txt", "---\ntitle: Included text\n---\n");
+    run(root, false, 0);
+    let page = read(root, "01-guide/index.mdx");
+    assert!(
+        page.starts_with("---\ntitle: \"Original title\"\n---"),
+        "{page}"
+    );
+    assert!(page.contains("title: Included text"), "{page}");
 }
