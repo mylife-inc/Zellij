@@ -26,11 +26,11 @@ const GUIDE_DIR: &str = "01-guide";
 /// serves `getting-started/index.mdx` at the same place, so the shape carries
 /// over unchanged and only the extension moves.
 pub(crate) fn slug_for(source: &Utf8PathBuf) -> String {
-    let without_extension = source.as_str().trim_end_matches(".markdown");
-    let without_extension = without_extension
-        .trim_end_matches(".mdx")
-        .trim_end_matches(".md");
-    without_extension.trim_end_matches('/').to_owned()
+    if crate::is_markdown(source) {
+        source.with_extension("").into_string()
+    } else {
+        source.as_str().trim_end_matches('/').to_owned()
+    }
 }
 
 fn write_nav(tree: &DocTree, entries: &[Entry], depth: usize, out: &mut String) {

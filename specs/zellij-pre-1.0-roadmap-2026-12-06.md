@@ -70,3 +70,15 @@ on attempt 1; all 914 local workspace tests also pass. MkDocs configuration inhe
 broader plugin support remain next. Later visual and section phases remain
 planned, not implemented.
 Rc.28 remains the published candidate.
+
+## 16 December · importer compatibility
+
+The [MkDocs increment](zellij-import-mkdocs-2026-12-16.md) in PR #310
+passes all 38 executable CI jobs across two attempts. It addresses the
+inherited configuration, malformed navigation and missing
+snippet behavior recorded in PR #309. It also covers local page-relative
+bases, alternate Markdown suffixes and plugin reporting. The new comparison
+checks rendered source samples against MkDocs. The remaining inventory
+includes VitePress file and code imports, Docusaurus containers, Jekyll
+includes and Hugo shortcode links. Preserve Kie refinement and the joint
+universal-section syntax discussion in their agreed order. No release change.

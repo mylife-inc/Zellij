@@ -29,23 +29,16 @@ pub mod vitepress;
 
 use camino::{Utf8Path, Utf8PathBuf};
 
-/// Read MkDocs navigation files before emitting anything. Docusaurus resolves
-/// document IDs against its metadata inventory instead; both reject links.
-fn read_documents(
-    tree: &model::DocTree,
-) -> zellij_core::Result<std::collections::BTreeMap<Utf8PathBuf, String>> {
-    let mut documents = std::collections::BTreeMap::new();
-    for relative in tree.pages() {
-        let path = zellij_core::files::contained_path(&tree.root, relative)?;
-        match std::fs::read_to_string(path) {
-            Ok(body) => {
-                documents.insert(relative.clone(), body);
-            }
-            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
-            Err(error) => return Err(error.into()),
-        }
-    }
-    Ok(documents)
+// Keep document discovery, emitted slugs, extensionless links and asset
+// exclusion consistent. MkDocs accepts all of these except MDX.
+const MARKDOWN_EXTENSIONS: &[&str] = &["md", "mdx", "markdown", "mdown", "mkdn", "mkd"];
+
+fn is_markdown(path: &Utf8Path) -> bool {
+    path.extension().is_some_and(|ext| {
+        MARKDOWN_EXTENSIONS
+            .iter()
+            .any(|known| ext.eq_ignore_ascii_case(known))
+    })
 }
 
 /// How strongly a source looks like a given format.

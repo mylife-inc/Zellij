@@ -5,7 +5,7 @@ tests only. Keep third-party project identities, local case studies and delivery
 details out of tracked files, pull requests, release notes, logs and artifacts.
 External test projects are not Zellij deliverables or product backlog.
 
-Last refreshed: **2026-12-07**. Initial review baseline: local `main` at
+Last refreshed: **2026-12-16**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
 
 **2026-12-06: expanded required pre-1.0 work**
@@ -20,6 +20,30 @@ investigation baseline is `c2a56fa`; rc.28 remains the published candidate.
 Keep the universal-section design discussion before its implementation and
 provider verification at the end. Preserve original failures and avoid claiming
 that later passing runs prove their cause or establish zero bugs.
+
+**2026-12-16 · MkDocs inheritance, navigation and local snippets**
+
+[PR #310](https://github.com/mylife-inc/Zellij/pull/310) addresses the four
+[7 December reproductions](specs/zellij-import-nested-material-2026-12-07.md).
+Implementation `f9753020` resolves local configuration overlays, validates the
+complete navigation and expands configured PyMdown snippets before the normal
+Markdown, reference and asset pipeline. Unlisted documents remain outside
+the site. Plugin names and migration advice are reported without Python or
+hook execution. The [implementation record](specs/zellij-import-mkdocs-2026-12-16.md)
+covers the stricter missing-input policy, limits, pre-fix evidence, comparison
+with MkDocs and remaining generator compatibility findings. Commit `e0a5215f`
+patches the root semver and Vite locks following the original failed audit.
+Commit `28cd9c0d` adds the MkDocs tests to the native matrix. Local checks
+pass 926 Rust tests with five existing ignored and 567 engine tests. All nine
+reference code samples match, and the documented example works from disk
+in Chromium and WebKit. All 38 executable CI jobs passed across two attempts
+on `28cd9c0d`. Only the macOS documentation job needed a runner-capacity
+retry. The browser artifact has 564 expected outcomes and zero retries/errors.
+The verified Intel Mac archive passed nine static exports and a tool-free
+conversion of the tutorial. Published candidate rc.28 remains unchanged.
+
+PR #309 merged as `428c3c37` with the same tree as `58468b3f`. Its production
+documentation run `47785112902` passed, including the Material conversion guide.
 
 **2026-12-07: coordinated book fonts qualified and merged**
 
