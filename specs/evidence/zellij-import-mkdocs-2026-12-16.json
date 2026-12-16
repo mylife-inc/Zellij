@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "baseline": "428c3c3782b38564ae2599ed14dce4d1907aef35",
+  "implementation": "f9753020391f0ca3bc58b61f77bf7c0e8c7af9c9",
+  "dependencyPatches": "e0a5215f0d234be7e562035c2b7b15370c505a4a",
+  "tested": "28cd9c0d7c8ccc6156dbcd8c6d72f4838189bf0b",
+  "initialCliTests": {
+    "passed": 0,
+    "failed": 6,
+    "cases": [
+      "inherited source and navigation",
+      "malformed navigation",
+      "invalid inheritance",
+      "snippet content",
+      "missing and circular references",
+      "symlinks"
+    ]
+  },
+  "local": {
+    "rustWorkspace": {
+      "passed": 926,
+      "ignored": 5,
+      "failed": 0
+    },
+    "converter": 109,
+    "mkdocsCli": 11,
+    "engine": 567,
+    "docsRoutes": 61,
+    "exampleRoutes": 3,
+    "fileBrowsers": [
+      "Chromium",
+      "WebKit"
+    ],
+    "comparison": {
+      "mkdocs": "1.6.1",
+      "pymdownExtensions": "10.21",
+      "matchedCodeBlocks": 9,
+      "normalization": "remove terminal newlines"
+    },
+    "auditFindings": {
+      "rootProduction": 0,
+      "rootFull": 0,
+      "optionalDevelopmentRuntime": 0
+    }
+  },
+  "supersededRuns": [
+    {
+      "id": 49920383705,
+      "finding": "Engine audit failed on locked semver and Vite before supersession."
+    },
+    {
+      "id": 49920966834,
+      "finding": "Superseded when the native matrix added the new test target."
+    }
+  ],
+  "logs": [
+    {
+      "name": "zellij-mkdocs-dec16-before.log",
+      "bytes": 6265,
+      "sha256": "3f00e237c16f7b9df2c78e342ef2a12c111d837b3857352b331c1aca8cdd61d1"
+    },
+    {
+      "name": "zellij-mkdocs-dec16-extensions-before.log",
+      "bytes": 1184,
+      "sha256": "fb147d799961bb5e54f35dd4893c5a562a463caaa05dcc439a74f25bb45437db"
+    },
+    {
+      "name": "zellij-mkdocs-dec16-relative-before.log",
+      "bytes": 1228,
+      "sha256": "cc9b2e71d289b9c7f563b37c915ce4480bd0a4a51c7e728a34b095fc2c694720"
+    },
+    {
+      "name": "zellij-mkdocs-dec16-mk-final2.log",
+      "bytes": 1250,
+      "sha256": "d3b315f0036097362caa3632b528f216e67c4d47028078dc7689488d22b56cf2"
+    },
+    {
+      "name": "zellij-mkdocs-dec16-workspace-all.log",
+      "bytes": 91173,
+      "sha256": "f060168dac67ecf8fffd6d9ab315111c313dac9b31d4a13a7cef988106f75dc9"
+    },
+    {
+      "name": "zellij-mkdocs-dec16-clippy-all.log",
+      "bytes": 164,
+      "sha256": "4acec1ed1581523bb1191ddb0a39414a96550f6b3468fe218baec65455d514a9"
+    },
+    {
+      "name": "zellij-mkdocs-dec16-docs.log",
+      "bytes": 309,
+      "sha256": "4238485df3e50dd1ceb812e83524f55aeaf14ce349ceaa40df9c52f4a4bfde44"
+    },
+    {
+      "name": "zellij-mkdocs-dec16-render-final.log",
+      "bytes": 28141,
+      "sha256": "40eff10d9ecf5c882c23e96bf2680e72f90d8865890ba8b88ff2112762165166"
+    },
+    {
+      "name": "zellij-mkdocs-dec16-audit.log",
+      "bytes": 793,
+      "sha256": "73fe156517463837a0d2a077f57170d2feb642bf1845ae981605f6ce71bb2bbe"
+    },
+    {
+      "name": "zellij-mkdocs-dec16-audit-dev.log",
+      "bytes": 24,
+      "sha256": "6d8c5c8f3d7684adb070417bd608d01ae90aa3dc26a65af03ffda4955f38d9a3"
+    },
+    {
+      "name": "zellij-mkdocs-dec16-reference.log",
+      "bytes": 306,
+      "sha256": "b438c34b18a62c43bab477d5a118691a3e415fdb7316a1668bf4dfaa1253feb4"
+    },
+    {
+      "name": "zellij-mkdocs-dec16-example-check.log",
+      "bytes": 96,
+      "sha256": "28c8af5a703fc4f8a3ec39a23db9370082fc37fbc77597cd6ef4c8c2ffaf803c"
+    },
+    {
+      "name": "zellij-mkdocs-dec16-example-build.log",
+      "bytes": 758,
+      "sha256": "893ff7ec5440af6179cafde2bdb50eee59f018015c63c5404ea604f37d716924"
+    },
+    {
+      "name": "zellij-mkdocs-dec16-browser.log",
+      "bytes": 184,
+      "sha256": "8fc183108811134fcbdbfae2130f2dfb92093d7b2d020c41eba3ed904d47ea84"
+    },
+    {
+      "name": "zellij-mkdocs-dec16-compare.log",
+      "bytes": 56,
+      "sha256": "fce82b6df00379300620cc22ca85ff101a3908efc2975d886ce349ad045a1774"
+    },
+    {
+      "name": "zellij-mkdocs-dec16-probes.log",
+      "bytes": 872,
+      "sha256": "e168c551b8eda3807c3f505734a2312ae05c5ba0c36d42c673295c6e7985b415"
+    },
+    {
+      "name": "fresh-install-build-tests-and-rendering.log",
+      "bytes": 105153,
+      "sha256": "7e94901012cc87805166728bb9be6ae98c7b211b9a79818348737d606b3cfbff"
+    },
+    {
+      "name": "zellij-mkdocs-dec16-mac-export.log",
+      "bytes": 36879,
+      "sha256": "6ad99fa8aefb850ba797ec4430532e5fb960f5695aeb8585c135727666a95901"
+    },
+    {
+      "name": "zellij-mkdocs-dec16-mac-extra.log",
+      "bytes": 5862,
+      "sha256": "2a1df8f7df8581bbd5aaf76071a16ad85324abc304751040c5df5a500b179ef5"
+    }
+  ],
+  "browser": {
+    "id": 17056762040,
+    "name": "playwright-failure-details",
+    "digest": "sha256:bd6e61700043378fa801b8850a940e29ad8cbe8da8fa2ba4ed9eccadbe52b18b",
+    "size_in_bytes": 24431455,
+    "sha": "28cd9c0d7c8ccc6156dbcd8c6d72f4838189bf0b",
+    "expected": 564,
+    "skipped": 181,
+    "unexpected": 0,
+    "flaky": 0,
+    "retryCases": 0,
+    "errors": 0
+  },
+  "macIntel": {
+    "id": 17055609893,
+    "name": "binary-x86_64-apple-darwin",
+    "digest": "sha256:4a8574998a74768265969b0b6fa328aaff8f8ea25cf6b762a082f86c9c4c63f5",
+    "size_in_bytes": 11290774,
+    "sha": "28cd9c0d7c8ccc6156dbcd8c6d72f4838189bf0b",
+    "archiveSha256": "0f2070ab4772b56abb89d3304992416a28b9f3485be5fdfbbbb5cd1c847e8ef2",
+    "archiveBytes": 11323917,
+    "staticExports": 9,
+    "emptyPathAndEmptyHome": {
+      "outputFilesMatched": 7,
+      "sourceUnchanged": true,
+      "cacheFiles": 0
+    },
+    "additionalChecksPassed": [
+      "section-authoring",
+      "section-templates",
+      "full-starter",
+      "site-templates",
+      "portable",
+      "book",
+      "preview"
+    ],
+    "additionalCheckLimitation": "The local theme-scoping script rejected the local environment at its GitHub Actions guard. The hosted step passed on Linux, Windows and the acquired macOS runner."
+  },
+  "hosted": {
+    "workflow": 49921875801,
+    "pullRequest": 310,
+    "docsBuild": 49921875829,
+    "firstAttempt": {
+      "success": 37,
+      "conditionalSkip": 1,
+      "cancelledJob": 153862775061,
+      "stepsRun": 0,
+      "reason": "macOS runner capacity. No runner assigned."
+    },
+    "macOSRetryJob": 153884178944,
+    "conclusion": "success",
+    "attempts": 2,
+    "executableJobsPassedAcrossAttempts": 38,
+    "nativeMkDocsCliTests": {
+      "ubuntu": 11,
+      "macos": 11,
+      "windows": 10
+    },
+    "macOSRetryConclusion": "success"
+  }
+}
