@@ -130,6 +130,34 @@ try {
   const fragment = new URL(page.url()).hash.slice(1);
   if (fragment) assert(await page.evaluate(id => Boolean(document.getElementById(id)), decodeURIComponent(fragment)), 'Search result fragment is missing');
   assertNoErrors();
+  // Hold the external runtime until a real click reaches server-rendered
+  // markup. Waiting for the theme toggle here would mask a lost first click.
+  currentVisit = { route: '/', phase: 'early search', startedAt: new Date().toISOString() };
+  let release;
+  const pending = new Promise(resolve => { release = resolve; });
+  let held = 0;
+  await page.route(origin + '/_next/static/**/*.js*', async route => {
+    held++;
+    await pending;
+    await route.continue();
+  });
+  try {
+    await page.goto(origin + '/', { waitUntil: 'commit' });
+    await page.locator('[data-zellij-search-trigger]').first().click();
+    assert(held > 0, 'Expected to delay the Next runtime');
+    assert.equal(await page.getByRole('searchbox').count(), 0);
+    assert.equal(await page.getByRole('button', { name: /^Switch to (light|dark) theme$/ }).count(), 0);
+  } finally {
+    release();
+  }
+  const earlySearch = page.getByRole('searchbox', { name: 'Search the guide' });
+  await earlySearch.waitFor({ timeout: 15_000 });
+  await earlySearch.fill('runtime');
+  await page.getByRole('option').first().waitFor();
+  await earlySearch.press('Escape');
+  await earlySearch.waitFor({ state: 'hidden' });
+  assertNoErrors();
+  console.log('Search accepted a click before hydration and returned indexed results.');
   console.log(`Preservation passed: ${baseline.pages.length} original routes, ${addedRoutes.length} added routes, ${headingCount} original heading IDs, ${aliases.length} compatibility mappings, ${baseline.authored_assets.length} byte-identical images, current repository links and no captured browser errors after hydration.`);
 } catch (error) {
   const directory = process.env.ZELLIJ_BROWSER_DIAGNOSTICS;

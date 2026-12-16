@@ -3,6 +3,7 @@ import { expect, it, vi } from 'vitest';
 import { siteConfigSchema } from '../config/schema';
 import { loadZellijRuntime } from '../config/runtime';
 import type { Site } from '../content/site';
+import { earlySearchScript } from '../search/early-search';
 import { themeInitScript } from '../chrome/theme-preferences';
 import { createZellijRootLayout } from './root-layout';
 
@@ -63,4 +64,11 @@ it('declares the configured content language and direction on the root', async (
     expect(siteConfigSchema.safeParse({ name: 'Book', language }).success).toBe(false);
   }
   expect(siteConfigSchema.safeParse({ name: 'Book', direction: 'auto' }).success).toBe(false);
+});
+
+it('listens for search before navigation only when the site enables it', async () => {
+  expect(await render({ name: 'No search' })).not.toContain(earlySearchScript);
+  const html = await render({ name: 'Search', nav: { search: true, themeToggle: false, themeSwitcher: false } });
+  expect(html).toContain(earlySearchScript);
+  expect(html.indexOf(earlySearchScript)).toBeLessThan(html.indexOf('<nav>Navigation'));
 });
