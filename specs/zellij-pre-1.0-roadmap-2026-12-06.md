@@ -82,3 +82,15 @@ checks rendered source samples against MkDocs. The remaining inventory
 includes VitePress file and code imports, Docusaurus containers, Jekyll
 includes and Hugo shortcode links. Preserve Kie refinement and the joint
 universal-section syntax discussion in their agreed order. No release change.
+
+## 17 December · Shared content and callouts
+
+The [import increment](zellij-import-includes-callouts-2026-12-17.md)
+covers the first two follow-ups from 16 December. Imported pages retain
+local shared prose and code examples. Standard admonitions become nested
+Zellij callouts. The final local workspace passed 939 tests with five
+ignored. Both examples were checked from disk in two browsers, including
+search and navigation. These features require a development build after rc.28.
+
+Continue with literal local template includes and internal shortcode links
+before the planned visual work and the joint Markdown/MDX syntax discussion.
