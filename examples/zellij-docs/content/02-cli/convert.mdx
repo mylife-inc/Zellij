@@ -372,11 +372,87 @@ are rejected before output. Nonempty `rewrites`, `locales`, `srcExclude` and
 and custom `outDir`/`cacheDir` also require simplification in a source copy first.
 This prevents the importer from guessing routes, exclusions or generated trees.
 
-Vue components, top navigation, home-page layout and custom Markdown features
-such as containers, includes and code imports require manual migration. Source
-text/metadata is retained, with conversion notes; these features are not turned
-into equivalent Zellij components. Inspect the report and build the result.
-This supported subset follows VitePress 1.x conventions and is available in candidate `0.2.0-rc.28`.
+Candidate `0.2.0-rc.28` supports the configuration, navigation, links and
+assets described above. Vue components, top navigation, home-page layouts and
+custom containers still require manual migration. Review the conversion
+report for extensions retained as source text or metadata.
+
+### Import shared Markdown and code from VitePress
+
+**Development builds after rc.28.** The published rc.28 binary leaves
+these directives for manual migration. In a development build, `zel cv`
+takes a snapshot of the referenced files. Edit the resulting MDX directly
+or convert into a fresh destination after changing the originals.
+
+Use the configuration above in `.vitepress/config.ts`. Create the following
+four files in the same project. The shared files live under `_parts` so
+they stay out of the sidebar.
+
+```md title="content/index.md"
+# Home
+
+[Install the tool](./guide/install.md)
+```
+
+```md title="content/guide/install.md"
+# Install
+
+<!--@include: @/_parts/intro.md-->
+
+<<< ../_parts/demo.js#greeting{2} [First run]
+```
+
+```md title="content/_parts/intro.md"
+---
+title: Shared introduction
+---
+Welcome to the sample project.
+
+[Return home](../index.md)
+```
+
+```js title="content/_parts/demo.js"
+// #region greeting
+  const message = 'Hello from the sample'
+  console.log(message)
+// #endregion greeting
+```
+
+From the directory containing `vitepress-site`, preview the conversion,
+create the site and build a double-click edition.
+
+```bash title="terminal"
+zel cv ./vitepress-site --from vitepress --out ./manual --layout site --dry-run
+zel cv ./vitepress-site --from vitepress --out ./manual --layout site
+zel check ./manual --deep
+zel build ./manual --target file
+```
+
+Open `manual/site/index.html`. Search for **Welcome to the sample project**
+and open **Install**. The introduction appears without its YAML header.
+**First run** shows both lines, with the second highlighted. **Return home**
+takes you to the imported guide's home page.
+
+- `@/` starts at `srcDir`. An include inside a shared file can load another
+  file relative to that file. Links, images and `<<<` paths in the assembled
+  Markdown resolve from the original page.
+- `<!--@include: ./notes.md#setup{2,4}-->` selects lines 2 through 4 inside
+  a named region. Omit either endpoint for an open range. Whole Markdown
+  files lose their YAML header. Selections use the original lines. Include
+  comments expand even inside fences.
+- A standalone `<<<` imports literal code. Use `#name` for a dedented region,
+  `{1,3-5 ts}` for highlighted lines and a language override, and
+  `[Label]` for a title. The filename and extension are the defaults.
+  Fenced examples of `<<<` stay literal. Check the report for line numbering,
+  special attributes and diagram languages that need manual formatting.
+- Keep the files inside `srcDir` and use local UTF-8 text. Hidden paths,
+  dependencies in `node_modules`, symlinks, junctions and network URLs are
+  excluded. Missing files, missing region markers, invalid ranges and
+  recursive includes stop even a dry run before output is written.
+
+See the VitePress 1.6.4 examples for
+[Markdown file inclusion](https://github.com/vuejs/vitepress/blob/v1.6.4/docs/en/guide/markdown.md#markdown-file-inclusion)
+and [code snippets](https://github.com/vuejs/vitepress/blob/v1.6.4/docs/en/guide/markdown.md#import-code-snippets).
 
 ## Jekyll imports
 

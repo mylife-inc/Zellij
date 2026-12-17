@@ -15,6 +15,7 @@ use crate::{
 };
 
 mod config;
+mod includes;
 mod navigation;
 
 use config::{invalid, string};
@@ -179,11 +180,14 @@ impl Converter for VitePress {
             .filter(|p| !imported.contains(*p))
             .cloned()
             .collect();
-        let documents: BTreeMap<_, _> = all
+        let mut documents: BTreeMap<_, _> = all
             .iter()
             .filter(|(p, _)| imported.contains(*p))
             .map(|(p, raw)| (p.clone(), raw.clone()))
             .collect();
+        if includes::expand(&tree.root, &mut documents, &mut unmapped)? {
+            notes.push("VitePress local Markdown includes and code imports are snapshots. Edit the converted pages or repeat conversion after updating the original files.".into());
+        }
         for (source, raw) in &documents {
             let metadata = crate::frontmatter::parse(raw, source)?;
             let mut fence = crate::fences::Fence::default();

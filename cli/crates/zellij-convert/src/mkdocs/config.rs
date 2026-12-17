@@ -2,7 +2,7 @@
 //! effective settings, including docs_dir, belong to the primary project.
 use camino::{Utf8Path, Utf8PathBuf};
 use serde_yaml_ng::{Mapping, Value};
-use std::{collections::BTreeSet, io::Read};
+use std::collections::BTreeSet;
 use zellij_core::{Error, Result, files};
 
 pub(super) fn invalid(message: impl std::fmt::Display) -> Error {
@@ -56,26 +56,7 @@ pub(super) fn local_path(root: &Utf8Path, path: &str) -> Result<Utf8PathBuf> {
 }
 
 pub(super) fn read(path: &Utf8Path, limit: usize) -> Result<String> {
-    let meta = std::fs::symlink_metadata(path).map_err(|e| invalid(format!("{path}: {e}")))?;
-    if !meta.is_file() || zellij_core::site::is_link(&meta) {
-        return Err(invalid(format!("{path}: expected a regular file")));
-    }
-    if meta.len() > limit as u64 {
-        return Err(invalid(format!("{path}: import byte limit exceeded")));
-    }
-    let mut raw = String::new();
-    std::fs::File::open(path)
-        .and_then(|file| {
-            file.take((limit as u64).saturating_add(1))
-                .read_to_string(&mut raw)
-        })
-        .map_err(|e| invalid(format!("{path}: cannot read UTF-8 text: {e}")))?;
-    if raw.len() > limit || raw.contains('\0') {
-        return Err(invalid(format!(
-            "{path}: expected UTF-8 text within the import byte limit"
-        )));
-    }
-    Ok(raw)
+    crate::read_local_text(path, limit, invalid)
 }
 
 fn overlay(base: &mut Mapping, overrides: Mapping) {
