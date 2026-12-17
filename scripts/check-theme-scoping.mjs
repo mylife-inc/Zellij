@@ -8,13 +8,15 @@ for(const [name,type] of [['chromium',chromium],['webkit',webkit]]) {
  const browser=await type.launch();try {
   const page=await browser.newPage({viewport:{width:1440,height:1000}});
   await page.setContent(`<html data-zellij-theme="kie"><style>
-    :root {font-size:16px;--zellij-fg:#111;--zellij-font-mono:monospace;--zellij-surface:#eee}
+    :root {font-size:16px;--zellij-fg:#111;--zellij-bg:#fafafc;--zellij-accent:#2d6cff;--zellij-font-mono:monospace;--zellij-surface:#eee}
     .zellij-hero-headline {font-size:64px;font-weight:600}
     .zellij-hero {text-align:center}
     .zellij-eyebrow {font-size:13px}
     .zellij-button {border:1px solid #111;font-weight:400}
     ${css}</style><body>
-    <section class="zellij-hero"><h1 class="zellij-hero-headline" id="outer">Root</h1></section>
+    <section class="zellij-hero" data-zellij-background="glow" id="hero">
+      <div data-has-visual="false"><h1 class="zellij-hero-headline" id="outer">Root</h1></div>
+    </section>
     <main data-zellij-theme="paper"><section class="zellij-hero"><h2 class="zellij-hero-headline" id="nested">Nested</h2></section>
       <div data-zellij-theme="kie"><section class="zellij-hero"><h2 class="zellij-hero-headline" id="inner">Re-entered</h2></section></div>
     </main>
@@ -26,6 +28,25 @@ for(const [name,type] of [['chromium',chromium],['webkit',webkit]]) {
     </body></html>`);
   const style=(id,key)=>page.locator('#'+id).evaluate((el,k)=>getComputedStyle(el)[k],key);
   assert.equal(await style('outer','fontSize'),'72px');assert.equal(await style('outer','textAlign'),'start');
+  const horizon = await page.locator('#hero').evaluate(hero => {
+    const visible = () => getComputedStyle(hero, '::before').backgroundImage.includes('radial-gradient');
+    const states = [visible()];
+    hero.firstElementChild.dataset.hasVisual = 'true';
+    states.push(visible());
+    hero.firstElementChild.dataset.hasVisual = 'false';
+    hero.dataset.zellijPadding = 'tight';
+    states.push(visible());
+    delete hero.dataset.zellijPadding;
+    hero.dataset.zellijBackground = 'default';
+    states.push(visible());
+    hero.dataset.zellijBackground = 'glow';
+    document.documentElement.dataset.zellijTheme = 'paper';
+    states.push(visible());
+    document.documentElement.dataset.zellijTheme = 'kie';
+    states.push(visible());
+    return states;
+  });
+  assert.deepEqual(horizon, [true, false, false, false, false, true]);
   assert.equal(await style('nested','fontSize'),'64px');assert.equal(await style('nested','textAlign'),'center');
   assert.equal(await style('inner','fontSize'),'72px');
   assert.equal(await style('cupertino','fontSize'),'20px');

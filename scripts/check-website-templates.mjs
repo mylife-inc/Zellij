@@ -146,6 +146,30 @@ async function checkStudioTextContrast(page) {
   for (const sample of samples) assert(sample.ratio >= 4.5, `Muted studio text contrast ${sample.ratio}: ${sample.text}`);
 }
 
+async function checkPlatformHero(page, width) {
+  const layout = await page.locator('.zellij-hero').evaluate(hero => {
+    const heading = hero.querySelector('h1').getBoundingClientRect();
+    const actions = hero.querySelector('.zellij-cta-group').getBoundingClientRect();
+    const stats = [...document.querySelectorAll('.zellij-hero + .zellij-stats .zellij-stat')];
+    const horizon = getComputedStyle(hero, '::before');
+    return {
+      headingInset: heading.top - hero.getBoundingClientRect().top,
+      horizon: horizon.backgroundImage.includes('radial-gradient'),
+      belowActions: hero.getBoundingClientRect().bottom - actions.bottom,
+      rows: new Set(stats.map(stat => Math.round(stat.getBoundingClientRect().top))).size,
+      count: stats.length,
+      fits: stats.every(stat => stat.scrollWidth <= stat.clientWidth + 1),
+    };
+  });
+  const mobile = width === 390;
+  assert(layout.horizon, 'The glow hero should have a local horizon');
+  assert(Math.abs(layout.headingInset - (mobile ? 114 : 138)) <= 2, 'Hero headline inset');
+  if (mobile) assert(layout.belowActions >= 110, 'Reserve space for the horizon under mobile actions');
+  assert.equal(layout.count, 3);
+  assert.equal(layout.rows, mobile ? 3 : 1, 'Keep starter statistics in a row or a single column');
+  assert(layout.fits, 'Statistic labels fit inside the card');
+}
+
 export async function checkWebsiteTemplate(browser, url, manifest, artifacts) {
   const site = sites[manifest.id];
   if (!site) return;
@@ -178,6 +202,7 @@ export async function checkWebsiteTemplate(browser, url, manifest, artifacts) {
           await page.screenshot({ path: path.join(artifacts, `${manifest.id}-${width}-${mode}-${route.replaceAll('/', '-') || 'home'}.png`), fullPage: true });
           if (!route) {
             if (manifest.id === 'api-platform') {
+              await checkPlatformHero(page, width);
               const design = await page.locator('h1').evaluate(el => {
                 const css = getComputedStyle(el), root = getComputedStyle(document.documentElement);
                 return { font: css.fontFamily, size: css.fontSize, weight: css.fontWeight,
