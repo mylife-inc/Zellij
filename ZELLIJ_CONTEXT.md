@@ -21,6 +21,22 @@ Keep the universal-section design discussion before its implementation and
 provider verification at the end. Preserve original failures and avoid claiming
 that later passing runs prove their cause or establish zero bugs.
 
+**17 December 2026 · Local imports and platform theme**
+
+PR #314 finishes the four targeted import patterns from the 16 December
+inventory. Commit `a110c214` expands bounded local fragments on selected
+pages and maps literal shortcode destinations through normal link
+resolution. Unsupported dynamic expressions still require review.
+Commit `30b5643b` adds an original CSS landscape to the platform theme's
+default text-only glow hero and makes the adjacent statistics responsive.
+See the [roadmap record](specs/zellij-pre-1.0-roadmap-2026-12-06.md)
+for limits and verification. These features require development builds
+after rc.28.
+
+Next is the joint universal-section Markdown/MDX syntax discussion.
+No syntax has been selected. Further theme and sidebar work follows
+that discussion. The release and provider verification boundaries stand.
+
 **17 December 2026 · Shared content and callouts**
 
 [PR #311](https://github.com/mylife-inc/Zellij/pull/311) merged as `8c9b7eaf`,
