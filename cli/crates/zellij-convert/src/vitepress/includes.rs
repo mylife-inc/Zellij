@@ -3,7 +3,6 @@
 use std::{collections::BTreeMap, sync::LazyLock};
 
 use camino::{Utf8Path, Utf8PathBuf};
-use pulldown_cmark::{Event, Parser, Tag};
 use regex::Regex;
 use zellij_core::{Result, files};
 
@@ -164,18 +163,7 @@ impl Expander<'_> {
             return Ok(input);
         }
         // Do not expand examples in code, multi-line inline spans or comments.
-        let mut protected = Parser::new(&input)
-            .into_offset_iter()
-            .filter_map(|(event, span)| {
-                matches!(
-                    event,
-                    Event::Start(Tag::CodeBlock(_) | Tag::HtmlBlock)
-                        | Event::Code(_)
-                        | Event::InlineHtml(_)
-                )
-                .then_some(span)
-            })
-            .peekable();
+        let mut literal = crate::fences::literal_positions(&input);
         let mut output = String::new();
         let mut offset = 0;
         let mut review = false;
@@ -184,13 +172,7 @@ impl Expander<'_> {
             let indent = line.len() - trimmed.len();
             let at = offset + indent;
             offset += line.len();
-            while protected.peek().is_some_and(|span| span.end <= at) {
-                protected.next();
-            }
-            if indent > 3
-                || protected.peek().is_some_and(|span| span.start <= at)
-                || !trimmed.starts_with("<<<")
-            {
+            if indent > 3 || !trimmed.starts_with("<<<") || literal(at) {
                 output.push_str(line);
                 continue;
             }

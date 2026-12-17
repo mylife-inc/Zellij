@@ -162,6 +162,17 @@ values = {description = 'Inherited collection description'}
   // The other importers can identify this as their configured source host.
   const absoluteReference = format === 'vitepress' ? `https://legacy.example.test${sourcePageUrl}` : referenceUrl;
   await writeFile(path.join(source, 'docs/index.md'), `\n[Website URL](${sourcePageUrl}?source=website#stable-install)\n\n[Absolute URL](https://legacy.example.test${sourcePageUrl}#reference)\n\n![Website asset](https://legacy.example.test${sourceAssetUrl})\n`, { flag: 'a' });
+  if (format === 'docusaurus') {
+    const callout = [
+      '', '::::tip[Before "launch" & {setup}]{#launch .custom}', '',
+      'Remember the launch checklist.', '',
+      ':::warning[Read **these** [instructions](02-Setup/APIReference.md)]', '',
+      '1. Keep this step.', '2. ![Map](media/logo.svg)', '',
+      '~~~sh', ':::danger', 'echo {literal} < input', ':::', '~~~', '',
+      ':::', '', '::::', '',
+    ].join('\n');
+    await writeFile(path.join(source, 'docs/index.md'), callout, {flag:'a'});
+  }
   if (format === 'vitepress') await writeFile(path.join(source, 'docs/index.md'), '\n![Public asset](/static.svg)\n', { flag: 'a' });
   if (format === 'hugo') {
     const homePath = path.join(source, 'docs/index.md');
@@ -239,6 +250,20 @@ values = {description = 'Inherited collection description'}
   }
   assert(homeIndex.some(entry => entry.text.includes('Collapsed source content stays readable and searchable.')));
   if (format === 'docusaurus') {
+    assert(home.includes('id="launch"'));
+    assert(home.includes('Before &quot;launch&quot; &amp; {setup}'));
+    const outer = home.indexOf('data-type="tip"');
+    const inner = home.indexOf('data-type="warning"', outer);
+    const end = home.indexOf('</aside>', inner);
+    const warning = home.slice(inner, end);
+    assert(outer >= 0 && inner > outer && end > inner && home.indexOf('</aside>', outer) === end);
+    assert(warning.includes('Read <strong>these</strong>') && warning.includes('href="' + referenceUrl + '"'));
+    assert(warning.includes('<ol>') && warning.includes('alt="Map"'));
+    assert(codeBlocks.some(code => code.trimEnd() === ':::danger\necho {literal} < input\n:::'));
+    assert(homeIndex.some(entry => entry.text.includes('Remember the launch checklist.')));
+    assert(!home.includes('::::tip') && !home.includes(':::warning'));
+    assert(conversionReport.includes('Custom CSS classes'));
+    assert(conversionReport.includes('Formatted titles'));
     assert.deepEqual(sidebar, [{ kind: 'group', label: 'Documentation', children: [
       { kind: 'link', label: 'Documentation overview', route: '/guide/Overview' },
       { kind: 'link', label: 'Start here', route: '/guide' },
@@ -294,6 +319,10 @@ values = {description = 'Inherited collection description'}
     const output = path.join(root, `${variant}-site`);
     execFileSync(zel, ['build', destination, '--target', 'static', '--out', output], { stdio: 'inherit' });
     const html = await readFile(path.join(output, 'guide.html'), 'utf8');
+    if (format === 'docusaurus') {
+      assert(html.includes('data-type="tip"') && html.includes('data-type="warning"'));
+      assert(html.includes('Remember the launch checklist.') && html.includes('id="launch"'));
+    }
     if (format === 'mkdocs' || format === 'vitepress') {
       if (format === 'vitepress') assert(html.includes('Shared example') && !html.includes('Omitted metadata'));
       assert(html.includes('Shared content is searchable.') && html.includes('snippet-run'));

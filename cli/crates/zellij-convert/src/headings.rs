@@ -96,6 +96,10 @@ fn parse(source: &str) -> Vec<Heading> {
     headings
 }
 
+pub(crate) fn explicit_ids(source: &str) -> BTreeSet<String> {
+    parse(source).into_iter().filter_map(|h| h.id).collect()
+}
+
 pub(crate) fn first_title(source: &str) -> Option<String> {
     parse(source)
         .into_iter()

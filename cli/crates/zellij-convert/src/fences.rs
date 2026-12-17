@@ -17,6 +17,29 @@ pub(crate) fn fenced_ranges(source: &str) -> Vec<std::ops::Range<usize>> {
         .collect()
 }
 
+/// Parser spans where a block directive is an example or literal markup.
+/// A cursor consumes each span once, including on long pages of examples.
+pub(crate) fn literal_positions(source: &str) -> impl FnMut(usize) -> bool + '_ {
+    let mut spans = Parser::new(source)
+        .into_offset_iter()
+        .filter_map(|(event, span)| {
+            matches!(
+                event,
+                Event::Start(Tag::CodeBlock(_) | Tag::HtmlBlock)
+                    | Event::Code(_)
+                    | Event::InlineHtml(_)
+            )
+            .then_some(span)
+        })
+        .peekable();
+    move |at| {
+        while spans.peek().is_some_and(|span| span.end <= at) {
+            spans.next();
+        }
+        spans.peek().is_some_and(|span| span.start <= at)
+    }
+}
+
 #[derive(Default)]
 pub(crate) struct Fence(Option<(char, usize)>);
 

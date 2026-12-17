@@ -397,3 +397,142 @@ fn json_sidebar_strings_are_data_not_javascript() {
             .unwrap();
     assert_eq!(sidebar["nav"][0]["label"], "Details... and `require()`");
 }
+
+#[test]
+fn docusaurus_admonitions_preserve_structure_links_titles_and_code() {
+    let temp = tempfile::tempdir().unwrap();
+    let source = temp.path().join("source");
+    let out = temp.path().join("out");
+    docusaurus(&source, r#"{"docs":["intro","install"]}"#);
+    write(
+        &source,
+        "docs/intro.mdx",
+        r#"---
+title: Intro
+description: ":::note"
+---
+# Intro
+
+::::tip[Before "launch" & {setup}]{#launch .large}
+
+[Install](install.md)
+
+:::warning
+
+![Map](map.svg)
+
+~~~sh
+:::danger
+echo {literal} < input
+:::
+~~~
+
+:::
+::::
+
+:::info[Follow **these** [steps](install.md)]
+
+More information.
+:::
+
+:::note Quick check
+Legacy body
+:::
+"#,
+    );
+    write(&source, "docs/map.svg", "<svg/>");
+    write(
+        &source,
+        "docs/install.md",
+        "# Install\n\n[Back](intro.mdx#launch)\n\n:::danger\nStop here.\n:::\n",
+    );
+    let summary = success(convert(&source, &out));
+    let page = fs::read_to_string(out.join("01-guide/intro.mdx")).unwrap();
+    for expected in [
+        r#"<div id="launch" />"#,
+        r#"<Callout type="tip" title="Before &quot;launch&quot; &amp; &#123;setup&#125;">"#,
+        "[Install](</guide/install>)",
+        r#"<Callout type="warning">"#,
+        "![Map](</_zellij/assets/imported/docs/map.svg>)",
+        "~~~sh\n:::danger\necho {literal} < input\n:::\n~~~",
+        "Follow **these** [steps](</guide/install>)",
+        r#"<Callout type="info" title="Quick check">"#,
+    ] {
+        assert!(page.contains(expected), "{expected}: {page}");
+    }
+    assert_eq!(page.matches("</Callout>").count(), 4, "{page}");
+    assert_eq!(
+        metadata(&out, "01-guide/intro.mdx")["description"],
+        ":::note"
+    );
+    let install = fs::read_to_string(out.join("01-guide/install.mdx")).unwrap();
+    assert!(
+        install.contains("[Back](</guide/intro#launch>)")
+            && install.contains("<Callout type=\"danger\">"),
+        "{install}"
+    );
+    assert!(
+        summary.contains("intro.mdx") && summary.contains("CSS classes"),
+        "{summary}"
+    );
+}
+
+#[test]
+fn docusaurus_unknown_directives_are_reported_and_examples_stay_literal() {
+    let temp = tempfile::tempdir().unwrap();
+    let source = temp.path().join("source");
+    let out = temp.path().join("out");
+    docusaurus(&source, r#"{"docs":["index"]}"#);
+    let raw = "# Home\n\n:::custom[Review]\nOriginal.\n:::\n\n> ~~~md\n> :::tip[Literal]\n> :::\n> ~~~\n\nInline \u{60}:::info\u{60} stays literal.\n\n~~~md\n:::tip\n:::\n~~~\n";
+    write(&source, "docs/index.md", raw);
+    let summary = success(convert(&source, &out));
+    let page = fs::read_to_string(out.join("01-guide/index.mdx")).unwrap();
+    assert!(
+        page.contains(":::custom[Review]")
+            && page.contains("> :::tip[Literal]")
+            && page.contains("~~~md\n:::tip\n:::\n~~~")
+            && !page.contains("<Callout"),
+        "{page}"
+    );
+    assert!(
+        summary.contains("index.md") && summary.contains("unsupported Docusaurus"),
+        "{summary}"
+    );
+}
+
+#[test]
+fn docusaurus_broken_admonitions_cannot_consume_the_rest_of_a_page() {
+    let temp = tempfile::tempdir().unwrap();
+    let source = temp.path().join("source");
+    let out = temp.path().join("out");
+    docusaurus(&source, r#"{"docs":["index"]}"#);
+    for broken in [
+        ":::tip[Unclosed]\nContent",
+        "::::warning\n:::tip\nBody\n::::",
+        ":::info\n:::danger\nBody\n:::\n:::",
+        ":::tip[Broken\nMore\n:::",
+        ":::danger{#invalid/id}\nBody\n:::",
+        ":::note{#same}\nOne\n:::\n\n:::note{#same}\nTwo\n:::",
+    ] {
+        write(
+            &source,
+            "docs/index.md",
+            format!("---\ntitle: Test\n---\n# Home\n\n{broken}\n").as_str(),
+        );
+        for dry in [true, false] {
+            let mut cmd = Command::new(env!("CARGO_BIN_EXE_zel"));
+            cmd.arg("cv").arg(&source).arg("--out").arg(&out);
+            if dry {
+                cmd.arg("--dry-run");
+            }
+            let output = cmd.output().unwrap();
+            let msg = String::from_utf8_lossy(&output.stderr);
+            assert_eq!(output.status.code(), Some(2), "{broken}: {msg}");
+            assert!(
+                msg.contains("index.md:") && msg.contains("admonition"),
+                "{broken}: {msg}"
+            );
+            assert!(!out.exists());
+        }
+    }
+}
