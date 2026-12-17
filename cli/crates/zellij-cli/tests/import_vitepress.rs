@@ -398,3 +398,217 @@ fn linked_config_source_directories_and_public_assets_are_never_followed() {
     run(&source, &out, &["--assets", "skip"], 2);
     assert!(!out.exists());
 }
+
+#[test]
+fn includes_use_the_declaring_directory_but_links_and_snippets_use_the_page() {
+    let temp = tempfile::tempdir().unwrap();
+    let source = temp.path().join("source");
+    let out = temp.path().join("out");
+    write(
+        &source,
+        ".vitepress/config.ts",
+        "export default {srcDir:'pages',themeConfig:{sidebar:[{link:'/'},{link:'/guide/start'}]}}",
+    );
+    write(&source, "pages/index.md", "# Welcome\n");
+    write(&source, "pages/unused.md", "<!--@include: missing.md-->");
+    write(
+        &source,
+        "pages/guide/start.md",
+        "---\ntitle: Page title\n---\n# Start\n\n<!-- @include: @/_parts/intro.md -->\n\nRepeat: <!--@include: ../_parts/more.txt{1,1}-->\n",
+    );
+    write(
+        &source,
+        "pages/_parts/intro.md",
+        "---\ntitle: Not the page title\n---\n## Shared\n\n<!--@include: ./more.txt#sample{2,}-->\n\n<!--@include: ./more.txt{,1}-->\n\n<<< ./demo file.js#demo{1,2 ts:line-numbers} [Sample code]\n",
+    );
+    write(
+        &source,
+        "pages/_parts/more.txt",
+        "first line\r\n<!-- #region sample -->\r\nexcluded\r\n[Home](../index.md)\r\n![Asset](./pic.svg)\r\n<!-- #endregion sample -->\r\nexcluded",
+    );
+    write(&source, "pages/guide/pic.svg", "<svg/>");
+    write(
+        &source,
+        "pages/guide/demo file.js",
+        "excluded\n// #region demo\n    run {value} < input\n    // region nested\n      [Sample](missing.md)\n    // endregion nested\n    !!! note\n    // #endregion demo\nexcluded\n",
+    );
+    let summary = report(&run(&source, &out, &["--layout", "site"], 0));
+    let page = read(&out, "content/01-guide/guide/start.mdx");
+    for expected in [
+        "Page title",
+        "## Shared",
+        "[Home](</guide>)",
+        "![Asset](</_zellij/assets/imported/docs/guide/pic.svg>)",
+        "Repeat: first line",
+        "~~~ts {1,2} title=\"Sample code\"",
+        "run {value} < input\n  [Sample](missing.md)\n!!! note\n~~~",
+    ] {
+        assert!(page.contains(expected), "{expected}: {page}");
+    }
+    assert_eq!(page.matches("first line").count(), 2);
+    for absent in [
+        "Not the page title",
+        "@include",
+        "excluded",
+        "region nested",
+        "line-numbers",
+    ] {
+        assert!(!page.contains(absent), "{page}");
+    }
+    assert!(summary.contains("line numbering"), "{summary}");
+    assert!(!out.join("content/01-guide/_parts").exists());
+    assert_eq!(
+        read(&out, "content/assets/imported/docs/guide/pic.svg"),
+        "<svg/>"
+    );
+}
+
+#[test]
+fn markdown_includes_precede_fences_but_code_imports_are_literal_and_single_pass() {
+    let temp = tempfile::tempdir().unwrap();
+    let source = temp.path().join("source");
+    let out = temp.path().join("out");
+    write(&source, ".vitepress/config.js", "export default {}");
+    write(
+        &source,
+        "index.md",
+        "# Home\n\n~~~md\n<!--@include: text.txt-->\n<<< missing\n~~~\n\n    <<< missing\n\n<!--\n<<< missing\n-->\n\n<<< @/_code/test.txt\n\n<<< ./graph.mermaid\n\nAfter.\n",
+    );
+    write(&source, "text.txt", "included in a fence");
+    write(
+        &source,
+        "_code/test.txt",
+        "~~~\r\n~~~\r\n<<< missing\r\n<!--@include: missing-->\r\n<Demo /> {literal}",
+    );
+    write(&source, "graph.mermaid", "graph TD");
+    run(&source, &out, &[], 0);
+    let page = read(&out, "01-guide/index.mdx");
+    assert!(
+        page.contains("included in a fence\n<<< missing\n~~~"),
+        "{page}"
+    );
+    assert!(page.contains("~~~~txt title=\"test.txt\"\n~~~\n~~~\n<<< missing\n<!--@include: missing-->\n<Demo /> {literal}\n~~~~"), "{page}");
+    assert!(
+        page.contains("~~~text title=\"graph.mermaid\"\ngraph TD\n~~~"),
+        "{page}"
+    );
+}
+
+#[test]
+fn invalid_includes_and_snippets_never_create_a_destination() {
+    let temp = tempfile::tempdir().unwrap();
+    let source = temp.path().join("source");
+    let out = temp.path().join("out");
+    write(
+        &source,
+        ".vitepress/config.js",
+        "export default {srcDir:'pages'}",
+    );
+    write(&source, "outside.txt", "outside");
+    write(&source, "pages/.hidden", "hidden");
+    write(&source, "pages/node_modules/sample.js", "dependency");
+    write(
+        &source,
+        "pages/_parts/loop.md",
+        "<!--@include: @/index.md-->",
+    );
+    write(&source, "pages/code.js", "// region run\nhello");
+    write(&source, "pages/data", [0, 1, 2]);
+    write(&source, "pages/bad", [255]);
+    for directive in [
+        "<!--@include: ../outside.txt-->",
+        "<!--@include: /outside.txt-->",
+        "<!--@include: @/../outside.txt-->",
+        "<!--@include: @/missing.md-->",
+        "<!--@include: .hidden-->",
+        "<!--@include: _parts/loop.md-->",
+        "<!--@include: code.js#absent-->",
+        "<!--@include: code.js#run-->",
+        "<!--@include: code.js{0,1}-->",
+        "<!--@include: code.js{2,1}-->",
+        "<!--@include: code.js{1,3}-->",
+        "<!--@include: code.js{1}-->",
+        "<!--@include: -->",
+        "<!--@include: code.js",
+        "<<< @/node_modules/sample.js",
+        "<<< @/.hidden",
+        "<<< ../outside.txt",
+        "<<< https://example.test/file",
+        "<<< C:\\file",
+        "<<< data",
+        "<<< bad",
+        "<<< _parts",
+        "<<< code.js#absent",
+        "<<< code.js#run",
+        "<<< code.js{1-999999999}",
+        "<<<",
+    ] {
+        write(
+            &source,
+            "pages/index.md",
+            format!("# Start\n\n{directive}\n"),
+        );
+        for args in [&["--dry-run"][..], &[]] {
+            let message = report(&run(&source, &out, args, 2));
+            assert!(message.contains("index.md"), "{directive}: {message}");
+            assert!(!out.exists(), "{directive}");
+        }
+    }
+}
+
+#[test]
+#[cfg(unix)]
+fn explicit_includes_cannot_traverse_links_in_unscanned_directories() {
+    let temp = tempfile::tempdir().unwrap();
+    let source = temp.path().join("source");
+    let out = temp.path().join("out");
+    write(&source, ".vitepress/config.js", "export default {}");
+    write(temp.path(), "elsewhere/demo", "outside");
+    std::os::unix::fs::symlink(temp.path().join("elsewhere"), source.join("_parts")).unwrap();
+    for directive in [
+        "<<< _parts/demo",
+        "<!--@include: _parts/demo-->",
+        "<<< _parts/../index.md",
+    ] {
+        write(&source, "index.md", format!("# Home\n\n{directive}\n"));
+        run(&source, &out, &[], 2);
+        assert!(!out.exists());
+    }
+}
+
+#[test]
+fn nested_includes_have_depth_and_byte_limits_and_cannot_replace_metadata() {
+    let temp = tempfile::tempdir().unwrap();
+    let source = temp.path().join("source");
+    let out = temp.path().join("out");
+    write(&source, ".vitepress/config.js", "export default {}");
+    write(
+        &source,
+        "index.md",
+        "<!--@include: _parts/0-->\n\n# Page title\n",
+    );
+    for i in 0..31 {
+        write(
+            &source,
+            &format!("_parts/{i}"),
+            format!("<!--@include: ./{}-->", i + 1),
+        );
+    }
+    write(&source, "_parts/31", "---\ntitle: Injected\n---");
+    run(&source, &out, &[], 0);
+    let page = read(&out, "01-guide/index.mdx");
+    assert!(
+        page.starts_with("---\ntitle: \"Page title\"\n---"),
+        "{page}"
+    );
+    write(&source, "_parts/31", "<!--@include: ./32-->");
+    write(&source, "_parts/32", "too deep");
+    let rejected = temp.path().join("rejected");
+    assert!(report(&run(&source, &rejected, &[], 2)).contains("too deeply nested"));
+    let big = fs::File::create(source.join("_parts/large.txt")).unwrap();
+    big.set_len(64 * 1024 * 1024 + 1).unwrap();
+    drop(big);
+    write(&source, "index.md", "# Title\n\n<<< _parts/large.txt\n");
+    assert!(report(&run(&source, &rejected, &["--dry-run"], 2)).contains("byte limit"));
+    assert!(!rejected.exists());
+}

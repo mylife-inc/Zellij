@@ -148,6 +148,11 @@ values = {description = 'Inherited collection description'}
     await write('shared/material.md', nested + '\nShared content is searchable.\n');
     await write('shared/demo.txt', 'excluded text\n# --8<-- [start:run]\n    snippet-run {flag} < input\n# --8<-- [end:run]\n');
     await writeFile(path.join(source, 'docs/index.md'), '\n--8<-- "material.md"\n\n~~~text\n--8<-- "demo.txt:run"\n~~~\n', {flag:'a'});
+  } else if (format === 'vitepress') {
+    await write('docs/_parts/intro.md', '---\ntitle: Omitted metadata\n---\n<!--@include: ./nested.md-->\n\nShared content is searchable.\n');
+    await write('docs/_parts/nested.md', nested);
+    await write('docs/_parts/demo.js', 'excluded text\n// #region run\n  snippet-run {flag} < input\n  [Button](target){ .md-button }\n// #endregion run\n');
+    await writeFile(path.join(source, 'docs/index.md'), '\n<!--@include: @/_parts/intro.md-->\n\n<<< ./_parts/demo.js#run{2 text} [Shared example]\n', {flag:'a'});
   } else {
     await writeFile(path.join(source, 'docs/index.md'), '\n' + nested, {flag:'a'});
   }
@@ -278,6 +283,10 @@ values = {description = 'Inherited collection description'}
     assert.equal(await readFile(path.join(content, 'assets/imported/docs/_reference/chart.svg'), 'utf8'), asset);
   }
   if (format === 'vitepress') {
+    assert(homeIndex.some(entry => entry.text.includes('Shared content is searchable.')));
+    assert(codeBlocks.some(code => code.trimEnd() === 'snippet-run {flag} < input\n[Button](target){ .md-button }'));
+    assert(home.includes('Shared example') && /class="line highlighted">.*\[Button\]/.test(home));
+    assert(!home.includes('Omitted metadata') && !home.includes('excluded text'));
     assert(home.includes('src="/products/docs/_zellij/assets/imported/public/static.svg"'));
     assert.equal(await readFile(path.join(content, 'assets/imported/public/static.svg'), 'utf8'), asset);
   }
@@ -285,7 +294,8 @@ values = {description = 'Inherited collection description'}
     const output = path.join(root, `${variant}-site`);
     execFileSync(zel, ['build', destination, '--target', 'static', '--out', output], { stdio: 'inherit' });
     const html = await readFile(path.join(output, 'guide.html'), 'utf8');
-    if (format === 'mkdocs') {
+    if (format === 'mkdocs' || format === 'vitepress') {
+      if (format === 'vitepress') assert(html.includes('Shared example') && !html.includes('Omitted metadata'));
       assert(html.includes('Shared content is searchable.') && html.includes('snippet-run'));
       assert(!html.includes('excluded text') && !html.includes('demo.txt:run'));
     }

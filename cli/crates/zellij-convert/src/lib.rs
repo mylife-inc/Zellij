@@ -29,6 +29,38 @@ pub mod vitepress;
 
 use camino::{Utf8Path, Utf8PathBuf};
 
+/// Local configuration and include files may be outside normal page discovery.
+/// Check the file type before opening, and enforce the byte bound on the read
+/// too. Callers check ancestor paths and supply their format's error prefix.
+fn read_local_text(
+    path: &Utf8Path,
+    limit: usize,
+    invalid: impl Fn(String) -> zellij_core::Error,
+) -> zellij_core::Result<String> {
+    use std::io::Read;
+
+    let meta = std::fs::symlink_metadata(path).map_err(|e| invalid(format!("{path}: {e}")))?;
+    if !meta.is_file() || zellij_core::site::is_link(&meta) {
+        return Err(invalid(format!("{path}: expected a regular file")));
+    }
+    if meta.len() > limit as u64 {
+        return Err(invalid(format!("{path}: import byte limit exceeded")));
+    }
+    let mut raw = String::new();
+    std::fs::File::open(path)
+        .and_then(|file| {
+            file.take((limit as u64).saturating_add(1))
+                .read_to_string(&mut raw)
+        })
+        .map_err(|e| invalid(format!("{path}: cannot read UTF-8 text: {e}")))?;
+    if raw.len() > limit || raw.contains('\0') {
+        return Err(invalid(format!(
+            "{path}: expected UTF-8 text within the import byte limit"
+        )));
+    }
+    Ok(raw)
+}
+
 // Keep document discovery, emitted slugs, extensionless links and asset
 // exclusion consistent. MkDocs accepts all of these except MDX.
 const MARKDOWN_EXTENSIONS: &[&str] = &["md", "mdx", "markdown", "mdown", "mkdn", "mkd"];
