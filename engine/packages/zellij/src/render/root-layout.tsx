@@ -4,6 +4,7 @@ import { loadZellijRuntime, type ZellijRuntimeOptions } from '../config/runtime'
 import { NavBar } from '../chrome/nav-bar';
 import { Footer } from '../chrome/footer';
 import { Analytics } from '../chrome/analytics';
+import { earlySearchScript } from '../search/early-search';
 import { themeInitScript } from '../chrome/theme-preferences';
 import { THEME_NAMES } from '../config/schema';
 import { emitThemeCss } from '../themes/emit';
@@ -53,6 +54,9 @@ export function createZellijRootLayout(options: ZellijRuntimeOptions = {}) {
               data-themes={config.nav.themeSwitcher ? THEME_NAMES.join(' ') : undefined}
               dangerouslySetInnerHTML={{ __html: themeInitScript }}
             />
+          ) : null}
+          {config.nav.search ? (
+            <script dangerouslySetInnerHTML={{ __html: earlySearchScript }} />
           ) : null}
           <a className="zellij-skip-link" href="#content">
             Skip to content

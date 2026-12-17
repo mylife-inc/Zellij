@@ -97,10 +97,16 @@ defaults to `center`: the product logo/home link and menu form one group centere
 on the viewport. An optional `brand.company` logo sits at the far left, while
 search, theme controls and other utilities stay at the far right. Unequal logo
 and control widths do not shift the centered group. Explicit `nav.align: left`
-remains available. Search opens the search dialog. On mobile, the product home
+remains available. On mobile, the product home
 link remains beside the company mark and the navigation drawer contains the
 complete menu. The optional GitHub destination moves into that drawer on
 mobile, leaving room for both company and product identity.
+
+Set `nav.search: true` in `site.yaml` to enable guide search. Click **Search**
+or press **⌘K** on Mac or **Ctrl+K** on Windows and Linux. In builds after
+`0.2.0-rc.28`, if you open Search while the site is still loading, the dialog
+opens as soon as it is ready. Press **Escape** or **Tab**, or click elsewhere,
+to cancel a pending request. This also works in a rich site opened from disk.
 
 ### Mobile section views
 

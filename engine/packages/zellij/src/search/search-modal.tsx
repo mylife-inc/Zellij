@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
 
 import { useFocusTrap } from '../chrome/hooks';
+import { takeSearchRequest } from './early-search';
 import { loadSearchIndex } from './load-index';
 import type { SearchEntry } from './build-index';
 
@@ -58,6 +59,7 @@ export function SearchModal({ basePath }: { basePath: string }) {
 
     document.addEventListener('keydown', onKeyDown);
     document.addEventListener('click', onTrigger);
+    if (takeSearchRequest()) setOpen(true);
     return () => {
       document.removeEventListener('keydown', onKeyDown);
       document.removeEventListener('click', onTrigger);
