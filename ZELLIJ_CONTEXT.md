@@ -21,6 +21,24 @@ Keep the universal-section design discussion before its implementation and
 provider verification at the end. Preserve original failures and avoid claiming
 that later passing runs prove their cause or establish zero bugs.
 
+**2026-12-16 · Search during page startup**
+
+[PR #310](https://github.com/mylife-inc/Zellij/pull/310) merged as `048a9ebd`
+with the same tree as `6e00dcd7`. Production documentation run `49933311729`
+passed. The public MkDocs tutorial and its search route work in Chromium
+and WebKit after hydration. A separate early-click failure was reproduced
+in both browsers with the external runtime held back. [PR #311](https://github.com/mylife-inc/Zellij/pull/311)
+addresses this in `ce777eb1`. The shell records a pending request on
+search-enabled sites until the normal modal listeners can handle it. HTTP
+and direct-file paths share the fix. The [startup record](specs/zellij-search-startup-2026-12-16.md)
+preserves the original failure and verification boundaries. An unrelated
+WinGet version conflict on updated Windows runners is addressed by
+`a07729b4`. Both native Windows tests report WinGet 1.30.320 and pass
+real install, upgrade, checksum-failure preservation and uninstall checks.
+All 38 executable jobs in `49939790422` passed on the first attempt, with
+564 expected browser cases and no retries or errors. The documentation
+build also passed. No new CLI candidate is part of this change.
+
 **2026-12-16 · MkDocs inheritance, navigation and local snippets**
 
 [PR #310](https://github.com/mylife-inc/Zellij/pull/310) addresses the four
