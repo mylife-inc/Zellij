@@ -597,7 +597,7 @@ when linked. Files beginning with YAML front matter are treated as templates,
 not copied as static assets. `--assets skip` retains asset URLs but still checks
 unsafe paths. Missing or excluded assets are reported.
 
-Liquid expressions, includes, layouts, plugins, theme-supplied configuration,
+In rc.28, Liquid expressions, includes, layouts, plugins, theme-supplied configuration,
 HTML pages and custom Markdown features need manual migration. Config
 merging, glob exclusions or default scopes, forced `include` rules, custom
 collection roots, unsupported permalink placeholders and localization settings
@@ -605,6 +605,56 @@ are rejected before output. Custom layout/include/plugin directory settings
 also require a source copy using the documented defaults. This is a Jekyll 4.x
 documentation subset, not a theme or blog migration. Read the report and build
 the result before publishing. It is available in candidate `0.2.0-rc.28`.
+
+### Import shared Markdown fragments
+
+**Development builds after rc.28.** In `source`, use the configuration from this section and add a page and two fragments.
+
+```md title="guide/start.md"
+---
+title: First steps
+---
+# First steps
+
+{% include welcome.md %}
+```
+
+```md title="_includes/welcome.md"
+Welcome to the handbook.
+
+{% include_relative parts/checklist.txt %}
+```
+
+```text title="guide/parts/checklist.txt"
+1. Open the project.
+2. Check the settings.
+```
+
+```sh
+zel cv ./source --out ./manual --layout site
+zel build ./manual --target file
+```
+
+Search the result for **Welcome to the handbook**. Both steps should appear on
+**First steps**. The editable page contains a snapshot of the shared text.
+
+- `include` reads from `_includes` under the configured `source`.
+  `include_relative` uses the original page directory, even inside another
+  fragment. Links and images resolve from that page too.
+- Use plain, unquoted filenames ending in `.md`, `.markdown`, `.txt`,
+  `.html` or `.htm`. Use trusted fragments without front matter. Ordinary
+  HTML and JSX still need review for MDX compatibility.
+- Includes expand before Markdown parsing, even inside code fences.
+  Use `{% raw %}` and `{% endraw %}` to show a literal example. Simple
+  `comment` blocks are omitted.
+- If a page or fragment requires template variables, parameters, conditionals
+  or other unsupported tags, the importer keeps the page's directives for
+  review. The same applies to `render_with_liquid: false`. No template code
+  runs during conversion.
+- Missing files, excluded or hidden paths, parent traversal, symlinks,
+  junctions and recursive includes stop conversion before output. A dry run
+  applies the same checks. Limits are 32 nested fragments, 10,000 reads
+  and 64 MiB of fragment input per conversion.
 
 ## Hugo imports
 
@@ -683,9 +733,56 @@ manual migration. `--assets skip` retains asset URLs while still checking paths.
 
 Split/environment configuration, modules/mounts, multilingual or versioned
 content, cascades, menus, content adapters, ignore patterns, alternate outputs,
-and unsupported content formats are outside this subset. Shortcodes remain
+and unsupported content formats are outside this subset. In rc.28, shortcodes remain
 literal text with a report. Read the report and build the result before
 publishing. Hugo support is available in candidate `0.2.0-rc.28`.
+
+### Resolve internal shortcode links
+
+**Development builds after rc.28.** A literal `ref` or `relref` used as a
+Markdown link destination becomes a local Zellij link. For example, put
+these pages in the `content` folder of the source tree from this section.
+
+```md title="content/_index.md"
+# Handbook
+
+[Install]({{< ref "/guide/start.md#install" >}})
+[First steps]({{% relref path="/guide/start" %}})
+```
+
+```md title="content/guide/start.md"
+# First steps
+
+## Installation {#install}
+
+Open the project and run the setup command.
+
+[Back to the handbook]({{< relref "/" >}})
+```
+
+```sh
+zel cv ./source --out ./manual --layout site
+zel build ./manual --target file
+```
+
+Open `manual/site/index.html`,
+go to the imported guide and follow **Install**. The link should land
+on **Installation**. The return link goes to the guide root.
+
+- The importer uses the content tree to find the page, including section
+  and leaf bundle indexes. A public `slug` or `url` override does not change
+  the lookup. The destination uses the final Zellij route.
+- Use a leading slash for a content-root path. Relative paths start from
+  the current section or the logical parent of a regular page. For leaf
+  bundles, a path beginning with `../` and carrying a file extension
+  starts from the physical file's directory.
+- An unqualified name falls back to the content root and then to a unique
+  matching page name. Missing, ambiguous and excluded pages stay visible
+  for review. Prefer explicit paths when names repeat.
+- Inline links and reference definitions support both delimiter styles,
+  a single positional path or named `path`, and fragments. Code examples
+  stay literal. Language selection, output-format options, template
+  expressions and custom shortcodes require manual migration.
 
 ## Sphinx imports
 

@@ -94,3 +94,46 @@ search and navigation. These features require a development build after rc.28.
 
 Continue with literal local template includes and internal shortcode links
 before the planned visual work and the joint Markdown/MDX syntax discussion.
+
+## 17 December · Local fragments, links and platform styling
+
+PR #314 covers the last two importer follow-ups from the 16 December
+inventory. At `a110c214`, local includes become snapshots on selected
+pages. The converter checks paths, recursion, depth and aggregate input
+before publishing anything. Internal `ref` and `relref` destinations resolve
+against the content tree before normal route and heading mapping. Unsupported
+expressions remain visible for review. The importer does not run source
+templates or plugins. See the [conversion guide](../examples/zellij-docs/content/02-cli/convert.mdx).
+
+At `30b5643b`, the platform theme draws an original horizon in text-only
+glow heroes. An authored visual, spacing setting or alternate background
+takes precedence. A narrow hero reserves space below the actions, and the
+adjacent statistics use a single column on small screens. The desktop
+menu remains centered. This is a visual interpretation using local
+styles. See the [theme guide](../examples/zellij-docs/content/01-guide/themes.mdx).
+
+### Verification
+
+- Before the importer fix, five new cases failed. All 42 focused tests
+  passed after the fix. The full workspace passed 946 tests with five
+  ignored. Formatting, lint and the rendered conversion suite passed.
+- The two guide examples built as file sites. In both browser engines,
+  search found the nested fragment and internal links reached the explicit
+  heading and returned to the handbook without network requests.
+- The locally compiled file renderer passed the API starter in both
+  browser engines in light and dark modes at ten widths from 320 to
+  1440 pixels. Checks covered layout, overrides, FAQ, mobile menu and
+  navigation. The narrow-screen revision moves the sun clear of the
+  text. No remote artwork is required.
+- Strict documentation checks passed across 61 routes.
+- Documentation run `50160965313` passed validation. Both browsers
+  opened all three new or updated sections through search in the
+  checksum-verified site artifact.
+- CI run `50160965342` passed all 38 executable jobs on the first attempt
+  at `30b5643b`, with one conditional skip. The browser report recorded
+  564 expected results and 181 skips with no unexpected or flaky outcomes
+  and no retries.
+
+The next step is the joint Markdown/MDX syntax discussion before changing
+the universal section. No stable release decision has been made. The
+published candidate remains rc.28.

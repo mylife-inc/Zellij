@@ -505,3 +505,136 @@ fn source_and_asset_symlinks_are_refused() {
         assert!(!o.exists());
     }
 }
+
+#[test]
+fn shortcode_links_resolve_logical_paths_bundles_and_unique_names_before_url_overrides() {
+    let t = tempfile::tempdir().unwrap();
+    let src = t.path().join("site");
+    let out = t.path().join("out");
+    basic(&src);
+    write(
+        &src,
+        "content/guide/_index.md",
+        "# Guide\n\n[Start]({{< ref \"first-steps\" >}})\n",
+    );
+    write(
+        &src,
+        "content/guide/First Steps.md",
+        "---\nslug: old\n---\n# Start\n\n## Test {#my-id}\n",
+    );
+    write(
+        &src,
+        "content/guide/book/index.md",
+        r##"# Book
+
+[Sibling]({{< relref "First Steps.md#my-id" >}})
+[Named]({{% ref path="/guide/first-steps#my-id" %}})
+[Parent]({{< ref "../_index.md" >}})
+[Self]({{< relref "#anchor" >}})
+[Home]({{< ref "/" >}})
+[Outside]({{< relref "/guide/First Steps.md" >}}#my-id)
+[Via definition][start]
+
+[start]: {{< ref "/guide/first-steps" >}}
+
+## Anchor {#anchor}
+"##,
+    );
+    write(
+        &src,
+        "content/_index.md",
+        "# Home\n\n[Book]({{< ref \"book\" >}})\n",
+    );
+    let summary = report(&run(&src, &out, &[], 0));
+    let book = read(&out, "01-guide/guide/book/index.mdx");
+    for s in [
+        "[Sibling](</guide/guide/first-steps#my-id>)",
+        "[Named](</guide/guide/first-steps#my-id>)",
+        "[Parent](</guide/guide>)",
+        "[Home](</guide>)",
+        "[Outside](</guide/guide/first-steps#my-id>)",
+        "[Via definition](</guide/guide/first-steps>)",
+        "#anchor",
+    ] {
+        assert!(book.contains(s), "{s}: {book}");
+    }
+    assert!(!book.contains("relref"), "{book}");
+    assert!(read(&out, "01-guide/index.mdx").contains("[Book](</guide/guide/book>)"));
+    assert!(read(&out, "01-guide/guide/index.mdx").contains("[Start](</guide/guide/first-steps>)"));
+    assert!(
+        !summary.contains("shortcodes and template expressions remain"),
+        "{summary}"
+    );
+}
+
+#[test]
+fn ambiguous_missing_excluded_and_non_html_references_stay_for_review() {
+    let t = tempfile::tempdir().unwrap();
+    let src = t.path().join("site");
+    let out = t.path().join("out");
+    basic(&src);
+    for file in ["a/guide.md", "b/guide.md", "valid.md"] {
+        write(&src, &format!("content/{file}"), "# Guide\n");
+    }
+    write(&src, "content/draft.md", "---\ndraft: true\n---\n# Hidden");
+    write(
+        &src,
+        "content/_index.md",
+        r#"# Home
+
+[OK]({{% relref "valid" %}})
+[Ambiguous]({{< ref "guide" >}})
+[Draft]({{< ref "draft" >}})
+[Missing]({{< ref "unknown" >}})
+[Other]({{< ref path="valid" lang="fr" >}})
+[Escaping]({{< relref "../valid" >}})
+[Unsafe]({{< ref "https://example.test" >}})
+[Composite]({{< ref "valid" >}}/other)
+![Image]({{< ref "valid" >}})
+
+~~~md
+[Literal]({{< ref "valid" >}})
+~~~
+"#,
+    );
+    let msg = report(&run(&src, &out, &[], 0));
+    let home = read(&out, "01-guide/index.mdx");
+    assert!(
+        home.contains("[OK](</guide/valid>)") && home.contains("[Literal]({{< ref \"valid\" >}})"),
+        "{home}"
+    );
+    assert!(
+        home.contains("lang=\"fr\"") && home.matches("/guide/valid").count() == 1,
+        "{home}"
+    );
+    for s in ["ambiguous", "not imported", "not found", "_index.md"] {
+        assert!(msg.contains(s), "{s}: {msg}");
+    }
+    assert!(!out.join("01-guide/draft.mdx").exists());
+}
+
+#[test]
+fn local_refs_in_mixed_case_directories_win_over_root_fallback() {
+    let t = tempfile::tempdir().unwrap();
+    let src = t.path().join("site");
+    let out = t.path().join("out");
+    basic(&src);
+    write(&src, "content/valid.md", "# Other\n");
+    write(&src, "content/Start Here/valid.md", "# Local\n");
+    write(
+        &src,
+        "content/Start Here/first.md",
+        r#"# First
+
+[Local]({{< relref "valid" >}})
+[Root]({{< ref "/valid" >}})
+"#,
+    );
+    run(&src, &out, &[], 0);
+    let page = read(&out, "01-guide/Start Here/first.mdx");
+    assert!(
+        page.contains("[Local](</guide/start-here/valid>)"),
+        "{page}"
+    );
+    assert!(page.contains("[Root](</guide/valid>)"), "{page}");
+}

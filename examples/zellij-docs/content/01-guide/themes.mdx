@@ -51,8 +51,9 @@ and later.
 
 Use `theme: kie` in hosted `content/site.yaml`, or `zel build --theme kie` for
 portable documentation. Portable pages use the same font and palette tokens;
-marketing-section layouts belong to the hosted renderer. Light, dark and system
-modes, theme switching, page theme overrides and reduced motion remain available.
+the rich renderer also supports marketing sections in both file and web builds.
+Light, dark and system modes, theme switching, page theme overrides and reduced
+motion remain available.
 
 To start with a matching platform layout:
 
@@ -66,6 +67,20 @@ terminal example, feature tiles and an FAQ. It contains original sample copy and
 local artwork; edit these before publishing. Theme selection alone does not
 recreate another site's content or application behavior. Zellij keeps its
 centered menu, optional far-left company link and two-level mobile navigation.
+
+**Development builds after rc.28.** The starter's text-only hero draws a
+sunrise with CSS. On narrow screens the sunrise moves below the buttons and
+the statistics stack into a single column. The site needs no remote artwork.
+
+To try it, keep the starter's default hero spacing and glow. To hide the
+sunrise, set `background: default` in `content/sections/home/hero.yaml`.
+Providing your own `visual` or specifying `padding` also removes it. Rebuild
+with a matching development renderer and open the result directly from disk.
+
+```sh
+zel build my-api --target file
+# Open my-api/site/index.html
+```
 
 ## What a theme controls
 

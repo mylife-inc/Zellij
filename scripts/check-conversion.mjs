@@ -153,6 +153,11 @@ values = {description = 'Inherited collection description'}
     await write('docs/_parts/nested.md', nested);
     await write('docs/_parts/demo.js', 'excluded text\n// #region run\n  snippet-run {flag} < input\n  [Button](target){ .md-button }\n// #endregion run\n');
     await writeFile(path.join(source, 'docs/index.md'), '\n<!--@include: @/_parts/intro.md-->\n\n<<< ./_parts/demo.js#run{2 text} [Shared example]\n', {flag:'a'});
+  } else if (format === 'jekyll') {
+    await write('docs/_includes/part.md', nested + '\n{% include_relative text/extra.txt %}\n');
+    await write('docs/text/extra.txt', 'Read the shared guide.\n\n[Shared link](02-Setup/APIReference.md#stable-install)\n');
+    await write('docs/_includes/command.txt', 'echo {flag} < input');
+    await writeFile(path.join(source, 'docs/index.md'), '\n{% include part.md %}\n\n~~~sh\n{% include command.txt %}\n~~~\n', {flag:'a'});
   } else {
     await writeFile(path.join(source, 'docs/index.md'), '\n' + nested, {flag:'a'});
   }
@@ -177,7 +182,7 @@ values = {description = 'Inherited collection description'}
   if (format === 'hugo') {
     const homePath = path.join(source, 'docs/index.md');
     const home = await readFile(homePath, 'utf8');
-    await write('docs/_index.md', home + '\n![Static asset](/manual/static.svg)\n');
+    await write('docs/_index.md', home + '\n![Static asset](/manual/static.svg)\n\n[Local ref]({{< ref "/02-Setup/APIReference.md#stable-install" >}})\n\n[Named relref]({{% relref path="02-setup/apireference" %}})\n');
     await rm(homePath);
     const ref = path.join(source, 'docs/02-Setup/APIReference.md');
     await writeFile(ref, (await readFile(ref, 'utf8')).replace('slug: /Public/API', 'linkTitle: API navigation').replace('...\r\n', '---\r\n').replaceAll('../index.md', '../_index.md'));
@@ -249,6 +254,16 @@ values = {description = 'Inherited collection description'}
     assert(!home.includes('excluded text') && !home.includes('demo.txt:run'));
   }
   assert(homeIndex.some(entry => entry.text.includes('Collapsed source content stays readable and searchable.')));
+  if (format === 'jekyll') {
+    assert(homeIndex.some(entry => entry.text.includes('Read the shared guide.')));
+    assert(home.includes('href="' + referenceUrl + '#stable-install">Shared link</a>'));
+    assert(codeBlocks.some(code => code.trimEnd() === 'echo {flag} < input'));
+    assert(!home.includes('include part.md'));
+  }
+  if (format === 'hugo') {
+    assert(home.includes('href="' + referenceUrl + '#stable-install">Local ref</a>'));
+    assert(home.includes('href="' + referenceUrl + '">Named relref</a>'));
+  }
   if (format === 'docusaurus') {
     assert(home.includes('id="launch"'));
     assert(home.includes('Before &quot;launch&quot; &amp; {setup}'));
@@ -319,6 +334,12 @@ values = {description = 'Inherited collection description'}
     const output = path.join(root, `${variant}-site`);
     execFileSync(zel, ['build', destination, '--target', 'static', '--out', output], { stdio: 'inherit' });
     const html = await readFile(path.join(output, 'guide.html'), 'utf8');
+    if (format === 'jekyll') {
+      assert(html.includes('Read the shared guide.') && html.includes('#stable-install">Shared link</a>'));
+    }
+    if (format === 'hugo') {
+      assert(html.includes('#stable-install">Local ref</a>') && html.includes('">Named relref</a>'));
+    }
     if (format === 'docusaurus') {
       assert(html.includes('data-type="tip"') && html.includes('data-type="warning"'));
       assert(html.includes('Remember the launch checklist.') && html.includes('id="launch"'));
