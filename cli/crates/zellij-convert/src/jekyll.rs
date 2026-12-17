@@ -15,6 +15,7 @@ use std::{
 use walkdir::WalkDir;
 use zellij_core::{Result, files};
 mod config;
+mod includes;
 mod navigation;
 mod sorting;
 mod urls;
@@ -355,18 +356,6 @@ impl Converter for Jekyll {
                     "unpublished or excluded from navigation; not imported",
                 );
             }
-            let mut fence = crate::fences::Fence::default();
-            if metadata
-                .body
-                .lines()
-                .any(|l| !fence.contains(l) && (l.contains("{{") || l.contains("{%")))
-            {
-                report(
-                    &mut unmapped,
-                    &relative,
-                    "Liquid expressions are retained as literal source text and require manual migration",
-                );
-            }
             if metadata.contains("parent")
                 || metadata.contains("nav_order")
                 || metadata.contains("has_children")
@@ -407,11 +396,21 @@ impl Converter for Jekyll {
             &mut unmapped,
         )?;
         let selected: BTreeSet<_> = nav_pages(&nav);
-        let documents: BTreeMap<_, _> = all
+        let mut documents: BTreeMap<_, _> = all
             .iter()
             .filter(|(p, _)| selected.contains(*p))
             .map(|(p, page)| (p.clone(), page.raw.clone()))
             .collect();
+        if includes::expand(
+            &root,
+            &data,
+            &destination,
+            &excludes,
+            &mut documents,
+            &mut unmapped,
+        )? {
+            notes.push("Local includes are snapshots. Edit the converted pages or import again after changing the originals.".into());
+        }
         let tree = DocTree {
             root,
             site_name: string(&settings, "title")?.map(str::to_owned),

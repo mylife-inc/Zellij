@@ -14,6 +14,7 @@ use zellij_core::{Result, files};
 mod config;
 mod data;
 mod navigation;
+mod shortcodes;
 mod urls;
 use data::{active, boolean, invalid, string};
 
@@ -285,17 +286,6 @@ impl Converter for Hugo {
                     "redirect aliases are preserved as metadata only; recreate redirects manually",
                 );
             }
-            let mut fence = crate::fences::Fence::default();
-            if body
-                .lines()
-                .any(|l| !fence.contains(l) && (l.contains("{{") || l.contains("{%")))
-            {
-                note(
-                    &mut unmapped,
-                    path,
-                    "shortcodes and template expressions remain literal text and require manual migration",
-                );
-            }
             pages.insert(
                 path.clone(),
                 Page {
@@ -386,11 +376,12 @@ impl Converter for Hugo {
                 (p.clone(), output)
             })
             .collect();
-        let documents: BTreeMap<_, _> = pages
+        let mut documents: BTreeMap<_, _> = pages
             .iter()
             .filter(|(_, p)| p.published)
             .map(|(p, v)| (p.clone(), v.raw.clone()))
             .collect();
+        let mapped = shortcodes::rewrite(&pages, &mut documents, &mut unmapped)?;
         let tree = DocTree {
             root,
             site_name: string(&config, "title")?.map(str::to_owned),
@@ -428,6 +419,9 @@ impl Converter for Hugo {
             options,
             &mut conversion,
         )?;
+        if mapped {
+            conversion.notes.push("Local ref and relref links were converted to Zellij guide links. Review generated heading fragments.".into());
+        }
         conversion.unmapped.extend(unmapped);
         conversion.notes.push("Hugo was read as data. No Go templates, shortcodes, modules or themes were executed. Navigation is derived from Markdown sections and bundles: weight, date descending, then case-folded link title and source path; theme-specific ordering and locale collation require review. Eligible referenced assets follow the selected import asset policy. Source URL overrides map links to filename-derived Zellij routes; aliases do not generate redirects.".into());
         Ok(conversion)

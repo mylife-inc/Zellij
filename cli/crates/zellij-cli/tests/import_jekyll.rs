@@ -952,3 +952,134 @@ fn collection_unicode_generated_title_needs_explicit_title_for_sorting() {
     run(&source, &out, &[], 0);
     assert_eq!(collection_pages(&out), ["_lessons/éclair"]);
 }
+
+#[test]
+fn local_includes_are_page_relative_even_when_nested_and_never_become_routes() {
+    let temp = tempfile::tempdir().unwrap();
+    let src = temp.path().join("site");
+    let out = temp.path().join("out");
+    write(&src, "_config.yml", "source: docs\n");
+    write(&src, "docs/index.md", page("# Home\n"));
+    write(
+        &src,
+        "docs/guide/install.md",
+        page(
+            "# Install\n\n{% include intro.md %}\n\nAgain: {% include_relative parts/note.txt %}\n\n~~~text\n{% include sample.txt %}\n~~~\n\n{% raw %}{% include missing.md %}{% endraw %}\n{% comment %}{% include missing.md %}{% endcomment %}\n",
+        ),
+    );
+    write(
+        &src,
+        "docs/_includes/intro.md",
+        "## Shared\n\n{% include nested/banner.html %}\n\n{% include_relative parts/note.txt %}",
+    );
+    write(
+        &src,
+        "docs/_includes/nested/banner.html",
+        "<strong>Important</strong>\n\n[Back](../index.md)\n\n![Map](map.svg)",
+    );
+    write(&src, "docs/guide/parts/note.txt", "Page relative.");
+    write(&src, "docs/guide/map.svg", "<svg/>");
+    write(&src, "docs/_includes/sample.txt", "echo {value} < input");
+    write(
+        &src,
+        "docs/draft.md",
+        "---\npublished: false\n---\n{% include missing.md %}",
+    );
+    let msg = report(&run(&src, &out, &["--layout", "site"], 0));
+    let text = read(&out, "content/01-guide/guide/install.mdx");
+    for expected in [
+        "## Shared",
+        "<strong>Important</strong>",
+        "[Back](</guide>)",
+        "![Map](</_zellij/assets/imported/docs/guide/map.svg>)",
+        "echo {value} < input",
+    ] {
+        assert!(text.contains(expected), "{expected}: {text}");
+    }
+    assert_eq!(text.matches("Page relative.").count(), 2, "{text}");
+    assert_eq!(text.matches("include missing.md").count(), 1, "{text}");
+    assert!(!out.join("content/01-guide/_includes").exists());
+    assert!(msg.contains("snapshot"), "{msg}");
+}
+
+#[test]
+fn dynamic_and_disabled_liquid_never_expand_files() {
+    let t = tempfile::tempdir().unwrap();
+    let src = t.path().join("src");
+    write(&src, "_config.toml", "title='Static'\n");
+    write(&src, "_includes/dynamic.md", "{{ include.name }}");
+    for (n, input) in [
+        "---\nrender_with_liquid: false\n---\n# Page\n{% include missing.md %}",
+        "---\n---\n# Page\n{% if false %}{% include missing.md %}{% endif %}",
+        "---\n---\n# Page\n{% comment %}{% comment %}{% endcomment %}{% include missing.md %}{% endcomment %}",
+        "---\n---\n# Page\n{% include {{page.file}} %}",
+        "---\n---\n# Page\n{% include dynamic.md name='Test' %}",
+        "---\n---\n# Page\n{% include dynamic.md %}",
+    ]
+    .iter()
+    .enumerate()
+    {
+        write(&src, "index.md", input);
+        let out = t.path().join(n.to_string());
+        let log = report(&run(&src, &out, &[], 0));
+        assert!(
+            read(&out, "01-guide/index.mdx").contains("include "),
+            "{input}"
+        );
+        assert!(log.contains("Liquid expressions"), "{log}");
+    }
+}
+
+#[test]
+fn broken_local_includes_fail_before_any_writes() {
+    let t = tempfile::tempdir().unwrap();
+    let src = t.path().join("src");
+    let out = t.path().join("out");
+    write(&src, "_config.yml", "exclude: [private]\n");
+    write(&src, "private/part.txt", "hidden");
+    write(&src, "_includes/one.md", "{% include two.md %}");
+    write(&src, "_includes/two.md", "{% include one.md %}");
+    write(&src, "_includes/binary.txt", [255, 0]);
+    write(&src, "_includes/.hidden.txt", "hidden");
+    write(&src, "page.md", page("# Another page"));
+    for target in [
+        "include one.md",
+        "include binary.txt",
+        "include .hidden.txt",
+        "include /abs.md",
+        "include ../page.md",
+        "include_relative private/part.txt",
+        "include_relative PRIVATE/part.txt",
+        "include_relative ../outside.txt",
+        "include_relative page.md",
+        "include missing.md",
+        "include https://example.test/file.txt",
+    ] {
+        write(
+            &src,
+            "index.md",
+            page(&format!("# Home\n\n{{% {target} %}}")),
+        );
+        for args in [&["--dry-run"][..], &[]] {
+            let msg = report(&run(&src, &out, args, 2));
+            assert!(msg.contains("index.md"), "{msg}");
+            assert!(!out.exists());
+        }
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn under_the_includes_directory_symlinks_are_rejected() {
+    let t = tempfile::tempdir().unwrap();
+    let src = t.path().join("src");
+    let out = t.path().join("out");
+    write(&src, "_config.yml", "{}");
+    write(&src, "index.md", page("{% include linked.md %}"));
+    write(t.path(), "outside.md", "outside");
+    fs::create_dir_all(src.join("_includes")).unwrap();
+    std::os::unix::fs::symlink(t.path().join("outside.md"), src.join("_includes/linked.md"))
+        .unwrap();
+    run(&src, &out, &[], 2);
+    assert!(!out.exists());
+}
