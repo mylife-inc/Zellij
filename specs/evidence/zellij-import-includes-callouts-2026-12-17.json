@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "baseline": "8c9b7eafc30ec1ee0f9b214bc7bec7ec356025b0",
+  "combined": {
+    "converterTests": 114,
+    "docsRoutes": 61,
+    "strictDeepCheck": true,
+    "exampleRoutesEach": 3,
+    "offlineRenderer": "0.2.0-rc.28",
+    "fileBrowsers": 2,
+    "networkRequests": 0,
+    "pageErrors": 0,
+    "unchangedSourceTrees": 3,
+    "byteIdenticalConversions": 3,
+    "macOSIntel": {
+      "artifactId": 17134382231,
+      "digest": "sha256:ca843704328223967f37f2c20a6b0c8f1ce0d25c8f907b75ad5aedf5d10f61f5",
+      "tarballSha256": "30d54bf503a99d1d2f7f4d90d098a47714e5ef8c4d611fdfd28c594ec0c8c2d4",
+      "binarySha256": "c2329917460229febd4dfa3f20c68b6f3d92737580d9500935a9f05532542a6a",
+      "emptyPath": true,
+      "offlineChecks": 3
+    },
+    "hostedJobsPassed": 38,
+    "hostedAttempts": 2
+  },
+  "logSha256": {
+    "workspace": "81246110595e0e924a8ec956cb9df746c18df266b1213b53d641818134e3b1c9",
+    "export": "3868bcf74a9e4ffa0b073e957ee3f5a11d200d545c0f378b73a152fa80a64acd",
+    "clippy": "e724ab162e0c12969c4eb2d6c65eaa5b46d649829aded0ca7a6ce97528b23e01",
+    "docs": "4238485df3e50dd1ceb812e83524f55aeaf14ce349ceaa40df9c52f4a4bfde44",
+    "example": "a82e6ff1fe66fd47bba9af70768add3e9094741ce5b5ec25ac6cc71938544fbd",
+    "browser": "8fc183108811134fcbdbfae2130f2dfb92093d7b2d020c41eba3ed904d47ea84",
+    "compare": "03c9bd3d991d358b8be99be95c6f60bc980eae749ca415d65360e033b85c3a2f",
+    "dc-before": "013e2cfada48ba53a623932786147645b241890261be40378747a91bc7ede5c6",
+    "dc-combined": "5f28127ac0a8f86b20d8b0c453b35efd017acbef95c543754f5293c2481ae00a",
+    "dc-workspace": "9bf1f4f645fca212e817dd54bd6b3a42d87f0a69a18c049378e48655cad42b23",
+    "dc-clippy3": "cf98c15f0cc1efa9c73f43b6f8df3dc14bfb1b957c47e89276daa57bb74d5599",
+    "dc-docs": "4238485df3e50dd1ceb812e83524f55aeaf14ce349ceaa40df9c52f4a4bfde44",
+    "dc-sample": "9dd29295bc8e745773f53ca2f5c2995bba5dfe0e2be6585de1e86a4c5bc77344",
+    "dc-browser": "fe43b411aa40dab1f34f3a1e3a747d26dec341aae1c3f35a97213fe9a12b23c1",
+    "dc-export": "df74fa2ebd90242136fa94bf4574aee8ef895a12ccebb0e181cb5b693e4cd39f",
+    "intel": "a4a491f49380081b99c601f8429dc80621839e14d956db0844a09d113fa56d87",
+    "mac": "6f7a0ee0fee6ec206be117eedff1fcd9bf170a0c4cd12765921fe2d39a84a3e6",
+    "final": "0914af5eeb816180ebdf9549e8cd3c196f6a78081075570a07bb82e0f7fdd964",
+    "beforeSharedContent": "a573be096420752cd45ef88d0912dad1cf1b554bfc0ba0f8a7603b4782dbedf5"
+  },
+  "sharedContent": {
+    "implementation": "6e2f4cc34df320185b906803e33f321188110949",
+    "pr": 312,
+    "initialCliTests": {
+      "passed": 10,
+      "failed": 4
+    },
+    "finalLocalCliTests": 15,
+    "workspace": {
+      "passed": 933,
+      "failed": 0,
+      "ignored": 5
+    },
+    "comparison": {
+      "matchingExamples": 9,
+      "normalization": "remove terminal newlines",
+      "referenceVersion": "1.6.4"
+    },
+    "ci": 50085072667,
+    "docsBuild": 50085072651,
+    "browserSuite": {
+      "id": 17131651574,
+      "digest": "sha256:a552b8a9cf2bd8d4821841354aba735781221bc7a6e726962e2d0b9764bbc698",
+      "stats": {
+        "startTime": "2026-12-17T15:13:45.129Z",
+        "duration": 326367.00299999997,
+        "expected": 564,
+        "skipped": 181,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "errors": 0,
+      "retried": []
+    },
+    "merge": "705047bc0cbafee506a22eaa6cc931b55e35690c",
+    "hostedJobsPassed": 38,
+    "hostedAttempts": 2,
+    "retriedJobs": [
+      154458315484,
+      154458320450
+    ]
+  },
+  "callouts": {
+    "implementation": "5073700d622945ef79e26590ad46394424959297",
+    "pr": 313,
+    "initialMetadataTests": {
+      "passed": 9,
+      "failed": 3
+    },
+    "finalLocalMetadataTests": 12,
+    "workspace": {
+      "passed": 939,
+      "failed": 0,
+      "ignored": 5
+    },
+    "ci": 50087023464,
+    "docsBuild": 50087023277,
+    "browserSuite": {
+      "id": 17132541984,
+      "digest": "sha256:d3f0bc2518f1503016f706c3a923e69c86e951ca3130bdecc7c8d4e5ff64f44c",
+      "stats": {
+        "startTime": "2026-12-17T15:23:24.804Z",
+        "duration": 366817.736,
+        "expected": 564,
+        "skipped": 181,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "errors": 0,
+      "retried": []
+    },
+    "retriedJobs": [
+      154453064473
+    ]
+  }
+}

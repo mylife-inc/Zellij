@@ -5,7 +5,7 @@ tests only. Keep third-party project identities, local case studies and delivery
 details out of tracked files, pull requests, release notes, logs and artifacts.
 External test projects are not Zellij deliverables or product backlog.
 
-Last refreshed: **2026-12-16**. Initial review baseline: local `main` at
+Last refreshed: **2026-12-17**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
 
 **2026-12-06: expanded required pre-1.0 work**
@@ -20,6 +20,28 @@ investigation baseline is `c2a56fa`; rc.28 remains the published candidate.
 Keep the universal-section design discussion before its implementation and
 provider verification at the end. Preserve original failures and avoid claiming
 that later passing runs prove their cause or establish zero bugs.
+
+**17 December 2026 · Shared content and callouts**
+
+[PR #311](https://github.com/mylife-inc/Zellij/pull/311) merged as `8c9b7eaf`,
+with the same tree as `d6178ce6`. Production documentation run `49945390160`
+passed. Both browsers verified the early Search click with delayed scripts
+on the published site.
+
+The [import record](specs/zellij-import-includes-callouts-2026-12-17.md)
+covers two findings from the 16 December inventory. [PR #312](https://github.com/mylife-inc/Zellij/pull/312)
+at `6e2f4cc3` expands local Markdown before parsing standalone code snippets.
+[PR #313](https://github.com/mylife-inc/Zellij/pull/313) at `5073700d`
+maps admonitions to editable Zellij callouts. Both transformations run on
+selected pages before emission and reference resolution. They share
+protection for literal examples. The combined workspace passed 939 tests
+with five ignored. All 38 executable hosted jobs passed across two attempts.
+Both offline guide examples passed in two browsers. Neither feature ships
+in rc.28.
+
+Next in importer compatibility are literal local template includes and
+internal shortcode links. Keep the theme pass and joint universal-section
+syntax discussion in the agreed order.
 
 **2026-12-16 · Search during page startup**
 
