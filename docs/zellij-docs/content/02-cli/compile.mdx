@@ -200,6 +200,66 @@ Travel pack
 - These presentation options apply to standalone HTML. PDF keeps the
   document's reading order and original images.
 
+## Build a campaign homepage
+
+Use `campaign: true` with `layout: showcase` in a single Markdown file.
+Start with a full-width opening and follow it with a two-column grid that
+stacks on phones. Save this as `index.md`, put the images and optional
+clips beside it and run `zel html index.md`.
+
+```md
+---
+presentation:
+  layout: showcase
+  campaign: true
+  images:
+    lake.jpg:
+      mobile: lake-tall.jpg
+      ink: light
+      copy: bottom
+      clip: lake.mp4
+      mobileClip: lake-tall.mp4
+---
+::: hero billboard
+## A year by the water
+A field recorder's diary.
+::actions [Hear the recordings :: #recordings]
+
+![Light on the lake :: lake.jpg]
+:::
+
+::: grid promos
+## Recordings
+
+### Marsh
+::actions [Read the notes :: marsh.html]
+
+![Reeds at dawn :: reeds.jpg]
+
+### Coast
+::actions [Read the notes :: coast.html]
+
+![Waves on stone :: waves.jpg]
+:::
+```
+
+Compile the two linked notes separately. Keep each background image in
+its own paragraph. Position the text at the top by default, at the bottom
+with `copy: bottom`, or put the title above the picture and the supporting
+text below with `copy: split`. Use `ink: light` over dark artwork.
+
+Omit both clip fields for stills. A decorative clip plays silently once,
+for up to five seconds, when the section enters view. The image stays
+available if playback fails or the reader prefers reduced motion. Use the
+[film preset](/sections/immersive) for a video that carries information.
+
+Follow the grid with `gallery cinema` for a slideshow and `gallery editorial`
+for a strip of smaller cards. If a widescreen poster includes the title
+in the artwork, set `titleInArt: true` under its image. The heading remains
+available to screen readers and appears over the mobile crop. The cinema
+slideshow starts on first view and stops on manual interaction. Set
+`::behavior motion=none` to disable automatic movement for a section.
+
 ## Keep media portable
 
 Use local inline images such as `![A waveform :: assets/wave.png]`.

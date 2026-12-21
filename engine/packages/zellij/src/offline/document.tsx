@@ -1,3 +1,4 @@
+import { CampaignClip } from '../sections/components/campaign-clip';
 import { lstat, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { Fragment, jsx, jsxs } from 'react/jsx-runtime';
@@ -53,10 +54,10 @@ export async function compileDocument(file: string, format: string, work: string
   const config = siteConfigSchema.parse({ name: result.name, theme: chosenTheme, mode });
   const location = { route: '/', routes: ['/'], basePath: '', target: 'file' as const };
   setFileLocation(location);
-  const body = toJsxRuntime(result.tree, { Fragment, jsx, jsxs, components: mdxComponents() });
+  const body = toJsxRuntime(result.tree, { Fragment, jsx, jsxs, components: { ...mdxComponents(), CampaignClip } });
   const media = new Map<number, [string, Wire]>();
   const tree = await encode(
-    <main className="zellij-prose zel-document" data-layout={layout}>
+    <main className="zellij-prose zel-document" data-layout={layout} data-campaign={result.presentation.campaign || undefined}>
       {body}
     </main>,
     undefined, media,

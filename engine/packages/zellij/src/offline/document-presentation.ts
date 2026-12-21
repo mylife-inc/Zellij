@@ -6,6 +6,10 @@ import { ASSET_PUBLIC_PREFIX } from '../content/paths';
 const art = z
   .object({
     mobile: z.string().min(1).optional(),
+    titleInArt: z.boolean().optional(),
+    copy: z.enum(['top', 'bottom', 'split']).optional(),
+    clip: z.string().min(1).optional(),
+    mobileClip: z.string().min(1).optional(),
     ink: z.enum(['light', 'dark']).optional(),
     colors: z.record(z.string().min(1).max(64), z.string().regex(/^#[\da-f]{6}$/i)).optional(),
   })
@@ -16,10 +20,12 @@ export const presentationSchema = z
     layout: z.enum(['article', 'showcase']).default('article'),
     theme: themeNameSchema.optional(),
     mode: z.enum(['system', 'light', 'dark']).optional(),
+    campaign: z.boolean().default(false),
     navigation: z.boolean().default(false),
     images: z.record(z.string(), art).default({}),
   })
-  .strict();
+  .strict()
+  .refine(value => !value.campaign || value.layout === 'showcase', 'Campaigns require layout: showcase.');
 
 type Presentation = z.infer<typeof presentationSchema>;
 type Media = z.infer<typeof art>;
@@ -76,7 +82,7 @@ function navigation(root: Root) {
 
 /** Resolve alternate artwork through exactly the same local-file policy and
  * shared size budget as the original. Never treat metadata as HTML or CSS. */
-export function presentationMedia(presentation: Presentation, asset: (url: string) => Promise<string>) {
+export function presentationMedia(presentation: Presentation, asset: (url: string, kind?: 'image' | 'video') => Promise<string>) {
   const entries = new Map(Object.entries(presentation.images));
   const used = new Set<string>();
   const pictures: Media[] = [];
@@ -89,7 +95,12 @@ export function presentationMedia(presentation: Presentation, asset: (url: strin
       if (!media) return;
       used.add(key);
       const mobile = media.mobile ? await asset(media.mobile) : undefined;
-      return pictures.push({ ...media, mobile }) - 1;
+      if ((media.clip || media.mobileClip || media.copy || media.titleInArt) && !presentation.campaign)
+        throw new Error('Campaign image settings require campaign: true.');
+      if (media.mobileClip && !media.clip) throw new Error('A mobileClip requires a clip.');
+      const clip = media.clip ? await asset(media.clip, 'video') : undefined;
+      const mobileClip = media.mobileClip ? await asset(media.mobileClip, 'video') : undefined;
+      return pictures.push({ ...media, mobile, clip, mobileClip }) - 1;
     },
     apply(root: Root) {
       if (presentation.navigation) navigation(root);
@@ -104,12 +115,20 @@ export function presentationMedia(presentation: Presentation, asset: (url: strin
         const media = pictures[Number(node.properties.dataArtwork)]!;
         delete node.properties.dataArtwork;
         if (media.ink) node.properties.dataInk = media.ink;
-        const picture = media.mobile
+        if (media.titleInArt) node.properties.dataTitleInArt = 'true';
+        if (media.copy) node.properties.dataCopy = media.copy;
+        let picture = media.mobile
           ? element('picture', {}, [
               element('source', { media: '(max-width: 734px)', srcSet: media.mobile }, []),
               node,
             ])
           : node;
+        if (media.clip) {
+          picture = element('span', { className: ['zel-campaign-media'] }, [
+            picture,
+            element('CampaignClip', { src: media.clip, ...(media.mobileClip && { mobile: media.mobileClip }) }, []),
+          ]);
+        }
         const colors = Object.entries(media.colors ?? {});
         if (!colors.length) return picture;
         if (colors.length > 24) throw new Error('An image can display at most 24 color samples.');

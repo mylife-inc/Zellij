@@ -163,6 +163,18 @@ presentation:
       Buffer.from('phone crop').toString('base64'),
     ])
       expect(tree).toContain(key);
+    await writeFile(path.join(dir, 'intro.mp4'), 'wide clip');
+    await writeFile(path.join(dir, 'intro.webm'), 'narrow clip');
+    const campaign = raw.replace('layout: showcase', 'layout: showcase\n  campaign: true')
+      .replace('ink: light', 'ink: light\n      copy: split\n      clip: intro.mp4\n      mobileClip: intro.webm');
+    const animated = JSON.stringify((await documentTree(file, campaign)).tree);
+    for (const key of ['CampaignClip', 'dataCopy', 'data:video/mp4;base64,', 'data:video/webm;base64,'])
+      expect(animated).toContain(key);
+    await expect(documentTree(file, campaign.replace('campaign: true', 'campaign: false'))).rejects.toThrow(/campaign: true/);
+    await expect(documentTree(file, campaign.replace('layout: showcase', 'layout: article'))).rejects.toThrow(/layout: showcase/);
+    await expect(documentTree(file, campaign.replace('clip: intro.mp4', ''))).rejects.toThrow(/requires a clip/);
+    for (const bad of ['../intro.mp4', 'https://example.com/intro.mp4', 'wide.jpg'])
+      await expect(documentTree(file, campaign.replace('intro.mp4', bad))).rejects.toThrow(/local video/);
     await expect(documentTree(file, raw.replace('small.jpg', '../small.jpg'))).rejects.toThrow(/local image/);
     await expect(documentTree(file, raw.replace('#182233', 'url(no)'))).rejects.toThrow();
     await expect(documentTree(file, raw.replace('wide.jpg:', 'missing.jpg:'))).rejects.toThrow(

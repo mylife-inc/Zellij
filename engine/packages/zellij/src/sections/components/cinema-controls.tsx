@@ -13,10 +13,13 @@ export function CinemaControls({ track, labels, motion }: Props) {
   const [active, setActive] = useState(0);
   const [allowed, setAllowed] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [campaign, setCampaign] = useState(false);
 
   useEffect(() => {
     const node = track.current;
     if (!node) return;
+    const autoplay = !!node.closest('[data-campaign]');
+    setCampaign(autoplay);
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     function syncMotion() {
       setAllowed(!reduced.matches && motion !== 'none');
@@ -27,12 +30,20 @@ export function CinemaControls({ track, labels, motion }: Props) {
       setActive(currentPanel(node, labels.length));
     }
     syncMotion();
+    // Start on first sight only. A pause or manual navigation must persist.
+    const start = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      start.disconnect();
+      if (autoplay && !reduced.matches && motion !== 'none' && !document.hidden) setPlaying(true);
+    });
+    if (autoplay) start.observe(node);
     measure();
     const resize = new ResizeObserver(measure);
     resize.observe(node);
     reduced.addEventListener('change', syncMotion);
     node.addEventListener('scroll', measure, { passive: true });
     return () => {
+      start.disconnect();
       resize.disconnect();
       reduced.removeEventListener('change', syncMotion);
       node.removeEventListener('scroll', measure);
@@ -80,7 +91,7 @@ export function CinemaControls({ track, labels, motion }: Props) {
           </svg>
         </button>
       )}
-      {labels.length <= 8 ? (
+      {labels.length <= (campaign ? 10 : 8) ? (
         labels.map((label, i) => (
           <button
             type="button"
