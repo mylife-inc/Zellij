@@ -1,5 +1,4 @@
-type: card-carousel
-heading: Why teams pick Zellij
+card-carousel: Why teams pick Zellij
 subhead: Everything below ships in the engine.
 link: { label: Browse the guide, href: /guide }
 cardWidth: medium

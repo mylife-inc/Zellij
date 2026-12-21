@@ -1,6 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parse as parseYaml } from 'yaml';
+import { isDeepStrictEqual } from 'node:util';
+import { compactMarkdown, compactYaml } from './compact-sections';
 import { parseFrontmatter } from './frontmatter';
 import { compileSectionSource } from './section-authoring';
 
@@ -162,12 +164,14 @@ export class FolderContentSource implements ContentSource {
       const name = sectionName(relFile);
       try {
         const raw = await readFile(path.join(dir, relFile), 'utf8');
+        const previous = map.get(name);
+        if (previous) throw new ZellijContentError(label + ': duplicate section name also used by ' + previous.sourceFile, label);
         map.set(name, {
           name,
           sourceFile: label,
           raw: /\.mdx?$/i.test(relFile)
             ? await readProseSection(label, raw)
-            : ((await parseYamlString(label, raw)) as Record<string, unknown>),
+            : compactYaml(label, (await parseYamlString(label, raw)) as Record<string, unknown>),
         });
       } catch (err) {
         errors.push(
@@ -324,7 +328,8 @@ export class FolderContentSource implements ContentSource {
   }
 
   /**
-   * Reads every YAML file under `examples/`. These are not part of any page:
+   * A same-name Markdown companion is offered only if both examples validate
+   * to the same section. These examples are not part of any page:
    * they exist so a guide can show a section's source next to what that source
    * renders. Validating them here means a documentation example that no longer
    * parses fails the build, rather than quietly documenting something the
@@ -342,11 +347,24 @@ export class FolderContentSource implements ContentSource {
       try {
         const source = await readFile(path.join(dir, relFile), 'utf8');
         const raw = (await parseYamlString(label, source)) as Record<string, unknown>;
+        const section = validateSection(label, compactYaml(label, raw), message => this.warn(message));
+        const companion = sectionName(relFile) + '.md';
+        const other = path.join(dir, companion);
+        let markdown: string | undefined;
+        if (await exists(other)) {
+          const origin = EXAMPLES_DIR + '/' + companion;
+          markdown = await readFile(other, 'utf8');
+          const alternate = validateSection(origin, await readProseSection(origin, markdown), message => this.warn(message));
+          if (!isDeepStrictEqual(section, alternate)) {
+            throw new ZellijContentError(origin + ' and ' + label + ' must describe the same section.', origin);
+          }
+        }
         examples.push({
           name: sectionName(relFile),
           sourceFile: label,
           source,
-          section: validateSection(label, raw, (message) => this.warn(message)),
+          ...(markdown && { markdown }),
+          section,
         });
       } catch (err) {
         errors.push(
@@ -380,6 +398,13 @@ export class FolderContentSource implements ContentSource {
  */
 async function readProseSection(label: string, raw: string): Promise<Record<string, unknown>> {
   const { data, content } = parseFrontmatter(raw);
+  const compact = compactMarkdown(label, data, content, raw);
+  if (compact) {
+    if (compact.type === 'markdown-prose' && typeof compact.body === 'string') {
+      compact.body = await compileSectionSource(compact.body, label, raw);
+    }
+    return compact;
+  }
   const fm = sectionFrontmatterSchema.safeParse(data ?? {});
   if (!fm.success) throw formatZodError(label, fm.error);
 

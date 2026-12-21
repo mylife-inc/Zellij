@@ -175,3 +175,12 @@ presentation:
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+it('links sibling HTML documents without allowing local file or directory paths', async () => {
+  const { tree } = await documentTree('index.md', '[Next :: chapter-2.html#intro]');
+  expect(JSON.stringify(tree)).toContain('chapter-2.html#intro');
+  for (const url of ['../notes.html', 'files/index.html', 'file:///a.html', 'chapter.md', 'a%2fb.html', 'a.html?x']) {
+    await expect(documentTree('index.md', '[Next](' + url + ')')).rejects.toThrow(/external link/);
+  }
+  await expect(documentTree('book.md', '[Next](chapter.html)', 'unused')).rejects.toThrow(/external link/);
+});

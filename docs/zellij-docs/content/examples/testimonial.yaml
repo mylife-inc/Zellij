@@ -1,11 +1,4 @@
-type: testimonial
-heading: What people say
+testimonial: What people say
 quotes:
-  - quote: We deleted a fortnight of layout work from every new product.
-    author: Dana Whitfield
-    role: Head of Platform, Northwind
-    avatar: assets/example/person-1.png
-  - quote: The build fails when a link breaks, which is the only review I trust.
-    author: Samir Haddad
-    role: Staff Engineer, Globex
-    avatar: assets/example/person-2.png
+  - We deleted a fortnight of layout work from every new product. | Dana Whitfield | Head of Platform, Northwind | assets/example/person-1.png
+  - The build fails when a link breaks, which is the only review I trust. | Samir Haddad | Staff Engineer, Globex | assets/example/person-2.png

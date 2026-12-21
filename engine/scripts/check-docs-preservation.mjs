@@ -16,7 +16,7 @@ const baseline = JSON.parse(await readFile(new URL('../../docs/specs/evidence/ze
 const gallery = (await readdir(new URL('../../docs/zellij-docs/content/03-sections/gallery/', import.meta.url)))
   .filter(name => name.endsWith('.mdx') && name !== 'index.mdx')
   .map(name => '/sections/gallery/' + name.slice(0, -4));
-const addedRoutes = [...new Set([...baseline.new_routes, '/sections/gallery', ...gallery, '/sections/compose', '/sections/authoring', '/sections/interactive', '/sections/products', '/sections/immersive', '/sections/media-accordion', '/cli/books', '/cli/compile', '/guide/quickstart/books', '/guide/quickstart/website-templates'])];
+const addedRoutes = [...new Set([...baseline.new_routes, '/sections/gallery', ...gallery, '/sections/compact', '/sections/compose', '/sections/authoring', '/sections/interactive', '/sections/products', '/sections/immersive', '/sections/media-accordion', '/cli/books', '/cli/compile', '/guide/quickstart/books', '/guide/quickstart/website-templates'])];
 const aliases = JSON.parse(await readFile(new URL('../../docs/specs/evidence/zellij-legacy-heading-aliases-2026-11-02.json', import.meta.url)));
 const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain' };
 const server = createServer(async (req, res) => {
@@ -101,6 +101,37 @@ try {
       assert.match(await example.locator('.zellij-code code').innerText(), /^::: /m, route);
     }
   }
+  await visit('/sections/compact');
+  for (const type of ['feature-grid', 'hero-split']) {
+    const example = page.locator('[data-example="' + type + '"]');
+    await example.getByRole('tab', { name: 'Markdown', exact: true }).click();
+    assert.ok((await example.getByRole('tabpanel').locator('code:visible').innerText()).startsWith('::: ' + type));
+    await example.getByRole('tab', { name: 'YAML', exact: true }).click();
+    assert.ok((await example.getByRole('tabpanel').locator('code:visible').innerText()).startsWith(type + ':'));
+  }
+  let paired = 0;
+  for (const family of ['openers', 'grids', 'narrative', 'proof', 'media']) {
+    await visit('/sections/' + family);
+    for (const example of await page.locator('[data-example]').all()) {
+      const name = await example.getAttribute('data-example');
+      const tab = label => example.getByRole('tab', { name: label, exact: true });
+      const code = example.getByRole('tabpanel').locator('code:visible');
+      await tab('Markdown').click();
+      assert.match(await code.innerText(), new RegExp('^::: (native )?' + name + '( |$)', 'm'));
+      await tab('YAML').click();
+      assert.ok((await code.innerText()).startsWith(name + ':'), name);
+      await tab('Preview').click();
+      paired++;
+    }
+  }
+  assert.equal(paired, 23);
+  await visit('/sections/gallery/billboard');
+  const billboard = page.locator('[data-variant="document"] [data-look="billboard"]');
+  const title = await billboard.locator('.zs-title').boundingBox();
+  const actions = await billboard.locator('.zs-actions').boundingBox();
+  const image = await billboard.locator('img').boundingBox();
+  assert.ok(title.y + title.height <= actions.y && actions.y + actions.height <= image.y,
+    'Billboard copy, actions and illustration must stack');
   await visit('/guide/quickstart');
   const bar = page.locator('.zellij-header .zellij-nav-link:visible');
   assert.deepEqual((await bar.allTextContents()).map(s => s.trim()), ['Why Zellij', 'Quickstart', 'Guide', 'Reference']);

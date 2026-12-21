@@ -962,6 +962,42 @@ describe('examples/', () => {
   });
 });
 
+describe('compact section files', () => {
+  it('merges page presentation overrides after decoding Markdown, MDX and YAML', async () => {
+    const { site, warnings } = await loadWithWarnings({
+      'site.yaml': SITE,
+      'pages.yaml': '- name: home\n  sections: [intro, { section: tools, background: inverted }, questions]\n',
+      'sections/intro.mdx': '::: hero-split gradient\n# Hello\n```terminal\nzel build\n```\n:::',
+      'sections/tools.md': '---\nbackground: tinted\n---\n::: feature-grid\n## Tools\n- pin | Read | Learn more | /\n:::',
+      'sections/questions.yaml': 'faq: Help\nitems:\n  - Where? | Here.',
+    });
+    expect(warnings).toEqual([]);
+    expect(site.pages[0]?.sections).toMatchObject([
+      { type: 'hero-split', headline: 'Hello', titleGradient: ['accent', 'fg'] },
+      { type: 'feature-grid', heading: 'Tools', background: 'inverted', items: [{ href: '/' }] },
+      { type: 'faq', items: [{ question: 'Where?', answer: 'Here.' }] },
+    ]);
+  });
+
+  it('reports the original source line including front matter', async () => {
+    await expect(load({
+      'site.yaml': SITE, 'pages.yaml': ONE_PAGE,
+      'sections/hero.md': '---\nid: hello\n---\n\n::: hero-split\n# Hello\n::actions broken\n:::',
+    })).rejects.toThrow(/sections\/hero.md:7:/);
+  });
+
+  it('rejects ambiguous names and mismatched examples', async () => {
+    await expect(load({
+      'site.yaml': SITE, 'pages.yaml': ONE_PAGE,
+      'sections/hero.md': 'Hello', 'sections/hero.yaml': HERO,
+    })).rejects.toThrow(/duplicate section name/);
+    await expect(load({
+      'site.yaml': SITE, 'pages.yaml': ONE_PAGE, 'sections/hero.yaml': HERO,
+      'examples/one.yaml': HERO, 'examples/one.md': '::: native hero\n# Goodbye\n:::',
+    })).rejects.toThrow(/must describe the same section/);
+  });
+});
+
 describe('Markdown section authoring', () => {
   it('normalizes guides and prose sections before link checks and search indexing', async () => {
     const contentDir = await materialize({

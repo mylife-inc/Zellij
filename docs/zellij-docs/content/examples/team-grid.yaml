@@ -1,13 +1,11 @@
-type: team-grid
-heading: Who builds it
+team-grid: Who builds it
 columns: 3
 people:
   - name: Ada Okonjo
     role: Engineering
     bio: Built the section registry twice — once to learn what it should be.
     photo: assets/example/person-1.png
-    links:
-      - { label: Writing, href: /guide }
+    links: "[Writing :: /guide]"
   - name: Idris Bello
     role: Design
     bio: Owns the token system, and the argument that ended it.

@@ -1,7 +1,6 @@
-type: stats-band
-heading: By the numbers
+stats-band: By the numbers
 stats:
-  - { value: 19, label: Section types }
-  - { value: 10, label: Themes }
-  - { value: 30, label: Lines in a wrapper app, prefix: "<" }
-  - { value: 0, label: Runtime dependencies you add }
+  - 25 | Section types
+  - 17 | Themes
+  - 30 | Lines in a wrapper app | <
+  - 0 | Runtime dependencies you add

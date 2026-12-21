@@ -89,8 +89,11 @@ export async function documentMarkup(file: string, raw: string, assets: Document
     } else if (node.type.startsWith('mdx') || node.type === 'html') {
       throw new Error(at + 'Expressions, imports, exports and raw HTML are not supported.');
     } else if (node.type === 'link' || node.type === 'definition') {
-      if (!/^(?:https?:\/\/|mailto:|tel:|#)/i.test(node.url) || /[\u0000-\u0020]/.test(node.url)) {
-        throw new Error(at + 'Use a fragment or an external link: ' + node.url);
+      // Standalone pages can form a small offline site. No directories, protocols,
+      // arbitrary local files, query strings or encoded path separators.
+      const sibling = !print && /^[a-z0-9][a-z0-9_-]*\.html(?:#[a-z0-9_-]+)?$/i.test(node.url);
+      if (!sibling && (!/^(?:https?:\/\/|mailto:|tel:|#)/i.test(node.url) || /[\u0000-\u0020]/.test(node.url))) {
+        throw new Error(at + 'Use a fragment or an external link' + (print ? '' : ' or a sibling HTML page') + ': ' + node.url);
       }
       if (node.url.startsWith('#')) links.add(decodeURIComponent(node.url.slice(1)));
     } else if (node.type === 'imageReference') {

@@ -11,6 +11,24 @@ do not include single-document compilation.
 For a complete photo and film tour with scroll effects, follow the
 [immersive product story tutorial](/sections/immersive).
 
+## Link a few HTML pages
+
+Keep the HTML files in the same folder. In `index.md` write
+`[Read the field guide :: field-guide.html]`. In `field-guide.md` write
+`[Home :: index.html]`. Compile each page once.
+
+```sh
+zel html index.md
+zel html field-guide.md
+```
+
+Double-click `index.html` and follow the link. Move the two HTML files
+together. Sibling names use letters, digits, underscores and hyphens and
+start with a letter or digit. A fragment such as `field-guide.html#gear`
+is optional. The compiler doesn't open the target or check whether it exists.
+Use this shortcut for HTML only. For a shared menu, site search or reusable
+[section files](/sections/compact), build a site with `zel build`.
+
 ## Write one document
 
 Save this as `chapter.md`. You can work in an empty folder. There is no
@@ -188,7 +206,7 @@ Use local inline images such as `![A waveform :: assets/wave.png]`.
 Paths start in the input file's folder. Use real files in that folder or
 its subfolders. Parent paths, symbolic links, absolute paths and remote
 media fail the build. Use heading fragments and external HTTP, HTTPS,
-email or telephone links. The compiler never collects adjacent chapters.
+email or telephone links. HTML can also link to a sibling HTML page. The compiler never collects adjacent chapters.
 
 - Both formats support PNG and JPEG images. Use these for a shared source.
 - HTML also supports SVG, GIF, WebP and AVIF images, local MP4 or WebM
