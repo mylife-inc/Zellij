@@ -40,6 +40,28 @@ mode switching, 14 homepage links, navigation and theme persistence in
 Chromium and WebKit. The two focused browser regressions passed without
 retries. These are local checks, independent of native package CI.
 
+### rc.29 package retest and browser evidence
+
+The final Intel Mac package at `eb7e0be5` passed the standalone acceptance
+suite, including 12 interrupted downloads, invalid cache rejection and
+recovery of watched previews. A fresh export of the Git-tracked content
+with an empty executable path passed the same two-browser homepage checks.
+The header/theme suite passed 87 tests with retries disabled and 80
+project-specific skips. Workspace type checks, schema regeneration, the
+720 engine tests, Rust formatting and Clippy passed.
+
+[Ubuntu book evidence](https://github.com/mylife-inc/Zellij/actions/runs/50857798656/job/156971720702)
+records a WebKit click timeout before following a custom equation reference
+with scripts disabled at 390 × 900. The URL had changed and the link
+resolved, then the browser reported an unstable element. At capture the
+document and fonts had loaded and the link was visible. The initial motion
+or subsequent stall was not proven locally. Twelve unmodified repetitions
+and a separate 50-navigation layout probe did not reproduce it.
+`2568369c` extends the final fragment readiness check to all four crossings.
+Keep the real clicks, expected destinations and existing timeout.
+Twelve repetitions and the full local book test passed after this change.
+Verify the Linux runner separately before publication.
+
 ## Campaign documents and reading order · 2026-12-21
 
 The renderer after rc.28 supports responsive campaign pages (`fbfa36a0`).
