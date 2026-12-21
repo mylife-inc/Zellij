@@ -13,7 +13,7 @@ or [section reference](zellij-docs/content/03-sections), including the
 Run these commands from the repository root with the Node version in
 [.nvmrc](../.nvmrc). Install dependencies once with `npm ci`.
 The root npm workspace shares one lockfile and `node_modules/` across the
-engine, documentation app, example apps, artwork tools and browser tests.
+engine, documentation app, artwork tools and browser tests.
 These siblings resolve packages from the root. A Rust-only CLI build uses
 Cargo and does not require this install.
 
@@ -47,7 +47,7 @@ for publication and rollback.
 
 | Directory | Contents |
 | --- | --- |
-| [examples](examples) | Separate sites and shared artwork utilities |
+| `examples/` | Optional local sites, excluded from Git, npm workspaces and Docker builds |
 | [specs](specs) | Design decisions, audit history and release evidence |
 | [tests/page-studies](tests/page-studies) | Single-page Markdown fixtures and browser checks |
 | [ZELLIJ_CONTEXT.md](ZELLIJ_CONTEXT.md) | Architecture, implementation history and current paths |

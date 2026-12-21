@@ -14,6 +14,7 @@ engine/docker
 engine/.local
 engine/dist
 docs/specs
+docs/examples
 docs/zellij-docs/site
 docs/zellij-docs/.build
 docs/zellij-docs/public/_zellij

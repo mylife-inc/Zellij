@@ -5,7 +5,7 @@ dist/
 *.tsbuildinfo
 
 # Zellij copies content assets here during the sync step (see spec §13.4)
-docs/examples/*/public/_zellij/
+engine/tests/browser/public/_zellij/
 docs/zellij-docs/public/_zellij/
 
 .DS_Store
@@ -18,11 +18,8 @@ coverage/
 test-results/
 playwright-report/
 engine/packages/zellij/dist/
-# PayOS guide pages are converted from MkDocs sources by scripts/convert-docs.mjs.
-# The sidebars and the hand-written index are not, so they stay tracked.
-docs/examples/payos/content/01-guide/*.mdx
-!docs/examples/payos/content/01-guide/index.mdx
-docs/examples/payos/content/02-using-payos/*.mdx
+# Local, unpublished examples stay out of distribution.
+/docs/examples/
 
 # Rust build output
 cli/target/

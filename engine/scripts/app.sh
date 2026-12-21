@@ -44,13 +44,13 @@ Zellij development commands
   Checking
     zcheck              Everything CI runs, in CI's order
     ztest               Unit tests, engine and CLI
-    ze2e                The showcase end-to-end suite
+    ze2e                The browser end-to-end suite
     zschema             Regenerate the CLI's embedded schema
     zdrift              Fail if the embedded schema has fallen behind
     zuncommitted [dir]  Files a fresh clone would not have. CI builds from a clone.
 
   Running
-    zdev <example>      Development server for showcase | docs | payos
+    zdev                Documentation development server
     zdocs               Zellij's own documentation site
 
   Images
@@ -127,7 +127,7 @@ ztest() {
     (cd "$ZELLIJ_ROOT/cli" && cargo test --workspace)
 }
 
-ze2e() { (cd "$ZELLIJ_ROOT/docs/examples/showcase" && npm run build && npx playwright test); }
+ze2e() { (cd "$ZELLIJ_ROOT/engine/tests/browser" && npm run build && npx playwright test); }
 
 # Files on disk that a fresh clone would not have.
 #
@@ -136,11 +136,9 @@ ze2e() { (cd "$ZELLIJ_ROOT/docs/examples/showcase" && npm run build && npx playw
 # every local check and fails in the pipeline — with an error about missing
 # pages that is impossible to reproduce, because reproducing it locally uses
 # the very files that are missing.
-#
-# That happened: four payos guide pages are generated from MkDocs sources and
-# gitignored, and the base image smoke test built from that folder.
+# Use the self-contained browser fixture for smoke checks.
 zuncommitted() {
-  local dir="${1:-docs/examples/showcase/content}"
+  local dir="${1:-engine/tests/browser/content}"
   local ignored
 
   # Operating-system litter is excluded. It is ignored for good reason, CI
@@ -174,14 +172,10 @@ zcheck() {
 # ------------------------------------------------------------------ running
 
 zdev() {
-  local example="${1:-showcase}"
-  local dir="$ZELLIJ_ROOT/docs/examples/$example"
-  [ "$example" != zellij-docs ] || dir="$ZELLIJ_ROOT/docs/zellij-docs"
-  [ -d "$dir" ] || _zdie "No example called $example" || return 1
-  (cd "$dir" && npm run dev)
+  (cd "$ZELLIJ_ROOT/docs/zellij-docs" && npm run dev)
 }
 
-zdocs() { zdev zellij-docs; }
+zdocs() { zdev; }
 
 # ------------------------------------------------------------------- images
 
@@ -228,7 +222,7 @@ zimage-push() {
 }
 
 zsite() {
-  local content="${1:-docs/examples/payos/content}"
+  local content="${1:-docs/zellij-docs/content}"
   local tag="${2:-zellij-site:local}"
   local features="${3:-}"
 
@@ -491,7 +485,7 @@ zdoctor() {
 
 zclean() {
   _zsay "Removing build output"
-  rm -rf "$ZELLIJ_ROOT"/docs/zellij-docs/{.next,out} "$ZELLIJ_ROOT"/docs/examples/*/.next "$ZELLIJ_ROOT"/docs/examples/*/out \
+  rm -rf "$ZELLIJ_ROOT"/docs/zellij-docs/{.next,out} "$ZELLIJ_ROOT"/engine/tests/browser/{.next,out} \
          "$ZELLIJ_ROOT"/engine/packages/zellij/dist "$ZELLIJ_ROOT"/cli/target
 }
 

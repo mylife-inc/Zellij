@@ -48,7 +48,7 @@ try {
     await writeFile(path.join(app, name), text);
   }
   await mkdir(path.join(app, 'docs/assets'));
-  await copyFile(path.join(repo, 'docs/examples/showcase/content/assets/og.png'), path.join(app, 'docs/assets/og.png'));
+  await copyFile(path.join(repo, 'engine/tests/browser/content/assets/og.png'), path.join(app, 'docs/assets/og.png'));
   await copyFile(path.join(repo, 'engine/scripts/fixtures/template.mp4'), path.join(app, 'docs/assets/demo.mp4'));
   execFileSync(process.execPath, [cli, 'prepare', '--content', './docs'], { cwd: app, env, stdio: 'inherit' });
   execFileSync(process.execPath, [next, 'build', ...(process.env.ZELLIJ_TEST_WEBPACK ? ['--webpack'] : [])], { cwd: app, env, stdio: 'inherit' });
@@ -190,7 +190,7 @@ try {
       await context.tracing.stop();
     } catch (error) {
       if (context) {
-        const artifacts = path.join(repo, 'docs/examples/showcase/test-results');
+        const artifacts = path.join(repo, 'engine/tests/browser/test-results');
         await mkdir(artifacts, { recursive: true });
         await context.tracing.stop({ path: path.join(artifacts, `basepath-${name}.zip`) });
       }

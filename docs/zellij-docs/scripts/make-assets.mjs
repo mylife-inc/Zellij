@@ -17,8 +17,8 @@ import {
   gradientFill,
   resize,
   trim,
-} from '../../examples/tools/image.mjs';
-import { PALETTES, field as tilework, wordmark } from '../../examples/tools/zellij-pattern.mjs';
+} from '../../../engine/scripts/artwork/image.mjs';
+import { PALETTES, field as tilework, wordmark } from '../../../engine/scripts/artwork/zellij-pattern.mjs';
 
 const root = path.resolve(import.meta.dirname, '..', 'content', 'assets');
 const brand = path.join(root, 'brand');

@@ -24,10 +24,11 @@ const preserved = async content => {
   return result;
 };
 try {
-  for (const name of ['showcase', 'zellij-docs', 'codeseal-docs']) {
+  for (const source of ['engine/tests/browser', 'docs/zellij-docs']) {
+    const name = path.basename(source);
     const site = path.join(root, name);
     const content = path.join(site, 'content');
-    await cp(path.resolve(name === 'zellij-docs' ? 'docs' : 'docs/examples', name, 'content'), content, { recursive: true });
+    await cp(path.resolve(source, 'content'), content, { recursive: true });
     await writeFile(path.join(site, 'zel.yaml'), 'version: 1\nrenderer: hosted\n');
     const before = await preserved(content);
     const beforeYaml = await yamlValues(content);
