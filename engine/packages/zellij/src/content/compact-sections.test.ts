@@ -13,6 +13,16 @@ const validate = (raw: Record<string, unknown>) => validateSection('band', raw, 
   throw new Error(message);
 });
 
+it('checks alternate hero art and separated showcase copy on the home page', async () => {
+  const home = (await new FolderContentSource({ contentDir: docs }).listPages()).find(page => page.name === 'home')!;
+  expect(home.sections[0]).toMatchObject({
+    type: 'hero', visualStyle: 'stage', visual: expect.any(String), visualDark: expect.any(String),
+    alt: expect.stringMatching(/book/i),
+  });
+  expect(home.sections[1]).toMatchObject({ type: 'promo-grid', layout: 'showcase', items: [{ width: 'full' }] });
+  expect(home.sections[2]).toMatchObject({ type: 'promo-grid', layout: 'showcase', items: [{ width: 'half' }, { width: 'half' }] });
+});
+
 it('round trips the entire catalog through both compact entry points without losing options', async () => {
   const kinds = registeredSectionTypes();
   expect(kinds.length).toBeGreaterThanOrEqual(25);

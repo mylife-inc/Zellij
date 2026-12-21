@@ -364,6 +364,22 @@
   text-underline-offset: 4px;
 }
 
+/* Product stages keep both actions visually distinct on a quiet ground. */
+:scope[data-zellij-theme='cupertino'] .zellij-hero-stage .zellij-hero-subhead {
+  font-size: clamp(1.3rem, 2.2vw, 1.875rem);
+  letter-spacing: -.025em;
+}
+:scope[data-zellij-theme='cupertino'] .zellij-hero-stage .zellij-button[data-style='ghost'] {
+  border-color: currentColor;
+  padding-inline: 1.3rem;
+}
+:scope[data-zellij-theme='cupertino'] .zellij-hero-stage .zellij-button[data-style='ghost']:hover {
+  text-decoration: none;
+  background: var(--zellij-accent);
+  border-color: var(--zellij-accent);
+  color: var(--zellij-accent-fg);
+}
+
 /* Filled, borderless cards on the grey surface — no outlines anywhere. */
 :scope[data-zellij-theme='cupertino'] .zellij-feature-card,
 :scope[data-zellij-theme='cupertino'] .zellij-pricing-card {

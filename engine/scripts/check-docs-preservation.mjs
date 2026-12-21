@@ -18,7 +18,7 @@ const gallery = (await readdir(new URL('../../docs/zellij-docs/content/03-sectio
   .map(name => '/sections/gallery/' + name.slice(0, -4));
 const addedRoutes = [...new Set([...baseline.new_routes, '/sections/gallery', ...gallery, '/sections/compact', '/sections/compose', '/sections/authoring', '/sections/interactive', '/sections/products', '/sections/immersive', '/sections/media-accordion', '/cli/books', '/cli/compile', '/guide/quickstart/books', '/guide/quickstart/website-templates'])];
 const aliases = JSON.parse(await readFile(new URL('../../docs/specs/evidence/zellij-legacy-heading-aliases-2026-11-02.json', import.meta.url)));
-const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain' };
+const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain' };
 const server = createServer(async (req, res) => {
   try {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
@@ -218,6 +218,30 @@ try {
     for (const { id, margin } of margins) assert(margin > 0, `${route}#${id}: sticky-header offset missing`);
   }
   await visit('/');
+  const stage = page.locator('.zellij-hero-stage');
+  assert.equal(await stage.locator('h1').innerText(), 'Zellij');
+  const checkArt = async (name) => {
+    const art = stage.locator('img:visible');
+    assert.equal(await art.count(), 1);
+    assert.ok((await art.getAttribute('src')).includes('/home/' + name + '.webp'));
+    await art.evaluate(image => image.decode());
+  };
+  for (const colorScheme of ['dark', 'light']) {
+    await page.emulateMedia({ colorScheme });
+    await checkArt(colorScheme === 'dark' ? 'book-night' : 'book');
+  }
+  const tiles = page.locator('#themes .zellij-promo-tile');
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 850 });
+    const [left, right] = await tiles.evaluateAll(nodes => nodes.map(node => {
+      const copy = node.querySelector('.zellij-promo-copy').getBoundingClientRect();
+      const art = node.querySelector('.zellij-promo-media').getBoundingClientRect();
+      return { x: node.parentElement.offsetLeft, top: node.parentElement.offsetTop, separate: art.top >= copy.bottom };
+    }));
+    assert(left.separate && right.separate, 'Showcase copy overlaps its artwork');
+    assert(width < 900 ? left.x === right.x && left.top < right.top : left.x < right.x && left.top === right.top);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
   assert(await page.locator('a[href="https://github.com/mylife-inc/Zellij"]').count() > 0);
   assert.equal(await page.locator('a[href="https://github.com/shebka/zellij"]').count(), 0);
   await page.locator('[data-zellij-search-trigger]').first().click();

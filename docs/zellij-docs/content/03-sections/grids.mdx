@@ -72,6 +72,35 @@ to stay legible across it. `scrim` darkens the image behind the copy — `0` for
 flat artwork you chose to be quiet, up to about `0.4` for a photograph.
 </Callout>
 
+For a product launch, set `layout: showcase` in the development renderer
+after rc.28. The caption and actions get their own row above the complete
+image. The grid spans the page. Use wide 5∶2 artwork for full tiles and
+7∶4 for half tiles. Set `tone` to `light` for white artwork or `dark` for black.
+Use the default `overlay` layout to place words over a photo with `align`,
+`focus`, `height` and `scrim`.
+
+```md title="sections/highlights.md"
+---
+layout: showcase
+padding: none
+gap: tight
+---
+
+::: promo-grid
+### Nineteen themes.
+::image assets/home/glazes.webp
+::alt Ceramic stars in a spectrum of glazes
+::options width=half tone=light
+::links [Explore themes :: /guide/themes]
+
+### Your next book.
+::image assets/home/editions.webp
+::alt Three illustrated book covers
+::options width=half tone=light
+::links [Start a book :: /guide/quickstart/books]
+:::
+```
+
 ## pricing-table
 
 One to four tiers.

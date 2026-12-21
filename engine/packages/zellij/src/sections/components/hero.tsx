@@ -7,7 +7,11 @@ import { Parallax } from '../../motion/scroll-stage';
 export function Hero({ section, site, defaultMotion }: SectionProps<HeroSection>) {
   const motion = section.motion ?? defaultMotion;
   const { basePath } = site.config;
-  const hasVisual = Boolean(section.visual);
+  const visual = section.visual ?? section.visualDark;
+  const hasVisual = Boolean(visual);
+  const stage = section.visualStyle === 'stage';
+  const hasAlternate = Boolean(section.visual && section.visualDark);
+  const ratio = stage ? '5 / 2' : '16 / 9';
 
   return (
     <SectionShell
@@ -16,7 +20,7 @@ export function Hero({ section, site, defaultMotion }: SectionProps<HeroSection>
       padding={section.padding}
       {...(section.id ? { id: section.id } : {})}
       motion={motion}
-      className="zellij-hero"
+      className={stage ? 'zellij-hero zellij-hero-stage' : 'zellij-hero'}
       full={section.visualStyle === 'full-bleed'}
     >
       <div
@@ -53,23 +57,33 @@ export function Hero({ section, site, defaultMotion }: SectionProps<HeroSection>
         </div>
       </div>
 
-      {section.visual ? (
+      {visual ? (
         <Reveal
           motion={motion}
           index={4}
           className={`zellij-hero-visual zellij-hero-visual-${section.visualStyle}`}
         >
           {/* Gentle parallax under `expressive`; inert otherwise. */}
-          <Parallax motion={motion} className="zellij-hero-parallax">
+          <Parallax motion={motion} className={hasAlternate ? 'zellij-hero-parallax zellij-hero-pair' : 'zellij-hero-parallax'}>
             <SectionImage
               basePath={basePath}
-              src={section.visual}
-              alt=""
-              ratio="16 / 9"
+              src={visual}
+              alt={section.alt ?? ''}
+              ratio={ratio}
               // The hero image is the LCP element on most landing pages.
               priority
               sizes="(max-width: 900px) 100vw, 1100px"
             />
+            {section.visual && section.visualDark ? (
+              <SectionImage
+                basePath={basePath}
+                src={section.visualDark}
+                alt={section.alt ?? ''}
+                className="zellij-hero-dark"
+                ratio={ratio}
+                sizes="(max-width: 900px) 100vw, 1100px"
+              />
+            ) : null}
           </Parallax>
         </Reveal>
       ) : null}
