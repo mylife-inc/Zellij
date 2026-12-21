@@ -5,8 +5,43 @@ tests only. Keep third-party project identities, local case studies and delivery
 details out of tracked files, pull requests, release notes, logs and artifacts.
 External test projects are not Zellij deliverables or product backlog.
 
-Last refreshed: **2026-12-20**. Initial review baseline: local `main` at
+Last refreshed: **2026-12-21**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
+
+## Compact section files and workspace layout · 2026-12-21
+
+The npm workspaces are the engine package, the documentation app and the
+synthetic [browser tests](../engine/tests/browser). The shared artwork helpers
+live in [engine/scripts/artwork](../engine/scripts/artwork). Root development,
+build and start commands select the documentation app. Keep optional local
+sites in `docs/examples/` outside Git, Docker, the npm workspace and publishing
+jobs. Build release smoke images with the browser fixture content.
+
+[Compact section files](zellij-docs/content/03-sections/compact.mdx) enter
+through [FolderContentSource](../engine/packages/zellij/src/content/folder-source.ts).
+The [normalizer](../engine/packages/zellij/src/content/compact-sections.ts)
+expands either shorthand to the registered section object before presentation
+overrides and schema validation. Keep explicit `type:` YAML unchanged. In
+Markdown, reserve plain `hero` and `gallery` for the universal block parser.
+Use `::: native hero` and `::: native gallery` for their catalog equivalents.
+The 23 original section examples have checked Markdown and YAML tabs.
+Add or change both companions together. A plain standalone HTML document
+can now link to a sibling HTML filename. Keep the PDF link policy separate.
+
+This work requires a matching development renderer after rc.28. Named
+section files used by the rich site renderer are distinct from prose blocks
+in guides or single-document compilation. Portable and book output,
+universal preset YAML, theme work, diagnostics and candidate packaging
+remain in the [roadmap](specs/zellij-pre-1.0-roadmap-2026-12-06.md).
+
+Local changes `a41b39f3` (workspaces) and `28fd3a9f` (section files and
+offline navigation) passed 701 engine tests, workspace type checks,
+workflow lint and formatter round trips. The focused content-model and
+section browser suites passed 84 cases with 12 skipped. Both documentation
+builds passed preview and source-tab checks for all 23 pairs. The hosted
+build retained 46 baseline routes and 282 original heading IDs and verified
+59 additional routes. A synthetic offline `zel build` produced identical
+rendered text with the hero and grid exchanged between YAML, MD and MDX.
 
 ## Repository layout and documentation review · 2026-12-20
 
@@ -14,7 +49,7 @@ Use [the documentation map](README.md) for current paths. The root contains
 three source directories. `cli/` holds Rust and the template catalog.
 `engine/` holds the library, shared build scripts, Dockerfiles and ignored
 build outputs. `docs/` holds this context, specifications, the documentation
-site, example workspaces and page tests. npm resolves the workspaces from
+site, optional local examples and page tests. npm resolves the workspaces from
 the repository root. Source the maintainer commands from `engine/scripts/app.sh`.
 
 Edit [the actual site](zellij-docs/content) for every documentation change.
@@ -27,8 +62,8 @@ Dated records below retain the commands and inventories used at the time.
 
 **2026-12-20 · Navigation, gallery and guide styling**
 
-The project root is the npm workspace for the engine, the documentation
-app, three example sites and shared tools. They use one lockfile and a
+The project root was the npm workspace for the engine, the documentation
+app, three example sites and shared tools. They used one lockfile and a
 shared ignored dependency directory. Rust development uses `cli/Cargo.toml`.
 The docs bar has Why Zellij, Quickstart, Guide and Reference. A local menu
 can extend a drawer and column by name. The longest matching route wins
@@ -5055,9 +5090,9 @@ it does not replace this architectural and development-status context.
 | `engine/docker/base.Dockerfile` | Distributable wrapper/engine builder image |
 | `engine/scripts/install.sh`, `engine/scripts/publish.sh` | POSIX binary installation and release/image publishing |
 | `.github/workflows` | CI, base-image publishing, tagged releases |
-| `docs/examples/showcase` | Visual demonstration and Playwright browser suite |
+| `engine/tests/browser` | Synthetic fixture and Playwright browser suite |
 | `docs/zellij-docs` | Zellij's own documentation website |
-| `docs/examples/payos`, `docs/examples/codeseal-docs` | Real product integration examples |
+| `docs/examples/` | Optional local sites excluded from publication |
 | `docs/specs` | Product contracts, design history, and audit |
 | `cli/templates` | Versioned starters bundled with the CLI |
 | `docs/tests/page-studies` | Single-document rendering checks |

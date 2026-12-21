@@ -297,3 +297,25 @@ including reverse seeking, animation controls, disabled scripts and print.
 - The new guide was exercised in both browser engines at 1460, 390 and
   320 pixels. The narrowest reading column uses the linear fallback.
   No public release or production deployment is implied by these checks.
+
+### 21 December · Compact catalog sections in development
+
+The original 23 catalog examples now provide both Markdown and YAML source
+tabs next to the preview. The [guide](../zellij-docs/content/03-sections/compact.mdx)
+covers the grammar, rows and card options. Rich sites accept compact named
+files in `content/sections/`, including MDX. Expanded YAML remains supported.
+The loader checks that the two forms of each paired example agree. Static
+HTML documents may link to another HTML filename in the same directory.
+
+Remaining work before the next candidate
+
+1. Carry universal blocks into portable websites and whole-book PDFs with
+   a readable order for interactive and scroll-driven sections.
+2. Add an optional compact YAML form for the universal preset language.
+   The catalog shorthand above targets registered site sections.
+3. Continue theme refinement and add more themes with contrast, navigation,
+   sidebar, typography and mobile coverage.
+4. Extend source positions to schema and rendering errors across formats.
+   Lines for malformed Markdown shorthand are available now.
+5. Qualify and publish the next CLI candidate with matching renderer
+   packages across supported platforms. Retain the stable release gate.
