@@ -7,6 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium, webkit } from '@playwright/test';
+import { checkCampaign } from './check-campaign.mjs';
 import { checkShowcase } from './check-product-presets.mjs';
 
 const binary = path.resolve(
@@ -127,6 +128,7 @@ try {
     }
   }
   console.log('Showcase hover, reduced motion and full-height paired artwork verified.');
+  await checkCampaign(file, run);
   run('pdf', 'notes/products.md');
   const print = extracted('notes/products.pdf').replace(/\s+/g, ' ');
   let cursor = 0;
