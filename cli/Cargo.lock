@@ -2666,6 +2666,7 @@ dependencies = [
  "math-core",
  "mime_guess",
  "pulldown-cmark",
+ "regex",
  "roxmltree",
  "serde",
  "serde_json",

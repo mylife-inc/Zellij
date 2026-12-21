@@ -37,10 +37,10 @@ fn invalid(message: impl Into<String>) -> Error {
     Error::InvalidArgument(message.into())
 }
 
-fn frontmatter(source: &str) -> Result<(Value, String)> {
+fn frontmatter(source: &str) -> Result<(Value, String, usize)> {
     let source = source.trim_start_matches('\u{feff}').replace("\r\n", "\n");
     let Some(rest) = source.strip_prefix("---\n") else {
-        return Ok((Value::Null, source));
+        return Ok((Value::Null, source, 0));
     };
     let mut offset = 0;
     for line in rest.split_inclusive('\n') {
@@ -50,7 +50,12 @@ fn frontmatter(source: &str) -> Result<(Value, String)> {
             if !meta.is_mapping() && !meta.is_null() {
                 return Err(invalid("Markdown front matter must be a mapping"));
             }
-            return Ok((meta, rest[offset + line.len()..].to_owned()));
+            let start = offset + line.len();
+            return Ok((
+                meta,
+                rest[start..].to_owned(),
+                1 + rest[..start].lines().count(),
+            ));
         }
         offset += line.len();
     }
@@ -110,7 +115,7 @@ pub(crate) fn parse_book(
     mermaid: bool,
     citations: bool,
 ) -> Result<Markdown> {
-    let (meta, body) = frontmatter(source)?;
+    let (meta, body, offset) = frontmatter(source)?;
     let mut options = Options::ENABLE_TABLES
         | Options::ENABLE_FOOTNOTES
         | Options::ENABLE_STRIKETHROUGH
@@ -118,6 +123,7 @@ pub(crate) fn parse_book(
         | Options::ENABLE_HEADING_ATTRIBUTES
         | Options::ENABLE_GFM;
     options.set(Options::ENABLE_MATH, math);
+    let body = crate::sections::reading_order(body, options, offset)?;
     // Existing explicit/reference links own their labels. Do not let a newly
     // recognized shortcut citation turn a valid outer link into literal text.
     let protected: Vec<_> = if citations {

@@ -320,6 +320,48 @@ narrow screens and stack in print.
 For a complete page built from five scroll and gallery presets, follow the
 [immersive product story tutorial](/sections/immersive).
 
-Use [single-document compilation](/cli/compile) for one HTML file or a PDF
-with every choice in reading order. The separate portable site and book
-project paths still need support for this syntax.
+## Portable sites and whole books
+
+A portable page or a printed book shows every choice in reading order.
+The native compiler reads the same presets directly from Markdown. No
+browser, container or downloaded site renderer is needed for portable HTML.
+
+Save this as `content/first.md` in a portable project. In a book, use
+the filename of a chapter already listed in `zel.yaml`.
+
+```md
+# Recording notes
+
+::: selector
+## Location
+
+### Ridge
+Record the wind.
+
+### Valley
+Listen for an echo.
+
+::actions [Review both places :: #location]
+:::
+```
+
+Run `zel build --target portable` and open the generated page. Both
+locations appear, and search can find either one. For a [configured
+book](/guide/quickstart/books), run `zel pdf` to typeset the full
+manuscript with the cached PDF compiler. After the first download use
+`zel pdf --offline`.
+
+- Keep portable chapters in `.md` or `.markdown` files. Colons, at-signs
+  and literal built-in section tags work there. Portable builds do not
+  evaluate JSX or load MDX components.
+- Panels and grids follow source order. Supply the stills and transcript
+  links in the text of a film. Charts keep the data table and its unit.
+  Use PNG or JPEG for images shared with print.
+- Link chapters by their Markdown paths. The normal link and fragment
+  checks apply to shorthand links too. Fence examples to print them
+  literally.
+- The portable reader checks block structure, names and reading content.
+  Check the rich version separately for layout and interaction rules.
+
+Use [single-document compilation](/cli/compile) for one interactive HTML
+file or a single PDF without a book manifest.
