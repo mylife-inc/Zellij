@@ -739,3 +739,22 @@ for (const direction of ['grow', 'shrink'] as const) {
     await expect(more).toHaveCount(direction === 'grow' ? 0 : 1);
   });
 }
+
+test('the first click keeps a hover-opened theme picker visible', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'The phone picker opens with a tap.');
+  await page.goto('/');
+  await page.getByRole('button', { name: /^Switch to (light|dark) theme$/ }).waitFor();
+  const picker = page.getByRole('button', { name: 'Change theme' });
+  const panel = page.locator('.zellij-theme-panel');
+  await picker.hover();
+  await expect(panel).toBeVisible();
+  await picker.click();
+  await expect(picker).toHaveAttribute('aria-expanded', 'true');
+  await expect(panel.locator('.zellij-theme-card').first()).toBeVisible();
+  await picker.click();
+  await expect(panel).toBeHidden();
+  await picker.press('Enter');
+  await expect(panel).toBeVisible();
+  await picker.press('Enter');
+  await expect(panel).toBeHidden();
+});
