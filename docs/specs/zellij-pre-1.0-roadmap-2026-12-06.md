@@ -307,15 +307,37 @@ files in `content/sections/`, including MDX. Expanded YAML remains supported.
 The loader checks that the two forms of each paired example agree. Static
 HTML documents may link to another HTML filename in the same directory.
 
+### 21 December · Portable reading, YAML presets and themes
+
+- `fbfa36a0` and `cccb38bb` add the responsive campaign layout and
+  offline browser tests for one-shot media and gallery navigation.
+- `aac8763c` adds a native reading pass for portable Markdown sites and
+  whole books. Both print routes use the same manuscript. The tests build
+  the source examples for every opening in the embedded catalog.
+- `2363b18f` adds [universal YAML](../zellij-docs/content/03-sections/authoring.mdx)
+  and a paired, live example. One mapping or a list can be compiled to HTML
+  or PDF, or referenced as a named section in a rich site.
+- `29801052` adds Blueprint and Orchid. Light and dark text, links, actions,
+  headings, all five sidebar styles, phone drawers and short viewports
+  were checked. The theme menu now measures the entire header.
+- `c958460f` and `caf0fa64` attach source coordinates to schema errors for
+  directly authored YAML and front matter values. A malformed grid example
+  reports the value of `columns` on line three, column ten, without a
+  synthetic index on a single mapping.
+
+Tests passed for the engine, Rust documentation crate, focused CLI
+workflows and theme/navigation suites. Both local documentation builds
+passed. The preservation run retained the original routes, headings,
+compatibility mappings and images. See [project context](../ZELLIJ_CONTEXT.md)
+for the counts.
+
 Remaining work before the next candidate
 
-1. Carry universal blocks into portable websites and whole-book PDFs with
-   a readable order for interactive and scroll-driven sections.
-2. Add an optional compact YAML form for the universal preset language.
-   The catalog shorthand above targets registered site sections.
-3. Continue theme refinement and add more themes with contrast, navigation,
-   sidebar, typography and mobile coverage.
-4. Extend source positions to schema and rendering errors across formats.
-   Lines for malformed Markdown shorthand are available now.
-5. Qualify and publish the next CLI candidate with matching renderer
-   packages across supported platforms. Retain the stable release gate.
+1. Preserve source locations through Markdown and YAML expansion, including
+   nested presets, shorthand rows, page overrides, rich rendering and
+   deep reference checks. Avoid fabricated positions for missing fields.
+2. Qualify the development CLI and matching renderer packages on supported
+   platforms, including cached and offline generation. Confirm the new
+   catalog and bundled CSS agree with the release assets.
+3. Publish the next candidate after qualification. Keep stable 1.0 gated
+   and leave outstanding live provider verification until the end.

@@ -8,6 +8,53 @@ External test projects are not Zellij deliverables or product backlog.
 Last refreshed: **2026-12-21**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
 
+## Campaign documents and reading order · 2026-12-21
+
+The renderer after rc.28 supports responsive campaign pages (`fbfa36a0`).
+Use `presentation.layout: showcase` with `presentation.campaign: true`
+in standalone documents. Keep assets local. The [compiler guide](zellij-docs/content/02-cli/compile.mdx)
+covers artwork, fallback stills, gallery controls and links between files.
+The [browser fixture](../engine/scripts/check-campaign.mjs) added in
+`cccb38bb` uses repository-owned media. It checks both browser engines,
+reduced motion, column changes, slide controls and offline operation.
+
+The [native reading pass](../cli/crates/zellij-docs/src/sections.rs)
+in `aac8763c` runs after front matter and before link, citation and math
+processing. It recognizes the embedded preset catalog in Markdown files,
+keeping all headings, panels, stills, transcript links, tables and units.
+Portable sites and both whole-book PDF paths share this pass. Protect
+literal examples. The rich engine checks the additional layout and
+interaction constraints. Keep the two reading paths aligned through
+[the gallery tests](../cli/crates/zellij-docs/tests/sections.rs).
+
+The [YAML adapter](../engine/packages/zellij/src/content/preset-yaml.ts)
+in `2363b18f` translates a `preset:` mapping or list to the same Markdown
+as the universal section compiler. It supports named site sections,
+paired examples and single-file HTML or PDF. The gallery tests cover all
+36 preset names. Use the separate catalog shorthand for registered
+sections. See [authoring](zellij-docs/content/03-sections/authoring.mdx).
+
+The [theme guide](zellij-docs/content/01-guide/themes.mdx) covers the
+19 built-in themes. `29801052` adds Blueprint and Orchid, updates the
+portable tokens and shares header height measurement between the navigation
+drawers and theme picker. A short-window test initially measured a 29 px
+overrun with an announcement. The corrected header and theme suites passed
+85 tests with 78 platform-specific skips and retries disabled.
+
+For schema failures, `c958460f` and `caf0fa64` use
+[authored positions](../engine/packages/zellij/src/content/yaml-location.ts)
+where the invalid value exists in YAML or front matter. Keep the field
+path for missing or transformed values. Source mapping through generated
+markup and cross-platform package qualification remain open.
+
+Verification included 716 engine tests, workspace type checks, 123 Rust
+documentation tests, 18 focused CLI tests and Clippy for the docs crate.
+An offline cached compiler produced a two-chapter PDF and a one-file YAML
+PDF. Both documentation builds passed and the preservation check retained
+46 original routes, 282 heading IDs, 82 mappings and 29 original images.
+These changes are local development work. The published candidate remains
+rc.28.
+
 ## Compact section files and workspace layout · 2026-12-21
 
 The npm workspaces are the engine package, the documentation app and the
@@ -30,9 +77,8 @@ can now link to a sibling HTML filename. Keep the PDF link policy separate.
 
 This work requires a matching development renderer after rc.28. Named
 section files used by the rich site renderer are distinct from prose blocks
-in guides or single-document compilation. Portable and book output,
-universal preset YAML, theme work, diagnostics and candidate packaging
-remain in the [roadmap](specs/zellij-pre-1.0-roadmap-2026-12-06.md).
+in guides or single-document compilation. Follow-up work on reading order,
+YAML, themes and diagnostics appears above and in the [roadmap](specs/zellij-pre-1.0-roadmap-2026-12-06.md).
 
 Local changes `a41b39f3` (workspaces) and `28fd3a9f` (section files and
 offline navigation) passed 701 engine tests, workspace type checks,
