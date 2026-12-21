@@ -7,6 +7,7 @@ import remarkMdx from 'remark-mdx';
 import remarkRehype from 'remark-rehype';
 import { parse as parseYaml } from 'yaml';
 import { parseFrontmatter } from '../content/frontmatter';
+import { presetYaml } from '../content/preset-yaml';
 import { compileSectionSource } from '../content/section-authoring';
 import { markdownProseSchema } from '../sections/schemas';
 import { mdxOptions } from '../mdx/pipeline';
@@ -29,10 +30,13 @@ const literal =
 
 function documentBody(file: string, raw: string) {
   if (/\.ya?ml$/i.test(file)) {
+    const data = parseYaml(raw, { maxAliasCount: 0 });
+    const presets = presetYaml(file, data);
+    if (presets) return { presentation: undefined, ...presets };
     const section = markdownProseSchema
       .pick({ type: true, heading: true, body: true })
       .strict()
-      .parse(parseYaml(raw, { maxAliasCount: 0 }));
+      .parse(data);
     if (section.heading && /[\r\n]/.test(section.heading)) throw new Error('Expected a single line heading.');
     return {
       presentation: undefined,

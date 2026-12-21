@@ -1,0 +1,5 @@
+preset: selector
+title: Location
+items:
+  - [Ridge, Record the wind.]
+  - [Valley, Listen for an echo.]

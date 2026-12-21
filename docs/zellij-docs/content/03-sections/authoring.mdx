@@ -320,6 +320,57 @@ narrow screens and stack in print.
 For a complete page built from five scroll and gallery presets, follow the
 [immersive product story tutorial](/sections/immersive).
 
+## Compact YAML for presets
+
+Choose a preset with `preset:` in a YAML section file. Try the selector
+below, then compare the two source tabs. Both sources build the same
+section. The second tab in the preview reveals the valley notes.
+
+<SectionPreview example="preset-location" label="A location selector" />
+
+For a rich site save the YAML as `content/sections/location.yaml` and
+reference `location` in a page's `sections` list. For a standalone document
+save it as `location.yaml` and run `zel html location.yaml` or
+`zel pdf location.yaml`. A list of presets creates a longer document.
+
+```yaml
+- preset: hero glow
+  title: Field notes
+  actions: "[Choose a location :: #location]"
+- preset: selector
+  title: Location
+  items:
+    - [Ridge, Record the wind.]
+    - [Valley, Listen for an echo.]
+```
+
+- Run `zel presets` to find the names. Use `title` for the section heading,
+  `body` for Markdown and `actions` for a quoted line of links.
+- Each item is a pair of title and body, or a mapping with `title` and
+  optional `body` and `actions`. Use a mapping if the text needs several lines.
+- Set `columns` on a grid or `unit` on a benchmark. The optional fields
+  `layout`, `appearance` and `behavior` each take the text after the
+  matching directive, for example `behavior: motion=none`.
+- For film cues, an explicit grid, nested sections or a table, write
+  the Markdown between the opening and closing lines under `body: |`.
+  Omit `title` if the body already includes the heading.
+
+```yaml
+preset: grid bento
+title: Recording kit
+columns: 2
+items:
+  - [Microphone, Capture the performance.]
+  - title: Headphones
+    body: Check the signal.
+    actions: "[Review :: #recording-kit]"
+```
+
+This format selects a [universal preset](/sections/gallery).
+For a registered section such as `feature-grid` use the separate
+[catalog shorthand](/sections/compact). Portable book chapters remain
+Markdown files.
+
 ## Portable sites and whole books
 
 A portable page or a printed book shows every choice in reading order.

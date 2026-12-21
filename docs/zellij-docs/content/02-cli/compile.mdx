@@ -111,7 +111,23 @@ JavaScript expressions, executable attributes and arbitrary HTML are
 unsupported. Keep code samples in fenced blocks. Diagram fences require
 a website build.
 
-A `.yaml` or `.yml` input describes one `markdown-prose` section. Give it a
+A `.yaml` or `.yml` input can contain a [preset or a list of
+presets](/sections/authoring#compact-yaml-for-presets). Try the following
+file as `notes.yaml`, then run `zel html notes.yaml` and `zel pdf notes.yaml`.
+The HTML lets you switch locations. The PDF includes both of them.
+
+```yaml
+- preset: hero glow
+  title: Field notes
+  actions: "[Choose a location :: #location]"
+- preset: selector
+  title: Location
+  items:
+    - [Ridge, Record the wind.]
+    - [Valley, Listen for an echo.]
+```
+
+You can also supply one `markdown-prose` section. Give it a
 `body` and, optionally, a plain one-line `heading`. Save the example as
 `summary.yaml` and run `zel html summary.yaml` or `zel pdf summary.yaml`.
 Site configurations and other section types are outside this file format.

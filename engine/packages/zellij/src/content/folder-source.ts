@@ -4,6 +4,7 @@ import { parse as parseYaml } from 'yaml';
 import { isDeepStrictEqual } from 'node:util';
 import { compactMarkdown, compactYaml } from './compact-sections';
 import { parseFrontmatter } from './frontmatter';
+import { presetYaml } from './preset-yaml';
 import { compileSectionSource } from './section-authoring';
 
 import { ZellijContentError, aggregateErrors, formatZodError } from '../errors';
@@ -171,7 +172,7 @@ export class FolderContentSource implements ContentSource {
           sourceFile: label,
           raw: /\.mdx?$/i.test(relFile)
             ? await readProseSection(label, raw)
-            : compactYaml(label, (await parseYamlString(label, raw)) as Record<string, unknown>),
+            : await readYamlSection(label, raw),
         });
       } catch (err) {
         errors.push(
@@ -346,8 +347,7 @@ export class FolderContentSource implements ContentSource {
       const label = `${EXAMPLES_DIR}/${relFile}`;
       try {
         const source = await readFile(path.join(dir, relFile), 'utf8');
-        const raw = (await parseYamlString(label, source)) as Record<string, unknown>;
-        const section = validateSection(label, compactYaml(label, raw), message => this.warn(message));
+        const section = validateSection(label, await readYamlSection(label, source), message => this.warn(message));
         const companion = sectionName(relFile) + '.md';
         const other = path.join(dir, companion);
         let markdown: string | undefined;
@@ -413,6 +413,14 @@ async function readProseSection(label: string, raw: string): Promise<Record<stri
     ? await compileSectionSource(content, label, raw)
     : content;
   return { ...data, ...presentation, type: type ?? 'markdown-prose', body: body.trim() };
+}
+
+async function readYamlSection(label: string, raw: string) {
+  const data = await parseYamlString(label, raw);
+  const presets = presetYaml(label, data);
+  if (!presets) return compactYaml(label, data as Record<string, unknown>);
+  const body = await compileSectionSource(presets.content, label);
+  return { type: 'markdown-prose', body: body.trim() };
 }
 
 async function readYaml(absolute: string, label: string): Promise<unknown> {

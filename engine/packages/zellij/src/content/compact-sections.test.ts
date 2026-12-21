@@ -32,7 +32,7 @@ it('shows the same checked section for each pair of source tabs', async () => {
   const examples = await new FolderContentSource({ contentDir: docs }).listExamples();
   const pairs = examples.filter(example => example.markdown);
   expect(pairs.map(example => example.name).sort()).toEqual(
-    registeredSectionTypes().filter(type => !['compose', 'media-accordion'].includes(type)),
+    [...registeredSectionTypes().filter(type => !['compose', 'media-accordion'].includes(type)), 'preset-location'].sort(),
   );
   const hero = pairs.find(x => x.name === 'hero-split')!.section;
   expect(hero).toMatchObject({
