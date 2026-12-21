@@ -10,6 +10,15 @@ export async function checkEquations(page, origin, captures, prefix) {
   const onError = error => errors.push(error.message);
   page.on('pageerror', onError);
   const url = relative => new URL(relative, origin).href;
+  // The URL can already point at the next fragment while native scrolling
+  // and font layout are still moving its links. Check the destination before
+  // the next real click or keyboard action, including with scripts disabled.
+  const reached = async (pattern, label) => {
+    await expect(page).toHaveURL(pattern);
+    await page.waitForLoadState('load');
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator('[id="_zel-eq-eq:' + label + '"]')).toBeInViewport();
+  };
   try {
     await page.goto(url('chapters/energy.html'));
     await expect(page.locator('[id="_zel-eq-eq:energy"] .zellij-equation-number')).toHaveText('(1.1)');
@@ -17,19 +26,14 @@ export async function checkEquations(page, origin, captures, prefix) {
     assert.equal(await page.locator('.zellij-equation').count(), 2);
     assert(await page.locator('.zellij-equation').evaluateAll(nodes => nodes.every(node => node.querySelector('math, mjx-container'))));
     await page.getByRole('link', { name: '(2.1)', exact: true }).click();
-    await expect(page).toHaveURL(/\/series\.html#_zel-eq-eq%3Asum$/);
+    await reached(/\/series\.html#_zel-eq-eq%3Asum$/, 'sum');
     await expect(page.locator('[id="_zel-eq-eq:sum"] .zellij-equation-number')).toHaveText('(2.1)');
     await page.getByRole('link', { name: '(1.1)', exact: true }).click();
-    await expect(page).toHaveURL(/\/chapters\/energy\.html#_zel-eq-eq%3Aenergy$/);
+    await reached(/\/chapters\/energy\.html#_zel-eq-eq%3Aenergy$/, 'energy');
     await page.getByRole('link', { name: 'Link with custom text', exact: true }).click();
-    await expect(page).toHaveURL(/\/series\.html#_zel-eq-eq(?::|%3A)sum$/);
+    await reached(/\/series\.html#_zel-eq-eq(?::|%3A)sum$/, 'sum');
     await page.getByRole('link', { name: '(1.1)', exact: true }).click();
-    // Finish native fragment navigation before taking focus from it. This is
-    // required with JavaScript disabled too; it is a browser navigation step.
-    await expect(page).toHaveURL(/\/chapters\/energy\.html#_zel-eq-eq%3Aenergy$/);
-    await page.waitForLoadState('load');
-    await page.evaluate(() => document.fonts.ready);
-    await expect(page.locator('[id="_zel-eq-eq:energy"]')).toBeInViewport();
+    await reached(/\/chapters\/energy\.html#_zel-eq-eq%3Aenergy$/, 'energy');
     // A self-link is keyboard reachable and the shared stable target exists.
     const number = page.getByRole('link', { name: 'Equation 1.1', exact: true });
     await number.focus(); await expect(number).toBeFocused(); await page.keyboard.press('Enter');
