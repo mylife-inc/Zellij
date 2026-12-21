@@ -25,14 +25,19 @@ function formatPath(path: ReadonlyArray<PropertyKey>): string {
   }, '');
 }
 
+export type SourceLocation = (path: ReadonlyArray<PropertyKey>) => string | undefined;
+
 /**
  * Turns a ZodError into a human-readable, multi-line build error naming the
  * file, the path, and the expectation for each issue.
  */
-export function formatZodError(file: string, error: ZodError): ZellijContentError {
+export function formatZodError(file: string, error: ZodError, locate?: SourceLocation): ZellijContentError {
   const issues = error.issues.map((issue) => {
     const where = formatPath(issue.path);
-    return `  · ${where}: ${issue.message}`;
+    const keys = issue.code === 'unrecognized_keys' && issue.keys.length === 1
+      ? [...issue.path, issue.keys[0]!] : issue.path;
+    const at = locate?.(keys);
+    return `  · ${at ? at + ': ' : ''}${where}: ${issue.message}`;
   });
 
   const header =

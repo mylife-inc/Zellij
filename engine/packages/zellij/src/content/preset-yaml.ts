@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { yamlLocation } from './yaml-location';
 import { formatZodError } from '../errors';
 import presets from './markdown-presets.json';
 
@@ -40,11 +41,15 @@ function markdown(b: Block) {
   return [...lines, ':::'].join('\n');
 }
 
-export function presetYaml(file: string, input: unknown) {
+export function presetYaml(file: string, input: unknown, raw?: string) {
   const first = Array.isArray(input) ? input[0] : input;
   if (!first || typeof first !== 'object' || !Object.hasOwn(first, 'preset')) return;
   const result = z.array(block).min(1).max(128).safeParse(Array.isArray(input) ? input : [input]);
-  if (!result.success) throw formatZodError(file, result.error);
+  if (!result.success) {
+    const locate = raw && yamlLocation(file, raw);
+    throw formatZodError(file, result.error, locate ? keys =>
+      locate(Array.isArray(input) ? keys : keys.slice(1)) : undefined);
+  }
   return {
     title: result.data[0]!.title,
     content: result.data.map(markdown).join('\n\n'),

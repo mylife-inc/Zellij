@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parse as parseYaml } from 'yaml';
+import { yamlLocation } from './yaml-location';
 import { parseFrontmatter } from './frontmatter';
 import { compileSectionSource } from './section-authoring';
 
@@ -40,7 +41,7 @@ export async function readSidebarFile(dir: string): Promise<AuthoredSidebar | un
   }
 
   const result = sidebarFileSchema.safeParse(parsed ?? []);
-  if (!result.success) throw formatZodError(file, result.error);
+  if (!result.success) throw formatZodError(file, result.error, yamlLocation(file, raw));
   return result.data;
 }
 
@@ -93,7 +94,7 @@ export async function loadGuideFolder(options: LoadGuideFolderOptions): Promise<
       const { data, content } = parseFrontmatter(raw);
 
       const fm = guideFrontmatterSchema.safeParse(data ?? {});
-      if (!fm.success) throw formatZodError(label, fm.error);
+      if (!fm.success) throw formatZodError(label, fm.error, yamlLocation(label, raw));
 
       const slug = stripExtension(relFile);
       const pageTitle = fm.data.title ?? firstHeading(content) ?? deriveLabel(path.basename(slug));

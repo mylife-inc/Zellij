@@ -4,6 +4,7 @@ import { parse as parseYaml } from 'yaml';
 import { isDeepStrictEqual } from 'node:util';
 import { compactMarkdown, compactYaml } from './compact-sections';
 import { parseFrontmatter } from './frontmatter';
+import { yamlLocation } from './yaml-location';
 import { presetYaml } from './preset-yaml';
 import { compileSectionSource } from './section-authoring';
 
@@ -60,6 +61,7 @@ export interface FolderContentSourceOptions {
 interface SectionFile {
   name: string;
   sourceFile: string;
+  source: string;
   raw: Record<string, unknown>;
 }
 
@@ -89,7 +91,8 @@ export class FolderContentSource implements ContentSource {
     if (this.configCache) return this.configCache;
 
     const target = this.file(SITE_FILE);
-    const parsed = (await exists(target)) ? await readYaml(target, SITE_FILE) : {};
+    const source = (await exists(target)) ? await readFile(target, 'utf8') : '';
+    const parsed = await parseYamlString(SITE_FILE, source);
 
     const record = (parsed ?? {}) as Record<string, unknown>;
 
@@ -106,7 +109,7 @@ export class FolderContentSource implements ContentSource {
     }
 
     const result = siteConfigSchema.safeParse(record);
-    if (!result.success) throw formatZodError(SITE_FILE, result.error);
+    if (!result.success) throw formatZodError(SITE_FILE, result.error, yamlLocation(SITE_FILE, source));
 
     const config = result.data;
     if (this.options.basePath !== undefined) config.basePath = this.options.basePath;
@@ -121,9 +124,10 @@ export class FolderContentSource implements ContentSource {
     // Keep the normal derived menu when there is no explicit menu.yaml.
     if (!(await exists(this.file(MENU_FILE)))) return undefined;
     const readMenu = async (label: string) => {
-      const parsed = await readYaml(this.file(label), label);
+      const source = await readFile(this.file(label), 'utf8');
+      const parsed = await parseYamlString(label, source);
       const result = menuFileSchema.safeParse(parsed ?? []);
-      if (!result.success) throw formatZodError(label, result.error);
+      if (!result.success) throw formatZodError(label, result.error, yamlLocation(label, source));
       return result.data;
     };
     const items = await readMenu(MENU_FILE);
@@ -170,6 +174,7 @@ export class FolderContentSource implements ContentSource {
         map.set(name, {
           name,
           sourceFile: label,
+          source: raw,
           raw: /\.mdx?$/i.test(relFile)
             ? await readProseSection(label, raw)
             : await readYamlSection(label, raw),
@@ -204,9 +209,10 @@ export class FolderContentSource implements ContentSource {
       return [];
     }
 
-    const parsed = await readYaml(target, PAGES_FILE);
+    const source = await readFile(target, 'utf8');
+    const parsed = await parseYamlString(PAGES_FILE, source);
     const result = pagesFileSchema.safeParse(parsed ?? []);
-    if (!result.success) throw formatZodError(PAGES_FILE, result.error);
+    if (!result.success) throw formatZodError(PAGES_FILE, result.error, yamlLocation(PAGES_FILE, source));
 
     // Reference objects have already been normalized/stripped by pagesFileSchema.
     // Diagnose their authored keys before merging only supported overrides.
@@ -274,8 +280,10 @@ export class FolderContentSource implements ContentSource {
       sectionSources.push(file.sourceFile);
       // Overrides are merged before validation so a type's own defaults apply
       // to the merged result rather than to the file's value alone.
+      const locate = yamlLocation(file.sourceFile, file.source);
       return validateSection(`${file.sourceFile} (${where} › ${name})`, { ...file.raw, ...overrides },
-        (message) => this.warn(message));
+        (message) => this.warn(message), keys =>
+          keys.length && Object.hasOwn(overrides, keys[0]!) ? undefined : locate(keys));
     });
 
     return {
@@ -347,7 +355,7 @@ export class FolderContentSource implements ContentSource {
       const label = `${EXAMPLES_DIR}/${relFile}`;
       try {
         const source = await readFile(path.join(dir, relFile), 'utf8');
-        const section = validateSection(label, await readYamlSection(label, source), message => this.warn(message));
+        const section = validateSection(label, await readYamlSection(label, source), message => this.warn(message), yamlLocation(label, source));
         const companion = sectionName(relFile) + '.md';
         const other = path.join(dir, companion);
         let markdown: string | undefined;
@@ -406,7 +414,7 @@ async function readProseSection(label: string, raw: string): Promise<Record<stri
     return compact;
   }
   const fm = sectionFrontmatterSchema.safeParse(data ?? {});
-  if (!fm.success) throw formatZodError(label, fm.error);
+  if (!fm.success) throw formatZodError(label, fm.error, yamlLocation(label, raw));
 
   const { type, ...presentation } = fm.data;
   const body = !type || type === 'markdown-prose'
@@ -417,14 +425,10 @@ async function readProseSection(label: string, raw: string): Promise<Record<stri
 
 async function readYamlSection(label: string, raw: string) {
   const data = await parseYamlString(label, raw);
-  const presets = presetYaml(label, data);
+  const presets = presetYaml(label, data, raw);
   if (!presets) return compactYaml(label, data as Record<string, unknown>);
   const body = await compileSectionSource(presets.content, label);
   return { type: 'markdown-prose', body: body.trim() };
-}
-
-async function readYaml(absolute: string, label: string): Promise<unknown> {
-  return parseYamlString(label, await readFile(absolute, 'utf8'));
 }
 
 async function parseYamlString(label: string, raw: string): Promise<unknown> {

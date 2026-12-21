@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { motionPresetSchema, pageLayoutSchema, themeNameSchema } from '../config/schema';
 import { getSection, registeredSectionTypes } from '../sections/registry';
-import { ZellijContentError, formatZodError } from '../errors';
+import { ZellijContentError, formatZodError, type SourceLocation } from '../errors';
 // Value import (not type-only) so the built-in section schemas actually register
 // before any content is validated. A type-only import would be erased.
 import { registerBuiltinSections, type AnySection } from '../sections/schemas';
@@ -183,6 +183,7 @@ export function validateSection(
   where: string,
   raw: Record<string, unknown>,
   onWarning?: (message: string) => void,
+  locate?: SourceLocation,
 ): AnySection {
   const type = raw['type'];
 
@@ -200,7 +201,7 @@ export function validateSection(
   }
 
   const result = definition.schema.safeParse(raw);
-  if (!result.success) throw formatZodError(`${where} (${type})`, result.error);
+  if (!result.success) throw formatZodError(`${where} (${type})`, result.error, locate);
   warnIgnoredFields(where, raw, result.data, onWarning);
   return result.data as AnySection;
 }

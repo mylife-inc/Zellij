@@ -7,6 +7,8 @@ import remarkMdx from 'remark-mdx';
 import remarkRehype from 'remark-rehype';
 import { parse as parseYaml } from 'yaml';
 import { parseFrontmatter } from '../content/frontmatter';
+import { formatZodError } from '../errors';
+import { yamlLocation } from '../content/yaml-location';
 import { presetYaml } from '../content/preset-yaml';
 import { compileSectionSource } from '../content/section-authoring';
 import { markdownProseSchema } from '../sections/schemas';
@@ -31,17 +33,18 @@ const literal =
 function documentBody(file: string, raw: string) {
   if (/\.ya?ml$/i.test(file)) {
     const data = parseYaml(raw, { maxAliasCount: 0 });
-    const presets = presetYaml(file, data);
+    const presets = presetYaml(file, data, raw);
     if (presets) return { presentation: undefined, ...presets };
     const section = markdownProseSchema
       .pick({ type: true, heading: true, body: true })
       .strict()
-      .parse(data);
-    if (section.heading && /[\r\n]/.test(section.heading)) throw new Error('Expected a single line heading.');
+      .safeParse(data);
+    if (!section.success) throw formatZodError(file, section.error, yamlLocation(file, raw));
+    if (section.data.heading && /[\r\n]/.test(section.data.heading)) throw new Error('Expected a single line heading.');
     return {
       presentation: undefined,
-      title: section.heading,
-      content: (section.heading ? '# ' + section.heading + '\n\n' : '') + section.body,
+      title: section.data.heading,
+      content: (section.data.heading ? '# ' + section.data.heading + '\n\n' : '') + section.data.body,
     };
   }
   const { data, content } = parseFrontmatter(raw);
@@ -58,7 +61,12 @@ export type DocumentMedia = (url: string, kind?: 'image' | 'video' | 'text') => 
 
 export async function documentMarkup(file: string, raw: string, assets: DocumentMedia, print = false) {
   const { title, content, presentation: optionsFromFile } = documentBody(file, raw);
-  const presentation = presentationSchema.parse(optionsFromFile ?? {});
+  const settings = presentationSchema.safeParse(optionsFromFile ?? {});
+  if (!settings.success) {
+    const locate = yamlLocation(file, raw);
+    throw formatZodError(file, settings.error, keys => locate(['presentation', ...keys]));
+  }
+  const presentation = settings.data;
   if (!content.trim()) throw new Error('Empty document.');
   const source = await compileSectionSource(
     content,
