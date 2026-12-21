@@ -1,7 +1,7 @@
 # Portable Mermaid runtime
 
 `mermaid.js`, `licenses.txt`, and `manifest.json` are generated from the repository
-lockfile with `node scripts/prepare-portable-mermaid.mjs --write`. The same command
+lockfile with `node engine/scripts/prepare-portable-mermaid.mjs --write`. The same command
 without `--write` verifies byte-for-byte reproducibility in CI. Cargo embeds the
 committed files; the installed `zel` binary never runs Node or downloads anything.
 The classic IIFE contains every diagram chunk and KaTeX. ES modules and dynamic

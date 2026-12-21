@@ -1,7 +1,7 @@
 {
-  "generator": "scripts/prepare-portable-mermaid.mjs",
+  "generator": "engine/scripts/prepare-portable-mermaid.mjs",
   "esbuild": "0.28.2",
-  "sha256": "fd3469e397d32dc0aef794080c947340707158032a54276e9979c7516bd62b6b",
+  "sha256": "048bc67070158b51472f70d3727f5f480966b3c386bb35166892f3e901fb8149",
   "sourceGraphSha256": "ec9d598cd997e7eb37f7dd2d6c31c553310d7f1e45a538a5f4d9ba005fac6072",
   "packages": [
     {
