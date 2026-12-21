@@ -5,7 +5,7 @@
 Point the engine at a folder of YAML and Markdown. It builds the marketing pages and the documentation together, from one theme, as one deployment.
 
 ::actions [Get started :: /guide/quickstart] [See every section :: /sections]
-::highlights :file-text: YAML and Markdown | :palette: Seventeen themes | :terminal: One command
+::highlights :file-text: YAML and Markdown | :palette: Nineteen themes | :terminal: One command
 
 ```terminal
 $ zel new docs my-site

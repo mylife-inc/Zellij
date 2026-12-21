@@ -16,7 +16,7 @@ items:
     image: assets/card-sections.png
     href: /sections
   - eyebrow: Themes
-    title: Seventeen glazes
+    title: Nineteen glazes
     body: A token system deep enough that themes never touch a component.
     image: assets/card-themes.png
     href: /guide/themes

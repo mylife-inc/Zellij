@@ -128,6 +128,19 @@ test.describe('theme switcher', () => {
     }).toPass({ timeout: 20000 });
   }
 
+  test('keeps the last theme reachable on short screens', async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 330 });
+    await page.goto('/');
+    await openSwitcher(page);
+    const panel = page.locator('.zellij-theme-panel');
+    await expect.poll(() => panel.evaluate(el => el.getBoundingClientRect().bottom))
+      .toBeLessThanOrEqual(331);
+    const last = panel.locator('.zellij-theme-card').last();
+    const theme = await last.locator('.zellij-theme-chip').getAttribute('data-zellij-theme');
+    await last.click();
+    await expect(page.locator('html')).toHaveAttribute('data-zellij-theme', theme!);
+  });
+
   test('opens flush against the bar and lists every built-in theme', async ({ page }) => {
     await page.goto('/');
     await openSwitcher(page);

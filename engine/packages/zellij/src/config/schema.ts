@@ -26,6 +26,8 @@ export const THEME_NAMES = [
   'kie',
   'lagoon',
   'folio',
+  'blueprint',
+  'orchid',
 ] as const;
 
 export const themeNameSchema = z.enum(THEME_NAMES);

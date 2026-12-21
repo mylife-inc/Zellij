@@ -24,8 +24,8 @@ rc.11's behaviour where the brand accent could make every dot the same colour.
 
 ## Built-in themes
 
-The picker on this site includes seventeen themes. **Lagoon**, **Folio** and
-the sidebar options below require a development build after rc.28. With
+The picker on this site includes nineteen themes. **Blueprint**, **Orchid**,
+**Lagoon**, **Folio** and the sidebar options below require a development build after rc.28. With
 the published CLI, run `zel list themes` to check which names are available.
 
 | Name | What it is |
@@ -47,6 +47,33 @@ the published CLI, run `zel list themes` to check which names are available.
 | `kie` | Space Grotesk headlines, blue accents, soft glows and rounded cards in light/dark modes. |
 | `lagoon` | Outfit headings, marine teal, rounded panels and a two-colour glow. |
 | `folio` | Fraunces headings, Source Serif text, garnet ink and fine double rules. |
+| `blueprint` | Cobalt diagrams, square controls, section rules and a drafting grid behind glow heroes. |
+| `orchid` | Plum ink, Cormorant Garamond headings, rounded cards and soft pink light. |
+
+## Try Blueprint and Orchid
+
+Choose **Blueprint** in the theme picker. Look for the blue rule above
+each heading and the edge marking the current guide in the sidebar.
+Switch to **Orchid** for a serif title and a rounded sidebar selection.
+Toggle dark mode to compare the palettes. The fonts ship with the site.
+
+For a technical reference, try these settings in `site.yaml`.
+
+```yaml
+theme: blueprint
+sidebarStyle: tinted
+```
+
+For a collection of essays, try a quieter background.
+
+```yaml
+theme: orchid
+sidebarStyle: plain
+```
+
+On a portable site set `theme` in `zel.yaml` instead. The portable
+renderer uses the same colors, fonts and spacing tokens. The glow hero
+and guide heading treatments belong to the rich site.
 
 ## Try Lagoon and Folio
 

@@ -61,6 +61,26 @@ describe('theme inventory', () => {
     expect(Object.keys(THEMES).sort()).toEqual([...THEME_NAMES].sort());
   });
 
+  it.each(['blueprint', 'orchid'] as const)('%s keeps readable text and actions on both surfaces', (name) => {
+    function luminance(hex: string) {
+      const [r, g, b] = [1, 3, 5].map(i => {
+        const x = parseInt(hex.slice(i, i + 2), 16) / 255;
+        return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+    }
+    for (const mode of ['light', 'dark'] as const) {
+      const { bg, surface, fg, muted, accent, accentFg, invertedBg, invertedFg } = THEMES[name][mode];
+      const check = (ink: string, background: string) => {
+        const a = luminance(ink), b = luminance(background);
+        expect((Math.max(a, b) + .05) / (Math.min(a, b) + .05), ink + ' on ' + background).toBeGreaterThanOrEqual(4.5);
+      };
+      for (const ink of [fg, muted, accent]) for (const page of [bg, surface]) check(ink, page);
+      check(accentFg, accent);
+      check(invertedFg, invertedBg);
+    }
+  });
+
   it('includes the cupertino theme', () => {
     expect(THEME_NAMES).toContain('cupertino');
     expect(THEMES.cupertino.label).toBe('Cupertino');

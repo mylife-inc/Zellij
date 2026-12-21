@@ -11,7 +11,7 @@ gap: tight
 Point it at a directory and it builds the marketing pages and the docs.
 ::links [Read the guide :: /guide] [Browse sections :: /sections]
 
-### Seventeen of them.
+### Nineteen of them.
 ::eyebrow Themes
 ::image assets/example/promo-1.png
 ::options width=half height=short align=top tone=dark scrim=0.45

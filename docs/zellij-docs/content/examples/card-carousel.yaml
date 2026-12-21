@@ -14,7 +14,7 @@ items:
     image: assets/card-sections.png
     href: /sections
   - eyebrow: Themes
-    title: Seventeen looks, no redesign.
+    title: Nineteen looks, no redesign.
     body: Swap a single line in site.yaml.
     image: assets/card-themes.png
     background: tinted

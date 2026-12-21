@@ -54,6 +54,36 @@ export interface ThemeTokens {
 const NEUTRAL_INVERT = { invertedBg: '#14161a', invertedFg: '#f7f8fa' };
 
 export const THEMES: Record<ThemeName, ThemeTokens> = {
+  blueprint: {
+    label: 'Blueprint',
+    description: 'Cobalt ink, measured grids and square corners for engineering handbooks.',
+    fonts: { heading: FONT_STACKS.interTight, body: FONT_STACKS.plexSans, mono: FONT_STACKS.plexMono },
+    geometry: { radius: '0.25rem', radiusButton: '0.25rem', radiusMedia: '0.375rem',
+      container: '78rem', sectionGap: '4.75rem', navHeight: '3.75rem' },
+    type: { tracking: '-0.036em', headingWeight: '650', displayScale: '1.02' },
+    shadow: { card: '0 2px 0 rgb(26 67 150 / 0.08)',
+      float: '0 18px 40px -16px rgb(17 46 98 / 0.28)' },
+    motion: { duration: '320ms', ease: 'cubic-bezier(0.2, 0.8, 0.3, 1)', distance: '6px', stagger: '35ms' },
+    light: { bg: '#f9fbff', fg: '#0a2146', muted: '#435a78', surface: '#e9f1ff',
+      border: '#c1d1ea', accent: '#154bc0', accentFg: '#ffffff', invertedBg: '#08254f', invertedFg: '#e8f5ff' },
+    dark: { bg: '#08172f', fg: '#e2f1ff', muted: '#a6bfdf', surface: '#10274a',
+      border: '#26456d', accent: '#74caff', accentFg: '#031b34', invertedBg: '#dceeff', invertedFg: '#092047' },
+  },
+  orchid: {
+    label: 'Orchid',
+    description: 'Sculpted serif headings, plum ink and soft washes of pink for long-form essays.',
+    fonts: { heading: FONT_STACKS.cormorant, body: FONT_STACKS.outfit, mono: FONT_STACKS.plexMono },
+    geometry: { radius: '1.25rem', radiusButton: '999px', radiusMedia: '1.75rem',
+      container: '72rem', sectionGap: '6rem', navHeight: '4.25rem' },
+    type: { tracking: '-0.025em', headingWeight: '600', displayScale: '1.1' },
+    shadow: { card: '0 8px 28px -14px rgb(89 20 72 / 0.15)',
+      float: '0 24px 72px -28px rgb(83 13 90 / 0.32)' },
+    motion: { duration: '600ms', ease: 'cubic-bezier(0.22, 1, 0.36, 1)', distance: '12px', stagger: '65ms' },
+    light: { bg: '#fffafe', fg: '#351c39', muted: '#70506c', surface: '#f8eaf5',
+      border: '#e6cfe2', accent: '#932565', accentFg: '#ffffff', invertedBg: '#421941', invertedFg: '#fff0fc' },
+    dark: { bg: '#201524', fg: '#fff0fc', muted: '#d0aecc', surface: '#331f38',
+      border: '#573957', accent: '#ff9acc', accentFg: '#370c27', invertedBg: '#fbe5f6', invertedFg: '#3c1b3e' },
+  },
   lagoon: {
     label: 'Lagoon',
     description: 'Marine teal, rounded surfaces and a light, geometric display face.',

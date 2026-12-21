@@ -3,4 +3,4 @@ subhead: Included in the engine, not bolted on.
 items:
   - file-text | Content model | YAML for structure, MDX for prose. No database. | /guide/content-model
   - layout-grid | Twenty-five sections | Openers, grids, narrative, proof and media. | /sections
-  - palette | Seventeen themes | Palette, type, geometry and shadow, switched together. | /guide/themes
+  - palette | Nineteen themes | Palette, type, geometry and shadow, switched together. | /guide/themes

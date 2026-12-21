@@ -8,7 +8,7 @@ site.yaml, a menu, some sections, a guide folder. That is the build.
 
 ### :palette: Themes
 ::options span=normal background=tinted
-Seventeen of them, switchable at runtime.
+Nineteen of them, switchable at runtime.
 
 ### :search: Search
 ::options span=normal

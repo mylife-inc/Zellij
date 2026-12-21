@@ -6,7 +6,7 @@ items:
     span: large
     href: /guide/content-model
   - title: Themes
-    body: Seventeen of them, switchable at runtime.
+    body: Nineteen of them, switchable at runtime.
     icon: palette
     background: tinted
   - title: Search

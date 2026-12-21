@@ -3,6 +3,6 @@ id: numbers
 heading: Built in
 stats:
   - { value: 25, label: Section types }
-  - { value: 17, label: Built-in themes }
+  - { value: 19, label: Built-in themes }
   - { value: 9, label: Website and book templates }
   - { value: 2, label: Colour modes }

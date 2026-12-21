@@ -8,6 +8,6 @@ YAML for structure, MDX for prose. No database.
 ### :layout-grid: [Twenty-five sections :: /sections]
 Openers, grids, narrative, proof and media.
 
-### :palette: [Seventeen themes :: /guide/themes]
+### :palette: [Nineteen themes :: /guide/themes]
 Palette, type, geometry and shadow, switched together.
 :::

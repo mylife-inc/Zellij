@@ -5,7 +5,6 @@ import { usePathname } from 'next/navigation';
 import {
   useCallback,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -24,6 +23,7 @@ import { SearchModal } from '../search/search-modal';
 import {
   useDismissOnOutside,
   useFocusTrap,
+  usePanelHeight,
   useHideOnScrollDown,
   useHoverCapable,
   useScrollSpy,
@@ -699,26 +699,7 @@ function NavItem({
   const focusPanelOnOpen = useRef(false);
   useFocusTrap(panelRef, open, onClose);
 
-  useLayoutEffect(() => {
-    const panel = panelRef.current;
-    const header = panel?.closest('header');
-    if (!open || !panel || !header) return;
-    // Bound every panel to the actual space below the header, including a
-    // wrapped/dismissed announcement and a short or resized viewport.
-    const size = () => {
-      panel.style.maxHeight = `${Math.max(0, window.innerHeight - header.getBoundingClientRect().bottom - 16)}px`;
-    };
-    size();
-    const observer = new ResizeObserver(size);
-    observer.observe(header);
-    window.addEventListener('resize', size);
-    window.addEventListener('scroll', size, { passive: true });
-    return () => {
-      observer.disconnect();
-      window.removeEventListener('resize', size);
-      window.removeEventListener('scroll', size);
-    };
-  }, [open]);
+  usePanelHeight(panelRef, open);
 
   useEffect(() => {
     if (!open || !focusPanelOnOpen.current) return;

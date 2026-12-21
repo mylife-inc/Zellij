@@ -19,7 +19,7 @@ A section is a file with a type and some fields.
 ::image assets/card-sections.png
 Each one is documented with its source and its output.
 
-### Seventeen looks, no redesign.
+### Nineteen looks, no redesign.
 ::eyebrow Themes
 ::image assets/card-themes.png
 ::options background=tinted

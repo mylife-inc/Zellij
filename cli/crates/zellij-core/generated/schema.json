@@ -112,6 +112,16 @@
       "name": "folio",
       "label": "Folio",
       "description": "Garnet ink, book typography and fine double rules on warm ivory."
+    },
+    {
+      "name": "blueprint",
+      "label": "Blueprint",
+      "description": "Cobalt ink, measured grids and square corners for engineering handbooks."
+    },
+    {
+      "name": "orchid",
+      "label": "Orchid",
+      "description": "Sculpted serif headings, plum ink and soft washes of pink for long-form essays."
     }
   ],
   "sectionTemplates": {
@@ -14400,7 +14410,9 @@
             "meridian",
             "kie",
             "lagoon",
-            "folio"
+            "folio",
+            "blueprint",
+            "orchid"
           ]
         },
         "sidebarStyle": {
@@ -14920,7 +14932,9 @@
             "meridian",
             "kie",
             "lagoon",
-            "folio"
+            "folio",
+            "blueprint",
+            "orchid"
           ]
         },
         "motion": {

@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useFocusTrap } from './hooks';
+import { useFocusTrap, usePanelHeight } from './hooks';
 import { THEME_NAME_STORAGE_KEY } from './theme-preferences';
 import type { ThemeOption } from './nav-model';
 
@@ -35,6 +35,7 @@ export function ThemeSwitcher({
   const [active, setActive] = useState<string | undefined>(undefined);
 
   useFocusTrap(panelRef, open, onClose);
+  usePanelHeight(panelRef, open);
 
   useEffect(() => {
     setActive(document.documentElement.getAttribute('data-zellij-theme') ?? undefined);
