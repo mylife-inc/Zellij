@@ -34,7 +34,7 @@ await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const env = { ...process.env, PATH: path.join(root, 'empty-path'), ZELLIJ_HOME: path.join(root, 'resources café'), ZEL_ENGINE_BASE_URL: publicBase ?? `http://127.0.0.1:${server.address().port}` };
 delete env.ZEL_ENGINE_CACHE;
 const engineCache = path.join(env.ZELLIJ_HOME, 'cache/engines');
-await mkdir(env.PATH);await cp(path.join(repo, 'docs/examples/showcase/content'), path.join(root, 'content'), { recursive: true });
+await mkdir(env.PATH);await cp(path.join(repo, 'engine/tests/browser/content'), path.join(root, 'content'), { recursive: true });
 await writeFile(path.join(root, 'zel.yaml'), 'version: 1\nrenderer: hosted\n');
 async function run(args, code = 0, overrides = {}) {
   return new Promise((resolve,reject) => {

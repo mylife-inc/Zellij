@@ -1,9 +1,6 @@
-type: code-cards
+code-cards: Three ways to put it somewhere
 eyebrow: Deployment
-heading: Three ways to put it somewhere
-subhead: >-
-  Each one is the same content folder. What differs is the file you commit to
-  make it happen.
+subhead: Each one is the same content folder. What differs is the file you commit to make it happen.
 cards:
   - eyebrow: Static
     title: A directory of files
@@ -36,6 +33,4 @@ cards:
             "build": "zellij prepare && next build"
           }
         }
-footnote: >-
-  `zel ci init` writes whichever of these you pick, so the snippets are what you
-  end up with rather than what you have to type.
+footnote: "`zel ci init` writes whichever of these you pick, so the snippets are what you end up with rather than what you have to type."

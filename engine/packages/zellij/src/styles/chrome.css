@@ -1150,6 +1150,10 @@
   left: 0;
   right: 0;
   width: 100%;
+  box-sizing: border-box;
+  max-height: calc(100dvh - var(--zellij-nav-height));
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
   padding: 2.25rem 0 2.75rem;
   background: var(--zellij-bg);
   border-bottom: 1px solid var(--zellij-border);

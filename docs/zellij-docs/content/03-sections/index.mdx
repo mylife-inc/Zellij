@@ -8,7 +8,7 @@ Each includes a preview, the complete Markdown document and instructions.
 Try [an illustrated accordion](/sections/gallery/pairs), [a product
 lineup](/sections/gallery/lineup) or [an exploded diagram](/sections/gallery/exploded).
 
-Use a **YAML section** when you want to reuse a named file on several pages.
+Use a [compact section file](/sections/compact) in **Markdown or YAML** to reuse a named band on several pages. All 23 examples in the five families below include a live preview and both source formats.
 Use a **Markdown block** to put a preset between paragraphs or build a
 standalone [HTML document](/cli/compile). The gallery uses development
 features added after rc.28.
@@ -50,7 +50,7 @@ choices listed in the generated comment. After editing, use `zel check` and
 ## Fields every section has
 
 ```yaml
-type: hero              # required — picks the renderer
+type: hero              # expanded YAML names the renderer here
 id: top                 # anchor target, so /page#top works
 motion: subtle          # none | subtle | expressive
 background: tinted      # default | tinted | inverted | accent | { gradient: [...] }
@@ -81,13 +81,13 @@ not — use them only where the colour must not change with the theme.
 
 <CardGrid>
   <Card title="Openers" href="/sections/openers" icon="flag">
-    hero, showcase, media-panel, cta-banner
+    hero, hero-split, showcase, media-panel, cta-banner
   </Card>
   <Card title="Grids" href="/sections/grids" icon="grid-3x3">
-    feature-grid, bento-grid, card-carousel, pricing-table
+    feature-grid, bento-grid, card-carousel, promo-grid, pricing-table, code-cards, matrix
   </Card>
   <Card title="Narrative" href="/sections/narrative" icon="align-left">
-    zigzag, markdown-prose, timeline, faq
+    zigzag, markdown-prose, timeline, steps-panel, faq
   </Card>
   <Card title="Proof" href="/sections/proof" icon="badge-check">
     logo-strip, stats-band, testimonial, team-grid

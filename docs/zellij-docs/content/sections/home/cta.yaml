@@ -1,8 +1,5 @@
-type: cta-banner
+cta-banner: What will you make?
 id: start
-headline: Start with the quickstart.
-body: Three files, then write content.
-background: { gradient: [accent, inverted-bg] }
-cta:
-  - { label: Quickstart, href: /guide/quickstart, style: primary }
-  - { label: Browse sections, href: /sections, style: ghost }
+body: Choose a template and replace the sample content with your own.
+background: inverted
+actions: "[Build a website :: /guide/quickstart/website-templates] [Write a book :: /guide/quickstart/books]"

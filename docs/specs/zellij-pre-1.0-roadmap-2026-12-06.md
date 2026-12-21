@@ -297,3 +297,64 @@ including reverse seeking, animation controls, disabled scripts and print.
 - The new guide was exercised in both browser engines at 1460, 390 and
   320 pixels. The narrowest reading column uses the linear fallback.
   No public release or production deployment is implied by these checks.
+
+### 21 December · Compact catalog sections in development
+
+The original 23 catalog examples now provide both Markdown and YAML source
+tabs next to the preview. The [guide](../zellij-docs/content/03-sections/compact.mdx)
+covers the grammar, rows and card options. Rich sites accept compact named
+files in `content/sections/`, including MDX. Expanded YAML remains supported.
+The loader checks that the two forms of each paired example agree. Static
+HTML documents may link to another HTML filename in the same directory.
+
+### 21 December · Portable reading, YAML presets and themes
+
+- `fbfa36a0` and `cccb38bb` add the responsive campaign layout and
+  offline browser tests for one-shot media and gallery navigation.
+- `aac8763c` adds a native reading pass for portable Markdown sites and
+  whole books. Both print routes use the same manuscript. The tests build
+  the source examples for every opening in the embedded catalog.
+- `2363b18f` adds [universal YAML](../zellij-docs/content/03-sections/authoring.mdx)
+  and a paired, live example. One mapping or a list can be compiled to HTML
+  or PDF, or referenced as a named section in a rich site.
+- `29801052` adds Blueprint and Orchid. Light and dark text, links, actions,
+  headings, all five sidebar styles, phone drawers and short viewports
+  were checked. The theme menu now measures the entire header.
+- `c958460f` and `caf0fa64` attach source coordinates to schema errors for
+  directly authored YAML and front matter values. A malformed grid example
+  reports the value of `columns` on line three, column ten, without a
+  synthetic index on a single mapping.
+
+Tests passed for the engine, Rust documentation crate, focused CLI
+workflows and theme/navigation suites. Both local documentation builds
+passed. The preservation run retained the original routes, headings,
+compatibility mappings and images. See [project context](../ZELLIJ_CONTEXT.md)
+for the counts.
+
+Remaining work before the next candidate
+
+1. Preserve source locations through Markdown and YAML expansion, including
+   nested presets, shorthand rows, page overrides, rich rendering and
+   deep reference checks. Avoid fabricated positions for missing fields.
+2. Qualify the development CLI and matching renderer packages on supported
+   platforms, including cached and offline generation. Confirm the new
+   catalog and bundled CSS agree with the release assets.
+3. Publish the next candidate after qualification. Keep stable 1.0 gated
+   and leave outstanding live provider verification until the end.
+
+### 21 December · Authored positions and the documentation home
+
+The first item above is implemented in `e2049f4e`. Normalized values retain
+authored positions where one exists. The deep checker falls back to labeled
+body coordinates for generated lines. The single-page compiler also reports
+positions for links and missing fragments. See [the check guide](../zellij-docs/content/02-cli/check.mdx).
+
+The documentation homepage now demonstrates the responsive hero stage and
+showcase tiles from `29e833b3`. The palette click correction in `d36cb910`
+has passing Chromium and WebKit coverage. The [project context](../ZELLIJ_CONTEXT.md)
+records the local checks and initial probe timeout.
+
+The next gate is cross-platform qualification of
+[rc.29](releases/v0.2.0-rc.29.md) in [PR #315](https://github.com/mylife-inc/Zellij/pull/315).
+After qualification, verify the tagged publisher and public downloads
+independently. Keep stable 1.0 gated and live provider checks last.

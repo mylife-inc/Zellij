@@ -1,8 +1,8 @@
-type: stats-band
+stats-band: Built in
 id: numbers
-heading: Built in
+padding: tight
 stats:
-  - { value: 25, label: Section types }
-  - { value: 17, label: Built-in themes }
-  - { value: 9, label: Website and book templates }
-  - { value: 2, label: Colour modes }
+  - [25, Section types]
+  - [19, Themes]
+  - [9, Website and book templates]
+  - [2, Colour modes]

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 
 /** True once the visitor has scrolled past `threshold` pixels. */
 export function useScrolledPast(threshold: number): boolean {
@@ -250,4 +250,28 @@ export function useScrollSpy(enabled: boolean): string | undefined {
   }, [enabled]);
 
   return activeId;
+}
+
+/** Fit open menus into the space left by the header and announcement. */
+export function usePanelHeight(panelRef: RefObject<HTMLElement | null>, open: boolean) {
+  useLayoutEffect(() => {
+    const panel = panelRef.current;
+    const header = panel?.closest('header');
+    if (!open || !panel || !header) return;
+    // Bound every panel to the actual space below the header, including a
+    // wrapped/dismissed announcement and a short or resized viewport.
+    const size = () => {
+      panel.style.maxHeight = `${Math.max(0, window.innerHeight - header.getBoundingClientRect().bottom - 16)}px`;
+    };
+    size();
+    const observer = new ResizeObserver(size);
+    observer.observe(header);
+    window.addEventListener('resize', size);
+    window.addEventListener('scroll', size, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', size);
+      window.removeEventListener('scroll', size);
+    };
+  }, [open, panelRef]);
 }

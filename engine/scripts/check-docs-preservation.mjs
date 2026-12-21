@@ -16,9 +16,9 @@ const baseline = JSON.parse(await readFile(new URL('../../docs/specs/evidence/ze
 const gallery = (await readdir(new URL('../../docs/zellij-docs/content/03-sections/gallery/', import.meta.url)))
   .filter(name => name.endsWith('.mdx') && name !== 'index.mdx')
   .map(name => '/sections/gallery/' + name.slice(0, -4));
-const addedRoutes = [...new Set([...baseline.new_routes, '/sections/gallery', ...gallery, '/sections/compose', '/sections/authoring', '/sections/interactive', '/sections/products', '/sections/immersive', '/sections/media-accordion', '/cli/books', '/cli/compile', '/guide/quickstart/books', '/guide/quickstart/website-templates'])];
+const addedRoutes = [...new Set([...baseline.new_routes, '/sections/gallery', ...gallery, '/sections/compact', '/sections/compose', '/sections/authoring', '/sections/interactive', '/sections/products', '/sections/immersive', '/sections/media-accordion', '/cli/books', '/cli/compile', '/guide/quickstart/books', '/guide/quickstart/website-templates'])];
 const aliases = JSON.parse(await readFile(new URL('../../docs/specs/evidence/zellij-legacy-heading-aliases-2026-11-02.json', import.meta.url)));
-const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain' };
+const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain' };
 const server = createServer(async (req, res) => {
   try {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
@@ -101,6 +101,37 @@ try {
       assert.match(await example.locator('.zellij-code code').innerText(), /^::: /m, route);
     }
   }
+  await visit('/sections/compact');
+  for (const type of ['feature-grid', 'hero-split']) {
+    const example = page.locator('[data-example="' + type + '"]');
+    await example.getByRole('tab', { name: 'Markdown', exact: true }).click();
+    assert.ok((await example.getByRole('tabpanel').locator('code:visible').innerText()).startsWith('::: ' + type));
+    await example.getByRole('tab', { name: 'YAML', exact: true }).click();
+    assert.ok((await example.getByRole('tabpanel').locator('code:visible').innerText()).startsWith(type + ':'));
+  }
+  let paired = 0;
+  for (const family of ['openers', 'grids', 'narrative', 'proof', 'media']) {
+    await visit('/sections/' + family);
+    for (const example of await page.locator('[data-example]').all()) {
+      const name = await example.getAttribute('data-example');
+      const tab = label => example.getByRole('tab', { name: label, exact: true });
+      const code = example.getByRole('tabpanel').locator('code:visible');
+      await tab('Markdown').click();
+      assert.match(await code.innerText(), new RegExp('^::: (native )?' + name + '( |$)', 'm'));
+      await tab('YAML').click();
+      assert.ok((await code.innerText()).startsWith(name + ':'), name);
+      await tab('Preview').click();
+      paired++;
+    }
+  }
+  assert.equal(paired, 23);
+  await visit('/sections/gallery/billboard');
+  const billboard = page.locator('[data-variant="document"] [data-look="billboard"]');
+  const title = await billboard.locator('.zs-title').boundingBox();
+  const actions = await billboard.locator('.zs-actions').boundingBox();
+  const image = await billboard.locator('img').boundingBox();
+  assert.ok(title.y + title.height <= actions.y && actions.y + actions.height <= image.y,
+    'Billboard copy, actions and illustration must stack');
   await visit('/guide/quickstart');
   const bar = page.locator('.zellij-header .zellij-nav-link:visible');
   assert.deepEqual((await bar.allTextContents()).map(s => s.trim()), ['Why Zellij', 'Quickstart', 'Guide', 'Reference']);
@@ -187,6 +218,30 @@ try {
     for (const { id, margin } of margins) assert(margin > 0, `${route}#${id}: sticky-header offset missing`);
   }
   await visit('/');
+  const stage = page.locator('.zellij-hero-stage');
+  assert.equal(await stage.locator('h1').innerText(), 'Zellij');
+  const checkArt = async (name) => {
+    const art = stage.locator('img:visible');
+    assert.equal(await art.count(), 1);
+    assert.ok((await art.getAttribute('src')).includes('/home/' + name + '.webp'));
+    await art.evaluate(image => image.decode());
+  };
+  for (const colorScheme of ['dark', 'light']) {
+    await page.emulateMedia({ colorScheme });
+    await checkArt(colorScheme === 'dark' ? 'book-night' : 'book');
+  }
+  const tiles = page.locator('#themes .zellij-promo-tile');
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 850 });
+    const [left, right] = await tiles.evaluateAll(nodes => nodes.map(node => {
+      const copy = node.querySelector('.zellij-promo-copy').getBoundingClientRect();
+      const art = node.querySelector('.zellij-promo-media').getBoundingClientRect();
+      return { x: node.parentElement.offsetLeft, top: node.parentElement.offsetTop, separate: art.top >= copy.bottom };
+    }));
+    assert(left.separate && right.separate, 'Showcase copy overlaps its artwork');
+    assert(width < 900 ? left.x === right.x && left.top < right.top : left.x < right.x && left.top === right.top);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
   assert(await page.locator('a[href="https://github.com/mylife-inc/Zellij"]').count() > 0);
   assert.equal(await page.locator('a[href="https://github.com/shebka/zellij"]').count(), 0);
   await page.locator('[data-zellij-search-trigger]').first().click();

@@ -38,7 +38,9 @@ export const heroSchema = baseSectionSchema.extend({
   badge: z.string().optional(),
   cta: cta1or2.default([]),
   visual: asset.optional(),
-  visualStyle: z.enum(['floating', 'framed', 'full-bleed']).default('floating'),
+  visualDark: asset.optional(),
+  alt: z.string().optional(),
+  visualStyle: z.enum(['floating', 'framed', 'full-bleed', 'stage']).default('floating'),
 });
 
 /**
@@ -425,6 +427,7 @@ export const gallerySchema = baseSectionSchema.extend({
  */
 export const promoGridSchema = baseSectionSchema.extend({
   type: z.literal('promo-grid'),
+  layout: z.enum(['overlay', 'showcase']).optional(),
   heading: z.string().optional(),
   gap: z.enum(['none', 'tight', 'normal']).default('normal'),
   items: z

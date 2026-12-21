@@ -39,7 +39,7 @@ describe('slugifySegment', () => {
   });
 
   it('leaves a name that already has separators alone', () => {
-    expect(slugifySegment('using-payos')).toBe('using-payos');
+    expect(slugifySegment('using-forms')).toBe('using-forms');
   });
 });
 

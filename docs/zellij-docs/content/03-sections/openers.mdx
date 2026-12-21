@@ -13,12 +13,35 @@ The top of a page. One per page, and it renders an `h1`.
 | --- | --- |
 | `badge` | Optional pill above the headline. |
 | `cta` | Up to two. `style` is `primary` or `ghost`. |
-| `visualStyle` | `floating`, `framed` or `full-bleed`. |
+| `visualStyle` | `floating`, `framed`, `full-bleed` or `stage`. |
+| `visualDark` | Optional alternate image when the reader chooses dark mode. |
+| `alt` | Describe what the artwork communicates. Leave empty for decoration. |
 | `titleGradient` | Two or three token names, clipped to the glyphs. |
 
 The hero image is the LCP element on most landing pages, so it loads with
 priority. Everything below it is lazy. Under `motion: expressive` the visual
 takes a gentle parallax.
+
+**Try the homepage layout** in the development renderer after rc.28.
+The stage reserves a wide 5∶2 frame and keeps the whole image in view.
+Use the same framing for both images so changing modes keeps the composition
+steady. White and black studio backgrounds work well with theme colours.
+
+```yaml title="sections/intro.yaml"
+hero: Zellij
+subhead: Turn Markdown into beautiful websites and books.
+gradient: [accent, fg]
+background: default
+actions: "[Get started :: /guide/quickstart] [Explore sections :: /sections]"
+visualStyle: stage
+visual: assets/home/book.webp
+visualDark: assets/home/book-night.webp
+alt: An open book unfolds into a wave of blue glass mosaic tiles.
+```
+
+For your own site, supply the images under `content/assets/` and change
+the destinations to your pages. If one image works in both modes,
+omit `visualDark`.
 
 ## hero-split
 

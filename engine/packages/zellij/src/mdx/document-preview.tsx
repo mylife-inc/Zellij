@@ -1,3 +1,4 @@
+import { CampaignClip } from '../sections/components/campaign-clip';
 import { Fragment, jsx, jsxs } from 'react/jsx-runtime';
 import { toJsxRuntime } from 'hast-util-to-jsx-runtime';
 import type { ReactNode } from 'react';
@@ -23,6 +24,9 @@ export async function DocumentPreview({
   const { tree, presentation } = await compilePreview(source);
   const components = {
     ...base,
+    CampaignClip: ({ src, mobile }: React.ComponentProps<typeof CampaignClip>) =>
+      <CampaignClip src={publicAssetHref(src, site?.config.basePath)}
+        mobile={mobile && publicAssetHref(mobile, site?.config.basePath)} />,
     source: ({ srcSet, ...rest }: React.ComponentProps<'source'>) => (
       <source {...rest} srcSet={srcSet && publicAssetHref(srcSet, site?.config.basePath)} />
     ),
@@ -35,7 +39,7 @@ export async function DocumentPreview({
           label: 'Preview',
           content: (
             <div className="zellij-preview-document">
-              <div className="zellij-prose zel-document" data-layout={presentation.layout}>
+              <div className="zellij-prose zel-document" data-layout={presentation.layout} data-campaign={presentation.campaign || undefined}>
                 {toJsxRuntime(tree, { Fragment, jsx, jsxs, components })}
               </div>
             </div>

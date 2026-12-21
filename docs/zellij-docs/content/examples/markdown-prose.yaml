@@ -1,7 +1,6 @@
-type: markdown-prose
-heading: Why we built Zellij
+markdown-prose: Why we built Zellij
 background: tinted
-body: |
+body: |-
   Every product site we shipped started the same way: a fresh Next.js app, a
   fortnight of layout work, and a design that drifted from the last one within
   a quarter.

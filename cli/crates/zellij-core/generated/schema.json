@@ -112,6 +112,16 @@
       "name": "folio",
       "label": "Folio",
       "description": "Garnet ink, book typography and fine double rules on warm ivory."
+    },
+    {
+      "name": "blueprint",
+      "label": "Blueprint",
+      "description": "Cobalt ink, measured grids and square corners for engineering handbooks."
+    },
+    {
+      "name": "orchid",
+      "label": "Orchid",
+      "description": "Sculpted serif headings, plum ink and soft washes of pink for long-form essays."
     }
   ],
   "sectionTemplates": {
@@ -123,7 +133,7 @@
     "faq": "type: faq\nitems:\n  - question: TODO\n    answer: TODO\n\n# Uncomment what you need.\n# eyebrow: TODO\n# heading: TODO\n# subhead: TODO\n",
     "feature-grid": "type: feature-grid\nitems:\n  - title: TODO\n\n# Uncomment what you need.\n# eyebrow: TODO\n# heading: TODO\n# subhead: TODO\n# columns: 3\n",
     "gallery": "type: gallery\nitems:\n  - image: assets/replace-me.svg\n  - image: assets/replace-me.svg\n\n# Media paths are placeholders. Add your own files under content/assets\n# and update these paths before publishing.\n\n# Uncomment what you need.\n# heading: TODO\n# subhead: TODO\n# columns: 3\n# lightbox: true\n",
-    "hero": "type: hero\nheadline: TODO\n\n# Uncomment what you need.\n# subhead: TODO\n# badge: TODO\n# cta:\n#   - label: TODO\n#     href: \"#\"\n# visual: assets/replace-me.svg\n# floating | framed | full-bleed\n# visualStyle: floating\n",
+    "hero": "type: hero\nheadline: TODO\n\n# Uncomment what you need.\n# subhead: TODO\n# badge: TODO\n# cta:\n#   - label: TODO\n#     href: \"#\"\n# visual: assets/replace-me.svg\n# visualDark: TODO\n# alt: TODO\n# floating | framed | full-bleed | stage\n# visualStyle: floating\n",
     "hero-split": "type: hero-split\nheadline: TODO\nterminal:\n  body: $ zel --help\n\n# Keep exactly one of: visual, terminal.\n# Uncomment what you need.\n# subhead: TODO\n# badge: TODO\n# badgeIcon: TODO\n# cta:\n#   - label: TODO\n#     href: \"#\"\n# highlights:\n#   - label: TODO\n# left | right\n# media: right\n# visual: assets/replace-me.svg\n",
     "logo-strip": "type: logo-strip\nlogos:\n  - assets/replace-me.svg\n\n# Media paths are placeholders. Add your own files under content/assets\n# and update these paths before publishing.\n\n# Uncomment what you need.\n# heading: TODO\n",
     "markdown-prose": "type: markdown-prose\nbody: TODO\n\n# Uncomment what you need.\n# heading: TODO\n",
@@ -131,7 +141,7 @@
     "media-accordion": "type: media-accordion\nlabel: TODO\nitems:\n  - title: TODO\n    body: TODO\n    image: assets/replace-me.svg\n    alt: TODO\n  - title: TODO\n    body: TODO\n    image: assets/replace-me.svg\n    alt: TODO\n\n# Media paths are placeholders. Add your own files under content/assets\n# and update these paths before publishing.\n\n# Uncomment what you need.\n# start | end\n# mediaSide: end\n# landscape | square | portrait\n# ratio: landscape\n# contain | cover\n# fit: contain\n# itemHeadingLevel: 3\n# eyebrow: TODO\n# heading: TODO\n# subhead: TODO\n",
     "media-panel": "type: media-panel\nimage: assets/replace-me.svg\n\n# Media paths are placeholders. Add your own files under content/assets\n# and update these paths before publishing.\n\n# Keep exactly one of: image, video.\n# Uncomment what you need.\n# heading: TODO\n# eyebrow: TODO\n# title: TODO\n# body: TODO\n# video: assets/replace-me.mp4\n# poster: assets/replace-me.svg\n# alt: \"\"\n# left | center | right\n# align: left\n# light | dark | auto\n# tone: auto\n# ultrawide | wide | square | portrait\n# ratio: wide\n# scrim: 0\n# cta:\n#   - label: TODO\n#     href: \"#\"\n# href: \"#\"\n",
     "pricing-table": "type: pricing-table\ntiers:\n  - name: TODO\n    price: TODO\n\n# Uncomment what you need.\n# heading: TODO\n# subhead: TODO\n",
-    "promo-grid": "type: promo-grid\nitems:\n  - title: TODO\n\n# Uncomment what you need.\n# heading: TODO\n# none | tight | normal\n# gap: normal\n",
+    "promo-grid": "type: promo-grid\nitems:\n  - title: TODO\n\n# Uncomment what you need.\n# overlay | showcase\n# layout: overlay\n# heading: TODO\n# none | tight | normal\n# gap: normal\n",
     "showcase": "type: showcase\nheadline: TODO\n\n# Uncomment what you need.\n# eyebrow: TODO\n# body: TODO\n# visual: assets/replace-me.svg\n# cta:\n#   label: TODO\n#   href: \"#\"\n",
     "stats-band": "type: stats-band\nstats:\n  - value: TODO\n    label: TODO\n  - value: TODO\n    label: TODO\n  - value: TODO\n    label: TODO\n\n# Uncomment what you need.\n# heading: TODO\n",
     "steps-panel": "type: steps-panel\nsteps:\n  - title: TODO\n  - title: TODO\nterminal:\n  body: $ zel --help\n\n# Keep exactly one of: visual, terminal, diagram.\n# Uncomment what you need.\n# eyebrow: TODO\n# heading: TODO\n# subhead: TODO\n# left | right\n# media: right\n# visual: assets/replace-me.svg\n# diagram: |-\n#   flowchart LR\n#     Start --> Finish\n# caption: TODO\n",
@@ -12083,13 +12093,22 @@
           "minLength": 1,
           "zellijReference": "asset"
         },
+        "visualDark": {
+          "type": "string",
+          "minLength": 1,
+          "zellijReference": "asset"
+        },
+        "alt": {
+          "type": "string"
+        },
         "visualStyle": {
           "default": "floating",
           "type": "string",
           "enum": [
             "floating",
             "framed",
-            "full-bleed"
+            "full-bleed",
+            "stage"
           ]
         }
       },
@@ -13137,6 +13156,13 @@
             "type": "string",
             "minLength": 1
           }
+        },
+        "layout": {
+          "type": "string",
+          "enum": [
+            "overlay",
+            "showcase"
+          ]
         },
         "heading": {
           "type": "string"
@@ -14400,7 +14426,9 @@
             "meridian",
             "kie",
             "lagoon",
-            "folio"
+            "folio",
+            "blueprint",
+            "orchid"
           ]
         },
         "sidebarStyle": {
@@ -14920,7 +14948,9 @@
             "meridian",
             "kie",
             "lagoon",
-            "folio"
+            "folio",
+            "blueprint",
+            "orchid"
           ]
         },
         "motion": {

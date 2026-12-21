@@ -52,7 +52,7 @@ a complete site.
 | `name` | string | **required** |
 | `tagline` | string |  |
 | `brand` | object { company, logo, title } | default `{}` |
-| `theme` | `midnight` \| `paper` \| `terracotta` \| `mono` \| `aurora` \| `slate` \| `forest` \| `sunburst` \| `carbon` \| `porcelain` \| `cupertino` \| `studio` \| `iris` \| `meridian` \| `kie` \| `lagoon` \| `folio` | default `"paper"` |
+| `theme` | `midnight` \| `paper` \| `terracotta` \| `mono` \| `aurora` \| `slate` \| `forest` \| `sunburst` \| `carbon` \| `porcelain` \| `cupertino` \| `studio` \| `iris` \| `meridian` \| `kie` \| `lagoon` \| `folio` \| `blueprint` \| `orchid` | default `"paper"` |
 | `sidebarStyle` | `plain` \| `panel` \| `tinted` \| `contrast` \| object { light, dark } | default `"plain"` |
 | `mode` | `light` \| `dark` \| `system` | default `"system"` |
 | `motion` | `none` \| `subtle` \| `expressive` | default `"subtle"` |
@@ -253,7 +253,7 @@ presentation overrides.
 | `description` | string |  |
 | `route` | string |  |
 | `layout` | `stack` \| `stack-narrow` \| `stack-sidebar` \| `landing` | default `"stack"` |
-| `theme` | `midnight` \| `paper` \| `terracotta` \| `mono` \| `aurora` \| `slate` \| `forest` \| `sunburst` \| `carbon` \| `porcelain` \| `cupertino` \| `studio` \| `iris` \| `meridian` \| `kie` \| `lagoon` \| `folio` |  |
+| `theme` | `midnight` \| `paper` \| `terracotta` \| `mono` \| `aurora` \| `slate` \| `forest` \| `sunburst` \| `carbon` \| `porcelain` \| `cupertino` \| `studio` \| `iris` \| `meridian` \| `kie` \| `lagoon` \| `folio` \| `blueprint` \| `orchid` |  |
 | `motion` | `none` \| `subtle` \| `expressive` |  |
 | `navHighlight` | string |  |
 | `sections` | list of string \| object { id, background, motion, padding, titleGradient, section } | default `[]` |
@@ -1396,7 +1396,9 @@ Preset **media-accordion**: Selectable feature stories with a synchronized illus
 | `badge` | string |  |
 | `cta` | list of object { label, href, style } (max 2) | default `[]` |
 | `visual` | string |  |
-| `visualStyle` | `floating` \| `framed` \| `full-bleed` | default `"floating"` |
+| `visualDark` | string |  |
+| `alt` | string |  |
+| `visualStyle` | `floating` \| `framed` \| `full-bleed` \| `stage` | default `"floating"` |
 
 **`cta`**
 
@@ -1574,6 +1576,7 @@ Preset **media-accordion**: Selectable feature stories with a synchronized illus
 
 | field | type | |
 | --- | --- | --- |
+| `layout` | `overlay` \| `showcase` |  |
 | `heading` | string |  |
 | `gap` | `none` \| `tight` \| `normal` | default `"normal"` |
 | `items` | list of object { eyebrow, title, body, image, video, alt, width, align, focus, tone, scrim, height, links, href } (min 1) | **required** |

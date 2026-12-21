@@ -11,7 +11,7 @@ vi.mock('./video-player', () => ({ VideoPlayer: vi.fn(() => null) }));
 let site: Site;
 beforeAll(async () => {
   site = await loadSite(new FolderContentSource({
-    contentDir: path.resolve('../../../docs/examples/showcase/content'),
+    contentDir: path.resolve('../../tests/browser/content'),
     basePath: '/products/acme/docs',
   }));
 });

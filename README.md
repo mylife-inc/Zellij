@@ -160,15 +160,17 @@ Maintainers: see the [release procedure](docs/specs/zel-release-procedure.md) fo
 candidate channels and pinned installation. The [documentation publishing guide](docs/specs/zellij-docs-deployment.md)
 explains automatic updates from `main`, manual runs and rollback.
 
-## Documentation and examples
+## Documentation
+
+See the [compact section guide](docs/zellij-docs/content/03-sections/compact.mdx)
+for reusable Markdown, MDX and YAML files. The [local review instructions](docs/README.md)
+explain both preview builds. Compact files require a development renderer after rc.28.
 
 | Workspace | Purpose | Port |
 | --- | --- | --- |
 | [Zellij docs](docs/zellij-docs) | The product site, guides and reference | 4320 |
-| [Showcase](docs/examples/showcase) | Visual examples and browser tests | 4300 |
-| [PayOS](docs/examples/payos) | An example of migrating a documentation site from MkDocs | 4310 |
 
-Each workspace has its own `content/` folder, Next.js wrapper under
+The documentation app has a `content/` folder, Next.js wrapper under
 `src/app/`, scripts and Next.js configuration.
 
 ## Working on it
@@ -177,18 +179,17 @@ Each workspace has its own `content/` folder, Next.js wrapper under
 npm ci
 npm run build -w @shebka/zellij
 
-npm run dev          # the showcase, at :4300
+npm run dev          # the docs, at :4320
 npm run dev:docs     # Zellij's documentation, at :4320
-npm run dev:payos    # the PayOS site, at :4310
 
-npm run check        # validate all three content roots, no build required
+npm run check        # validate the docs and browser fixtures
 npm test             # engine unit tests
 npm run test:e2e     # end-to-end, desktop and mobile
 npm run typecheck    # every workspace, strict
 ```
 
-One npm workspace spans `engine/packages/`, `docs/zellij-docs/` and `docs/examples/`, so an engine edit is visible
-in a running example immediately — Turbopack compiles the TypeScript source
+One npm workspace spans `engine/packages/`, `docs/zellij-docs/` and `engine/tests/browser/`, so an engine edit is visible
+in the running app immediately — Turbopack compiles the TypeScript source
 directly, with no package build step in the loop.
 
 ## The specs

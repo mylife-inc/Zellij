@@ -1,8 +1,10 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parse as parseYaml } from 'yaml';
+import { yamlLocation } from './yaml-location';
 import { parseFrontmatter } from './frontmatter';
-import { compileSectionSource } from './section-authoring';
+import { slicedLocation, textLocation, withOrigin } from './source-origin';
+import { compileMapped } from './section-authoring';
 
 import { ZellijContentError, aggregateErrors, formatZodError } from '../errors';
 import {
@@ -40,7 +42,7 @@ export async function readSidebarFile(dir: string): Promise<AuthoredSidebar | un
   }
 
   const result = sidebarFileSchema.safeParse(parsed ?? []);
-  if (!result.success) throw formatZodError(file, result.error);
+  if (!result.success) throw formatZodError(file, result.error, yamlLocation(file, raw));
   return result.data;
 }
 
@@ -93,11 +95,12 @@ export async function loadGuideFolder(options: LoadGuideFolderOptions): Promise<
       const { data, content } = parseFrontmatter(raw);
 
       const fm = guideFrontmatterSchema.safeParse(data ?? {});
-      if (!fm.success) throw formatZodError(label, fm.error);
+      if (!fm.success) throw formatZodError(label, fm.error, yamlLocation(label, raw));
 
       const slug = stripExtension(relFile);
       const pageTitle = fm.data.title ?? firstHeading(content) ?? deriveLabel(path.basename(slug));
 
+      const compiled = await compileMapped(content, label, textLocation(label, raw, content));
       const page: GuidePage = {
         route: fm.data.route ? normalizeRoute(fm.data.route) : pageRoute(route, slug),
         sourceFile: label,
@@ -107,11 +110,11 @@ export async function loadGuideFolder(options: LoadGuideFolderOptions): Promise<
         // body is removed rather than rendered twice. This keeps the title
         // authoritative in one place — used for <title>, the sidebar,
         // breadcrumbs, search, and the visible heading alike.
-        body: stripLeadingH1(await compileSectionSource(content, label, raw)),
+        body: stripLeadingH1(compiled.body),
         guide: route,
       };
 
-      pages.push(page);
+      pages.push(withOrigin(page, { body: slicedLocation(compiled.body, page.body, compiled.locate) }));
       bySlug.set(slug, page);
     } catch (err) {
       errors.push(

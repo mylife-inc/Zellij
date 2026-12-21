@@ -13,6 +13,53 @@
    implicitly a descendant and does not select the theme-bearing root itself. */
 @scope ([data-zellij-theme]) to ([data-zellij-theme]) {
 
+/* Technical diagrams use the same square grid as the guide headings. */
+:scope[data-zellij-theme='blueprint'] {
+  & .zellij-hero[data-zellij-background='glow'] {
+    --grid-line: color-mix(in srgb, var(--zellij-accent) 10%, transparent);
+    background:
+      radial-gradient(ellipse at 50% 35%, var(--zellij-bg) 18%, transparent 82%),
+      linear-gradient(var(--grid-line) 1px, transparent 1px) center / 32px 32px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) center / 32px 32px,
+      var(--zellij-bg);
+  }
+  & .zellij-eyebrow,
+  & .zellij-guide-sidebar-group[data-depth='0'] > .zellij-guide-sidebar-toggle {
+    font-family: var(--zellij-font-mono);
+    letter-spacing: .055em;
+    font-weight: 600;
+  }
+  & .zellij-prose > h2 {
+    border-block-start: 1px solid var(--zellij-border);
+    padding-block-start: .65em;
+    background: linear-gradient(var(--zellij-accent), var(--zellij-accent)) no-repeat top left / 2rem 3px;
+  }
+  & .zellij-guide-sidebar-link[data-active='true'] {
+    border-radius: 0;
+    border-inline-start: 3px solid currentColor;
+  }
+}
+:scope[data-zellij-theme='orchid'] {
+  & .zellij-hero[data-zellij-background='glow'] {
+    background:
+      radial-gradient(ellipse 70% 80% at 0% 0%, color-mix(in srgb, var(--zellij-accent) 12%, transparent), transparent),
+      radial-gradient(ellipse 65% 60% at 93% 92%, rgb(158 95 211 / .16), transparent),
+      var(--zellij-bg);
+  }
+  & .zellij-hero-headline,
+  & .zellij-section-heading,
+  & .zellij-prose > :is(h1, h2) {
+    line-height: 1.09;
+    text-wrap: balance;
+  }
+  & .zellij-prose > p { line-height: 1.78; }
+  & .zellij-feature-card { border-start-end-radius: 2.75rem; }
+  & .zellij-guide-sidebar-link[data-active='true'] {
+    border-radius: 999px;
+    font-weight: 600;
+  }
+}
+
 /* The two pools meet just below the title. Respect author-supplied backgrounds. */
 :scope[data-zellij-theme='lagoon'] .zellij-hero[data-zellij-background='glow'] {
   background:
@@ -315,6 +362,22 @@
 :scope[data-zellij-theme='cupertino'] .zellij-section .zellij-button[data-style='ghost']:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+/* Product stages keep both actions visually distinct on a quiet ground. */
+:scope[data-zellij-theme='cupertino'] .zellij-hero-stage .zellij-hero-subhead {
+  font-size: clamp(1.3rem, 2.2vw, 1.875rem);
+  letter-spacing: -.025em;
+}
+:scope[data-zellij-theme='cupertino'] .zellij-hero-stage .zellij-button[data-style='ghost'] {
+  border-color: currentColor;
+  padding-inline: 1.3rem;
+}
+:scope[data-zellij-theme='cupertino'] .zellij-hero-stage .zellij-button[data-style='ghost']:hover {
+  text-decoration: none;
+  background: var(--zellij-accent);
+  border-color: var(--zellij-accent);
+  color: var(--zellij-accent-fg);
 }
 
 /* Filled, borderless cards on the grey surface — no outlines anywhere. */

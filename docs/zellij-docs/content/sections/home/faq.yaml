@@ -1,6 +1,7 @@
 type: faq
 id: faq
-heading: Reasonable questions
+heading: Common questions
+padding: tight
 items:
   - question: Is this a static site generator?
     answer: >-
@@ -11,7 +12,7 @@ items:
   - question: Do I have to write React?
     answer: >-
       No. Start from a website or book template with `zel create`, then edit
-      YAML and Markdown. The CLI handles the build; an editable Next.js
+      YAML and Markdown. The CLI handles the build. An editable Next.js
       wrapper is available when you need application-level customization.
   - question: What if I already have MkDocs content?
     answer: >-
@@ -21,10 +22,9 @@ items:
       that need manual changes.
   - question: Can I add my own section type?
     answer: >-
-      Yes — `registerSection` takes a schema and a component. Built-ins use the
-      same registry, so a custom section is not a second-class one.
+      Yes. Start with a Markdown preset and change its layout or behaviour.
+      For custom React components, use `registerSection` to pair a component with a schema.
   - question: What happens when content is wrong?
     answer: >-
-      The build fails, loudly, naming the file, the path inside it, and what
-      was expected. A broken nav link or a missing section file is a build
-      error, not something a visitor discovers.
+      Run `zel check --deep` to look for missing assets, broken links and
+      invalid section fields before you share a site.

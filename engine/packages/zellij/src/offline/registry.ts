@@ -1,3 +1,4 @@
+import { CampaignClip } from '../sections/components/campaign-clip';
 import { ProductCollection } from '../sections/components/product-collection';
 import { ModelTable, ImageWipe } from '../sections/components/section-comparisons';
 import { LinkedPanels } from '../sections/components/linked-panels';
@@ -32,7 +33,7 @@ import { CopyCommand } from '../sections/components/copy-command';
 import { ComposeScrollStage } from '../sections/components/compose-scroll';
 import { ComposeBackdropMedia } from '../sections/components/compose-backdrop';
 import { PanelVideo } from '../sections/components/panel-video';
-export const components = { ProductCollection, ModelTable, ImageWipe, LinkedPanels, FilmDetail, BenchmarkChart, Analytics, GuideSidebar, TableOfContents, Mermaid, TabsClient, CodeBlock,
+export const components = { CampaignClip, ProductCollection, ModelTable, ImageWipe, LinkedPanels, FilmDetail, BenchmarkChart, Analytics, GuideSidebar, TableOfContents, Mermaid, TabsClient, CodeBlock,
   GradientReveal, ScrollStage, Parallax, CountUp, Reveal, SearchModal, NavBarClient,
   AnnouncementBar, MobileDrawer, ThemeSwitcher, ThemeToggle, CardCarouselTrack,
   GalleryLightbox, MediaAccordionControl, StoryScroll, StoryStage, VideoPlayer, TestimonialCarousel,

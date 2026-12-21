@@ -152,6 +152,8 @@ export interface SectionExample {
   sourceFile: string;
   /** Verbatim file contents, for the source tab. */
   source: string;
+  /** Optional, verified Markdown equivalent. */
+  markdown?: string;
   section: AnySection;
 }
 

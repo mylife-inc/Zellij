@@ -1,0 +1,221 @@
+---
+title: Compact section files
+description: Write a reusable grid, hero, FAQ or other catalog section in Markdown or YAML.
+---
+
+<Callout type="info" title="Development builds after rc.28">
+These examples use the current site renderer. Older releases accept the
+expanded YAML form with `type:`. Existing files continue to work.
+</Callout>
+
+A section is a file that you can use on several pages. Start with a name,
+a heading and the content. The renderer fills in defaults such as the
+three columns of a feature grid and the right-hand panel of a split hero.
+
+For universal presets such as `hero glow` or `selector`, see
+[compact YAML for presets](/sections/authoring#compact-yaml-for-presets).
+
+## Build a page from two files
+
+1. In your site's `content/sections/` folder, create `welcome.md` and `tools.yaml`.
+2. Copy the **Markdown** tab of the split hero into `welcome.md`. Copy the
+   **YAML** tab of the feature grid into `tools.yaml`. Replace the example
+   links with destinations from your own site.
+3. Add the two names to a page in `content/pages.yaml`. The order here
+   determines the order on screen.
+
+```yaml
+- name: home
+  title: Home
+  sections: [welcome, tools]
+```
+
+Run `zel build` from the folder with `zel.yaml` using the matching rich
+renderer. Open `site/index.html`. To switch formats, replace the file
+and keep its name, for example change `tools.yaml` to `tools.md`.
+Keep only one file per name. The reference in `pages.yaml` stays the same.
+
+## Split hero
+
+<SectionPreview example="hero-split" />
+
+The opening line picks the section. `gradient` uses the active theme's
+accent and foreground. Add `left` to put the terminal on the left.
+In YAML, write `gradient: true` and `media: left`. For custom stops use
+`gradient: [accent, fg]`.
+
+The first link is the primary action. The second is a ghost button.
+`:folder-tree:` selects the badge icon. Separate up to four highlights
+with a spaced vertical bar. The terminal fence preserves indentation
+and blank lines. Write `terminal shell` after the opening backticks to
+change its title to “shell”. For a picture instead of a terminal, replace
+the entire fence with `::visual assets/cover.png`.
+
+## Feature grid
+
+<SectionPreview example="feature-grid" />
+
+A third-level heading starts a card. Its icon and link are optional.
+Use `::: feature-grid columns=2` or `columns: 2` in YAML for two columns.
+Choose 2, 3 or 4. Cards fill each row in order and reflow on narrow screens.
+
+If you prefer a short list, the same row notation works in Markdown.
+
+```md
+::: feature-grid columns=2
+## Publishing
+- book | Read | Open the guide. | /guide
+- terminal | Build | Browse the commands. | /cli
+:::
+```
+
+## Questions and answers
+
+```md
+::: faq
+::eyebrow Getting started
+## Common questions
+
+### Can I move the files?
+Yes. Keep the entire site folder together.
+
+### Can I change themes?
+Yes. Choose a theme from the menu.
+:::
+```
+
+```yaml
+faq: Common questions
+eyebrow: Getting started
+items:
+  - Can I move the files? | Yes. Keep the entire site folder together.
+  - Can I change themes? | Yes. Choose a theme from the menu.
+```
+
+## How the shorthand works
+
+- **YAML** — Replace `type: faq` and `heading: Help` with `faq: Help`.
+  For heroes, `showcase` and `cta-banner` this sets `headline`. For
+  `compose` it sets `label` and defaults the version to 1. A bare key
+  such as `promo-grid:` leaves the heading unset. Keep any other fields
+  from the catalog.
+- **Markdown or MDX** — Use one block per file. Start with `:::` and
+  the type, add an optional heading, then write the content. Close with
+  `:::` on its own line. A paragraph supplies `subhead` for grids and
+  heroes, `body` for banners, panels and showcases, or `caption` for
+  video. Use `###` for the next card, step, question, person, tier or matrix row.
+- **Names shared with prose** — Use `::: native hero` and
+  `::: native gallery` for the catalog versions. Plain `::: hero` and
+  `::: gallery` keep their [in-prose meaning](/sections/authoring).
+  The explicit `native` form works for every catalog type.
+- **Extra settings** — Put ordinary section fields in YAML front matter
+  above the block. Declare each field once. Keep a regular prose file
+  for free-form Markdown. For `native markdown-prose`, put the optional
+  heading in front matter and the Markdown body inside the block.
+- **Scope** — These files belong under `content/sections/`. For a guide
+  paragraph or a single file compiled with `zel html`, use the
+  [Markdown presets](/sections/gallery) instead.
+
+```md
+---
+background: tinted
+id: releases
+---
+::: timeline
+## Releases
+- Spring | First edition | A field guide for new readers.
+- Summer | Second edition | Maps and a larger index.
+:::
+```
+
+## Write a card
+
+Start a card with `###`. Put a label, image or action on its own line.
+Card fields apply until the next card or the closing marker. In a
+pricing table the heading names the tier and the paragraph describes it.
+
+```md
+::: pricing-table
+## Editions
+
+### Pocket
+::price $12
+::features Soft cover | Fold-out map
+::actions [Read a sample :: /sample]
+Pack it for the trail.
+
+### Desk
+::price $24
+::options highlighted=true
+::features Hard cover | Map | Index
+::actions [See the index :: /index]
+Keep it open as you work.
+:::
+```
+
+The same shortcuts work inside YAML rows. Use `cta: "[Read a sample :: /sample]"`
+for one action, `links: "[Guide :: /guide] [API :: /api]"` for a list of links
+or `features: Soft cover | Fold-out map` for a list of benefits.
+
+Open any example in [Openers](/sections/openers), [Grids](/sections/grids),
+[Narrative](/sections/narrative), [Proof](/sections/proof) or
+[Media](/sections/media). Choose **Markdown** or **YAML** to copy the file
+that produces its preview. The build compares both versions after validation.
+
+| What you want | How to write it |
+| --- | --- |
+| A card label or picture | `::eyebrow Design`, `::image assets/map.png`, `::alt A folded map` |
+| A larger bento tile | `::options span=wide background=tinted` |
+| A promo tile | `::options width=half height=short align=top tone=dark scrim=0.4` |
+| A person or quote | Put the name after `###`, then use `::role`, `::photo` or `::avatar` and optional `::links` for a team member. |
+| A price or date | `::price $12`, `::period per month` or `::date Spring` |
+| A matrix row | Put the label after `###`, then use `::cells Local | Hosted` with one value per column. |
+| A code sample | Start a fenced block with `code app.js` under a card heading. Use `::options featured=true` for emphasis. |
+| A closing line | Put `::footnote` after a matrix or code sample, or `::caption` after a steps panel. |
+
+Use the fields supported by that section in the catalog. A pricing tier can
+have one action. A promo tile accepts up to two links in `::links`.
+
+## Row reference
+
+In YAML, use the list field in the middle column. In Markdown write rows
+as bullets. Separate values with ` | `. Omit unused trailing cells.
+Use a YAML flow sequence to skip an earlier cell with `null`, preserve a
+literal vertical bar or include nested values. A list can mix compact
+rows and full objects.
+
+```yaml
+feature-grid: Editions
+columns: 2
+items:
+  - [null, Pocket, "Maps | Notes", /pocket]
+  - title: Hardcover
+    icon: book
+    body: Includes a fold-out map.
+    href: /hardcover
+```
+
+| Section | List | Cell order |
+| --- | --- | --- |
+| `feature-grid` | items | icon, title, body, href |
+| `faq` | items | question, answer |
+| `steps-panel` | steps | title, body |
+| `bento-grid` | items | title, body, image, span, href |
+| `card-carousel` | items | title, body, image, href, eyebrow |
+| `gallery` | items | image, alt, caption |
+| `media-accordion` | items | title, body, image, alt, caption |
+| `promo-grid` | items | title, body, image, alt, eyebrow |
+| `timeline` | items | date, title, body, icon, image |
+| `stats-band` | stats | value, label, prefix, suffix |
+| `team-grid` | people | name, role, bio, photo, links |
+| `testimonial` | quotes | quote, author, role, avatar |
+| `zigzag` | rows | title, body, image, align, cta |
+| `pricing-table` | tiers | name, price, period, description, features, cta |
+| `matrix` | rows | label, cells, description |
+| `code-cards` | cards | title, code, body, eyebrow |
+| `logo-strip` | logos | one asset path per bullet |
+
+For a matrix, a list of plain column labels also works. For
+`media-accordion`, the heading supplies the accessible label unless you
+set a different `label`. For nested objects such as composition children, use YAML or Markdown front matter. See the [full catalog](/sections) for
+required fields, size limits and additional styling options.

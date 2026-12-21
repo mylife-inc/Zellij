@@ -2,23 +2,10 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "zellij-demo",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "-w", "@shebka/zellij-showcase"],
-      "port": 4300,
-      "autoPort": true
-    },
-    {
       "name": "docs",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev", "-w", "@shebka/zellij-docs"],
       "port": 4320
-    },
-    {
-      "name": "payos",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "-w", "@shebka/payos-site"],
-      "port": 4310
     }
   ]
 }

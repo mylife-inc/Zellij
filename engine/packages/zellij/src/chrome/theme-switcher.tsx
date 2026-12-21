@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useFocusTrap } from './hooks';
+import { useFocusTrap, usePanelHeight } from './hooks';
 import { THEME_NAME_STORAGE_KEY } from './theme-preferences';
 import type { ThemeOption } from './nav-model';
 
@@ -32,9 +32,11 @@ export function ThemeSwitcher({
   onHover?: () => void;
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
+  const enteredWithMouse = useRef(false);
   const [active, setActive] = useState<string | undefined>(undefined);
 
   useFocusTrap(panelRef, open, onClose);
+  usePanelHeight(panelRef, open);
 
   useEffect(() => {
     setActive(document.documentElement.getAttribute('data-zellij-theme') ?? undefined);
@@ -57,7 +59,11 @@ export function ThemeSwitcher({
   return (
     <div
       className="zellij-theme-switcher"
-      {...(onHover ? { onPointerEnter: onHover } : {})}
+      onPointerEnter={event => {
+        enteredWithMouse.current = Boolean(onHover) && event.pointerType === 'mouse';
+        if (enteredWithMouse.current) onHover?.();
+      }}
+      onPointerLeave={() => { enteredWithMouse.current = false; }}
     >
       <button
         type="button"
@@ -66,7 +72,15 @@ export function ThemeSwitcher({
         aria-expanded={open}
         aria-haspopup="true"
         aria-controls="zellij-theme-panel"
-        onClick={onToggle}
+        onClick={event => {
+          // A pointer click may follow a hover open on the same approach.
+          // Keep that first click open. Subsequent clicks, taps and keyboard
+          // activations still toggle, including on touch-capable laptops.
+          const confirmHover = enteredWithMouse.current && event.detail > 0;
+          enteredWithMouse.current = false;
+          if (confirmHover) onOpen();
+          else onToggle();
+        }}
         onKeyDown={(event) => {
           if (event.key === 'ArrowDown') {
             event.preventDefault();

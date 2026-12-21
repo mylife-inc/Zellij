@@ -4,6 +4,7 @@ import remarkGfm from 'remark-gfm';
 import remarkMdx from 'remark-mdx';
 import type { Root, RootContent } from 'mdast';
 import { ZellijContentError } from '../errors';
+import type { LineLocation } from './source-origin';
 import { assetUrl } from './paths';
 
 export interface SourceLine {
@@ -66,14 +67,15 @@ function escaped(text: string, index: number) {
 
 /** Emit ordinary Markdown links. The MDX reader, deep check, search and
  * offline URL rewriting then see the same destinations and labels. */
-export function sectionLines(source: string, file: string, offset: number, plugins: PluggableList): SourceLine[] {
+export function sectionLines(source: string, file: string, offset: number, plugins: PluggableList, locate?: LineLocation): SourceLine[] {
   const { protectedText, headings, imageStarts } = boundaries(source, plugins);
   let cursor = 0;
   return source.split('\n').map((raw, i) => {
     const start = cursor;
     cursor += raw.length + 1;
     const error = (message: string, column: number): never => {
-      throw new ZellijContentError(file + ':' + (offset + i + 1) + ':' + column + ': ' + message, file);
+      const at = locate ? locate(i + 1, column) : file + ':' + (offset + i + 1) + ':' + column;
+      throw new ZellijContentError((at ?? file) + ': ' + message, file);
     };
     const text = raw.replace(/\r$/, '').replace(
       /(!?)\[([^\[\]\r\n]+?)[ \t]::[ \t]+([^\s\[\]]+)\](?![(\[])/g,

@@ -1,0 +1,282 @@
+/* Opt-in storefront treatment for the same document blocks. */
+@media screen {
+  .zel-document[data-layout='showcase'][data-campaign] {
+    & > .zel-document-nav {
+      position: sticky;
+      top: 0;
+      background: color-mix(in srgb, var(--zellij-bg) 86%, transparent);
+      backdrop-filter: saturate(180%) blur(20px);
+    }
+
+    & > .zs-section[data-preset='hero'][data-look='billboard']:has(> .zs-title),
+    & > .zs-section[data-look='promos'] > .zs-items > .zs-cell {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow: hidden;
+      gap: 0;
+      padding: 3.35rem 1rem 2.8rem;
+      border-radius: 0;
+      min-height: 580px;
+      background: var(--zellij-surface);
+      text-align: center;
+      color: #19191c;
+      &:has(img[data-copy='bottom']) { justify-content: flex-end; }
+      &:has(img[data-ink='light']) { background: #000; color: white; }
+      &:has(img[data-ink='light']) > .zs-actions a:not(:first-child):not(:hover,:focus-visible) { color: #55a8ff; border-color: currentColor; }
+      & > :is(h3, .zs-title, .zs-title > *) {
+        color: inherit;
+        margin: 0;
+        padding: 0;
+        max-width: min(100%, 38rem);
+        line-height: 1.07;
+        font-weight: 600;
+        letter-spacing: -.04em;
+        text-wrap: balance;
+      }
+      & > .zs-title > * { font-size: clamp(2.8rem, 5vw, 3.5rem); }
+      & > h3 {
+        font-size: 2.5rem;
+        & img {
+          height: 49px;
+          width: auto;
+          max-width: 100%;
+          object-fit: contain;
+          margin: 0;
+        }
+      }
+      & > p:not(:has(img)) {
+        font-size: 1.3125rem;
+        line-height: 1.19;
+        letter-spacing: -.016em;
+        text-wrap: balance;
+        margin: .4rem auto 0;
+        max-width: 21rem;
+        color: inherit;
+      }
+      &:has(> .zs-title) > p:not(:has(img)) {
+        font-size: 1.75rem;
+        max-width: 43rem;
+      }
+      &:has(img[data-copy='split']) > p:not(:has(img)) { margin-top: auto; }
+      & > p:has(img), & > p:has(img) :is(picture, .zel-campaign-media) {
+        position: absolute;
+        display: block;
+        inset: 0;
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        pointer-events: none;
+      }
+      & > p:has(img) {
+        z-index: -1;
+        & :is(img, video.zel-campaign-clip) {
+          display: block;
+          position: absolute;
+          inset: 0;
+          margin: 0;
+          width: 100%;
+          max-width: none;
+          max-height: none;
+          height: 100%;
+          border-radius: 0;
+          object-fit: cover;
+          object-position: center;
+        }
+        & video:not([data-playing='true']) { opacity: 0; }
+      }
+      & > .zs-actions {
+        margin: 1.15rem auto 0;
+        & p { margin: 0; justify-content: center; gap: .75rem; max-width: none; }
+        & a, & a:first-child {
+          padding: .55rem 1.1rem;
+          min-height: 36px;
+          font-size: .875rem;
+          line-height: 1.15;
+          border: 1px solid var(--link);
+          border-radius: 99rem;
+          background: transparent;
+          color: var(--link);
+          text-decoration: none;
+          &::after { content: none; }
+          &:first-child, &:hover, &:focus-visible {
+            color: var(--zellij-accent-fg);
+            background: var(--link);
+          }
+          &:first-child:is(:hover,:focus-visible) { filter: brightness(1.09); }
+        }
+      }
+    }
+    & > .zs-section[data-preset='hero'][data-look='billboard']:has(> .zs-title) {
+      margin-bottom: 12px;
+      min-height: 692px;
+      & > .zs-actions p a { min-height: 44px; font-size: 1.0625rem; padding: .65rem 1.3rem; }
+    }
+    & > .zs-section[data-look='promos'][data-surface] {
+      padding: 0 12px;
+      & > .zs-title, & > h2 { position: absolute; clip-path: inset(50%); height: 1px; overflow: hidden; }
+      & > .zs-items {
+        display: grid;
+        overflow: visible;
+        margin: 0;
+        padding: 0;
+        gap: 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      &:not([data-motion='none']) > .zs-items > .zs-cell:is(:hover, :focus-within) {
+        transform: none;
+        & > p:has(img) { transition: scale .45s ease; scale: 1.015; }
+      }
+    }
+    & > .zs-section[data-look='cinema'][data-surface] {
+      padding: clamp(3rem,6vw,5rem) max(6vw, (100vw - 1250px)/2) 0;
+      & > h2:first-child {
+        position: static;
+        height: auto;
+        width: auto;
+        clip-path: none;
+        text-align: center;
+        margin-bottom: 2rem;
+        padding-bottom: .1em;
+        font-size: clamp(2rem,4vw,3.5rem);
+      }
+      & .zs-collection > .zellij-carousel-track {
+        --edge: max(6vw, (100vw - 1250px)/2);
+        gap: 12px;
+        & > .zs-card {
+          border-radius: 0;
+          aspect-ratio: 1250/668;
+          min-height: 0;
+          display: flex;
+          justify-content: flex-end;
+          flex-direction: column;
+          align-items: flex-start;
+          padding: clamp(1.4rem, 3.4vw, 3.5rem);
+          &::before {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent 55%, #0009);
+            content: '';
+            z-index: -1;
+          }
+          & [data-slot='picture'] { z-index: -2; }
+          & [data-slot='picture'] img { border-radius: 0; }
+          @media (min-width: 735px) {
+            &:has(img[data-title-in-art]) [data-slot='title'] {
+              position: absolute;
+              clip-path: inset(50%);
+              width: 1px;
+              height: 1px;
+              overflow: hidden;
+            }
+          }
+          & [data-slot='title'] > * { font-size: clamp(1.5rem, 3vw, 2.8rem); }
+          & [data-slot='copy'] { display: flex; align-items: center; gap: 1rem; margin-top: .85rem; }
+          & [data-slot='copy'] > p { margin: 0; font-size: 1.1rem; }
+          & .zs-actions { position: static; order: -1; margin: 0; }
+          & .zs-actions a:last-child { background: white; color: #111; font-weight: 600; }
+        }
+      }
+      & .zellij-carousel-arrows {
+        position: static;
+        margin: .2rem auto;
+        padding: 0;
+        gap: .25rem;
+        & .zs-cinema {
+          background: none;
+          padding: 0;
+          gap: 0;
+          & .zs-dot, & .zs-dot[aria-current] { width: clamp(15px, 4.5vw, 22px); min-width: 0; }
+          & .zs-dot::before, & .zs-dot[aria-current]::before { width: 8px; height: 8px; }
+          & .zs-dot[aria-current]::before { opacity: 1; }
+          & .zs-play { margin-left: .25rem; }
+        }
+      }
+    }
+    & > .zs-section[data-look='editorial'][data-surface] {
+      padding: 0 var(--edge) 1rem;
+      & > h2 { position: absolute; clip-path: inset(50%); height: 1px; overflow: hidden; }
+      & .zs-collection { margin-top: 0; }
+      & .zs-collection > .zellij-carousel-track {
+        gap: 12px;
+        padding-inline: 12px;
+        scroll-padding-inline: 12px;
+        & > .zs-card {
+          position: relative;
+          isolation: isolate;
+          border-radius: 0;
+          flex-basis: min(80vw, 26rem);
+          aspect-ratio: 16/9;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          justify-content: flex-end;
+          padding: 1.2rem;
+          overflow: hidden;
+          color: white;
+          background: #292936;
+          & [data-slot='picture'], & [data-slot='picture'] img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            object-fit: cover;
+            z-index: -2;
+            border-radius: 0;
+          }
+          & [data-slot='picture']::after {
+            content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 35%, #000b);
+          }
+          & [data-slot='title'] > * { color: white; font-size: 1.15rem; font-weight: 600; }
+          & .zs-actions { margin: .4rem 0 0; }
+          & .zs-actions a { background: transparent; padding: 0; color: white; min-height: 1.5rem; border: 0; }
+          & .zs-actions a::after { content: ' ›'; }
+        }
+      }
+    }
+    & > [data-look='notes'] [data-look='directory'] .zs-items {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      & ul + h3 { margin-top: 1.6rem; }
+      & ul { padding-left: 0; list-style: none; }
+      & li { list-style: none; padding-left: 0; }
+    }
+  }
+}
+@media screen and (max-width: 734px) {
+  .zel-document[data-layout='showcase'][data-campaign] {
+    & > .zs-section[data-preset='hero'][data-look='billboard']:has(> .zs-title),
+    & > .zs-section[data-look='promos'] > .zs-items > .zs-cell {
+      padding-block: 2.4rem 2.65rem;
+      min-height: 500px;
+      & > .zs-title > *, & > h3 { font-size: 2rem; max-width: min(100%,20rem); }
+      & > h3 img { height: 41px; }
+      & > p:not(:has(img)), &:has(> .zs-title) > p:not(:has(img)) {
+        font-size: 1.19rem;
+        max-width: 17rem;
+      }
+      & > .zs-actions { margin-top: .85rem; }
+      & > .zs-actions p a { font-size: .875rem; min-height: 36px; padding: .55rem 1rem; }
+    }
+    & > .zs-section[data-look='promos'][data-surface] {
+      padding: 0;
+      & > .zs-items { grid-template-columns: minmax(0,1fr); }
+    }
+    & > .zs-section[data-look='cinema'][data-surface] .zs-collection > .zellij-carousel-track > .zs-card {
+      aspect-ratio: 274/496;
+      text-align: center;
+      align-items: center;
+      & [data-slot='copy'] { flex-direction: column-reverse; }
+    }
+    & > [data-look='notes'] [data-look='directory'] .zs-items { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zel-document[data-campaign] .zel-campaign-clip { display: none; }
+  .zel-document[data-campaign] .zs-cell > p:has(img) { scale: none !important; transition: none !important; }
+}

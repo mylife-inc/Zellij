@@ -18,6 +18,8 @@ import { PanelVideo } from './panel-video';
 export function PromoGrid({ section, site, defaultMotion }: SectionProps<PromoGridSection>) {
   const motion = section.motion ?? defaultMotion;
   const { basePath } = site.config;
+  const showcase = section.layout === 'showcase';
+  const Title = showcase ? (section.heading ? 'h3' : 'h2') : 'p';
 
   return (
     <SectionShell
@@ -26,7 +28,8 @@ export function PromoGrid({ section, site, defaultMotion }: SectionProps<PromoGr
       motion={motion}
       background={section.background}
       padding={section.padding}
-      className="zellij-promo"
+      className={showcase ? 'zellij-promo zellij-promo-showcase' : 'zellij-promo'}
+      full={showcase}
     >
       <SectionHeader
         {...(section.heading ? { heading: section.heading } : {})}
@@ -56,7 +59,7 @@ export function PromoGrid({ section, site, defaultMotion }: SectionProps<PromoGr
                 ) : null}
               </div>
 
-              {item.scrim > 0 ? (
+              {!showcase && item.scrim > 0 ? (
                 <div
                   className="zellij-promo-scrim"
                   style={{ opacity: item.scrim }}
@@ -67,7 +70,7 @@ export function PromoGrid({ section, site, defaultMotion }: SectionProps<PromoGr
 
               <div className="zellij-promo-copy" data-align={item.align}>
                 {item.eyebrow ? <p className="zellij-promo-eyebrow">{item.eyebrow}</p> : null}
-                <p className="zellij-promo-title">{item.title}</p>
+                <Title className="zellij-promo-title">{item.title}</Title>
                 {item.body ? (
                   <p className="zellij-promo-body">
                     <InlineMarkdown text={item.body} />
@@ -84,7 +87,7 @@ export function PromoGrid({ section, site, defaultMotion }: SectionProps<PromoGr
                     {item.links.map((link) => (
                       <PromoLink key={link.href} href={link.href}>
                         {link.label}
-                        <span aria-hidden="true"> ›</span>
+                        {!showcase && <span aria-hidden="true"> ›</span>}
                       </PromoLink>
                     ))}
                   </p>

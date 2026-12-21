@@ -62,7 +62,7 @@ await writeFile(path.join(content, 'site.yaml'), stringify({ name: 'Section temp
 await writeFile(path.join(content, 'pages.yaml'), stringify(pages));
 // Media templates deliberately name replaceable authored assets. Supply real
 // fixtures so static export tests rendering as well as schema acceptance.
-await copyFile(path.join(repo, 'docs/examples/showcase/content/assets/logo.svg'), path.join(content, 'assets/replace-me.svg'));
+await copyFile(path.join(repo, 'engine/tests/browser/content/assets/logo.svg'), path.join(content, 'assets/replace-me.svg'));
 await copyFile(path.join(repo, 'engine/scripts/fixtures/template.mp4'), path.join(content, 'assets/replace-me.mp4'));
 execFileSync(process.execPath, [path.join(repo, 'engine/packages/zellij/bin/zellij.mjs'), 'check', content], { stdio: 'inherit' });
 console.log(`Validated ${schema.sectionTypes.length} templates, ${Object.keys(schema.sectionPresets).length} presets, a wizard page with all ordered section references and a structured-field page; authored registration stayed unchanged.`);

@@ -163,7 +163,7 @@
     & > .zs-section > :is(.zs-collection, .zs-items, .zs-section) {
       margin-block-start: var(--space);
     }
-    & > .zs-section:has(> .zs-actions) {
+    & > .zs-section:has(> .zs-actions):has(> .zs-collection, > .zs-items) {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       align-items: end;
@@ -174,6 +174,67 @@
       & > :is(.zs-collection, .zs-items) {
         grid-column: 1/-1;
         min-width: 0;
+      }
+    }
+    /* A collection can put its link beside the heading. A hero needs
+       a vertical reading order, even when it includes two actions. */
+    & > .zs-section[data-align='center'] {
+      text-align: center;
+    }
+    & > .zs-section[data-align='end'] {
+      text-align: end;
+    }
+    & > .zs-section[data-preset='hero']:has(> .zs-title) {
+      padding-block: clamp(2.5rem, 5vw, 5rem);
+      & > .zs-title > * {
+        margin-block: 0;
+      }
+      & > p:not(:has(> img)) {
+        font-size: clamp(1.2rem, 2.2vw, 1.75rem);
+        margin-block: 0.5rem 1.25rem;
+        letter-spacing: -0.02em;
+        line-height: 1.22;
+        text-wrap: balance;
+      }
+      & > .zs-actions p {
+        justify-content: var(--zs-justify);
+      }
+      & > .zs-actions a {
+        min-height: 44px;
+        padding: 0.65rem 1.3rem;
+        border: 1px solid var(--link);
+        color: var(--link);
+        transition: background-color 150ms, color 150ms;
+        &::after {
+          content: none;
+        }
+        &:first-child,
+        &:is(:hover, :focus-visible) {
+          color: var(--zellij-accent-fg);
+          background: var(--link);
+          text-decoration: none;
+        }
+        &:first-child:is(:hover, :focus-visible) {
+          background: color-mix(in srgb, var(--link) 90%, var(--zellij-fg));
+        }
+      }
+      &[data-look='billboard'] {
+        padding-inline: 0;
+        padding-bottom: 0;
+        & > p:has(> img:only-child) {
+          width: 100%;
+          max-width: none;
+          margin: 0;
+          & img {
+            object-fit: contain;
+            height: auto;
+            aspect-ratio: auto;
+            max-height: min(55vh, 40rem);
+          }
+        }
+        &[data-surface='soft'] {
+          background: var(--zellij-surface);
+        }
       }
     }
     & .zs-actions a {
@@ -856,7 +917,7 @@
       line-height: 1.125;
       letter-spacing: -0.035em;
     }
-    & > .zs-section:has(> .zs-actions) {
+    & > .zs-section:has(> .zs-actions):has(> .zs-collection, > .zs-items) {
       display: block;
     }
     & > .zs-section > .zs-actions {

@@ -11,6 +11,24 @@ do not include single-document compilation.
 For a complete photo and film tour with scroll effects, follow the
 [immersive product story tutorial](/sections/immersive).
 
+## Link a few HTML pages
+
+Keep the HTML files in the same folder. In `index.md` write
+`[Read the field guide :: field-guide.html]`. In `field-guide.md` write
+`[Home :: index.html]`. Compile each page once.
+
+```sh
+zel html index.md
+zel html field-guide.md
+```
+
+Double-click `index.html` and follow the link. Move the two HTML files
+together. Sibling names use letters, digits, underscores and hyphens and
+start with a letter or digit. A fragment such as `field-guide.html#gear`
+is optional. The compiler doesn't open the target or check whether it exists.
+Use this shortcut for HTML only. For a shared menu, site search or reusable
+[section files](/sections/compact), build a site with `zel build`.
+
 ## Write one document
 
 Save this as `chapter.md`. You can work in an empty folder. There is no
@@ -93,7 +111,23 @@ JavaScript expressions, executable attributes and arbitrary HTML are
 unsupported. Keep code samples in fenced blocks. Diagram fences require
 a website build.
 
-A `.yaml` or `.yml` input describes one `markdown-prose` section. Give it a
+A `.yaml` or `.yml` input can contain a [preset or a list of
+presets](/sections/authoring#compact-yaml-for-presets). Try the following
+file as `notes.yaml`, then run `zel html notes.yaml` and `zel pdf notes.yaml`.
+The HTML lets you switch locations. The PDF includes both of them.
+
+```yaml
+- preset: hero glow
+  title: Field notes
+  actions: "[Choose a location :: #location]"
+- preset: selector
+  title: Location
+  items:
+    - [Ridge, Record the wind.]
+    - [Valley, Listen for an echo.]
+```
+
+You can also supply one `markdown-prose` section. Give it a
 `body` and, optionally, a plain one-line `heading`. Save the example as
 `summary.yaml` and run `zel html summary.yaml` or `zel pdf summary.yaml`.
 Site configurations and other section types are outside this file format.
@@ -182,13 +216,73 @@ Travel pack
 - These presentation options apply to standalone HTML. PDF keeps the
   document's reading order and original images.
 
+## Build a campaign homepage
+
+Use `campaign: true` with `layout: showcase` in a single Markdown file.
+Start with a full-width opening and follow it with a two-column grid that
+stacks on phones. Save this as `index.md`, put the images and optional
+clips beside it and run `zel html index.md`.
+
+```md
+---
+presentation:
+  layout: showcase
+  campaign: true
+  images:
+    lake.jpg:
+      mobile: lake-tall.jpg
+      ink: light
+      copy: bottom
+      clip: lake.mp4
+      mobileClip: lake-tall.mp4
+---
+::: hero billboard
+## A year by the water
+A field recorder's diary.
+::actions [Hear the recordings :: #recordings]
+
+![Light on the lake :: lake.jpg]
+:::
+
+::: grid promos
+## Recordings
+
+### Marsh
+::actions [Read the notes :: marsh.html]
+
+![Reeds at dawn :: reeds.jpg]
+
+### Coast
+::actions [Read the notes :: coast.html]
+
+![Waves on stone :: waves.jpg]
+:::
+```
+
+Compile the two linked notes separately. Keep each background image in
+its own paragraph. Position the text at the top by default, at the bottom
+with `copy: bottom`, or put the title above the picture and the supporting
+text below with `copy: split`. Use `ink: light` over dark artwork.
+
+Omit both clip fields for stills. A decorative clip plays silently once,
+for up to five seconds, when the section enters view. The image stays
+available if playback fails or the reader prefers reduced motion. Use the
+[film preset](/sections/immersive) for a video that carries information.
+
+Follow the grid with `gallery cinema` for a slideshow and `gallery editorial`
+for a strip of smaller cards. If a widescreen poster includes the title
+in the artwork, set `titleInArt: true` under its image. The heading remains
+available to screen readers and appears over the mobile crop. The cinema
+slideshow starts on first view and stops on manual interaction. Set
+`::behavior motion=none` to disable automatic movement for a section.
+
 ## Keep media portable
 
 Use local inline images such as `![A waveform :: assets/wave.png]`.
 Paths start in the input file's folder. Use real files in that folder or
 its subfolders. Parent paths, symbolic links, absolute paths and remote
 media fail the build. Use heading fragments and external HTTP, HTTPS,
-email or telephone links. The compiler never collects adjacent chapters.
+email or telephone links. HTML can also link to a sibling HTML page. The compiler never collects adjacent chapters.
 
 - Both formats support PNG and JPEG images. Use these for a shared source.
 - HTML also supports SVG, GIF, WebP and AVIF images, local MP4 or WebM

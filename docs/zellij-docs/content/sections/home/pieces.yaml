@@ -1,32 +1,11 @@
-type: card-carousel
+card-carousel: Inside Zellij
 id: pieces
-heading: The pieces
-subhead: Everything below is documented, typed, and validated at build time.
 link: { label: Read the guide, href: /guide }
 cardWidth: medium
+padding: tight
 items:
-  - eyebrow: Content
-    title: One folder, any name
-    body: Nothing about the site lives outside it, so it travels.
-    image: assets/card-content.png
-    href: /guide/content-model
-  - eyebrow: Sections
-    title: Twenty-five ways to say something
-    body: Heroes, carousels, timelines, galleries, pricing, proof.
-    image: assets/card-sections.png
-    href: /sections
-  - eyebrow: Themes
-    title: Seventeen glazes
-    body: A token system deep enough that themes never touch a component.
-    image: assets/card-themes.png
-    href: /guide/themes
-  - eyebrow: Docs
-    title: Any folder can be a manual
-    body: A sidebar file turns a directory into a documentation tree.
-    image: assets/card-guides.png
-    href: /guide/guide-folders
-  - eyebrow: Tooling
-    title: Validate before you build
-    body: "`zellij check` reads the folder and reports everything wrong with it."
-    image: assets/card-cli.png
-    href: /cli
+  - One folder | Give your site a name, arrange the pages and choose where each one lives. | assets/card-content.png | /guide/content-model | Structure
+  - A page in sections | Combine any of the 25 section types or compose your own in Markdown. | assets/card-sections.png | /sections/compact | Design
+  - A guide with a sidebar | Add `_sidebar.yaml` to turn a collection of notes into a searchable manual. | assets/card-guides.png | /guide/guide-folders | Navigation
+  - Bring your docs | Import a project from MkDocs, Docusaurus, VitePress, Jekyll, Hugo or Sphinx. | assets/card-cli.png | /cli/convert | Migration
+  - Publish your way | Keep a copy offline, put static files on a host or run a Next.js app. | assets/card-themes.png | /cli/build | Delivery

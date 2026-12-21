@@ -166,7 +166,7 @@ jobs:
 
       - name: Authored examples pass deep and strict validation
         run: |
-          for example in docs/examples/showcase docs/zellij-docs docs/examples/codeseal-docs; do
+          for example in engine/tests/browser docs/zellij-docs; do
             node engine/packages/zellij/bin/zellij.mjs check "$example/content" --deep --strict || exit 1
           done
 
@@ -723,7 +723,7 @@ jobs:
       - run: npm ci
       - run: npm run build --workspace @shebka/zellij
       - run: npx playwright install --with-deps chromium webkit
-      - run: npm run build --workspace @shebka/zellij-showcase
+      - run: npm run build --workspace @shebka/zellij-browser-tests
         env:
           ZELLIJ_OUTPUT: export
       - run: node engine/scripts/check-rich-file-export.mjs
@@ -747,15 +747,15 @@ jobs:
       # webkit for the mobile-safari project — see playwright.config.ts.
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run build
-        working-directory: docs/examples/showcase
+        working-directory: engine/tests/browser
       - name: Run npx playwright test
         run: npx playwright test --reporter=line,json
-        working-directory: docs/examples/showcase
+        working-directory: engine/tests/browser
         env:
           PLAYWRIGHT_JSON_OUTPUT_FILE: test-results/browser-results.json
       - name: Show browser retries separately from clean outcomes
-        if: always() && hashFiles('docs/examples/showcase/test-results/browser-results.json') != ''
-        run: node engine/scripts/report-browser-results.mjs docs/examples/showcase/test-results/browser-results.json
+        if: always() && hashFiles('engine/tests/browser/test-results/browser-results.json') != ''
+        run: node engine/scripts/report-browser-results.mjs engine/tests/browser/test-results/browser-results.json
       - name: Content-owned deployment prefix works in a production browser
         run: node engine/scripts/check-basepath.mjs
       - name: Development browsers reload after valid edits and retain pages through invalid edits
@@ -766,13 +766,13 @@ jobs:
         with:
           name: playwright-failure-details
           path: |
-            docs/examples/showcase/test-results/browser-results.json
-            docs/examples/showcase/test-results/**/trace.zip
-            docs/examples/showcase/test-results/**/error-context.md
-            docs/examples/showcase/test-results/**/header-failure-state.json
-            docs/examples/showcase/test-results/**/composition-*.png
-            docs/examples/showcase/test-results/**/compose-*.png
-            docs/examples/showcase/test-results/**/media-accordion-*.png
-            docs/examples/showcase/test-results/**/drawer-*.png
+            engine/tests/browser/test-results/browser-results.json
+            engine/tests/browser/test-results/**/trace.zip
+            engine/tests/browser/test-results/**/error-context.md
+            engine/tests/browser/test-results/**/header-failure-state.json
+            engine/tests/browser/test-results/**/composition-*.png
+            engine/tests/browser/test-results/**/compose-*.png
+            engine/tests/browser/test-results/**/media-accordion-*.png
+            engine/tests/browser/test-results/**/drawer-*.png
           if-no-files-found: ignore
           retention-days: 14

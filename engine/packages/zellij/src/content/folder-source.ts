@@ -1,8 +1,14 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parse as parseYaml } from 'yaml';
+import { isDeepStrictEqual } from 'node:util';
+import { compactMarkdown, compactYaml } from './compact-sections';
 import { parseFrontmatter } from './frontmatter';
-import { compileSectionSource } from './section-authoring';
+import { yamlLocation } from './yaml-location';
+import { presetYaml } from './preset-yaml';
+import { originOf, slicedLocation, textLocation, withOrigin, type LineLocation } from './source-origin';
+import type { SourceLocation } from '../errors';
+import { compileMapped } from './section-authoring';
 
 import { ZellijContentError, aggregateErrors, formatZodError } from '../errors';
 import { KNOWN_SITE_KEYS, siteConfigSchema, type SiteConfig } from '../config/schema';
@@ -57,6 +63,7 @@ export interface FolderContentSourceOptions {
 interface SectionFile {
   name: string;
   sourceFile: string;
+  source: string;
   raw: Record<string, unknown>;
 }
 
@@ -86,7 +93,8 @@ export class FolderContentSource implements ContentSource {
     if (this.configCache) return this.configCache;
 
     const target = this.file(SITE_FILE);
-    const parsed = (await exists(target)) ? await readYaml(target, SITE_FILE) : {};
+    const source = (await exists(target)) ? await readFile(target, 'utf8') : '';
+    const parsed = await parseYamlString(SITE_FILE, source);
 
     const record = (parsed ?? {}) as Record<string, unknown>;
 
@@ -103,13 +111,13 @@ export class FolderContentSource implements ContentSource {
     }
 
     const result = siteConfigSchema.safeParse(record);
-    if (!result.success) throw formatZodError(SITE_FILE, result.error);
+    if (!result.success) throw formatZodError(SITE_FILE, result.error, yamlLocation(SITE_FILE, source));
 
     const config = result.data;
     if (this.options.basePath !== undefined) config.basePath = this.options.basePath;
     if (this.options.siteUrl !== undefined) config.siteUrl = this.options.siteUrl;
 
-    this.configCache = config;
+    this.configCache = withOrigin(config, { field: yamlLocation(SITE_FILE, source) });
     return config;
   }
 
@@ -118,9 +126,10 @@ export class FolderContentSource implements ContentSource {
     // Keep the normal derived menu when there is no explicit menu.yaml.
     if (!(await exists(this.file(MENU_FILE)))) return undefined;
     const readMenu = async (label: string) => {
-      const parsed = await readYaml(this.file(label), label);
+      const source = await readFile(this.file(label), 'utf8');
+      const parsed = await parseYamlString(label, source);
       const result = menuFileSchema.safeParse(parsed ?? []);
-      if (!result.success) throw formatZodError(label, result.error);
+      if (!result.success) throw formatZodError(label, result.error, yamlLocation(label, source));
       return result.data;
     };
     const items = await readMenu(MENU_FILE);
@@ -162,12 +171,15 @@ export class FolderContentSource implements ContentSource {
       const name = sectionName(relFile);
       try {
         const raw = await readFile(path.join(dir, relFile), 'utf8');
+        const previous = map.get(name);
+        if (previous) throw new ZellijContentError(label + ': duplicate section name also used by ' + previous.sourceFile, label);
         map.set(name, {
           name,
           sourceFile: label,
+          source: raw,
           raw: /\.mdx?$/i.test(relFile)
             ? await readProseSection(label, raw)
-            : ((await parseYamlString(label, raw)) as Record<string, unknown>),
+            : await readYamlSection(label, raw),
         });
       } catch (err) {
         errors.push(
@@ -199,9 +211,10 @@ export class FolderContentSource implements ContentSource {
       return [];
     }
 
-    const parsed = await readYaml(target, PAGES_FILE);
+    const source = await readFile(target, 'utf8');
+    const parsed = await parseYamlString(PAGES_FILE, source);
     const result = pagesFileSchema.safeParse(parsed ?? []);
-    if (!result.success) throw formatZodError(PAGES_FILE, result.error);
+    if (!result.success) throw formatZodError(PAGES_FILE, result.error, yamlLocation(PAGES_FILE, source));
 
     // Reference objects have already been normalized/stripped by pagesFileSchema.
     // Diagnose their authored keys before merging only supported overrides.
@@ -216,9 +229,11 @@ export class FolderContentSource implements ContentSource {
     const errors: ZellijContentError[] = [];
     const used = new Set<string>();
 
-    for (const authored of result.data) {
+    const at = yamlLocation(PAGES_FILE, source);
+    const root = Array.isArray(parsed) ? [] : ['pages'];
+    for (const [index, authored] of result.data.entries()) {
       try {
-        pages.push(this.buildPage(authored, sections, used));
+        pages.push(this.buildPage(authored, sections, used, keys => at([...root, index, 'sections', ...keys])));
       } catch (err) {
         errors.push(
           err instanceof ZellijContentError
@@ -248,6 +263,7 @@ export class FolderContentSource implements ContentSource {
     authored: AuthoredPage,
     sections: ReadonlyMap<string, SectionFile>,
     used: Set<string>,
+    reference: SourceLocation,
   ): SectionsPage {
     const where = `${PAGES_FILE} › ${authored.name}`;
     const sectionSources: string[] = [];
@@ -257,8 +273,9 @@ export class FolderContentSource implements ContentSource {
 
       if (!file) {
         const available = [...sections.keys()].sort();
+        const at = reference(typeof ref === 'string' ? [index] : [index, 'section']);
         throw new ZellijContentError(
-          `${where}: sections[${index}] refers to "${name}", which has no file.\n` +
+          `${where}${at ? ' (' + at + ')' : ''}: sections[${index}] refers to "${name}", which has no file.\n` +
             `  Expected ${SECTIONS_DIR}/${name}.yaml (or .md/.mdx).` +
             (available.length > 0 ? `\n  Available: ${available.join(', ')}` : ''),
           PAGES_FILE,
@@ -269,8 +286,13 @@ export class FolderContentSource implements ContentSource {
       sectionSources.push(file.sourceFile);
       // Overrides are merged before validation so a type's own defaults apply
       // to the merged result rather than to the file's value alone.
-      return validateSection(`${file.sourceFile} (${where} › ${name})`, { ...file.raw, ...overrides },
-        (message) => this.warn(message));
+      const origin = originOf(file.raw);
+      const locate = origin?.field ?? yamlLocation(file.sourceFile, file.source);
+      const field: SourceLocation = keys => keys.length && Object.hasOwn(overrides, keys[0]!)
+        ? reference([index, ...keys]) : locate(keys);
+      const section = validateSection(`${file.sourceFile} (${where} › ${name})`, { ...file.raw, ...overrides },
+        (message) => this.warn(message), field);
+      return withOrigin(section, { ...origin, field });
     });
 
     return {
@@ -324,7 +346,8 @@ export class FolderContentSource implements ContentSource {
   }
 
   /**
-   * Reads every YAML file under `examples/`. These are not part of any page:
+   * A same-name Markdown companion is offered only if both examples validate
+   * to the same section. These examples are not part of any page:
    * they exist so a guide can show a section's source next to what that source
    * renders. Validating them here means a documentation example that no longer
    * parses fails the build, rather than quietly documenting something the
@@ -341,12 +364,27 @@ export class FolderContentSource implements ContentSource {
       const label = `${EXAMPLES_DIR}/${relFile}`;
       try {
         const source = await readFile(path.join(dir, relFile), 'utf8');
-        const raw = (await parseYamlString(label, source)) as Record<string, unknown>;
+        const raw = await readYamlSection(label, source);
+        const origin = originOf(raw) ?? { field: yamlLocation(label, source) };
+        const section = withOrigin(validateSection(label, raw, message => this.warn(message), origin.field), origin);
+        const companion = sectionName(relFile) + '.md';
+        const other = path.join(dir, companion);
+        let markdown: string | undefined;
+        if (await exists(other)) {
+          const origin = EXAMPLES_DIR + '/' + companion;
+          markdown = await readFile(other, 'utf8');
+          const otherSection = await readProseSection(origin, markdown);
+          const alternate = validateSection(origin, otherSection, message => this.warn(message), originOf(otherSection)?.field);
+          if (!isDeepStrictEqual(section, alternate)) {
+            throw new ZellijContentError(origin + ' and ' + label + ' must describe the same section.', origin);
+          }
+        }
         examples.push({
           name: sectionName(relFile),
           sourceFile: label,
           source,
-          section: validateSection(label, raw, (message) => this.warn(message)),
+          ...(markdown && { markdown }),
+          section,
         });
       } catch (err) {
         errors.push(
@@ -380,18 +418,42 @@ export class FolderContentSource implements ContentSource {
  */
 async function readProseSection(label: string, raw: string): Promise<Record<string, unknown>> {
   const { data, content } = parseFrontmatter(raw);
+  const field = yamlLocation(label, raw);
+  const compact = compactMarkdown(label, data, content, raw, field);
+  if (compact) {
+    if (compact.type === 'markdown-prose' && typeof compact.body === 'string') {
+      const at = textLocation(label, raw, content);
+      const normalized = content.replace(/\r\n/g, '\n');
+      const prefix = normalized.indexOf(compact.body, normalized.indexOf(':::') + 3);
+      const offset = normalized.slice(0, prefix).split('\n').length - 1;
+      return prose(label, compact, compact.body, (line, column) => at(offset + line, column), originOf(compact)?.field);
+    }
+    return compact;
+  }
   const fm = sectionFrontmatterSchema.safeParse(data ?? {});
-  if (!fm.success) throw formatZodError(label, fm.error);
+  if (!fm.success) throw formatZodError(label, fm.error, yamlLocation(label, raw));
 
   const { type, ...presentation } = fm.data;
-  const body = !type || type === 'markdown-prose'
-    ? await compileSectionSource(content, label, raw)
-    : content;
-  return { ...data, ...presentation, type: type ?? 'markdown-prose', body: body.trim() };
+  const fields = { ...data, ...presentation, type: type ?? 'markdown-prose' };
+  if (type && type !== 'markdown-prose') return withOrigin({ ...fields, body: content.trim() }, { field });
+  return prose(label, fields, content, textLocation(label, raw, content), field);
 }
 
-async function readYaml(absolute: string, label: string): Promise<unknown> {
-  return parseYamlString(label, await readFile(absolute, 'utf8'));
+async function prose(label: string, fields: Record<string, unknown>, content: string, locate: LineLocation, field?: SourceLocation) {
+  const compiled = await compileMapped(content, label, locate);
+  const body = compiled.body.trim();
+  return withOrigin({ ...fields, body }, { field, body: slicedLocation(compiled.body, body, compiled.locate) });
+}
+
+async function readYamlSection(label: string, raw: string) {
+  const data = await parseYamlString(label, raw);
+  const presets = presetYaml(label, data, raw);
+  const at = yamlLocation(label, raw);
+  if (presets) return prose(label, { type: 'markdown-prose' }, presets.content, presets.locate, at);
+  const section = compactYaml(label, data as Record<string, unknown>, at);
+  if (section?.type === 'markdown-prose' && typeof section.body === 'string')
+    return withOrigin(section, { field: at, body: (line, column) => at(['body'], line, column) });
+  return section;
 }
 
 async function parseYamlString(label: string, raw: string): Promise<unknown> {

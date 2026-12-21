@@ -18,12 +18,8 @@ export interface SectionPreviewProps {
  * Shows a documentation example twice: what an author writes, and what it
  * renders to.
  *
- * Both tabs read the same file. The preview is the real section, dispatched
- * through the same renderer a page uses, so it cannot show anything a page
- * would not — and the source is the file verbatim rather than a transcription
- * of it. Documenting a section this way makes the example build-verified: if it
- * stops parsing, or the section it names stops rendering, the docs site fails
- * to build instead of describing something that no longer works.
+ * Show the source files verbatim. The content loader verifies that an
+ * optional Markdown companion and its YAML example produce the same section.
  */
 export async function SectionPreview({
   example,
@@ -42,11 +38,12 @@ export async function SectionPreview({
     );
   }
 
-  const source = (
+  const options = await mdxOptions();
+  const source = (text: string, language: string) => (
     <MDXRemote
-      source={['```yaml', found.source.trimEnd(), '```'].join('\n')}
+      source={['~~~~' + language, text.trimEnd(), '~~~~'].join('\n')}
       components={{ pre: CodeBlock }}
-      options={await mdxOptions()}
+      options={options}
     />
   );
 
@@ -73,7 +70,8 @@ export async function SectionPreview({
       <TabsClient
         panels={[
           { label: 'Preview', content: preview },
-          { label: 'Source', content: source },
+          ...(found.markdown ? [{ label: 'Markdown', content: source(found.markdown, 'markdown') }] : []),
+          { label: found.markdown ? 'YAML' : 'Source', content: source(found.source, 'yaml') },
         ]}
       />
     </figure>

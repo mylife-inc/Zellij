@@ -9,11 +9,11 @@ import { chromium, webkit, expect } from '@playwright/test';
 const repo = path.resolve(import.meta.dirname, '../..');
 const temp = await mkdtemp(path.join(os.tmpdir(), 'zellij file 日本 '));
 const output = path.join(temp, 'site');
-await cp(process.env.ZELLIJ_FILE_SOURCE ?? path.join(repo, 'docs/examples/showcase/out'), output, { recursive: true });
+await cp(process.env.ZELLIJ_FILE_SOURCE ?? path.join(repo, 'engine/tests/browser/out'), output, { recursive: true });
 const exporter = pathToFileURL(path.join(repo, 'engine/packages/zellij/dist/offline/export.js')).href;
 const code = `import {exportOffline} from ${JSON.stringify(exporter)}; await exportOffline(process.cwd(), ${JSON.stringify(output)});`;
 const result = process.env.ZELLIJ_FILE_SOURCE ? { status: 0 } : spawnSync(process.execPath, ['--input-type=module', '-e', code], {
-  cwd: path.join(repo, 'docs/examples/showcase'), env: { ...process.env, NODE_ENV: 'production' }, stdio: 'inherit',
+  cwd: path.join(repo, 'engine/tests/browser'), env: { ...process.env, NODE_ENV: 'production' }, stdio: 'inherit',
 });
 assert.equal(result.status, 0, 'file export failed');
 const manifest = JSON.parse(await readFile(path.join(output, '_zellij/file/manifest.json'), 'utf8'));

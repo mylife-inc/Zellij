@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { originOf, syntaxLocation, type LineLocation } from '../content/source-origin';
 import type { Element, Root } from 'hast';
 import { composeMarkdown, safeComposeUrl } from '../content/compose-markdown';
 import { realpath, stat } from 'node:fs/promises';
@@ -72,8 +73,11 @@ export async function deepCheck(site: Site, contentDir: string): Promise<DeepChe
   }
   function addSchema(value: unknown, schema: Parameters<typeof schemaReferences>[0], where: string, route?: string, stack: string[] = []): void {
     for (const ref of schemaReferences(schema, value)) {
-      const location = `${where} › ${ref.field}`;
-      if (ref.kind === 'mdx') scanMdx(ref.value, location, route, stack);
+      const origin = originOf(value);
+      const keys = ref.field.match(/[^.[\]]+/g)?.map(k => /^\d+$/.test(k) ? Number(k) : k) ?? [];
+      const at = ref.kind === 'mdx' && origin?.body ? undefined : origin?.field?.(keys);
+      const location = `${where} › ${ref.field}` + (at ? ' (' + at + ')' : '');
+      if (ref.kind === 'mdx') scanMdx(ref.value, location, route, stack, origin?.body);
       else if (ref.kind === 'markdown') scanMarkdown(ref.value, location, route);
       else if (ref.kind === 'inline') {
         for (const href of inlineLinks(ref.value)) references.push({ kind: 'href', value: href, where: location, route });
@@ -105,13 +109,14 @@ export async function deepCheck(site: Site, contentDir: string): Promise<DeepChe
       references.push({kind, value, where, route});
     }
   }
-  function scanMdx(body: string, where: string, route?: string, stack: string[] = []): void {
+  function scanMdx(body: string, where: string, route?: string, stack: string[] = [], locate?: LineLocation): void {
     let tree: Ast;
     try {
       tree = processor.parse(body) as Ast;
       for (const id of readAnchorIds(body, { remarkPlugins: remarkMaths })) addId(id, route, where);
     } catch (error) {
-      errors.push(`${where}: invalid MDX syntax (body coordinates): ${(error as Error).message}`);
+      const at = syntaxLocation(error, locate);
+      errors.push(`${where}: invalid MDX syntax (${at ?? 'body coordinates'}): ${(error as Error).message}`);
       if (route) incomplete.add(route);
       return;
     }
@@ -123,7 +128,9 @@ export async function deepCheck(site: Site, contentDir: string): Promise<DeepChe
     }
     definitionsIn(tree);
     function visit(node: Ast): void {
-      const location = node.position ? `${where} (body ${node.position.start.line}:${node.position.start.column})` : where;
+      const start = node.position?.start;
+      const at = start && (locate?.(start.line, start.column) ?? 'body ' + start.line + ':' + start.column);
+      const location = at ? where + ' (' + at + ')' : where;
       const image = node.type === 'image' || node.type === 'imageReference';
       if (image || node.type === 'link' || node.type === 'linkReference') {
         const value = node.url ?? definitions.get(node.identifier!);
@@ -190,7 +197,7 @@ export async function deepCheck(site: Site, contentDir: string): Promise<DeepChe
           references.push({ kind: attr === 'href' ? 'href' : 'url', value: props[attr], where: page.sourceFile, route: page.route });
         }
       });
-    } else scanMdx(page.body, page.sourceFile, page.route);
+    } else scanMdx(page.body, page.sourceFile, page.route, [], originOf(page)?.body);
   }
   // Unused examples still need valid assets/absolute links. Contextual anchors
   // are checked again where SectionPreview actually renders an example.

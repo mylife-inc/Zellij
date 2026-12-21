@@ -5,8 +5,143 @@ tests only. Keep third-party project identities, local case studies and delivery
 details out of tracked files, pull requests, release notes, logs and artifacts.
 External test projects are not Zellij deliverables or product backlog.
 
-Last refreshed: **2026-12-20**. Initial review baseline: local `main` at
+Last refreshed: **2026-12-21**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
+
+## Documentation home and rc.29 qualification · 2026-12-21
+
+[PR #315](https://github.com/mylife-inc/Zellij/pull/315) prepares
+`0.2.0-rc.29` at `a7d3c2c7`. The tag and public download acceptance
+are separate gates. The current published candidate is still rc.28.
+
+- `e2049f4e` traces normalized rows, page references and compiled body
+  positions through the content loader, standalone compiler and deep
+  checker. The origin map is internal. Unmapped generated lines use body
+  coordinates. See [the example](zellij-docs/content/02-cli/check.mdx).
+- `29e833b3` rebuilds the [home sections](zellij-docs/content/sections/home)
+  around a reusable 5∶2 hero stage with mode-specific artwork and a
+  full-width showcase grid. The CLI schema includes the new options.
+  Keep the matching artwork in the content assets folder. Edit the source
+  and use the [workspace builds](README.md) for both editions.
+- `d36cb910` fixes a WebKit reproduction where a click following mouse
+  entry immediately dismissed the theme picker. The regression exercises
+  hover, two clicks and keyboard activation on Chromium and WebKit.
+
+The engine suite passed 720 tests. The initial local Rust run timed out on
+one simulated Docker info probe. Its 20-test suite passed in isolation,
+then the full workspace passed 953 tests with five ignored at three test
+threads. The packaged Intel Mac renderer checked and built the 105 tracked
+documentation routes offline with an empty executable path. The HTML
+shortcut and explicit compile produced identical bytes. The nested YAML
+failure matched line 5, column 13. The hosted export preserved 46 original
+routes and 59 additions, 282 heading IDs, 82 mappings and 29 original
+assets. Local file checks exercised all 19 themes at four widths,
+mode switching, 14 homepage links, navigation and theme persistence in
+Chromium and WebKit. The two focused browser regressions passed without
+retries. These are local checks, independent of native package CI.
+
+### rc.29 package retest and browser evidence
+
+The final Intel Mac package at `eb7e0be5` passed the standalone acceptance
+suite, including 12 interrupted downloads, invalid cache rejection and
+recovery of watched previews. A fresh export of the Git-tracked content
+with an empty executable path passed the same two-browser homepage checks.
+The header/theme suite passed 87 tests with retries disabled and 80
+project-specific skips. Workspace type checks, schema regeneration, the
+720 engine tests, Rust formatting and Clippy passed.
+
+[Ubuntu book evidence](https://github.com/mylife-inc/Zellij/actions/runs/50857798656/job/156971720702)
+records a WebKit click timeout before following a custom equation reference
+with scripts disabled at 390 × 900. The URL had changed and the link
+resolved, then the browser reported an unstable element. At capture the
+document and fonts had loaded and the link was visible. The initial motion
+or subsequent stall was not proven locally. Twelve unmodified repetitions
+and a separate 50-navigation layout probe did not reproduce it.
+`2568369c` extends the final fragment readiness check to all four crossings.
+Keep the real clicks, expected destinations and existing timeout.
+Twelve repetitions and the full local book test passed after this change.
+Verify the Linux runner separately before publication.
+
+## Campaign documents and reading order · 2026-12-21
+
+The renderer after rc.28 supports responsive campaign pages (`fbfa36a0`).
+Use `presentation.layout: showcase` with `presentation.campaign: true`
+in standalone documents. Keep assets local. The [compiler guide](zellij-docs/content/02-cli/compile.mdx)
+covers artwork, fallback stills, gallery controls and links between files.
+The [browser fixture](../engine/scripts/check-campaign.mjs) added in
+`cccb38bb` uses repository-owned media. It checks both browser engines,
+reduced motion, column changes, slide controls and offline operation.
+
+The [native reading pass](../cli/crates/zellij-docs/src/sections.rs)
+in `aac8763c` runs after front matter and before link, citation and math
+processing. It recognizes the embedded preset catalog in Markdown files,
+keeping all headings, panels, stills, transcript links, tables and units.
+Portable sites and both whole-book PDF paths share this pass. Protect
+literal examples. The rich engine checks the additional layout and
+interaction constraints. Keep the two reading paths aligned through
+[the gallery tests](../cli/crates/zellij-docs/tests/sections.rs).
+
+The [YAML adapter](../engine/packages/zellij/src/content/preset-yaml.ts)
+in `2363b18f` translates a `preset:` mapping or list to the same Markdown
+as the universal section compiler. It supports named site sections,
+paired examples and single-file HTML or PDF. The gallery tests cover all
+36 preset names. Use the separate catalog shorthand for registered
+sections. See [authoring](zellij-docs/content/03-sections/authoring.mdx).
+
+The [theme guide](zellij-docs/content/01-guide/themes.mdx) covers the
+19 built-in themes. `29801052` adds Blueprint and Orchid, updates the
+portable tokens and shares header height measurement between the navigation
+drawers and theme picker. A short-window test initially measured a 29 px
+overrun with an announcement. The corrected header and theme suites passed
+85 tests with 78 platform-specific skips and retries disabled.
+
+For schema failures, `c958460f` and `caf0fa64` use
+[authored positions](../engine/packages/zellij/src/content/yaml-location.ts)
+where the invalid value exists in YAML or front matter. Keep the field
+path for missing or transformed values. Source mapping through generated
+markup and cross-platform package qualification remain open.
+
+Verification included 716 engine tests, workspace type checks, 123 Rust
+documentation tests, 18 focused CLI tests and Clippy for the docs crate.
+An offline cached compiler produced a two-chapter PDF and a one-file YAML
+PDF. Both documentation builds passed and the preservation check retained
+46 original routes, 282 heading IDs, 82 mappings and 29 original images.
+These changes are local development work. The published candidate remains
+rc.28.
+
+## Compact section files and workspace layout · 2026-12-21
+
+The npm workspaces are the engine package, the documentation app and the
+synthetic [browser tests](../engine/tests/browser). The shared artwork helpers
+live in [engine/scripts/artwork](../engine/scripts/artwork). Root development,
+build and start commands select the documentation app. Keep optional local
+sites in `docs/examples/` outside Git, Docker, the npm workspace and publishing
+jobs. Build release smoke images with the browser fixture content.
+
+[Compact section files](zellij-docs/content/03-sections/compact.mdx) enter
+through [FolderContentSource](../engine/packages/zellij/src/content/folder-source.ts).
+The [normalizer](../engine/packages/zellij/src/content/compact-sections.ts)
+expands either shorthand to the registered section object before presentation
+overrides and schema validation. Keep explicit `type:` YAML unchanged. In
+Markdown, reserve plain `hero` and `gallery` for the universal block parser.
+Use `::: native hero` and `::: native gallery` for their catalog equivalents.
+The 23 original section examples have checked Markdown and YAML tabs.
+Add or change both companions together. A plain standalone HTML document
+can now link to a sibling HTML filename. Keep the PDF link policy separate.
+
+This work requires a matching development renderer after rc.28. Named
+section files used by the rich site renderer are distinct from prose blocks
+in guides or single-document compilation. Follow-up work on reading order,
+YAML, themes and diagnostics appears above and in the [roadmap](specs/zellij-pre-1.0-roadmap-2026-12-06.md).
+
+Local changes `a41b39f3` (workspaces) and `28fd3a9f` (section files and
+offline navigation) passed 701 engine tests, workspace type checks,
+workflow lint and formatter round trips. The focused content-model and
+section browser suites passed 84 cases with 12 skipped. Both documentation
+builds passed preview and source-tab checks for all 23 pairs. The hosted
+build retained 46 baseline routes and 282 original heading IDs and verified
+59 additional routes. A synthetic offline `zel build` produced identical
+rendered text with the hero and grid exchanged between YAML, MD and MDX.
 
 ## Repository layout and documentation review · 2026-12-20
 
@@ -14,7 +149,7 @@ Use [the documentation map](README.md) for current paths. The root contains
 three source directories. `cli/` holds Rust and the template catalog.
 `engine/` holds the library, shared build scripts, Dockerfiles and ignored
 build outputs. `docs/` holds this context, specifications, the documentation
-site, example workspaces and page tests. npm resolves the workspaces from
+site, optional local examples and page tests. npm resolves the workspaces from
 the repository root. Source the maintainer commands from `engine/scripts/app.sh`.
 
 Edit [the actual site](zellij-docs/content) for every documentation change.
@@ -27,8 +162,8 @@ Dated records below retain the commands and inventories used at the time.
 
 **2026-12-20 · Navigation, gallery and guide styling**
 
-The project root is the npm workspace for the engine, the documentation
-app, three example sites and shared tools. They use one lockfile and a
+The project root was the npm workspace for the engine, the documentation
+app, three example sites and shared tools. They used one lockfile and a
 shared ignored dependency directory. Rust development uses `cli/Cargo.toml`.
 The docs bar has Why Zellij, Quickstart, Guide and Reference. A local menu
 can extend a drawer and column by name. The longest matching route wins
@@ -5055,9 +5190,9 @@ it does not replace this architectural and development-status context.
 | `engine/docker/base.Dockerfile` | Distributable wrapper/engine builder image |
 | `engine/scripts/install.sh`, `engine/scripts/publish.sh` | POSIX binary installation and release/image publishing |
 | `.github/workflows` | CI, base-image publishing, tagged releases |
-| `docs/examples/showcase` | Visual demonstration and Playwright browser suite |
+| `engine/tests/browser` | Synthetic fixture and Playwright browser suite |
 | `docs/zellij-docs` | Zellij's own documentation website |
-| `docs/examples/payos`, `docs/examples/codeseal-docs` | Real product integration examples |
+| `docs/examples/` | Optional local sites excluded from publication |
 | `docs/specs` | Product contracts, design history, and audit |
 | `cli/templates` | Versioned starters bundled with the CLI |
 | `docs/tests/page-studies` | Single-document rendering checks |

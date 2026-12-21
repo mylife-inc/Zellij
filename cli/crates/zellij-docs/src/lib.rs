@@ -30,6 +30,7 @@ mod mindmap;
 mod page;
 pub mod pdf;
 mod print_language;
+mod sections;
 pub mod server;
 pub mod watch;
 include!(concat!(env!("OUT_DIR"), "/fonts.rs"));
