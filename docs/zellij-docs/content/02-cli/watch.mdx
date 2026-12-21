@@ -3,7 +3,7 @@ title: zel watch
 description: Validate a site initially and after edits without building or serving it.
 ---
 
-<Callout type="tip" title="Available in candidate 0.2.0-rc.28">
+<Callout type="tip" title="Available in candidate 0.2.0-rc.29">
 Portable validation runs natively. Rich validation now uses the cached renderer
 with no separately installed tools.
 </Callout>
@@ -45,7 +45,7 @@ layout, stop the watcher first, move the documents and create `zel.yaml`, then
 restart `zel watch`. Adding or editing a legacy, unversioned `zel.yaml` for
 presentation settings does not change the folder layout.
 
-<Callout type="info" title="Layout guard included in rc.28">
+<Callout type="info" title="Layout guard included in rc.29">
 Rc.28 rejects a flat-to-versioned layout change during a running session and
 resumes checking when the original layout is restored. Rc.26 could silently
 switch to `content/` in this case. Stop and restart the watcher whenever you

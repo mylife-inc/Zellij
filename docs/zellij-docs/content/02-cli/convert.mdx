@@ -60,7 +60,7 @@ development package. Only explicit container development needs a runtime.
 **The default remains `--layout content`**, which writes the existing raw hosted
 layout directly under the destination. Neither spelling silently inserts a
 `content/` directory. This compatibility choice will change only at a documented
-version boundary. Candidate rc.28 supports both layouts; the older
+version boundary. Candidate rc.29 supports both layouts; the older
 `zellij-v0.1.3` binary does not support this option.
 
 Converters emit rich sites. `zel build manual` produces the rich double-click
@@ -119,7 +119,7 @@ the full site. Use `zel check ./manual --deep` for MDX and local references, and
 `zel build ./manual` to compile. Successful validation does not guarantee complete
 source-tool fidelity; review the conversion report.
 
-`--validate` and `--assets` are available in candidate `0.2.0-rc.28`.
+`--validate` and `--assets` are available in candidate `0.2.0-rc.29`.
 
 ## What is recognised
 
@@ -129,7 +129,7 @@ zel list formats
 
 | Format | Read from | |
 | --- | --- | --- |
-| MkDocs | `mkdocs.yml` or `mkdocs.yaml` | Navigation, site metadata, document roots and source URLs. Development builds also read inherited settings and local snippets. |
+| MkDocs | `mkdocs.yml` or `mkdocs.yaml` | Navigation, site metadata, document roots and source URLs. Includes inherited settings and local snippets. |
 | Docusaurus | `sidebars.js`, `.ts`, `.cjs` or `.json` | Categories, doc entries, links and nesting — when declarative |
 | VitePress | `.vitepress/config.js`, `.ts`, `.mjs` or `.mts` | Literal config, `srcDir`, nested/multiple sidebars, Markdown links and referenced assets |
 | Jekyll | `_config.yml`, `_config.yaml` or `_config.toml` | Markdown pages, output collections, scoped defaults, navigation data, source URLs and eligible assets |
@@ -139,7 +139,7 @@ zel list formats
 Converters are plugins compiled into the binary, so `zel list formats` prints
 what your build can actually read.
 
-Development source after `0.2.0-rc.28` preserves fenced code inside Markdown
+Candidate `0.2.0-rc.29` preserves fenced code inside Markdown
 blockquotes and lists through conversion and MDX rendering. Braces, shell
 redirections and example Material attribute lists stay literal in the code
 readers copy. Ordinary prose still receives the escaping MDX needs. This does
@@ -147,7 +147,7 @@ not add interactive Material tabs, collapsible panels or general plugin executio
 
 ## Import a MkDocs project with shared content
 
-Development source after `0.2.0-rc.28` can follow local `INHERIT` files and
+Candidate `0.2.0-rc.29` can follow local `INHERIT` files and
 expand configured `pymdownx.snippets` before converting the Markdown. Point
 `zel cv` at the directory containing the main configuration. Run the preview
 first to review the selected pages, omitted files and plugin notes.
@@ -264,7 +264,7 @@ for the original syntax.
 
 ## Material callouts, tabs and details
 
-Development source after `0.2.0-rc.28` preserves nested Material blocks as
+Candidate `0.2.0-rc.29` preserves nested Material blocks as
 ordinary Markdown blockquotes. Supported openers are `!!! type`,
 `=== "Tab title"`, `??? type` and `???+ type`, with optional quoted callout
 or details titles. Indent each body by four columns beyond its opener;
@@ -372,15 +372,14 @@ are rejected before output. Nonempty `rewrites`, `locales`, `srcExclude` and
 and custom `outDir`/`cacheDir` also require simplification in a source copy first.
 This prevents the importer from guessing routes, exclusions or generated trees.
 
-Candidate `0.2.0-rc.28` supports the configuration, navigation, links and
+Candidate `0.2.0-rc.29` supports the configuration, navigation, links and
 assets described above. Vue components, top navigation, home-page layouts and
 custom containers still require manual migration. Review the conversion
 report for extensions retained as source text or metadata.
 
 ### Import shared Markdown and code from VitePress
 
-**Development builds after rc.28.** The published rc.28 binary leaves
-these directives for manual migration. In a development build, `zel cv`
+In rc.29, `zel cv`
 takes a snapshot of the referenced files. Edit the resulting MDX directly
 or convert into a fresh destination after changing the originals.
 
@@ -468,7 +467,7 @@ Jekyll configuration or override sequence you intended. YAML aliases/merge keys
 and TOML tables/arrays are read as data; Ruby and Liquid are never executed.
 The source stays untouched.
 
-TOML configuration support is included in `0.2.0-rc.28`. It supports the same settings
+TOML configuration support is included in `0.2.0-rc.29`. It supports the same settings
 and validation as YAML, with case-sensitive keys and typed booleans/numbers.
 Date/time values are retained as text in inherited metadata; dated collection
 pages still need manual migration. Page front matter remains YAML.
@@ -527,7 +526,7 @@ Collection URL patterns support `:collection`, `:path` and `:output_ext` only.
 Dated collection files require manual migration; posts remain excluded even
 when their collection declares output.
 
-Candidate `0.2.0-rc.28` also supports collection `sort_by`, following
+Candidate `0.2.0-rc.29` also supports collection `sort_by`, following
 [Jekyll collection ordering](https://jekyllrb.com/docs/collections/#custom-sorting-of-documents).
 For example, replace the `order` setting above with `sort_by: weight` and give
 each page a numeric `weight` in its YAML front matter or scoped defaults:
@@ -556,7 +555,7 @@ title in front matter or defaults. Boolean, array, mapping, nonfinite numeric,
 generated `date`/`categories`/`tags`/`excerpt` and date/time-shaped sort values (including
 quoted dates) require a numeric rank or explicit `order` list. The importer does
 not guess timestamp types or timezone ordering. These sorting and stale-order
-fixes are included in `0.2.0-rc.28`.
+fixes are included in `0.2.0-rc.29`.
 
 ### Navigation data
 
@@ -597,18 +596,18 @@ when linked. Files beginning with YAML front matter are treated as templates,
 not copied as static assets. `--assets skip` retains asset URLs but still checks
 unsafe paths. Missing or excluded assets are reported.
 
-In rc.28, Liquid expressions, includes, layouts, plugins, theme-supplied configuration,
+In rc.29, Liquid expressions, includes, layouts, plugins, theme-supplied configuration,
 HTML pages and custom Markdown features need manual migration. Config
 merging, glob exclusions or default scopes, forced `include` rules, custom
 collection roots, unsupported permalink placeholders and localization settings
 are rejected before output. Custom layout/include/plugin directory settings
 also require a source copy using the documented defaults. This is a Jekyll 4.x
 documentation subset, not a theme or blog migration. Read the report and build
-the result before publishing. It is available in candidate `0.2.0-rc.28`.
+the result before publishing. It is available in candidate `0.2.0-rc.29`.
 
 ### Import shared Markdown fragments
 
-**Development builds after rc.28.** In `source`, use the configuration from this section and add a page and two fragments.
+**Available in rc.29.** In `source`, use the configuration from this section and add a page and two fragments.
 
 ```md title="guide/start.md"
 ---
@@ -733,13 +732,13 @@ manual migration. `--assets skip` retains asset URLs while still checking paths.
 
 Split/environment configuration, modules/mounts, multilingual or versioned
 content, cascades, menus, content adapters, ignore patterns, alternate outputs,
-and unsupported content formats are outside this subset. In rc.28, shortcodes remain
+and unsupported content formats are outside this subset. In rc.29, shortcodes remain
 literal text with a report. Read the report and build the result before
-publishing. Hugo support is available in candidate `0.2.0-rc.28`.
+publishing. Hugo support is available in candidate `0.2.0-rc.29`.
 
 ### Resolve internal shortcode links
 
-**Development builds after rc.28.** A literal `ref` or `relref` used as a
+**Available in rc.29.** A literal `ref` or `relref` used as a
 Markdown link destination becomes a local Zellij link. For example, put
 these pages in the `content` folder of the source tree from this section.
 
@@ -814,7 +813,7 @@ duplicate assignments are rejected. `master_doc` is the older name for
 supported; `source_suffix` may be `'.rst'`, `['.rst']` or the dictionary above.
 `exclude_patterns` accepts relative file/directory paths and glob patterns
 (see below). `include_patterns` also accepts source-selection globs; its default
-is `['**']`. Both glob settings are supported in `0.2.0-rc.28`. Unknown configuration that
+is `['**']`. Both glob settings are supported in `0.2.0-rc.29`. Unknown configuration that
 could transform content is refused. Theme/presentation settings do not recreate
 the original theme.
 
@@ -836,7 +835,7 @@ writes. Unlisted pages are reported and not published; add them to the source
 toctree if they should be imported. This differs from Sphinx's ability to build
 unlisted/orphan documents.
 
-Candidate `0.2.0-rc.28` also accepts `:glob:` and `:reversed:` on
+Candidate `0.2.0-rc.29` also accepts `:glob:` and `:reversed:` on
 toctrees. Both are flags without a value. For example:
 
 ```rst
@@ -904,7 +903,7 @@ settings still require explicit paths.
 
 ### Selecting source pages
 
-Candidate `0.2.0-rc.28` also supports `include_patterns`:
+Candidate `0.2.0-rc.29` also supports `include_patterns`:
 
 ```python
 include_patterns = ['index.rst', 'guide/**', 'reference/*.rst']
@@ -945,7 +944,7 @@ inside a code block remains literal content.
 
 ### Reusing document fragments
 
-Candidate `0.2.0-rc.28` supports local parsed `include` directives.
+Candidate `0.2.0-rc.29` supports local parsed `include` directives.
 The included text joins the owning page: headings retain their hierarchy,
 labels and substitutions work across the include boundary, and supported links,
 images, lists, tables, admonitions and toctrees retain their normal behavior.
@@ -1218,7 +1217,7 @@ unless explicitly linked. Copy, skip and dry-run modes enforce the same checks.
 CSV and literal includes share the 8 MiB per-file, 32 MiB unique-input and
 32 MiB expanded-text limits. Nested cells retain the shared depth limit below;
 recursive inclusions fail. No Python, Docutils, source code or remote URL is run
-or fetched. Local-file CSV support is available in candidate `0.2.0-rc.28`.
+or fetched. Local-file CSV support is available in candidate `0.2.0-rc.29`.
 
 Simple-table continuation lines have an empty first column; use an empty comment
 (`..`) in that column to start a new row whose first cell is empty. The final
@@ -1254,7 +1253,7 @@ documents, configuration and script files are ineligible as downloads.
 asset paths, not Sphinx-generated `_images` or `_downloads` URLs. Asset skip and
 dry-run options retain their normal safety checks.
 
-This is a **conservative reStructuredText subset**. Candidate `0.2.0-rc.28`
+This is a **conservative reStructuredText subset**. Candidate `0.2.0-rc.29`
 includes the parsed document includes and navigation/source-selection patterns above.
 MyST, autodoc/domain roles, custom extensions, alternate include parsers, raw
 directives, spanning tables, unsupported substitution forms, field lists (including `:orphan:`), footnotes,
@@ -1299,7 +1298,7 @@ existing alphabetical folder fallback applies the same exclusions.
 
 ## Docusaurus callouts
 
-**Development builds after rc.28.** Convert a project with a declarative
+**Available in rc.29.** Convert a project with a declarative
 sidebar using `zel cv ./docs-project --from docusaurus --out ./manual --layout site`.
 On imported Markdown and MDX pages, Zellij turns standard
 [Docusaurus admonitions](https://docusaurus.io/docs/markdown-features/admonitions)
@@ -1377,7 +1376,7 @@ to explicit slugs, adding a numeric suffix when necessary without moving files.
 
 Custom or versioned source routing, plugin routes and
 custom JavaScript number-prefix parsers still require review. These import
-improvements are included in candidate `0.2.0-rc.28`.
+improvements are included in candidate `0.2.0-rc.29`.
 
 ## Autogenerated Docusaurus sidebars
 
@@ -1467,7 +1466,7 @@ Source generated-index `image`, `keywords` and other unsupported link
 fields are reported for review. Source deployment prefixes are not reused as destination settings;
 inspect the new routes before publishing. The output is a plain link list, not Docusaurus
 cards or an embedded `DocCardList` component. Foreign sidebar links keep their
-existing report-only behavior. These category improvements are included in candidate `0.2.0-rc.28`.
+existing report-only behavior. These category improvements are included in candidate `0.2.0-rc.29`.
 
 ## Document links and assets
 
@@ -1545,7 +1544,7 @@ The conversion report lists each linked asset and its public URL, including in
 ensure the listed files exist on your asset server before publishing. These
 options also work with `migrate`/`mig` and `ship`. The absolute URLs are saved
 in the converted content, so subsequent `build` or `publish` commands need no
-asset-base flag. This feature is available in candidate `0.2.0-rc.28`.
+asset-base flag. This feature is available in candidate `0.2.0-rc.29`.
 
 ### Original website URLs
 
@@ -1606,7 +1605,7 @@ output is written. Computed JavaScript, custom presets/plugins, multiple docs
 instances, custom docs/static directories, localization, versioned sites and
 generated-category URLs without explicit slugs still need review. HTML/JSX
 attributes, relative website assets without a corresponding local file, and
-custom routing plugins are not newly interpreted. These improvements are available in candidate `0.2.0-rc.28`.
+custom routing plugins are not newly interpreted. These improvements are available in candidate `0.2.0-rc.29`.
 
 Source behavior follows the upstream [MkDocs URL settings](https://www.mkdocs.org/user-guide/configuration/#use_directory_urls)
 and [Docusaurus document URLs](https://docusaurus.io/docs/create-doc#doc-urls),

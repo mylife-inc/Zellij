@@ -24,9 +24,9 @@ rc.11's behaviour where the brand accent could make every dot the same colour.
 
 ## Built-in themes
 
-The picker on this site includes nineteen themes. **Blueprint**, **Orchid**,
-**Lagoon**, **Folio** and the sidebar options below require a development build after rc.28. With
-the published CLI, run `zel list themes` to check which names are available.
+The picker on this site includes nineteen themes. Run `zel list themes` to check
+which ones your CLI supports. Blueprint, Orchid, Lagoon, Folio and the sidebar
+options below are available in rc.29.
 
 | Name | What it is |
 | --- | --- |
@@ -124,7 +124,7 @@ sidebarStyle:
 
 ## Kie
 
-Candidate rc.28 includes `theme: kie`: Space Grotesk, a blue palette, pill buttons,
+Candidate rc.29 includes `theme: kie`: Space Grotesk, a blue palette, pill buttons,
 large left-aligned headings, soft glows and rounded cards, based on the public
 visual design of [kie.ai](https://kie.ai). It is included in CLI and engine rc.11
 and later.
@@ -148,14 +148,14 @@ local artwork; edit these before publishing. Theme selection alone does not
 recreate another site's content or application behavior. Zellij keeps its
 centered menu, optional far-left company link and two-level mobile navigation.
 
-**Development builds after rc.28.** The starter's text-only hero draws a
+The starter's text-only hero draws a
 sunrise with CSS. On narrow screens the sunrise moves below the buttons and
 the statistics stack into a single column. The site needs no remote artwork.
 
 To try it, keep the starter's default hero spacing and glow. To hide the
 sunrise, set `background: default` in `content/sections/home/hero.yaml`.
 Providing your own `visual` or specifying `padding` also removes it. Rebuild
-with a matching development renderer and open the result directly from disk.
+with a matching renderer and open the result directly from disk.
 
 ```sh
 zel build my-api --target file

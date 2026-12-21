@@ -64,7 +64,7 @@ and no browser library. They work offline with JavaScript disabled. Enable
 runtime. Diagram source stays readable without JavaScript; Mermaid grammar errors
 are reported in the browser, while native checks validate input limits.
 
-[Candidate 0.2.0-rc.28](https://github.com/mylife-inc/Zellij/releases/tag/v0.2.0-rc.28)
+[Candidate 0.2.0-rc.29](https://github.com/mylife-inc/Zellij/releases/tag/v0.2.0-rc.29)
 provides native x64 and ARM64 downloads for GNU/Linux, macOS and Windows, with
 pinned shell/PowerShell installers and checksums. Homebrew installation is
 `brew install mylife-inc/tap/zel`. Windows users can install through the owned
@@ -127,34 +127,34 @@ creative-studio use version 0.1.4; product-studio and api-platform use 0.1.3.
 These revisions require rc.24 and document cached Next development; previously published
 archives remain unchanged.
 
-The [candidate notes](docs/specs/releases/v0.2.0-rc.28.md) describe the watch-layout correction:
-a running flat-folder watch or preview rejects a change to the versioned
+The [candidate notes](docs/specs/releases/v0.2.0-rc.29.md) cover single-file compilation,
+compact sections, themes, citations, fonts and imports.
+
+A running flat-folder watch or preview rejects a change to the versioned
 `content/` layout, keeps its last good preview and recovers when the original
 layout is restored. Intentional conversion requires stop/restart.
 Windows development also retries pending preparation after a sharing lock
 clears, without another authored edit. Cached development also retries transient
 session-cleanup errors and reports any folder it cannot remove.
-The frosted header improvement remains included.
-The earlier keyboard-focus correction, cached Next development, offline reuse
-and the isolated PDF runtime workaround remain included.
-The short workflows, cached PDF default and matching compiler sources remain available. Cached editable sources
-for default `eject` and `new app`, rich HTTP/file builds, validation and preview
-remain included.
-Wrapper generation needs only `zel`; running an editable Next app needs Node/npm. WinGet ownership protection and the x64/ARM64 manifest bundle remain
-included. Microsoft catalog acceptance remains separate from this candidate's
-verification; use Scoop or the pinned installer for the verified rc.28 release.
-Standalone rich validation and live preview remain included. Downloaded resources share one home: `ZELLIJ_HOME`,
+
+Generate an editable Next app with `zel new app` or `zel eject`. Running the
+editable app requires Node.js and npm. For a preview, `zel dev` can download
+its own development tools. WinGet manifests are available for Windows x64 and
+ARM64. Microsoft catalog review is separate. Use Scoop or a pinned installer
+for this release.
+
+Downloaded resources share one home, `ZELLIJ_HOME`, with the
 default `~/Dev/config/zellij`. Standalone installers use its
 `bin/`; renderer, remote-template and editable-source downloads use
 `cache/engines/`, `cache/templates/` and `cache/sources/`. Optional development
 and PDF packages use `cache/development/` and `cache/pdf/`. Homebrew and Scoop
 keep their own executable locations.
-The section composer supports video, layers, semantic content, product selectors, scroll stories
-and eight reusable built-in sections. Nine editable presets are available with
-`zel presets`; generate one with `zel ns -p product-overview --out content/sections/overview.yaml`. See the
-[release evidence](docs/specs/evidence/zellij-rc11-release-2026-11-18.json) and
-[completion ledger](docs/specs/zel-cli-completion-2026-11-11.md) for verification and
-deferred provider/runner checks. This is a preview, not a stable 1.0 release.
+
+Use `zel presets` to explore the Markdown and MDX blocks and editable YAML
+presets. For an example, run `zel ns -p product-overview --out content/sections/overview.yaml`.
+See the [gallery](https://zellij.shebka.net/sections/gallery) for live examples
+with source and the [completion ledger](docs/specs/zel-cli-completion-2026-11-11.md)
+for verification and deferred provider checks. This is a prerelease.
 
 Maintainers: see the [release procedure](docs/specs/zel-release-procedure.md) for
 candidate channels and pinned installation. The [documentation publishing guide](docs/specs/zellij-docs-deployment.md)
@@ -164,7 +164,7 @@ explains automatic updates from `main`, manual runs and rollback.
 
 See the [compact section guide](docs/zellij-docs/content/03-sections/compact.mdx)
 for reusable Markdown, MDX and YAML files. The [local review instructions](docs/README.md)
-explain both preview builds. Compact files require a development renderer after rc.28.
+explain both preview builds. Compact files require an rc.29 renderer.
 
 | Workspace | Purpose | Port |
 | --- | --- | --- |
@@ -230,7 +230,7 @@ only the compiled serving app in the final image.
 
 [`cli/`](cli) is `zel`: one native binary for scaffolding a content folder,
 converting one from another documentation tool, validating it, building it and
-shipping it. Candidate rc.28 builds rich double-click websites with a downloaded,
+shipping it. Candidate rc.29 builds rich double-click websites with a downloaded,
 verified renderer cached separately from the small CLI: no Docker, Node.js, npm
 or Python installation is required. `zel build` selects this for rich sites;
 `zel build --offline` requires the matching cache to be present. Explicit
@@ -238,7 +238,7 @@ or Python installation is required. `zel build` selects this for rich sites;
 their container workflow. Commands that describe Zellij's content
 model read the schema compiled into the native binary.
 
-Candidate rc.28 also uses the cached renderer for rich `zel check`,
+Candidate rc.29 also uses the cached renderer for rich `zel check`,
 `zel watch`, `zel view` and `zel view --watch`. These commands accept
 `--offline` for both `file` and `static`. Static deployment builds and optional
 import validation also reuse the cache.

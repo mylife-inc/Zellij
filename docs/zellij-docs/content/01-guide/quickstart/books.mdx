@@ -108,8 +108,7 @@ blocks, citations, glossary and index syntax.
 
 ### Bring an existing BibTeX library
 
-The next candidate after rc.28 adds native `.bib` input; this is available in the
-development source, while published rc.28 still uses CSL-JSON.
+Use a `.bib` file directly, or keep an existing CSL-JSON catalog.
 
 1. Export your reference library as UTF-8 BibTeX and save it as
    `content/references.bib`.
@@ -122,13 +121,11 @@ development source, while published rc.28 still uses CSL-JSON.
 The bibliography is generated automatically. No BibTeX/Biber installation is
 needed. See [supported BibTeX fields and limits](/cli/books#use-a-bibtex-catalog)
 if the validator reports an unsupported entry or macro. This uses Zellij's
-numeric citation presentation by default. The development source also accepts
-local CSL styles as described below.
+numeric citation presentation by default. Zellij also accepts local CSL styles as described below.
 
 ### Choose the citation style for your book
 
-This also requires the development source after rc.28. Save your chosen
-independent `.csl` file at `content/styles/my-style.csl`. Add one setting to
+Save your chosen independent `.csl` file at `content/styles/my-style.csl`. Add one setting to
 the existing bibliography block; keep its catalog and the rest of your book:
 
 ```yaml
@@ -166,8 +163,7 @@ preserves the previous output. This print setting does not change the website.
 
 ### Give your book its own typography
 
-The development source after rc.28 adds optional fonts shared by the website
-and PDF. Run `zel list fonts` to see the available families, then merge this
+Choose fonts for both the website and PDF. Run `zel fonts` to see the available families, then merge this
 excerpt into your existing `book` block:
 
 ```yaml
@@ -188,8 +184,7 @@ No system font installation is needed.
 Choose `plex-sans` for a sans-serif body, or omit any role to keep the edition's
 existing choice. Keep Arabic books on their default Amiri fonts. To choose a
 different font only for print, see [shared book fonts and PDF overrides](/cli/books#shared-book-fonts).
-These settings are not in published rc.28 yet; existing templates continue to
-work without them.
+Templates keep their default fonts when you omit these settings.
 
 ## 4. Preview while writing
 

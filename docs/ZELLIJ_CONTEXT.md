@@ -8,11 +8,33 @@ External test projects are not Zellij deliverables or product backlog.
 Last refreshed: **2026-12-21**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
 
+## Published rc.29 · 2026-12-21
+
+[Source PR #315](https://github.com/mylife-inc/Zellij/pull/315) merged as `20fe8109`.
+Its Git tree matches qualified `30b6a088` exactly. The release command
+passed 720 engine and 953 Rust tests with five Rust skips, schema comparison,
+formatting, Clippy and type checking. Both dependency audits passed.
+[Source evidence](specs/evidence/zellij-rc29-source-2026-12-21.json)
+records 38 source checks, nine PDF checks and a documentation build.
+All six installed packages exercised tool-free builds. Ubuntu WebKit
+passed the book scenario with the readiness change. Retain the earlier
+failure and the separate PDF timing evidence below.
+
+The annotated [tag](https://github.com/mylife-inc/Zellij/tree/v0.2.0-rc.29)
+points to the merge. The [release workflow](https://github.com/mylife-inc/Zellij/actions/runs/50880770887)
+published both [primary](https://github.com/mylife-inc/Zellij/releases/tag/v0.2.0-rc.29)
+and [mirror](https://github.com/mylife-inc/releases/releases/tag/zellij-v0.2.0-rc.29)
+prereleases. Their 58 asset digests and lengths match. All 31 archive
+checksums agree with both inventories. Both downloaded installers match
+the tag and both channel recipes reproduce from the release checksums.
+Track public installation and guide deployment separately. Keep stable
+promotion, provider verification and retirement separate.
+
 ## Documentation home and rc.29 qualification · 2026-12-21
 
 [PR #315](https://github.com/mylife-inc/Zellij/pull/315) prepares
 `0.2.0-rc.29` at `a7d3c2c7`. The tag and public download acceptance
-are separate gates. The current published candidate is still rc.28.
+are separate gates. At this earlier checkpoint rc.28 was still current.
 
 - `e2049f4e` traces normalized rows, page references and compiled body
   positions through the content loader, standalone compiler and deep
