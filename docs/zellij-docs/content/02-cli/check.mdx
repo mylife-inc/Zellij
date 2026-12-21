@@ -32,6 +32,29 @@ A versioned site's renderer must match. `image` is not a check target. Malformed
 configuration produces an error. All three targets support `--json`; once a checker
 is selected, validation and runtime failures are reported as JSON too.
 
+## Finding the line to edit
+
+In the development renderer after rc.28, a deep check can point back to the
+file you wrote, even if a section became several layers of HTML. For example,
+save this as `sections/intro.yaml` and reference `intro` in a page.
+
+```yaml
+preset: section
+body: |
+  ::: hero
+  ## Start here
+  ::actions [Read :: /missing]
+  :::
+```
+
+If your site has no `/missing` route, `zel check --deep` points to
+`sections/intro.yaml:5:13`. Line and column numbers start at one. In a
+compact list, a tuple can point to an individual cell while a pipe-delimited
+YAML string points to the row. An invalid page override points to
+`pages.yaml`. Missing values have no position, so use the field path.
+For generated markup with no matching authored line, coordinates labeled
+`body` refer to the expanded Markdown.
+
 ## Native Markdown checks
 
 ```bash title="terminal"

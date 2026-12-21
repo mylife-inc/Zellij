@@ -1,3 +1,5 @@
+import type { SourceLocation } from '../errors';
+import { withOrigin } from './source-origin';
 import { ZellijContentError } from '../errors';
 import { getSection } from '../sections/registry';
 
@@ -86,8 +88,9 @@ function actionsFor(file: string, type: string, value: string) {
   return type === 'showcase' ? actions[0] : actions;
 }
 
-export function compactYaml(file: string, raw: Fields): Fields {
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw) || Object.hasOwn(raw, 'type')) return raw;
+export function compactYaml(file: string, raw: Fields, locate?: SourceLocation): Fields {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return raw;
+  if (Object.hasOwn(raw, 'type')) return withOrigin(raw, { field: locate });
   const names = Object.keys(raw).filter(key => getSection(key));
   if (!names.length) return raw;
   if (names.length > 1) fail(file, 'Use one section per file.');
@@ -101,7 +104,8 @@ export function compactYaml(file: string, raw: Fields): Fields {
   if (spec) {
     const [key, ...columns] = spec;
     const values = fields[key];
-    if (Array.isArray(values)) fields[key] = values.map((entry, i) => expandRow(file + ' ' + key + '[' + i + ']', entry, columns));
+    if (Array.isArray(values)) fields[key] = values.map((entry, i) =>
+      expandRow(locate?.([key, i]) ?? file + ' ' + key + '[' + i + ']', entry, columns));
   }
   if (type === 'matrix' && Array.isArray(fields.columns)) {
     fields.columns = fields.columns.map(label => typeof label === 'string' ? { label } : label);
@@ -124,7 +128,22 @@ export function compactYaml(file: string, raw: Fields): Fields {
     put(file, fields, 'cta', actionsFor(file, type, fields.actions));
     delete fields.actions;
   }
-  return { type, ...fields };
+  return withOrigin({ type, ...fields }, { field: keys => {
+    const [key, index, field, ...rest] = keys;
+    if (key === titleField(type) && title != null) return locate?.([type]);
+    if (key === 'titleGradient' && 'gradient' in raw) return locate?.(['gradient']);
+    if (key === 'cta' && typeof raw.actions === 'string') return locate?.(['actions']);
+    if (key === 'terminal' && typeof raw.terminal === 'string') return locate?.(['terminal']);
+    if (spec && key === spec[0] && typeof index === 'number' && typeof field === 'string') {
+      const values = raw[key];
+      const row = Array.isArray(values) && values[index];
+      const cell = spec.indexOf(field) - 1;
+      if (cell >= 0 && Array.isArray(row)) return locate?.([key, index, cell, ...rest]);
+      if (cell >= 0 && typeof row === 'string' && cell < row.split(/\s+\|\s+/).length)
+        return locate?.([key, index]);
+    }
+    return locate?.(keys);
+  } });
 }
 
 // A heading and a paragraph name the two most important fields of each card.
@@ -187,7 +206,7 @@ function cardOption(file: string, target: Fields, key: string, value: string) {
 
 // Recognise only a whole, named section file. Existing universal hero/gallery
 // blocks, guide paragraphs, and code samples keep their original semantics.
-export function compactMarkdown(file: string, data: Fields, content: string, raw: string): Fields | undefined {
+export function compactMarkdown(file: string, data: Fields, content: string, raw: string, front?: SourceLocation): Fields | undefined {
   if (!content.trimStart().startsWith(':::')) return;
   const lines = content.trim().split(/\r?\n/);
   const open = /^:::\s+(native\s+)?([a-z][a-z0-9-]*)(?:\s+(.+))?$/.exec(lines[0]!);
@@ -200,6 +219,13 @@ export function compactMarkdown(file: string, data: Fields, content: string, raw
   if (lines.at(-1) !== ':::') fail(at(0), 'Close the section with ::: on its own line.');
   if (Object.hasOwn(data, 'type') || Object.hasOwn(data, type)) fail(at(0), 'Declare the section type only once.');
   const fields = { ...data };
+  const positions = new Map<string, string>();
+  const note = (path: string, i: number, column = 1) => positions.set(path, at(i) + ':' + column);
+  const locate: SourceLocation = keys => positions.get(keys.join('.')) ?? front?.(keys);
+  note('type', 0);
+  if (open[3]) for (const key of ['columns', 'gradient', 'media']) {
+    if (key === 'media' ? /\b(left|right)\b/.test(open[3]) : open[3].includes(key)) note(key, 0);
+  }
   for (const word of open[3]?.trim().split(/\s+/) ?? []) {
     if (word === 'gradient') put(at(0), fields, 'gradient', true);
     else if (/^columns=\d+$/.test(word)) put(at(0), fields, 'columns', Number(word.slice(8)));
@@ -210,6 +236,7 @@ export function compactMarkdown(file: string, data: Fields, content: string, raw
   const spec = lists.get(type);
   const rows: unknown[] = [];
   const intro: string[] = [];
+  const rowPath = () => (spec?.[0] ?? 'logos') + '.' + rows.length;
   let card: Card | undefined;
   function finishCard() {
     if (!card) return;
@@ -240,20 +267,40 @@ export function compactMarkdown(file: string, data: Fields, content: string, raw
     } else if (directive) {
       const [, key, value] = directive;
       if (card && key !== 'footnote' && !(key === 'caption' && type === 'steps-panel')) {
+        const before = new Set(Object.keys(card.fields));
         cardOption(at(i), card.fields, key!, value!);
-      } else if (key === 'actions') put(at(i), fields, 'cta', actionsFor(at(i), type, value!));
-      else put(at(i), fields, key!, value!);
+        for (const k of Object.keys(card.fields)) if (!before.has(k)) note(rowPath() + '.' + k, i);
+      } else {
+        const field = key === 'actions' ? 'cta' : key!;
+        put(at(i), fields, field, key === 'actions' ? actionsFor(at(i), type, value!) : value!);
+        note(field, i);
+        if (key === 'actions') note('actions', i);
+      }
     } else if (line.startsWith('::') || line.startsWith('```')) {
       fail(at(i), 'Unexpected directive or fence in a named section.');
     } else if (heading && heading[1] === '###') {
       finishCard();
       card = startCard(at(i), type, heading[2]!);
+      note(rowPath(), i);
+      for (const key of Object.keys(card.fields)) note(rowPath() + '.' + key, i);
     } else if (heading) {
       put(at(i), fields, titleField(type), heading[2]!);
+      note(titleField(type), i);
     } else if (line.startsWith('- ') && (spec || type === 'logo-strip')) {
       finishCard();
-      rows.push(spec ? row(at(i), line.slice(2), spec.slice(1)) : line.slice(2));
+      note(rowPath(), i, 3);
+      const value = spec ? row(at(i), line.slice(2), spec.slice(1)) : line.slice(2);
+      if (value && typeof value === 'object') {
+        let column = 2;
+        for (const [key, text] of Object.entries(value)) {
+          column = line.indexOf(text, column);
+          note(rowPath() + '.' + key, i, column + 1);
+          column += text.length;
+        }
+      }
+      rows.push(value);
     } else {
+      if (card && line.trim() && !positions.has(rowPath() + '.' + card.copy)) note(rowPath() + '.' + card.copy, i);
       (card?.lines ?? intro).push(line);
     }
   }
@@ -265,5 +312,6 @@ export function compactMarkdown(file: string, data: Fields, content: string, raw
       ? 'body' : type === 'video-embed' ? 'caption' : 'subhead';
     put(file, fields, key, text);
   }
-  return compactYaml(file, { [type]: null, ...fields });
+  return compactYaml(file, { [type]: null, ...fields }, keys =>
+    locate(keys) ?? (keys[0] === 'cta' ? locate(['actions']) : undefined));
 }

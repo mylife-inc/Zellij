@@ -32,7 +32,17 @@ export type SourceLocation = (path: ReadonlyArray<PropertyKey>) => string | unde
  * file, the path, and the expectation for each issue.
  */
 export function formatZodError(file: string, error: ZodError, locate?: SourceLocation): ZellijContentError {
-  const issues = error.issues.map((issue) => {
+  // A list or a wrapper object, a name or a reference object. When only
+  // one union branch matched the outer shape, its nested problems point at
+  // real authored fields. Ambiguous choices retain the union's own error.
+  type Issue = (typeof error.issues)[number];
+  function details(issue: Issue): Issue[] {
+    if (issue.code !== 'invalid_union') return [issue];
+    const nested = issue.errors.filter(branch => branch.some(child => child.path.length > 0));
+    if (nested.length !== 1) return [issue];
+    return nested[0]!.flatMap(child => details({ ...child, path: [...issue.path, ...child.path] }));
+  }
+  const issues = error.issues.flatMap(details).map((issue) => {
     const where = formatPath(issue.path);
     const keys = issue.code === 'unrecognized_keys' && issue.keys.length === 1
       ? [...issue.path, issue.keys[0]!] : issue.path;

@@ -7,6 +7,8 @@ import { benchmarkSource } from './section-benchmark';
 import type { Block, Item } from './section-blocks';
 import { parseBlocks } from './section-blocks';
 import { sectionLines } from './section-source';
+import { ZellijContentError } from '../errors';
+import { syntaxLocation, textLocation, type LineLocation } from './source-origin';
 import { loadMaths } from '../mdx/maths';
 
 interface Cell {
@@ -123,15 +125,48 @@ function readingOrder(item: Item): string {
 }
 
 export async function compileSectionSource(source: string, file: string, raw = source, target: 'rich' | 'reading' = 'rich'): Promise<string> {
+  return (await compileMapped(source, file, textLocation(file, raw, source), target)).body;
+}
+
+// Keep origin information separate from the generated markup. Matching entire
+// parsed leaf lines also covers pictures moved to a different slot by a layout.
+// Repeated lines consume separate source positions, in order of occurrence.
+export async function compileMapped(source: string, file: string, locate: LineLocation, target: 'rich' | 'reading' = 'rich') {
   const opening = /^(?:(?:[:]{3} +|@)(?:hero|section|grid|benchmark|selector|compare|gallery|image|story)\b|<(?:Hero|Section|Grid|Benchmark|Selector|Compare|Gallery|Image|Story)\b)/m;
   if (!opening.test(source) && !/[ \t]::[ \t]/.test(source)) {
-    return source;
+    return { body: source, locate };
   }
   const [maths] = await loadMaths();
-  // The body follows any front matter. Diagnostics refer to the authored file.
-  const offset = raw.slice(0, raw.length - source.length).split('\n').length - 1;
-  const lines = sectionLines(source, file, offset, maths ?? []);
+  let lines: ReturnType<typeof sectionLines>;
+  try {
+    lines = sectionLines(source, file, 0, maths ?? [], locate);
+  } catch (error) {
+    const at = syntaxLocation(error, locate);
+    if (!at) throw error;
+    throw new ZellijContentError(at + ': ' + (error as Error).message, file);
+  }
   const document = parseBlocks(lines);
   const rich = document.map(item => item.kind === 'block' ? renderBlock(item) : item.line.text).join('\n');
-  return target === 'reading' ? document.map(readingOrder).join('\n') : rich;
+  const body = target === 'reading' ? document.map(readingOrder).join('\n') : rich;
+  const actions = new Map<typeof lines[number], string>();
+  function collect(item: Item) {
+    if (item.kind === 'block') item.children.forEach(collect);
+    else if (item.kind === 'actions') actions.set(item.line, item.text);
+  }
+  document.forEach(collect);
+  const positions = new Map<string, { line: number; offset: number }[]>();
+  for (let index = lines.length - 1; index >= 0; index--) {
+    const line = lines[index]!;
+    const text = actions.get(line) ?? line.text;
+    if (!text.trim()) continue;
+    const entries = positions.get(text) ?? [];
+    entries.push({ line: index + 1, offset: line.text.indexOf(text) });
+    positions.set(text, entries);
+  }
+  const origins = body.split('\n').map(text => positions.get(text)?.pop());
+  const mapped: LineLocation = (line, column) => {
+    const match = origins[line - 1];
+    return match && locate(match.line, match.offset + column);
+  };
+  return { body, locate: mapped };
 }

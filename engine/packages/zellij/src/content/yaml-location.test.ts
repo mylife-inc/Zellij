@@ -38,3 +38,39 @@ it('reports the file and invalid value in site settings and referenced section f
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+it('locates nested blocks and literal bodies through the standalone rich and print paths', async () => {
+  for (const print of [undefined, 'unused']) {
+    for (const [file, raw, position] of [
+      ['test.yml', '- preset: hero\n  title: Intro\n- preset: section\n  body: |\n    ::: grid columns=2\n    ## Title\n    ::cell span=3\n    Bad\n    :::', '7:5'],
+      ['test.yaml', 'type: markdown-prose\nheading: Read\nbody: |\n  Text.\n\n  [Missing](/absent)', '6:3'],
+      ['test.mdx', '---\ntitle: Sample\n---\n::: hero\n## Title\n::actions [Missing :: /absent]\n:::', '6:11'],
+      ['test.yaml', 'preset: grid\ntitle: Read\nitems:\n  - [One, Fine]\n  - [Two, "[Missing](/lost)"]', '5:11'],
+    ] as const) await expect(documentTree(file, raw, print)).rejects.toThrow(file + ':' + position);
+  }
+  await expect(documentTree('a.md', '# Read\n::: hero\n## Hello\n[Go :: #absent]\n:::'))
+    .rejects.toThrow('a.md:4:1: Missing fragment #absent');
+}, 30000);
+
+it('locates tuple cells, page references, compact rows and heading options without guessing omitted fields', async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'zel-position-'));
+  try {
+    await mkdir(path.join(dir, 'sections'));
+    const pages = path.join(dir, 'pages.yaml');
+    const file = path.join(dir, 'sections/kit.yaml');
+    const load = () => new FolderContentSource({ contentDir: dir }).listPages();
+    await writeFile(pages, 'pages:\n  - name: home\n    sections: [kit]\n');
+    await expect(load()).rejects.toThrow('pages.yaml:3:16');
+    await writeFile(file, 'feature-grid: Kit\nitems:\n  - [pen, 123, Notes]\n');
+    await expect(load()).rejects.toThrow('sections/kit.yaml:3:11: items[0].title');
+    await writeFile(file, 'feature-grid: Kit\nitems:\n  - [pen]\n');
+    await expect(load()).rejects.toThrow('· items[0].title:');
+    await rm(file);
+    await writeFile(path.join(dir, 'sections/kit.md'), '---\nid: sample\n---\n\n::: feature-grid columns=12\n- pen | Write | Notes\n:::');
+    await expect(load()).rejects.toThrow('sections/kit.md:5:1: columns');
+    await writeFile(pages, 'pages:\n  - name: home\n    sections:\n      - section: kit\n        padding: invalid\n');
+    await expect(load()).rejects.toThrow('pages.yaml:5:18');
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});

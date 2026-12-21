@@ -327,3 +327,18 @@ it('checks composed Markdown as rendered, with local footnotes and no MDX or imp
   expect(result.errors?.join('\n')).toContain('no anchor #read');
   expect(result.errors?.join('\n')).toContain('cannot read asset');
 });
+
+it('reports original locations in compact, nested and repeated links after lowering', async () => {
+  const contentDir = await fixture({
+    ...GUIDE,
+    '01-guide/intro.mdx': '---\ntitle: Intro\n---\n# Intro\n\n::: hero\n## Read\n::actions [More :: /lost]\n:::\n\n[More :: /lost]',
+    'pages.yaml': '- name: home\n  sections: [kit, cards, intro]\n',
+    'sections/kit.yaml': 'feature-grid: Grid\nitems:\n  - [pen, Ink, Notes, /bad]\n  - pen | Lead | Notes | /broken',
+    'sections/cards.md': '::: feature-grid\n## Pick\n- pen | Art | Ink | /gone\n### :pen: [Sketch :: /missing]\nSample\n:::',
+    'sections/intro.yaml': 'preset: section\nbody: |\n  ::: hero\n  ## Welcome\n  ::actions [Read :: /unknown]\n  :::',
+  });
+  const result = await check({ contentDir, deep: true });
+  const errors = result.errors?.join('\n');
+  for (const location of ['intro.mdx:8:11', 'intro.mdx:11:1', 'kit.yaml:3:23', 'kit.yaml:4:5',
+    'cards.md:3:21', 'cards.md:4:1', 'intro.yaml:5:13']) expect(errors).toContain(location);
+});
