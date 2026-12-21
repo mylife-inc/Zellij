@@ -27,8 +27,15 @@ and [mirror](https://github.com/mylife-inc/releases/releases/tag/zellij-v0.2.0-r
 prereleases. Their 58 asset digests and lengths match. All 31 archive
 checksums agree with both inventories. Both downloaded installers match
 the tag and both channel recipes reproduce from the release checksums.
-Track public installation and guide deployment separately. Keep stable
-promotion, provider verification and retirement separate.
+
+[Release verification](specs/zellij-rc29-release-2026-12-21.md) records
+all 56 applicable tagged jobs, including 18 public checks, plus eight
+actual upgrades from rc.28 across Homebrew and Scoop. After upgrading the Mac CLI,
+the single-page Quickstart examples passed with an empty executable search path.
+[PR #316](https://github.com/mylife-inc/Zellij/pull/316) published the
+guides and redesigned homepage at `c94744b3`. Both live browser checks
+passed. See the [roadmap](specs/zellij-pre-1.0-roadmap-2026-12-06.md)
+before scheduling external verification or stable promotion.
 
 ## Documentation home and rc.29 qualification · 2026-12-21
 
