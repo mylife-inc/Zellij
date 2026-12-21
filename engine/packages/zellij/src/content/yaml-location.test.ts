@@ -17,8 +17,8 @@ it('uses original source lines for nested lists, front matter, Unicode and CRLF'
 it('points to authored values in a YAML preset, list, prose file and standalone front matter', async () => {
   for (const [file, raw, position] of [
     ['chapter.yml', 'preset: hero\ntitle: Good\nextra: 5', '3:8'],
-    ['chapter.yaml', 'preset: grid\ntitle: Kit\ncolumns: 9', '3:10'],
-    ['chapter.yaml', '- preset: hero\n  title: Kit\n- preset: missing\n  title: Kit', '3:11'],
+    ['chapter.yaml', 'preset: grid\ntitle: Kit\ncolumns: 9', '3:10: columns'],
+    ['chapter.yaml', '- preset: hero\n  title: Kit\n- preset: missing\n  title: Kit', '3:11: [1].preset'],
     ['chapter.yaml', 'type: markdown-prose\nbody: 123', '2:7'],
     ['chapter.md', '---\npresentation:\n  mode: wrong\n---\n# Title', '3:9'],
   ] as const) await expect(documentTree(file, raw)).rejects.toThrow(file + ':' + position);

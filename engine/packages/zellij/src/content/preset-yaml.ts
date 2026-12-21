@@ -44,14 +44,11 @@ function markdown(b: Block) {
 export function presetYaml(file: string, input: unknown, raw?: string) {
   const first = Array.isArray(input) ? input[0] : input;
   if (!first || typeof first !== 'object' || !Object.hasOwn(first, 'preset')) return;
-  const result = z.array(block).min(1).max(128).safeParse(Array.isArray(input) ? input : [input]);
-  if (!result.success) {
-    const locate = raw && yamlLocation(file, raw);
-    throw formatZodError(file, result.error, locate ? keys =>
-      locate(Array.isArray(input) ? keys : keys.slice(1)) : undefined);
-  }
+  const result = Array.isArray(input) ? z.array(block).min(1).max(128).safeParse(input) : block.safeParse(input);
+  if (!result.success) throw formatZodError(file, result.error, raw ? yamlLocation(file, raw) : undefined);
+  const entries = Array.isArray(result.data) ? result.data : [result.data];
   return {
-    title: result.data[0]!.title,
-    content: result.data.map(markdown).join('\n\n'),
+    title: entries[0]!.title,
+    content: entries.map(markdown).join('\n\n'),
   };
 }
