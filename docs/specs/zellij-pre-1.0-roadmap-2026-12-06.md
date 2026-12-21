@@ -358,3 +358,15 @@ The next gate is cross-platform qualification of
 [rc.29](releases/v0.2.0-rc.29.md) in [PR #315](https://github.com/mylife-inc/Zellij/pull/315).
 After qualification, verify the tagged publisher and public downloads
 independently. Keep stable 1.0 gated and live provider checks last.
+
+### 21 December · Candidate published
+
+[PR #315](https://github.com/mylife-inc/Zellij/pull/315) qualified on the
+six native targets. The merge and tested branch have the same tree.
+[Source evidence](evidence/zellij-rc29-source-2026-12-21.json) records
+the Mac runner cancellations, later successful execution, PDF checks
+and browser results. The [rc.29 release](https://github.com/mylife-inc/Zellij/releases/tag/v0.2.0-rc.29)
+and its mirror now carry matching distributions. The release workflow
+runs public installation checks independently of source qualification.
+Stable promotion remains a separate decision. Keep live provider
+verification last and leave Vercel deferred.
