@@ -39,7 +39,7 @@ jobs:
         with:
           node-version: 24
       - name: Verify disposable bucket lifecycle guards
-        run: node --test scripts/check-s3-live.test.mjs
+        run: node --test engine/scripts/check-s3-live.test.mjs
       - name: Build current zel
         run: cargo build --manifest-path cli/Cargo.toml --locked -p zellij-cli
       - uses: docker/login-action@v3
@@ -59,7 +59,7 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.ZEL_LIVE_AWS_SECRET_ACCESS_KEY }}
           AWS_SESSION_TOKEN: ${{ secrets.ZEL_LIVE_AWS_SESSION_TOKEN }}
           ZEL_S3_ACCOUNT_CONFIRMED: ${{ inputs.account_confirmed }}
-        run: node scripts/check-s3-live.mjs create "$RUNNER_TEMP/s3-live-evidence.json"
+        run: node engine/scripts/check-s3-live.mjs create "$RUNNER_TEMP/s3-live-evidence.json"
       - name: Test portable and hosted first uploads and conditional replacements
         timeout-minutes: 20
         env:
@@ -67,7 +67,7 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.ZEL_LIVE_AWS_SECRET_ACCESS_KEY }}
           AWS_SESSION_TOKEN: ${{ secrets.ZEL_LIVE_AWS_SESSION_TOKEN }}
           ZELLIJ_IMAGE: ghcr.io/mylife-inc/zellij-base:0.2.0-rc.19
-        run: node scripts/check-s3-live.mjs exercise "$RUNNER_TEMP/s3-live-evidence.json" cli/target/debug/zel
+        run: node engine/scripts/check-s3-live.mjs exercise "$RUNNER_TEMP/s3-live-evidence.json" cli/target/debug/zel
       - name: Remove confirmed fixture objects and bucket, and verify deletion
         if: ${{ always() && steps.create.outcome != 'skipped' }}
         timeout-minutes: 10
@@ -77,7 +77,7 @@ jobs:
           AWS_SESSION_TOKEN: ${{ secrets.ZEL_LIVE_AWS_SESSION_TOKEN }}
         run: |
           if [ -f "$RUNNER_TEMP/s3-live-evidence.json" ]; then
-            node scripts/check-s3-live.mjs cleanup "$RUNNER_TEMP/s3-live-evidence.json"
+            node engine/scripts/check-s3-live.mjs cleanup "$RUNNER_TEMP/s3-live-evidence.json"
           fi
       - uses: actions/upload-artifact@v7
         if: always()

@@ -5,6 +5,12 @@
 @import './media-accordion.css';
 @import './motion.css';
 @import './guide.css';
+@import './section-authoring.css';
+@import './section-controls.css';
+@import './section-collection.css';
+@import './document-showcase.css';
+@import './section-stage.css';
+@import './document-preview.css';
 @import './book-editions.css';
 @import './book-language.css';
 @import './themes.css';

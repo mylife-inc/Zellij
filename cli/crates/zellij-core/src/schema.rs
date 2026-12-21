@@ -110,6 +110,13 @@ pub fn section_presets() -> &'static serde_json::Map<String, Value> {
         .expect("embedded section preset catalog")
 }
 
+/// Inheritable markup entries, separate from the editable YAML snapshots.
+pub fn markdown_presets() -> &'static [Value] {
+    SCHEMA["markdownPresets"]
+        .as_array()
+        .expect("embedded Markdown preset catalog")
+}
+
 pub fn section_preset(name: &str) -> Option<&'static Value> {
     section_presets().get(name)
 }

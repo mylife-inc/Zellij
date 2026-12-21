@@ -310,6 +310,12 @@ pub(crate) struct Cli {
 
 #[derive(Subcommand, Debug, PartialEq, Eq)]
 pub(crate) enum Command {
+    /// Compile one Markdown, MDX or YAML document to a standalone HTML file.
+    Html(DocumentArgs),
+
+    /// Compile one document to HTML or PDF, inferred from the output extension.
+    Compile(DocumentArgs),
+
     /// Create portable Markdown, hosted content, an app, a section, a page or a guide.
     #[command(subcommand)]
     New(NewTarget),
@@ -669,7 +675,7 @@ pub(crate) enum NewTarget {
 
 #[derive(Subcommand, Debug, PartialEq, Eq)]
 pub(crate) enum ListTarget {
-    /// Named section compositions, ready to generate and edit offline.
+    /// Markdown and MDX presets alongside editable YAML compositions.
     Presets,
     /// Every section type.
     Sections,
@@ -1224,15 +1230,33 @@ pub(crate) enum ExportFormat {
     Pdf(PdfArgs),
 }
 #[derive(clap::Args, Debug, PartialEq, Eq)]
+pub(crate) struct DocumentArgs {
+    /// One Markdown, MDX or markdown-prose YAML file.
+    pub file: String,
+    /// Output file (default: .html next to the source).
+    #[arg(short, long)]
+    pub out: Option<String>,
+    /// Replace an existing regular output file after successful compilation.
+    #[arg(long)]
+    pub force: bool,
+    /// Require verified local packages. Never download.
+    #[arg(long)]
+    pub offline: bool,
+}
+
+#[derive(clap::Args, Debug, PartialEq, Eq)]
 pub(crate) struct PdfArgs {
-    /// Site root; defaults to ./zel.yaml or ./docs/zellij/zel.yaml.
+    /// A document file or a book site root (defaults to site discovery).
     pub dir: Option<SiteInput>,
     /// Validate print compatibility without writing output or contacting a runtime.
     #[arg(long, conflicts_with = "out")]
     pub check: bool,
-    /// Owned output directory (default: pdf/ beside zel.yaml).
-    #[arg(long)]
+    /// Output file for a document, or owned output directory for a book.
+    #[arg(short, long)]
     pub out: Option<String>,
+    /// Allow replacement of a single document output file.
+    #[arg(long, conflicts_with = "check")]
+    pub force: bool,
     /// Require the verified cached PDF compiler and private runtime; never download.
     #[arg(long)]
     pub offline: bool,

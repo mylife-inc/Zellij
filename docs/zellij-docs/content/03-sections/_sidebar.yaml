@@ -1,0 +1,65 @@
+title: Sections
+order: 3
+description: Every section type, what it is for, and the fields it takes.
+
+nav:
+  - index
+  - gallery/index
+  - compose
+  - authoring
+  - interactive
+  - products
+  - immersive
+  - media-accordion
+  - label: By family
+    items:
+      - openers
+      - grids
+      - narrative
+      - proof
+      - media
+  - label: Layout and type
+    items:
+      - gallery/hero
+      - gallery/glow
+      - gallery/benchmark
+      - gallery/custom
+      - gallery/columns
+      - gallery/bento
+  - label: Controls and comparisons
+    items:
+      - gallery/tabs
+      - gallery/finishes
+      - gallery/stops
+      - gallery/upgrade
+      - gallery/models
+      - gallery/highlights
+      - gallery/hotspots
+      - gallery/layers
+      - gallery/film
+      - gallery/wipe
+      - gallery/turntable
+      - gallery/linked
+  - label: Product pages
+    items:
+      - gallery/ribbon
+      - gallery/billboard
+      - gallery/shortcuts
+      - gallery/lineup
+      - gallery/features
+      - gallery/split
+      - gallery/metrics
+      - gallery/promos
+      - gallery/pairs
+      - gallery/cinema
+      - gallery/specs
+      - gallery/faq
+      - gallery/directory
+      - gallery/notes
+  - label: Scroll stories
+    items:
+      - gallery/reveal
+      - gallery/portal
+      - gallery/editorial
+      - gallery/exploded
+      - gallery/sequence

@@ -43,13 +43,13 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: docker build --progress=plain -f docker/base.Dockerfile -t zellij-ci .
+      - run: docker build --progress=plain -f engine/docker/base.Dockerfile -t zellij-ci .
       - name: Replay native generated CI and measure image size
         env:
           DOCKER_CONTEXT: default
           ZELLIJ_IMAGE: zellij-ci
           TARGET_ARCH: ${{ matrix.arch }}
-        run: node scripts/check-multi-platform-ci.mjs "$TARGET_ARCH" "$RUNNER_TEMP/multi-images"
+        run: node engine/scripts/check-multi-platform-ci.mjs "$TARGET_ARCH" "$RUNNER_TEMP/multi-images"
       - uses: actions/upload-artifact@v7
         with:
           name: multi-images-${{ matrix.arch }}
@@ -79,7 +79,7 @@ jobs:
           name: multi-images-arm64
           path: ${{ runner.temp }}/multi-images/arm64
       - name: Replay generated manifest publication against a local registry
-        run: node scripts/check-multi-platform-ci.mjs combine "$RUNNER_TEMP/multi-images"
+        run: node engine/scripts/check-multi-platform-ci.mjs combine "$RUNNER_TEMP/multi-images"
 
   native-packages:
     uses: ./.github/workflows/native-packages.yml
@@ -106,7 +106,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: renderer-x86_64-unknown-linux-gnu
-          path: dist/renderer-packages
+          path: engine/dist/renderer-packages
       - run: npx playwright install --with-deps chromium webkit
       - name: Exercise the packaged CLI and downloaded renderer without system tools
         env:
@@ -114,11 +114,11 @@ jobs:
           ZEL_STANDALONE_RESULT: ${{ runner.temp }}/rich-file-site
         run: |
           tar -xzf "$RUNNER_TEMP"/standalone-cli/zel-v*-x86_64-unknown-linux-gnu.tar.gz -C "$RUNNER_TEMP/standalone-cli"
-          node scripts/check-standalone-engine.mjs "$RUNNER_TEMP/standalone-cli/zel"
+          node engine/scripts/check-standalone-engine.mjs "$RUNNER_TEMP/standalone-cli/zel"
       - name: Verify double-click navigation, themes, search and sections without networking
         env:
           ZELLIJ_FILE_SOURCE: ${{ runner.temp }}/rich-file-site
-        run: node scripts/check-rich-file-export.mjs
+        run: node engine/scripts/check-rich-file-export.mjs
 
   homebrew:
     needs: native-packages
@@ -149,29 +149,29 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: node --test scripts/publish-release.test.mjs scripts/publish-docs.test.mjs scripts/check-print-fonts.test.mjs scripts/retire-release-images.test.mjs scripts/review-release-retention.test.mjs scripts/retire-reviewed-distributions.test.mjs scripts/retire-rc21-assets.test.mjs scripts/homebrew-formula.test.mjs scripts/scoop-manifest.test.mjs scripts/winget-manifest.test.mjs scripts/release-policy.test.mjs scripts/download-release.test.mjs scripts/check-delivery-http.test.mjs scripts/check-live-providers.test.mjs scripts/check-vercel-live.test.mjs scripts/check-fly-live.test.mjs scripts/check-s3-live.test.mjs scripts/preview-client.test.mjs scripts/browser-failure-state.test.mjs scripts/report-browser-results.test.mjs
-      - run: node --test scripts/check-dependency-audit.test.mjs
+      - run: node --test engine/scripts/publish-release.test.mjs engine/scripts/publish-docs.test.mjs engine/scripts/check-print-fonts.test.mjs engine/scripts/retire-release-images.test.mjs engine/scripts/review-release-retention.test.mjs engine/scripts/retire-reviewed-distributions.test.mjs engine/scripts/retire-rc21-assets.test.mjs engine/scripts/homebrew-formula.test.mjs engine/scripts/scoop-manifest.test.mjs engine/scripts/winget-manifest.test.mjs engine/scripts/release-policy.test.mjs engine/scripts/download-release.test.mjs engine/scripts/check-delivery-http.test.mjs engine/scripts/check-live-providers.test.mjs engine/scripts/check-vercel-live.test.mjs engine/scripts/check-fly-live.test.mjs engine/scripts/check-s3-live.test.mjs engine/scripts/preview-client.test.mjs engine/scripts/browser-failure-state.test.mjs engine/scripts/report-browser-results.test.mjs
+      - run: node --test engine/scripts/check-dependency-audit.test.mjs
       - name: Audit production and development dependencies
-        run: node scripts/check-dependency-audit.mjs
+        run: node engine/scripts/check-dependency-audit.mjs
       - name: Optional Next development dependency lock and audit
         run: |
-          node scripts/development-runtime/prepare.mjs --check
-          npm audit --omit=dev --audit-level=low --prefix scripts/development-runtime
+          node engine/scripts/development-runtime/prepare.mjs --check
+          npm audit --omit=dev --audit-level=low --prefix engine/scripts/development-runtime
       - run: npm run typecheck
       - run: npm test
       - run: npm run build --workspace @shebka/zellij
 
       - name: Installed development watcher owns its child process
-        run: node scripts/check-dev-preparation.mjs
+        run: node engine/scripts/check-dev-preparation.mjs
 
       - name: Authored examples pass deep and strict validation
         run: |
-          for example in showcase zellij-docs codeseal-docs; do
-            node engine/packages/zellij/bin/zellij.mjs check "examples/$example/content" --deep --strict || exit 1
+          for example in docs/examples/showcase docs/zellij-docs docs/examples/codeseal-docs; do
+            node engine/packages/zellij/bin/zellij.mjs check "$example/content" --deep --strict || exit 1
           done
 
       - name: Build documentation with the preserved authored images
-        working-directory: examples/zellij-docs
+        working-directory: docs/zellij-docs
         env:
           ZELLIJ_OUTPUT: export
         run: |
@@ -182,11 +182,11 @@ jobs:
       - name: Published documentation routes, bookmarks, assets and search survive
         env:
           ZELLIJ_BROWSER_DIAGNOSTICS: ${{ runner.temp }}/zellij-browser-diagnostics
-        run: node scripts/check-docs-preservation.mjs
+        run: node engine/scripts/check-docs-preservation.mjs
       - name: Documentation tolerates head annotations and rejects hydration and runtime errors
         env:
           ZELLIJ_BROWSER_DIAGNOSTICS: ${{ runner.temp }}/zellij-browser-diagnostics
-        run: node --test scripts/check-docs-preservation.test.mjs
+        run: node --test engine/scripts/check-docs-preservation.test.mjs
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -237,12 +237,12 @@ jobs:
           echo "Embedded schema matches the engine."
 
       - name: Native wrapper template matches the engine initializer
-        run: node scripts/prepare-app-scaffold.mjs
+        run: node engine/scripts/prepare-app-scaffold.mjs
 
       - name: Portable theme tokens match the hosted engine
-        run: node scripts/prepare-portable.mjs
+        run: node engine/scripts/prepare-portable.mjs
       - name: Verify portable Mermaid runtime and notices
-        run: node scripts/prepare-portable-mermaid.mjs
+        run: node engine/scripts/prepare-portable-mermaid.mjs
 
   portable:
     name: Portable docs (${{ matrix.os }})
@@ -273,7 +273,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium webkit
       - name: Theme presentation applies within its own scope
-        run: node scripts/check-theme-scoping.mjs
+        run: node engine/scripts/check-theme-scoping.mjs
       - name: Build engine declarations within the macOS runner budget
         # The 7 GB ARM macOS runner's default worker heap can exhaust while
         # tsup emits the complete schema declarations. Keep the limit explicit.
@@ -281,69 +281,69 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=4096
         run: npm run build --workspace @shebka/zellij
       - name: Native section authoring follows the engine schemas
-        run: node scripts/check-section-authoring.mjs
+        run: node engine/scripts/check-section-authoring.mjs
 
       - name: Native page wizard preserves ordered section references
-        run: node scripts/check-section-templates.mjs cli/target/debug/zel "$RUNNER_TEMP/page-wizard"
+        run: node engine/scripts/check-section-templates.mjs cli/target/debug/zel "$RUNNER_TEMP/page-wizard"
         shell: bash
 
       - name: Full native starter validates every section and its local media
-        run: node scripts/check-full-starter.mjs cli/target/debug/zel "$RUNNER_TEMP/full-starter"
+        run: node engine/scripts/check-full-starter.mjs cli/target/debug/zel "$RUNNER_TEMP/full-starter"
         shell: bash
 
       - name: Bundled and archived site templates match and work offline
-        run: node scripts/check-site-templates.mjs cli/target/debug/zel "$RUNNER_TEMP/site-templates"
+        run: node engine/scripts/check-site-templates.mjs cli/target/debug/zel "$RUNNER_TEMP/site-templates"
         shell: bash
 
       - name: Hosted build overrides and image recipes on the native platform
-        run: node scripts/check-build-overrides.mjs
+        run: node engine/scripts/check-build-overrides.mjs
       - name: Image build arguments and delivery on the native platform
-        run: node scripts/check-image-build-args.mjs
+        run: node engine/scripts/check-image-build-args.mjs
       - name: Combined image publication on the native platform
-        run: node scripts/check-multi-platform.mjs
+        run: node engine/scripts/check-multi-platform.mjs
       - name: Native dev bindings, browser readiness and cancellation
-        run: node scripts/check-dev-options.mjs
+        run: node engine/scripts/check-dev-options.mjs
       - name: Hosted preview orchestration and cancellation on the native platform
-        run: node scripts/check-hosted-preview.mjs
+        run: node engine/scripts/check-hosted-preview.mjs
       - name: Native distribution extraction, failures and cancellation
-        run: node scripts/check-eject.mjs
+        run: node engine/scripts/check-eject.mjs
       - name: Native YAML formatting preserves authored sites
-        run: node scripts/check-formatting.mjs
+        run: node engine/scripts/check-formatting.mjs
       - name: Native validation watch recovers from edits and stops on Ctrl-C
         run: |
-          node scripts/check-validation-watch.mjs
-          node scripts/check-validation-watch.mjs --config
-          node scripts/check-watch-layout.mjs
+          node engine/scripts/check-validation-watch.mjs
+          node engine/scripts/check-validation-watch.mjs --config
+          node engine/scripts/check-watch-layout.mjs
       - name: Quiet preview retains rebuilds, failures and Ctrl-C cleanup
-        run: node scripts/check-output-controls.mjs
+        run: node engine/scripts/check-output-controls.mjs
       - name: Native editable wrapper installs and builds outside the workspace
-        run: node scripts/check-app-scaffold.mjs
+        run: node engine/scripts/check-app-scaffold.mjs
       - name: Native output works directly from disk without networking
-        run: node scripts/check-portable.mjs
+        run: node engine/scripts/check-portable.mjs
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
       - name: Selected font downloads, offline cache and double-click typography
         run: |
-          python scripts/fonts/package.py --sources test-results/font-originals --out test-results/font-packages
-          node scripts/check-book-fonts.mjs
+          python engine/scripts/fonts/package.py --sources engine/test-results/font-originals --out engine/test-results/font-packages
+          node engine/scripts/check-book-fonts.mjs
       - name: Book reading order and offline responsive publication
-        run: node scripts/check-book.mjs
+        run: node engine/scripts/check-book.mjs
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: book-preview-${{ matrix.os }}
           path: |
-            test-results/book/
-            test-results/book-fonts/
+            engine/test-results/book/
+            engine/test-results/book-fonts/
           retention-days: 7
       - name: Native HTTP preview, watch/reload, browser launch and console shutdown
-        run: node scripts/check-preview.mjs
+        run: node engine/scripts/check-preview.mjs
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: portable-preview-${{ matrix.os }}
-          path: test-results/preview-watch-*.zip
+          path: engine/test-results/preview-watch-*.zip
           retention-days: 7
 
   site-templates:
@@ -367,8 +367,8 @@ jobs:
       - run: npm run build --workspace @shebka/zellij
       - name: Prepare the current cached renderer
         run: |
-          node scripts/build-standalone-engine.mjs
-          node scripts/prepare-standalone-test-cache.mjs "$RUNNER_TEMP/current-renderer"
+          node engine/scripts/build-standalone-engine.mjs
+          node engine/scripts/prepare-standalone-test-cache.mjs "$RUNNER_TEMP/current-renderer"
           printf 'ZEL_ENGINE_CACHE=%s\n' "$RUNNER_TEMP/current-renderer" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v6
         with:
@@ -377,25 +377,25 @@ jobs:
         env:
           ZELLIJ_TEST_RICH_FONTS: '1'
         run: |
-          python scripts/fonts/package.py --sources test-results/font-originals --out test-results/font-packages
+          python engine/scripts/fonts/package.py --sources engine/test-results/font-originals --out engine/test-results/font-packages
           cargo build --locked --manifest-path cli/Cargo.toml -p zellij-docs --example hosted_probe_inputs
           npx playwright install --with-deps webkit
-          node scripts/check-book-fonts.mjs
+          node engine/scripts/check-book-fonts.mjs
       - name: Rich CSL bibliography and note styles work offline
         run: |
           cargo build --locked --manifest-path cli/Cargo.toml -p zellij-docs --example hosted_probe_inputs
           npx playwright install --with-deps webkit
-          node scripts/check-csl-rich.mjs
+          node engine/scripts/check-csl-rich.mjs
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: csl-rich-previews
           path: |
-            test-results/csl-rich/
-            test-results/book-fonts/
+            engine/test-results/csl-rich/
+            engine/test-results/book-fonts/
           retention-days: 7
       - name: Export templates and verify pages, palettes, keyboard and no-JavaScript layouts
-        run: node scripts/check-site-templates.mjs cli/target/debug/zel "$RUNNER_TEMP/site-template-exports" --build --browser
+        run: node engine/scripts/check-site-templates.mjs cli/target/debug/zel "$RUNNER_TEMP/site-template-exports" --build --browser
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -451,14 +451,14 @@ jobs:
 
       - run: cargo build --manifest-path cli/Cargo.toml
       - name: Manual release-delivery workflows match the CLI generator
-        run: node scripts/prepare-delivery-acceptance.mjs cli/target/debug/zel
+        run: node engine/scripts/prepare-delivery-acceptance.mjs cli/target/debug/zel
       - name: Prepare this checkout's cached validator for integration tests
         run: |
-          node scripts/build-standalone-engine.mjs
-          node scripts/prepare-standalone-test-cache.mjs "$RUNNER_TEMP/current-renderer"
+          node engine/scripts/build-standalone-engine.mjs
+          node engine/scripts/prepare-standalone-test-cache.mjs "$RUNNER_TEMP/current-renderer"
           printf 'ZEL_ENGINE_CACHE=%s\n' "$RUNNER_TEMP/current-renderer" >> "$GITHUB_ENV"
       - name: Build the engine image from this checkout
-        run: docker build -f docker/base.Dockerfile -t zellij-ci .
+        run: docker build -f engine/docker/base.Dockerfile -t zellij-ci .
 
       - name: Keep container acceptance on the runtime that built its image
         # Automatic fallback can select Podman when Docker's probe fails under
@@ -473,13 +473,13 @@ jobs:
       - name: Next image publication and portable/hosted browser acceptance
         env:
           ZELLIJ_IMAGE: zellij-ci
-        run: node scripts/check-next-images.mjs cli/target/debug/zel
+        run: node engine/scripts/check-next-images.mjs cli/target/debug/zel
 
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: next-equation-previews
-          path: test-results/next-equations/
+          path: engine/test-results/next-equations/
           if-no-files-found: ignore
           retention-days: 14
 
@@ -488,20 +488,20 @@ jobs:
           ZELLIJ_IMAGE: zellij-ci
         run: |
           work=$(mktemp -d)
-          node scripts/check-conversion.mjs cli/target/debug/zel "$work/conversion" --export
+          node engine/scripts/check-conversion.mjs cli/target/debug/zel "$work/conversion" --export
 
       - name: Hosted build overrides affect output without changing authored content
         env:
           ZELLIJ_IMAGE: zellij-ci
-        run: node scripts/check-hosted-build-overrides.mjs
+        run: node engine/scripts/check-hosted-build-overrides.mjs
 
       - name: Ejected distribution installs, validates and builds outside the checkout
         env:
           ZELLIJ_IMAGE: zellij-ci
-        run: node scripts/check-app-scaffold.mjs --eject
+        run: node engine/scripts/check-app-scaffold.mjs --eject
 
       - name: Hosted optional features install and render only when selected
-        run: node scripts/check-hosted-features.mjs
+        run: node engine/scripts/check-hosted-features.mjs
 
       - name: Hosted Netlify export and digest upload acceptance
         env:
@@ -549,7 +549,7 @@ jobs:
           cargo test --locked -p zellij-cli --bin zel "$acceptance_test" -- --ignored --exact --nocapture
 
       - name: Cached static validation watch recovers without external tools
-        run: node scripts/check-validation-watch.mjs --hosted --config
+        run: node engine/scripts/check-validation-watch.mjs --hosted --config
 
       - name: Hosted static preview rebuilds and reloads with the real engine
         env:
@@ -557,22 +557,22 @@ jobs:
           NO_COLOR: '1'
         run: |
           npx playwright install --with-deps chromium
-          node scripts/check-hosted-preview.mjs --real
+          node engine/scripts/check-hosted-preview.mjs --real
 
       - name: Rust dev reloads browsers after mounted content and asset updates
         env:
           ZELLIJ_IMAGE: zellij-ci
-        run: node scripts/check-dev-site.mjs --container cli/target/debug/zel
+        run: node engine/scripts/check-dev-site.mjs --container cli/target/debug/zel
 
       - name: Fresh site builds without font downloads or network access
-        run: docker build --progress=plain -f scripts/fixtures/fonts.Dockerfile .
+        run: docker build --progress=plain -f engine/scripts/fixtures/fonts.Dockerfile .
 
       - name: Enable ARM64 image acceptance
         uses: docker/setup-qemu-action@v4
         with:
           platforms: arm64
       - name: Cross-architecture image build, registry and HTTP acceptance
-        run: node scripts/check-image-platform.mjs cli/target/debug/zel
+        run: node engine/scripts/check-image-platform.mjs cli/target/debug/zel
 
       # Each group builds large Next.js layers. Retain tagged engine images.
       - name: Reclaim container build cache before static images
@@ -582,7 +582,7 @@ jobs:
         env:
           ZELLIJ_IMAGE: zellij-ci
         run: |
-          node scripts/check-static-images.mjs cli/target/debug/zel
+          node engine/scripts/check-static-images.mjs cli/target/debug/zel
 
       - name: Reclaim container build cache before imported images
         run: docker builder prune --all --force
@@ -590,7 +590,7 @@ jobs:
       - name: Ship imports to static and Next images with registry and browser acceptance
         env:
           ZELLIJ_IMAGE: zellij-ci
-        run: node scripts/check-ship.mjs cli/target/debug/zel
+        run: node engine/scripts/check-ship.mjs cli/target/debug/zel
 
       - name: Reclaim container build cache before final exports
         run: docker builder prune --all --force
@@ -598,22 +598,22 @@ jobs:
       - name: Packaged preparation matches exported routes and heading anchors
         env:
           ZELLIJ_IMAGE: zellij-ci
-        run: node scripts/check-preparation.mjs cli/target/debug/zel --export
+        run: node engine/scripts/check-preparation.mjs cli/target/debug/zel --export
 
       - name: Deep and strict checks match exported content
         env:
           ZELLIJ_IMAGE: zellij-ci
-        run: node scripts/check-validation.mjs cli/target/debug/zel
+        run: node engine/scripts/check-validation.mjs cli/target/debug/zel
 
       - name: Scaffold names, rendered links, and content discovery
         env:
           ZELLIJ_IMAGE: zellij-ci
-        run: node scripts/check-scaffolds.mjs cli/target/debug/zel "$(mktemp -d)/fixtures" --cached-check
+        run: node engine/scripts/check-scaffolds.mjs cli/target/debug/zel "$(mktemp -d)/fixtures" --cached-check
 
       - name: Full starter exports every section and its local media
         env:
           ZELLIJ_IMAGE: zellij-ci
-        run: node scripts/check-full-starter.mjs cli/target/debug/zel "$RUNNER_TEMP/full-starter-export" --build
+        run: node engine/scripts/check-full-starter.mjs cli/target/debug/zel "$RUNNER_TEMP/full-starter-export" --build
 
       - name: Static exports preserve the previous site on failure
         env:
@@ -653,7 +653,7 @@ jobs:
         run: |
           set -euo pipefail
           work=$(mktemp -d)
-          node scripts/check-section-templates.mjs cli/target/debug/zel "$work/content"
+          node engine/scripts/check-section-templates.mjs cli/target/debug/zel "$work/content"
           cli/target/debug/zel build "$work/content" --target static --out "$work/site"
           test -s "$work/site/index.html"
           node --input-type=module - "$work/site/wizard.html" "$work/site/structured.html" <<'NODE'
@@ -726,7 +726,7 @@ jobs:
       - run: npm run build --workspace @shebka/zellij-showcase
         env:
           ZELLIJ_OUTPUT: export
-      - run: node scripts/check-rich-file-export.mjs
+      - run: node engine/scripts/check-rich-file-export.mjs
 
   e2e:
     name: Showcase end to end
@@ -742,37 +742,37 @@ jobs:
           cache: npm
       - run: npm ci
       # Jobs use separate clean checkouts. `zellij prepare` needs the engine's
-      # bundled Node helpers; the Engine job's dist/ is not present here.
+      # bundled Node helpers; the Engine job's engine/dist/ is not present here.
       - run: npm run build --workspace @shebka/zellij
       # webkit for the mobile-safari project — see playwright.config.ts.
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run build
-        working-directory: examples/showcase
+        working-directory: docs/examples/showcase
       - name: Run npx playwright test
         run: npx playwright test --reporter=line,json
-        working-directory: examples/showcase
+        working-directory: docs/examples/showcase
         env:
           PLAYWRIGHT_JSON_OUTPUT_FILE: test-results/browser-results.json
       - name: Show browser retries separately from clean outcomes
-        if: always() && hashFiles('examples/showcase/test-results/browser-results.json') != ''
-        run: node scripts/report-browser-results.mjs examples/showcase/test-results/browser-results.json
+        if: always() && hashFiles('docs/examples/showcase/test-results/browser-results.json') != ''
+        run: node engine/scripts/report-browser-results.mjs docs/examples/showcase/test-results/browser-results.json
       - name: Content-owned deployment prefix works in a production browser
-        run: node scripts/check-basepath.mjs
+        run: node engine/scripts/check-basepath.mjs
       - name: Development browsers reload after valid edits and retain pages through invalid edits
-        run: node scripts/check-dev-site.mjs
+        run: node engine/scripts/check-dev-site.mjs
       - uses: actions/upload-artifact@v7
         # Keep the initial failure even when Playwright's retry makes the job green.
         if: always()
         with:
           name: playwright-failure-details
           path: |
-            examples/showcase/test-results/browser-results.json
-            examples/showcase/test-results/**/trace.zip
-            examples/showcase/test-results/**/error-context.md
-            examples/showcase/test-results/**/header-failure-state.json
-            examples/showcase/test-results/**/composition-*.png
-            examples/showcase/test-results/**/compose-*.png
-            examples/showcase/test-results/**/media-accordion-*.png
-            examples/showcase/test-results/**/drawer-*.png
+            docs/examples/showcase/test-results/browser-results.json
+            docs/examples/showcase/test-results/**/trace.zip
+            docs/examples/showcase/test-results/**/error-context.md
+            docs/examples/showcase/test-results/**/header-failure-state.json
+            docs/examples/showcase/test-results/**/composition-*.png
+            docs/examples/showcase/test-results/**/compose-*.png
+            docs/examples/showcase/test-results/**/media-accordion-*.png
+            docs/examples/showcase/test-results/**/drawer-*.png
           if-no-files-found: ignore
           retention-days: 14

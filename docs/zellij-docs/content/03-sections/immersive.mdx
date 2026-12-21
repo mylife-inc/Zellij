@@ -1,0 +1,481 @@
+---
+title: Immersive product stories
+description: Write a scrolling cover, an expanding film, a photo rail, an exploded view and a sequence of annotated images in Markdown.
+---
+
+<Callout type="info" title="Development builds after rc.28">
+Use a matching development renderer and CLI. These examples run in rich
+guides and single-file HTML. The released rc.28 tools do not include them.
+</Callout>
+
+Imagine a product tour that starts on a hillside and ends inside a pocket
+recorder. Scroll down to separate its parts. Scroll back up to bring them
+together. Each example is live, followed by the Markdown that creates it.
+
+| Part of a product tour | What the reader sees | Opening |
+| --- | --- | --- |
+| [Opening portrait](#opening-portrait) | A still image under a frosted reading panel | `::: story reveal` |
+| [Experience chapter](#experience-chapter) | A headline gives way to a full-width image or film | `::: story portal` |
+| [Design details](#design-details) | A horizontal strip with captions below the images | `::: gallery editorial` |
+| [Exploded view](#exploded-view) | Separate pieces of one object move apart | `::: story exploded` |
+| [Changing illustrations](#changing-illustrations) | The same area shows a new illustration for each caption | `::: story sequence` |
+
+## Build one page
+
+Save the examples together in `tour.md`. For the wide standalone layout,
+begin the file with this front matter. Omit the front matter when pasting
+a section into an existing guide. The guide keeps its reading column.
+
+```yaml
+---
+title: Field Notes
+presentation:
+  layout: showcase
+  theme: cupertino
+  mode: light
+---
+```
+
+Put media in `assets/` next to the file. Use your own files or copy the
+matching folders from `docs/zellij-docs/content/assets/` in the source
+tree. The examples use `recorder/`, `compose-study.svg`,
+`compose-motion.mp4` and `compose-motion.en.vtt`. Include the
+[film description](#film-description) at the end. If you use one section
+by itself, update its fragment links to match headings in your file.
+
+```sh
+zel html tour.md
+```
+
+Open `tour.html` directly. To rebuild after editing, run
+`zel html tour.md --force`. Find the complete example at
+`docs/tests/page-studies/immersive.md` in the development source tree. See [single-document compilation](/cli/compile)
+for the media limit and output options.
+
+## Opening portrait
+
+Put one labelled photograph beside the main title in the source. Follow it
+with one or more headings exactly one level deeper. Those headings and
+their paragraphs form the panel that slides over the photograph. The
+button below jumps to the hardware tour.
+
+::: story reveal
+### Field Notes
+
+![The ridge at dusk :: assets/recorder/focus-3.svg]
+
+An evening walk with a pocket recorder.
+
+::actions [See the hardware :: #inside-the-recorder]
+
+#### Stop on the ridge.
+
+#### Listen for the first sound beyond the wind.
+:::
+
+**Markdown**
+
+```md
+::: story reveal
+# Field Notes
+
+![The ridge at dusk :: assets/recorder/focus-3.svg]
+
+An evening walk with a pocket recorder.
+
+::actions [See the hardware :: #inside-the-recorder]
+
+## Stop on the ridge.
+
+## Listen for the first sound beyond the wind.
+:::
+```
+
+<details>
+<summary>At-sign and MDX forms</summary>
+
+```md
+@story reveal
+# Field Notes
+
+![The ridge at dusk :: assets/recorder/focus-3.svg]
+
+An evening walk with a pocket recorder.
+
+@actions [See the hardware :: #inside-the-recorder]
+
+## Stop on the ridge.
+
+## Listen for the first sound beyond the wind.
+@end
+```
+
+```mdx
+<Story variant="reveal">
+# Field Notes
+
+![The ridge at dusk :: assets/recorder/focus-3.svg]
+
+An evening walk with a pocket recorder.
+
+<Actions>[See the hardware :: #inside-the-recorder]</Actions>
+
+## Stop on the ridge.
+
+## Listen for the first sound beyond the wind.
+</Story>
+```
+
+</details>
+
+The default pins the cover. Add `::behavior pin=none` directly under the
+opening to let everything flow down the page. Use a centered subject with
+empty space below it so the headline has room on a narrow screen.
+
+## Experience chapter
+
+Give each experience its own portal. Start with a still and one heading.
+Add `::film` above the title to seek through a local video as the reader
+scrolls. The headline fades as the scene expands. Scroll back to recover
+the opening frame.
+
+::: story portal
+::film src=assets/compose-motion.mp4 captions=assets/compose-motion.en.vtt
+### Three takes, one mix.
+
+![Three overlapping sheets :: assets/compose-study.svg]
+
+[Read the film description :: #film-description]
+:::
+
+**Markdown**
+
+```md
+::: story portal
+::film src=assets/compose-motion.mp4 captions=assets/compose-motion.en.vtt
+## Three takes, one mix.
+
+![Three overlapping sheets :: assets/compose-study.svg]
+
+[Read the film description :: #film-description]
+:::
+```
+
+<details>
+<summary>At-sign and MDX forms</summary>
+
+```md
+@story portal
+@film src=assets/compose-motion.mp4 captions=assets/compose-motion.en.vtt
+## Three takes, one mix.
+
+![Three overlapping sheets :: assets/compose-study.svg]
+
+[Read the film description :: #film-description]
+@end
+```
+
+```mdx
+<Story variant="portal">
+<Film src="assets/compose-motion.mp4" captions="assets/compose-motion.en.vtt" />
+## Three takes, one mix.
+
+![Three overlapping sheets :: assets/compose-study.svg]
+
+[Read the film description :: #film-description]
+</Story>
+```
+
+</details>
+
+For a photograph alone, remove the `::film` line and the description link.
+For video, keep a labelled poster, a local MP4 or WebM file, a WebVTT
+caption track and a link to a written description. Use short clips with
+frequent keyframes. **Read without effects** gives the reader normal video
+controls, including captions. The opening picture and text remain readable
+if video decoding fails.
+
+## Design details
+
+Place a photo rail after a portal to explain what the visitor just saw.
+Give it a title, then two to 24 headings one level below it. Each entry
+needs one labelled picture and a caption or action. Swipe or use the arrows.
+
+::: gallery editorial
+### Finding the right spot
+
+#### Exposed ridge
+![A view across the hills :: assets/recorder/focus-1.svg]
+
+Here the wind reaches the microphones first.
+
+#### Behind the rocks
+![The hills in sharp focus :: assets/recorder/focus-3.svg]
+
+A few steps downhill, the quieter sounds come through.
+:::
+
+**Markdown**
+
+```md
+::: gallery editorial
+## Finding the right spot
+
+### Exposed ridge
+![A view across the hills :: assets/recorder/focus-1.svg]
+
+Here the wind reaches the microphones first.
+
+### Behind the rocks
+![The hills in sharp focus :: assets/recorder/focus-3.svg]
+
+A few steps downhill, the quieter sounds come through.
+:::
+```
+
+<details>
+<summary>At-sign and MDX forms</summary>
+
+```md
+@gallery editorial
+## Finding the right spot
+
+### Exposed ridge
+![A view across the hills :: assets/recorder/focus-1.svg]
+
+Here the wind reaches the microphones first.
+
+### Behind the rocks
+![The hills in sharp focus :: assets/recorder/focus-3.svg]
+
+A few steps downhill, the quieter sounds come through.
+@end
+```
+
+```mdx
+<Gallery variant="editorial">
+## Finding the right spot
+
+### Exposed ridge
+![A view across the hills :: assets/recorder/focus-1.svg]
+
+Here the wind reaches the microphones first.
+
+### Behind the rocks
+![The hills in sharp focus :: assets/recorder/focus-3.svg]
+
+A few steps downhill, the quieter sounds come through.
+</Gallery>
+```
+
+</details>
+
+Use `::appearance radius=small` to tighten the corners. For a new chapter,
+repeat the portal and rail with different media and unique headings. For a
+slide show with text over the artwork, see [wide story panels](/sections/products#wide-story-panels).
+
+## Exploded view
+
+Export two to twelve transparent images from the same canvas. Keep the
+same dimensions, scale and center point in every file. List the uppermost
+part first. Later parts paint in front as the pieces separate vertically.
+An opaque rectangle around a part will hide the layers behind it.
+
+::: story exploded
+### Inside the recorder
+
+The cap, circuit board and base separate as you scroll.
+
+![Top plate :: assets/recorder/cap.svg]
+![Circuit board :: assets/recorder/board.svg]
+![Lower shell :: assets/recorder/shell.svg]
+:::
+
+**Markdown**
+
+```md
+::: story exploded
+## Inside the recorder
+
+The cap, circuit board and base separate as you scroll.
+
+![Top plate :: assets/recorder/cap.svg]
+![Circuit board :: assets/recorder/board.svg]
+![Lower shell :: assets/recorder/shell.svg]
+:::
+```
+
+<details>
+<summary>At-sign and MDX forms</summary>
+
+```md
+@story exploded
+## Inside the recorder
+
+The cap, circuit board and base separate as you scroll.
+
+![Top plate :: assets/recorder/cap.svg]
+![Circuit board :: assets/recorder/board.svg]
+![Lower shell :: assets/recorder/shell.svg]
+@end
+```
+
+```mdx
+<Story variant="exploded">
+## Inside the recorder
+
+The cap, circuit board and base separate as you scroll.
+
+![Top plate :: assets/recorder/cap.svg]
+![Circuit board :: assets/recorder/board.svg]
+![Lower shell :: assets/recorder/shell.svg]
+</Story>
+```
+
+</details>
+
+The dark surface helps light edges stand out. Add
+`::appearance surface=plain` for a diagram drawn for the current theme.
+For a sensor diagram where individual features light up in place, use the
+next pattern.
+
+## Changing illustrations
+
+Start with a title and an optional introduction. Add two to 24 subheadings,
+each with one labelled still. The illustration stays in place as the caption
+changes. Matching crops work especially well for an unlit and lit display,
+a camera array or several processor highlights.
+
+::: story sequence
+### Find the gain dial
+
+#### Front
+![Recorder from the front :: assets/recorder/ink-front.svg]
+
+Check the meter before recording.
+
+#### Side
+![Recorder from the side :: assets/recorder/ink-side.svg]
+
+Turn the dial until the loudest sounds leave space at the top of the meter.
+
+#### Back
+![Recorder from the back :: assets/recorder/ink-back.svg]
+
+Check the battery cover before packing up.
+:::
+
+**Markdown**
+
+```md
+::: story sequence
+## Find the gain dial
+
+### Front
+![Recorder from the front :: assets/recorder/ink-front.svg]
+
+Check the meter before recording.
+
+### Side
+![Recorder from the side :: assets/recorder/ink-side.svg]
+
+Turn the dial until the loudest sounds leave space at the top of the meter.
+
+### Back
+![Recorder from the back :: assets/recorder/ink-back.svg]
+
+Check the battery cover before packing up.
+:::
+```
+
+<details>
+<summary>At-sign and MDX forms</summary>
+
+```md
+@story sequence
+## Find the gain dial
+
+### Front
+![Recorder from the front :: assets/recorder/ink-front.svg]
+
+Check the meter before recording.
+
+### Side
+![Recorder from the side :: assets/recorder/ink-side.svg]
+
+Turn the dial until the loudest sounds leave space at the top of the meter.
+
+### Back
+![Recorder from the back :: assets/recorder/ink-back.svg]
+
+Check the battery cover before packing up.
+@end
+```
+
+```mdx
+<Story variant="sequence">
+## Find the gain dial
+
+### Front
+![Recorder from the front :: assets/recorder/ink-front.svg]
+
+Check the meter before recording.
+
+### Side
+![Recorder from the side :: assets/recorder/ink-side.svg]
+
+Turn the dial until the loudest sounds leave space at the top of the meter.
+
+### Back
+![Recorder from the back :: assets/recorder/ink-back.svg]
+
+Check the battery cover before packing up.
+</Story>
+```
+
+</details>
+
+Use `::layout align=start` for left-aligned captions in an English guide.
+To preserve the same view and highlight one more detail on each step,
+export each complete state, including its background. For a story with
+copy beside the picture, see [interactive sections](/sections/interactive).
+
+## Film description
+
+Three colored sheets fade into view, one after another. The film is silent.
+
+Put this final block after the five examples so the description link works
+in your own file.
+
+```md
+::: section notes
+## Film description
+
+Three colored sheets fade into view, one after another. The film is silent.
+:::
+```
+
+## Finish the page
+
+A product family page can begin with an [announcement and illustrated
+shortcuts](/sections/products#illustrated-shortcuts), then a
+[model lineup](/sections/products#filtered-product-lineup) and
+[shopping cards](/sections/products#cards-with-deeper-stories). Use
+[paired promotions](/sections/products#paired-promotions) for accessories,
+a [split introduction](/sections/products#split-introduction) for a
+campaign and an [illustrated accordion](/sections/products#illustrated-accordion)
+for companion products. Close with a
+[link directory](/sections/products#link-directory) and
+[supporting notes](/sections/products#supporting-notes).
+
+## Reading without motion
+
+Use `motion=none` on a story opening to keep the stills, headings and
+captions in order. The same reading layout applies with reduced motion,
+forced colors, print or JavaScript disabled. Very short viewports and
+oversized cover text also fall back to ordinary reading. Scroll effects
+never take over the wheel or touch gestures.
+
+For PDF, use PNG or JPEG stills in place of the SVG illustrations. The
+print edition keeps the text, stills and links in order. The film description
+stands in for moving footage.

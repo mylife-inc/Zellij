@@ -127,6 +127,33 @@ fn read_report(work: &std::path::Path, name: &str) -> Result<Vec<u8>> {
     Ok(fs::read(path)?)
 }
 
+/// One document uses the same verified package and cancellation owner as a site.
+pub(crate) fn document(
+    work: &std::path::Path,
+    source: &Utf8Path,
+    format: &str,
+    offline: bool,
+    stop: &AtomicBool,
+) -> Result<()> {
+    let status = execute(
+        work,
+        serde_json::json!({
+            "operation": "document", "content": content_path(source)?.as_str(), "format": format, "features": ["maths"],
+        }),
+        &BuildOptions::default(),
+        offline,
+        false,
+        Some(stop),
+    )?;
+    if status.is_some_and(|s| s.success()) {
+        Ok(())
+    } else {
+        Err(Error::InvalidArgument(format!(
+            "could not compile {source} with the cached renderer"
+        )))
+    }
+}
+
 pub(crate) fn check(
     content: &Utf8Path,
     options: CheckOptions,

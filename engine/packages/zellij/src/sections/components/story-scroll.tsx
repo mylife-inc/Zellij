@@ -45,6 +45,7 @@ export function StoryScroll({ label, distance, mediaSide, motion, children }: {
       for (const scene of scenes) {
         const progress = clamp((top - scene.getBoundingClientRect().top) / travel);
         scene.dataset.progress = progress.toFixed(3);
+        scene.style.setProperty('--zellij-scene-progress', scene.dataset.progress);
         const video = scene.querySelector<HTMLVideoElement>('video[data-story-video]');
         if (!video) continue;
         targets.set(video, Number(video.dataset.start) + (Number(video.dataset.end) - Number(video.dataset.start)) * progress);
@@ -56,7 +57,7 @@ export function StoryScroll({ label, distance, mediaSide, motion, children }: {
     };
     const queue = () => { if (near.size && !frame && !document.hidden) frame = requestAnimationFrame(paint); };
     const reset = () => {
-      for (const scene of scenes) { scene.style.removeProperty('min-height'); delete scene.dataset.progress; }
+      for (const scene of scenes) { scene.style.removeProperty('min-height'); scene.style.removeProperty('--zellij-scene-progress'); delete scene.dataset.progress; }
       box.style.removeProperty('--zellij-story-top');
       for (const video of videos) { video.pause(); video.controls = true; video.preload = 'none'; }
       targets.clear();
@@ -68,7 +69,7 @@ export function StoryScroll({ label, distance, mediaSide, motion, children }: {
       box.style.setProperty('--zellij-story-top', `${top}px`);
       travel = innerHeight * distance;
       const parts = scenes.map(scene => [...scene.children] as HTMLElement[]);
-      const fits = innerWidth >= 760 && box.clientWidth >= 760 && !forced.matches && !print.matches &&
+      const fits = innerWidth >= 760 && box.clientWidth >= (box.closest('.zs-section') ? 600 : 760) && !forced.matches && !print.matches &&
         parts.every(pair => pair.every(part => part.offsetHeight < innerHeight - top - 40));
       if (enabled && !fits) reset();
       enabled = fits; setActive(fits); box.dataset.storyActive = String(fits);
@@ -82,7 +83,16 @@ export function StoryScroll({ label, distance, mediaSide, motion, children }: {
       if (enabled && ['Tab', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) setOff(true);
     };
     const focus = () => { if (enabled) setOff(true); };
-    const resize = new ResizeObserver(measure);
+    // Switching between the still and the live frame resizes an observed
+    // child. Defer layout writes until the next frame to avoid re-entering
+    // ResizeObserver while it is delivering notifications.
+    let measureFrame = 0;
+    const resize = new ResizeObserver(() => {
+      if (!measureFrame) measureFrame = requestAnimationFrame(() => {
+        measureFrame = 0;
+        measure();
+      });
+    });
     resize.observe(box);
     if (header) resize.observe(header);
     for (const scene of scenes) for (const part of scene.children) resize.observe(part);
@@ -110,6 +120,7 @@ export function StoryScroll({ label, distance, mediaSide, motion, children }: {
         video.removeEventListener('loadedmetadata', mediaReady); video.removeEventListener('seeked', mediaReady); video.removeEventListener('error', fail);
       }
       if (frame) cancelAnimationFrame(frame);
+      if (measureFrame) cancelAnimationFrame(measureFrame);
       reset(); box.dataset.storyActive = 'false';
     };
   }, [resolved, off, distance]);

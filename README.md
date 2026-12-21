@@ -11,18 +11,19 @@ same way: pages are composed from a fixed vocabulary of **sections**, styled by
 
 ```
 Zellij/
-├── specs/          The documents this was designed from
-├── engine/         The engine — @shebka/zellij
-├── cli/            `zel`, the command line (Rust)
-├── docker/         The base image, and the one a site is built from
-└── examples/       Three sites built with it
+├── cli/             Rust command line and bundled templates
+├── engine/          Website library, shared scripts and Dockerfiles
+└── docs/            Product documentation, examples, specs and page tests
 ```
+
+The [Zellij documentation](docs/zellij-docs/content) has one source tree.
+Run `npm run docs:preview` for a double-click site or `npm run docs:export`
+for the hosted version. See [Working on the docs](docs/README.md).
 
 ## The engine
 
-[`engine/packages/zellij`](engine/packages/zellij) is the whole product: 25
-section types, 14 themes, a documentation renderer, ⌘K search, and a build that
-refuses to ship broken content.
+[`engine/packages/zellij`](engine/packages/zellij) provides the section
+presets, themes, documentation renderer, search and content validation.
 
 It is **not a code generator**. Nothing is scaffolded into a consuming
 repository, so upgrading is a version bump rather than a merge. A wrapper app is
@@ -49,7 +50,7 @@ its offline search and local fonts/assets. `--minimal` creates only a home page
 and `zel.yaml`; an existing Markdown folder needs no scaffolding.
 
 The candidate packages include these commands. Check `zel new --help` for options.
-See the [portable contract](specs/zel-portable-docs.md) for supported Markdown,
+See the [portable contract](docs/specs/zel-portable-docs.md) for supported Markdown,
 configuration, platform acceptance and remaining rendering limits.
 
 Portable math is opt-in with `markdown: {math: true}` in `zel.yaml`. Inline
@@ -81,7 +82,7 @@ image builds use the release's matching container images. `zel dev` downloads
 its optional development dependencies once and needs no separately installed
 Docker, Node.js, npm or Python; `zel dev --offline` reuses verified packages.
 Rich HTTP `--target static` builds use the same downloaded renderer as `file`. See the
-[native distribution contract](specs/zel-native-distribution.md) for tested OS
+[native distribution contract](docs/specs/zel-native-distribution.md) for tested OS
 versions, commands and limits.
 
 `zel create my-book -t book-classic` creates a complete manuscript with a cover,
@@ -90,8 +91,8 @@ preface, part, chapters and appendix. `zel pdf my-book` generates a PDF only;
 cached compiler/private Node by default, without installed Docker, Node, Python
 or TeX. `--pdf-backend container` retains the separate container toolchain. `zel bs` selects an HTTP
 static export, `zel vw` previews edits, and `zel lint` runs deep/strict validation.
-See the detailed [book Quickstart](examples/zellij-docs/content/01-guide/quickstart/books.mdx)
-and [website-template Quickstart](examples/zellij-docs/content/01-guide/quickstart/website-templates.mdx),
+See the detailed [book Quickstart](docs/zellij-docs/content/01-guide/quickstart/books.mdx)
+and [website-template Quickstart](docs/zellij-docs/content/01-guide/quickstart/website-templates.mdx),
 for step-by-step creation, editing, validation, previewing and sharing.
 PDF is off by default. Choose `book-technical` for mathematics and proofs or
 `book-study` for passages and commentary. All three editions coordinate web/print
@@ -107,10 +108,10 @@ stay outside the serving image.
 Books also support shared labelled equations, theorem/lemma/proof blocks, numeric
 bibliography/citations, glossary/index and cross-chapter references for portable/Next websites and PDF, with stable anchors
 and native validation. See the
-[equation contract](specs/zellij-book-equations-2026-11-13.md) and
-[statement contract](specs/zellij-book-statements-2026-11-13.md), plus the
-[bibliography contract](specs/zellij-book-bibliography-2026-11-14.md) and
-[glossary/index contract](specs/zellij-book-terms-2026-11-14.md).
+[equation contract](docs/specs/zellij-book-equations-2026-11-13.md) and
+[statement contract](docs/specs/zellij-book-statements-2026-11-13.md), plus the
+[bibliography contract](docs/specs/zellij-book-bibliography-2026-11-14.md) and
+[glossary/index contract](docs/specs/zellij-book-terms-2026-11-14.md).
 
 The website catalog includes `product-launch`, `software-platform`
 and `creative-studio`. Each includes two landing pages, two guide pages and local
@@ -126,7 +127,7 @@ creative-studio use version 0.1.4; product-studio and api-platform use 0.1.3.
 These revisions require rc.24 and document cached Next development; previously published
 archives remain unchanged.
 
-The [candidate notes](specs/releases/v0.2.0-rc.28.md) describe the watch-layout correction:
+The [candidate notes](docs/specs/releases/v0.2.0-rc.28.md) describe the watch-layout correction:
 a running flat-folder watch or preview rejects a change to the versioned
 `content/` layout, keeps its last good preview and recovers when the original
 layout is restored. Intentional conversion requires stop/restart.
@@ -151,42 +152,30 @@ keep their own executable locations.
 The section composer supports video, layers, semantic content, product selectors, scroll stories
 and eight reusable built-in sections. Nine editable presets are available with
 `zel presets`; generate one with `zel ns -p product-overview --out content/sections/overview.yaml`. See the
-[release evidence](specs/evidence/zellij-rc11-release-2026-11-18.json) and
-[completion ledger](specs/zel-cli-completion-2026-11-11.md) for verification and
+[release evidence](docs/specs/evidence/zellij-rc11-release-2026-11-18.json) and
+[completion ledger](docs/specs/zel-cli-completion-2026-11-11.md) for verification and
 deferred provider/runner checks. This is a preview, not a stable 1.0 release.
 
-Maintainers: see the [release procedure](specs/zel-release-procedure.md) for
-candidate channels and pinned installation. The [documentation publishing guide](specs/zellij-docs-deployment.md)
+Maintainers: see the [release procedure](docs/specs/zel-release-procedure.md) for
+candidate channels and pinned installation. The [documentation publishing guide](docs/specs/zellij-docs-deployment.md)
 explains automatic updates from `main`, manual runs and rollback.
 
-## The examples
+## Documentation and examples
 
-Zellij is developed against real content rather than fixtures. Each of these is
-a genuine site, and each proves something different.
-
-| | What it proves | Port |
+| Workspace | Purpose | Port |
 | --- | --- | --- |
-| [`examples/showcase`](examples/showcase) | That the output is worth showing people. Also the visual test bed — every section, theme and layout, with 240 end-to-end tests. | 4300 |
-| [`examples/zellij-docs`](examples/zellij-docs) | That it documents itself. Zellij's own documentation, built with Zellij: two guide trees plus a marketing page set. | 4320 |
-| [`examples/payos`](examples/payos) | That real content works. A product's documentation converted from MkDocs sources by a script that only translates admonition syntax. | 4310 |
+| [Zellij docs](docs/zellij-docs) | The product site, guides and reference | 4320 |
+| [Showcase](docs/examples/showcase) | Visual examples and browser tests | 4300 |
+| [PayOS](docs/examples/payos) | An example of migrating a documentation site from MkDocs | 4310 |
 
-Each is laid out the same way:
-
-```
-examples/<site>/
-├── src/app/        The wrapper — layout.tsx and [[...slug]]/page.tsx
-├── content/        What the wrapper consumes
-├── scripts/        Asset generation, verification
-└── next.config.js
-```
-
-Content sits beside `src/`, not inside it. That is deliberate: content is the
-*input* to the wrapper, not part of its source, and the layout should say so.
+Each workspace has its own `content/` folder, Next.js wrapper under
+`src/app/`, scripts and Next.js configuration.
 
 ## Working on it
 
 ```bash
-npm install
+npm ci
+npm run build -w @shebka/zellij
 
 npm run dev          # the showcase, at :4300
 npm run dev:docs     # Zellij's documentation, at :4320
@@ -198,14 +187,14 @@ npm run test:e2e     # end-to-end, desktop and mobile
 npm run typecheck    # every workspace, strict
 ```
 
-One npm workspace spans `engine/` and `examples/`, so an engine edit is visible
+One npm workspace spans `engine/packages/`, `docs/zellij-docs/` and `docs/examples/`, so an engine edit is visible
 in a running example immediately — Turbopack compiles the TypeScript source
 directly, with no package build step in the loop.
 
 ## The specs
 
-[`specs/zellij-engine-spec.md`](specs/zellij-engine-spec.md) is the
-implementation specification. [`specs/zellij-content-model-design.md`](specs/zellij-content-model-design.md)
+[`docs/specs/zellij-engine-spec.md`](docs/specs/zellij-engine-spec.md) is the
+implementation specification. [`docs/specs/zellij-content-model-design.md`](docs/specs/zellij-content-model-design.md)
 is the design for the content model — what a content root contains, how routes
 come out of it, and why it is shaped that way. The second supersedes the first
 wherever they disagree.
@@ -232,7 +221,7 @@ Python or npm is needed.
 
 For container delivery, `zel si my-docs` packages a static website and
 `zel ni my-docs` packages the Next wrapper. These need a container builder.
-[`docker/site.Dockerfile`](docker/site.Dockerfile) is also available for an
+[`engine/docker/site.Dockerfile`](engine/docker/site.Dockerfile) is also available for an
 existing Docker pipeline. It validates content before building, then retains
 only the compiled serving app in the final image.
 
@@ -252,8 +241,8 @@ Candidate rc.28 also uses the cached renderer for rich `zel check`,
 `zel watch`, `zel view` and `zel view --watch`. These commands accept
 `--offline` for both `file` and `static`. Static deployment builds and optional
 import validation also reuse the cache.
-See [the implementation contract](specs/zellij-cached-http-export-2026-11-21.md).
-The [cached-toolchain review](specs/zellij-cached-toolchains-2026-11-21.md) describes
+See [the implementation contract](docs/specs/zellij-cached-http-export-2026-11-21.md).
+The [cached-toolchain review](docs/specs/zellij-cached-toolchains-2026-11-21.md) describes
 which remaining commands could remove external prerequisites in future releases.
 
 ```bash
@@ -262,4 +251,4 @@ zel new section hero        # a section file, fields filled in
 zel context reference.md    # the whole model, for an AI agent
 ```
 
-[`specs/zellij-cli-spec.md`](specs/zellij-cli-spec.md) is the full surface.
+[`docs/specs/zellij-cli-spec.md`](docs/specs/zellij-cli-spec.md) is the full surface.

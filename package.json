@@ -7,13 +7,16 @@
   "author": "Shebka LLC",
   "workspaces": [
     "engine/packages/*",
-    "examples/*"
+    "docs/zellij-docs",
+    "docs/examples/*"
   ],
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
   },
   "scripts": {
     "dev": "npm run dev -w @shebka/zellij-showcase",
+    "docs:preview": "npm run build -w @shebka/zellij && node engine/scripts/build-standalone-engine.mjs && node docs/zellij-docs/scripts/build-site.mjs preview",
+    "docs:export": "npm run build -w @shebka/zellij && node docs/zellij-docs/scripts/build-site.mjs export",
     "dev:docs": "npm run dev -w @shebka/zellij-docs",
     "dev:payos": "npm run dev -w @shebka/payos-site",
     "build": "npm run build -w @shebka/zellij-showcase",
@@ -24,7 +27,7 @@
     "lint": "npm run lint --workspaces --if-present",
     "verify:basepath": "npm run verify:basepath -w @shebka/zellij-showcase",
     "verify:links": "npm run verify:links -w @shebka/zellij-docs",
-    "check": "npm run build -w @shebka/zellij && (cd examples/showcase && npx zellij check) && (cd examples/zellij-docs && npx zellij check) && (cd examples/payos && npx zellij check)"
+    "check": "npm run build -w @shebka/zellij && (cd docs/examples/showcase && npx zellij check) && (cd docs/zellij-docs && npx zellij check) && (cd docs/examples/payos && npx zellij check)"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

@@ -1,6 +1,6 @@
 Local sample media embedded by `zel new docs --full`. No third-party assets or
 network downloads are used. The SVG was authored for the starter. The MP4 is a
-1,691-byte, 32×32 gray sample copied from `scripts/fixtures/template.mp4`, generated
+1,691-byte, 32×32 gray sample copied from `engine/scripts/fixtures/template.mp4`, generated
 with:
 
 ```sh

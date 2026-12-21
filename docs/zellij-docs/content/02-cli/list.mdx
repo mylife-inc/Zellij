@@ -1,0 +1,145 @@
+---
+title: zel list
+description: What this build of the binary knows about — section types, themes, formats, targets.
+---
+
+<Callout type="tip" title="Available">
+Works today. Reads a schema compiled into the binary, so it needs no container,
+no network and no content folder.
+</Callout>
+
+```bash title="terminal"
+zel list sections
+zel list themes
+zel list formats
+zel list targets
+```
+
+These inventories each answer a question you would otherwise answer by reading
+documentation that might describe a different version of the tool than the one
+you have.
+
+## Why it exists
+
+The rc.11 catalog has 25 section types and fifteen themes, including [`compose`](/sections/compose) and [`media-accordion`](/sections/media-accordion). Nobody holds that in
+their head, and the failure it prevents is specific: writing a plausible
+section type that the build rejects, or picking a theme name that does not
+exist and finding out four minutes into a build.
+
+More importantly, **this prints what *your* binary knows**, not what the website
+says. Converters are compiled in; a build without the Docusaurus converter will
+not list it. The reference on this site describes the current release, and the
+binary in your hand may not be it.
+
+## `zel list sections`
+
+Candidate rc.28 also has `zel list presets` (short form: `zel presets`), listing
+nine offline section compositions. `--json` returns a `presets` array of
+`name`, `sectionType` and `description`. Generate one with `zel ns -p <name>`.
+The five additions in rc.11 are `product-selector`, `feature-explorer`,
+`scroll-story`, `product-overview` and `studio-profile`.
+See [composition presets](/sections/compose#named-presets).
+
+```
+bento-grid       3 fields, 1 required
+card-carousel    5 fields, 1 required
+cta-banner       3 fields, 1 required
+faq              2 fields, 1 required
+feature-grid     4 fields, 1 required
+gallery          5 fields, 1 required
+hero             6 fields, 1 required
+logo-strip       2 fields, 1 required
+…
+```
+
+The field counts are the useful part. A type with one required field is
+something you can write in thirty seconds; a type with six is worth reading
+[`zel explain`](/cli/explain) for first.
+
+Every one of them is a file you write in `sections/`, and a name you put in
+`pages.yaml`. See [Pages and sections](/guide/pages-and-sections) for how they
+assemble, and [the section reference](/sections) for what each one looks like
+rendered.
+
+## `zel list themes`
+
+Each installed theme, with what distinguishes it. A theme is one line in `site.yaml`:
+
+```yaml title="site.yaml"
+theme: cupertino
+```
+
+Changing it changes every colour, every font stack and every radius on the site,
+and changes nothing about your content. See [Themes](/guide/themes) for what
+each one is for.
+
+## `zel list formats`
+
+```
+docusaurus     Docusaurus — sidebars.js and a docs folder
+mkdocs         MkDocs — mkdocs.yml with a nav tree
+```
+
+What [`zel convert`](/cli/convert) can read. **Run this before planning a
+migration.** Converters are plugins compiled into the binary, so this is the
+authoritative answer for the binary you have — and a format that is not listed
+is one you will need the [AI route](/cli/context) for.
+
+## `zel list targets`
+
+```
+static     A rich YAML/MDX website for HTTP; uses the verified renderer cache.
+image      A container running the site on port 3000.
+portable   A Markdown folder rendered natively; open index.html directly.
+file       A rich YAML/MDX website for double-click viewing; uses the same cache.
+```
+
+What [`zel build`](/cli/build) can produce. Without an explicit target, build
+selects `file` for discovered structured Zellij content and `portable` for
+a plain Markdown folder. `image` must be requested explicitly.
+
+## `zel list fonts`
+
+**Development source after rc.28.** `zel fonts` is the short form. Lists the optional book font families and
+their compressed download sizes. It reads the catalog built into the CLI and
+does not download fonts. Use the IDs with `book.typography.body`, `heading` and
+`code`, or with the PDF-only font settings. See [book fonts](/cli/books#shared-book-fonts).
+
+`zel list fonts --json` returns the pinned catalog: `format`, `release` and a
+`families` array. Each family includes its `id`, `name`, `version`, archive name,
+size and SHA-256, original upstream archive identity, and the exact font/license
+file inventory. Select by ID; do not rely on array order.
+
+## Machine-readable
+
+```bash title="terminal"
+zel list sections --json
+```
+
+All lists support `--json`. Stdout contains one object with the matching
+array; errors go to stderr and return a nonzero exit code.
+
+| Command | Array | Fields on each entry |
+| --- | --- | --- |
+| `list sections` | `sections` | `type`, `fields`, `required` |
+| `list themes` | `themes` | `name`, `label`, `description` |
+| `list formats` | `formats` | `id`, `label` |
+| `list targets` | `targets` | `id`, `description` |
+
+Section field counts exclude the shared presentation fields, just like the
+human listing. Sections and themes use engine registration order; formats are
+sorted by ID; targets list `static`, `image`, then `portable`. Consumers should select by
+identifier rather than array position. The theme names and descriptions come
+from the same generated catalog as the renderer.
+
+JSON is also available for [`context`](/cli/context), [`explain`](/cli/explain),
+[`detect`](/cli/detect), [`version`](/cli/version), [`doctor`](/cli/doctor),
+and [`check`](/cli/check). Other Rust commands reject `--json` with exit code
+2 before running. Shared `--verbose` adds diagnostics on stderr; `-v` is not
+a flag (`v` remains the view command shortcut).
+
+## See also
+
+- [`zel explain <type>`](/cli/explain) — one section type, in full
+- [`zel new section`](/cli/new#zel-new-section-type) — create one from that
+- [`zel context`](/cli/context) — all of it at once, for an AI agent

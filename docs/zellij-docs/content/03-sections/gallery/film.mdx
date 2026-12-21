@@ -1,0 +1,45 @@
+---
+title: Film chapters
+description: Scroll through the two stages of a silent clip.
+---
+
+<DocumentPreview>
+
+```md title="film.md"
+---
+title: Film chapters
+presentation:
+  layout: showcase
+---
+
+::: story film
+::film src=assets/compose-motion.mp4 captions=assets/compose-motion.en.vtt
+## Follow the layers
+
+[Read the transcript :: #film-transcript]
+
+### First second
+::clip start=0 end=1
+![The first layer :: assets/media-overview.svg]
+Watch the first sheet appear.
+
+### Second second
+::clip start=1 end=2
+![The completed stack :: assets/media-layers.svg]
+Look for the next two layers.
+:::
+
+::: section notes
+## Film transcript
+
+Three coloured sheets fade into view over two seconds. The clip is silent.
+:::
+```
+
+</DocumentPreview>
+
+**How to write it**
+
+Declare the film once with its captions. Set start and end times in seconds for each chapter. Include a still image for each step.
+
+[All examples](/sections/gallery) · [Read the guide](/sections/interactive)

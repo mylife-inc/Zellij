@@ -1,5 +1,6 @@
 'use client';
 
+import { CinemaControls } from './cinema-controls';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 
 /**
@@ -14,7 +15,13 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 export function CardCarouselTrack({
   children,
   label,
+  filter,
+  motion,
+  slides,
 }: {
+  slides?: string[];
+  filter?: string;
+  motion?: string;
   children: ReactNode;
   label: string;
 }) {
@@ -29,14 +36,16 @@ export function CardCarouselTrack({
     const max = node.scrollWidth - node.clientWidth;
     // A pixel of slack: fractional scroll positions and zoom levels mean
     // scrollLeft rarely lands exactly on the bound.
-    setAtStart(node.scrollLeft <= 1);
-    setAtEnd(node.scrollLeft >= max - 1);
+    const offset = Math.abs(node.scrollLeft);
+    setAtStart(offset <= 1);
+    setAtEnd(offset >= max - 1);
   }, []);
 
   useEffect(() => {
     const node = trackRef.current;
     if (!node) return;
 
+    if (filter !== undefined) node.scrollLeft = 0;
     measure();
     node.addEventListener('scroll', measure, { passive: true });
 
@@ -48,7 +57,7 @@ export function CardCarouselTrack({
       node.removeEventListener('scroll', measure);
       observer.disconnect();
     };
-  }, [measure]);
+  }, [measure, filter]);
 
   const page = useCallback((direction: 1 | -1, keyboard: boolean): void => {
     const node = trackRef.current;
@@ -57,11 +66,12 @@ export function CardCarouselTrack({
     // One card plus its gap, so a click always lands on a snap point. Reading
     // the first card rather than assuming a width keeps this correct for every
     // `cardWidth` and at every breakpoint.
-    const card = node.querySelector<HTMLElement>('[data-zellij-card]');
+    const card = node.querySelector<HTMLElement>('[data-zellij-card]:not([hidden])');
     const step = card ? card.offsetWidth + gapOf(node) : node.clientWidth * 0.8;
 
-    node.scrollBy({ left: step * direction, behavior: keyboard || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-  }, []);
+    const sign = getComputedStyle(node).direction === 'rtl' ? -1 : 1;
+    node.scrollBy({ left: sign * step * direction, behavior: motion === 'none' || keyboard || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  }, [motion]);
 
   // Nothing overflows: the row fits, so controls would be inert decoration.
   const scrollable = !(atStart && atEnd);
@@ -84,12 +94,15 @@ export function CardCarouselTrack({
 
       {scrollable ? (
         <div className="zellij-carousel-arrows">
+          {slides && slides.length > 1 && (
+            <CinemaControls key={filter} track={trackRef} labels={slides} motion={motion} />
+          )}
           <button
             type="button"
             className="zellij-icon-button"
             onClick={event => page(-1, event.detail === 0)}
             disabled={atStart}
-            aria-label="Scroll left"
+            aria-label={slides ? 'Previous panel' : 'Scroll left'}
           >
             <Chevron direction="left" />
           </button>
@@ -98,7 +111,7 @@ export function CardCarouselTrack({
             className="zellij-icon-button"
             onClick={event => page(1, event.detail === 0)}
             disabled={atEnd}
-            aria-label="Scroll right"
+            aria-label={slides ? 'Next panel' : 'Scroll right'}
           >
             <Chevron direction="right" />
           </button>

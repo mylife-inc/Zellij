@@ -1,0 +1,3 @@
+# The favicon is authored. Preparation copies assets and builds the search index.
+public/*
+!public/favicon.ico

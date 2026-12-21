@@ -4,17 +4,18 @@ on:
   push:
     branches: [main]
     paths: &docs_paths
-      - 'examples/zellij-docs/**'
+      - 'docs/zellij-docs/**'
       - 'engine/packages/zellij/**'
+      - 'engine/tsconfig.base.json'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/docs.yml'
-      - 'scripts/publish-docs*'
-      - 'scripts/check-docs-preservation*'
-      - 'scripts/browser-failure-state.mjs'
-      - 'scripts/install.sh'
-      - 'specs/evidence/zellij-production-comparison-2026-11-02.json'
-      - 'specs/evidence/zellij-legacy-heading-aliases-2026-11-02.json'
+      - 'engine/scripts/publish-docs*'
+      - 'engine/scripts/check-docs-preservation*'
+      - 'engine/scripts/browser-failure-state.mjs'
+      - 'engine/scripts/install.sh'
+      - 'docs/specs/evidence/zellij-production-comparison-2026-11-02.json'
+      - 'docs/specs/evidence/zellij-legacy-heading-aliases-2026-11-02.json'
   pull_request:
     paths: *docs_paths
   workflow_dispatch:
@@ -36,12 +37,12 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: node --test scripts/publish-docs.test.mjs
+      - run: node --test engine/scripts/publish-docs.test.mjs
       - run: npm run build --workspace @shebka/zellij
       - name: Validate authored documentation
-        run: node engine/packages/zellij/bin/zellij.mjs check examples/zellij-docs/content --deep --strict
+        run: node engine/packages/zellij/bin/zellij.mjs check docs/zellij-docs/content --deep --strict
       - name: Build with the preserved authored images
-        working-directory: examples/zellij-docs
+        working-directory: docs/zellij-docs
         env:
           ZELLIJ_OUTPUT: export
         run: |
@@ -51,11 +52,11 @@ jobs:
       - name: Verify routes, bookmarks, assets, hydration and search
         env:
           ZELLIJ_BROWSER_DIAGNOSTICS: ${{ runner.temp }}/documentation-diagnostics
-        run: node scripts/check-docs-preservation.mjs
+        run: node engine/scripts/check-docs-preservation.mjs
       - uses: actions/upload-artifact@v7
         with:
           name: documentation-site
-          path: examples/zellij-docs/out/
+          path: docs/zellij-docs/out/
           if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@v7
@@ -98,7 +99,7 @@ jobs:
           NETLIFY_CLI: ${{ runner.temp }}/netlify-client/node_modules/.bin/netlify
           DOCS_OUTPUT: ${{ runner.temp }}/documentation-site
           DOCS_RECEIPT: ${{ runner.temp }}/documentation-publication.json
-        run: node scripts/publish-docs.mjs
+        run: node engine/scripts/publish-docs.mjs
       - uses: actions/upload-artifact@v7
         if: always()
         with:

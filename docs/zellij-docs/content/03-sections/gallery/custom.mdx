@@ -1,0 +1,33 @@
+---
+title: Custom section
+description: Inspect a centred title and a quiet background.
+---
+
+<DocumentPreview>
+
+```md title="custom.md"
+---
+title: Custom section
+presentation:
+  layout: showcase
+---
+
+::: section
+::layout stack align=center
+::appearance background=glow
+::behavior motion=none
+
+::title color=gradient
+## The sound of a room
+
+Capture a moment of silence before the performance.
+:::
+```
+
+</DocumentPreview>
+
+**How to write it**
+
+Start with a bare section. Add layout, appearance and behaviour on separate lines. The title rule applies only to the heading.
+
+[All examples](/sections/gallery) · [Read the guide](/sections/authoring)

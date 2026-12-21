@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parse as parseYaml } from 'yaml';
 import { parseFrontmatter } from './frontmatter';
+import { compileSectionSource } from './section-authoring';
 
 import { ZellijContentError, aggregateErrors, formatZodError } from '../errors';
 import {
@@ -106,7 +107,7 @@ export async function loadGuideFolder(options: LoadGuideFolderOptions): Promise<
         // body is removed rather than rendered twice. This keeps the title
         // authoritative in one place — used for <title>, the sidebar,
         // breadcrumbs, search, and the visible heading alike.
-        body: stripLeadingH1(content),
+        body: stripLeadingH1(await compileSectionSource(content, label, raw)),
         guide: route,
       };
 

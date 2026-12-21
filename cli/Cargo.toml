@@ -1,7 +1,7 @@
 # The Zellij CLI: one native binary for everything a person does with Zellij.
 #
 # A workspace rather than one crate, so adding a converter means adding a file
-# to `zellij-convert` and touching nothing else — see specs/zellij-cli-spec.md.
+# to `zellij-convert` and touching nothing else — see docs/specs/zellij-cli-spec.md.
 [workspace]
 resolver = "3"
 members = [

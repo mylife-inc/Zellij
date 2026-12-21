@@ -2,6 +2,7 @@
 # it is the build context uploaded to the daemon, and it is what invalidates
 # the layer cache when it changes.
 **/node_modules
+**/.netlify
 **/.next
 **/out
 **/test-results
@@ -9,9 +10,22 @@
 cli/target
 .git
 .github
-docker
-specs
+engine/docker
+engine/.local
+engine/dist
+docs/specs
+docs/zellij-docs/site
+docs/zellij-docs/.build
+docs/zellij-docs/public/_zellij
+docs/zellij-docs/content/**/local-only
+docs/zellij-docs/content/menu.local.yaml
+docs/tests/page-studies/private
+docs/tests/page-studies/generated
 *.md
 .claude/settings.local.json
 .env
 .env.local
+
+**/graphify-out
+cli/target-gnu
+cli/.cargo-gnu

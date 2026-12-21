@@ -1,0 +1,21 @@
+# Keep first steps visible and group lookups by task.
+- { name: Why Zellij, page: why }
+- { name: Quickstart, url: /guide/quickstart }
+- { name: Guide, page: 01-guide }
+- name: Reference
+  items:
+    - name: Authoring
+      items:
+        - { name: The content model, url: /guide/content-model, icon: folder-tree, description: "Files, folders and routes" }
+        - { name: Site configuration, url: /guide/site-config, icon: settings, description: "Defaults and site-wide options" }
+        - { name: Menus and navigation, url: /guide/menu, icon: panel-top, description: "Links, drawers and groups" }
+    - name: Design
+      items:
+        - { name: Sections, page: 03-sections, icon: layout-grid, description: "Section types and Markdown presets" }
+        - { name: Section gallery, url: /sections/gallery, icon: images, description: "Live examples with Markdown source" }
+        - { name: Themes, url: /guide/themes, icon: palette, description: "Colour, type and sidebar styles" }
+    - name: Command line
+      items:
+        - { name: The zel command, page: 02-cli, icon: terminal, description: "All commands and shortcuts" }
+        - { name: Build, url: /cli/build, icon: package, description: "Websites, offline files and books" }
+        - { name: Deploy, url: /cli/deploy, icon: cloud-upload, description: "Publish to a hosting provider" }

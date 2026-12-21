@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="0 0 720 720">
+<defs>
+<linearGradient id="shell"><stop stop-color="#6b301a"/><stop offset=".08" stop-color="#bd6d47"/><stop offset=".21" stop-color="#f8d5a2"/><stop offset=".42" stop-color="#bd6d47"/><stop offset=".91" stop-color="#bd6d47"/><stop offset="1" stop-color="#6b301a"/></linearGradient>
+<linearGradient id="face" x1="0" y1="0" x2=".55" y2="1"><stop stop-color="#f8d5a2"/><stop offset=".4" stop-color="#bd6d47"/><stop offset="1" stop-color="#6b301a"/></linearGradient>
+<pattern id="holes" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.7" fill="#6b301a"/></pattern>
+<filter id="soft" x="-100%" y="-400%" width="300%" height="900%"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<rect width="720" height="720" fill="#f6eee6"/>
+<ellipse cx="360" cy="613" rx="176" ry="15" fill="#6b301a" opacity=".35" filter="url(#soft)"/><rect x="194" y="89" width="332" height="513" rx="89" fill="url(#shell)"/>
+<rect x="201" y="92" width="318" height="501" rx="84" fill="url(#face)" stroke="#f8d5a2" stroke-width="2"/>
+<rect x="222" y="117" width="276" height="227" rx="61" fill="url(#holes)"/>
+<rect x="233" y="365" width="254" height="62" rx="17" fill="#161a20"/>
+<path d="M253 395h134" stroke="#85e0bd" stroke-dasharray="4 3" stroke-width="19"/>
+<circle cx="465" cy="396" r="7" fill="#ff896b"/>
+<circle cx="360" cy="510" r="50" fill="#6b301a"/><circle cx="360" cy="508" r="46" fill="url(#shell)" stroke="#f8d5a2" stroke-width="2"/><path d="M360 465v13" stroke="#6b301a" stroke-width="5" stroke-linecap="round"/>
+<g fill="#6b301a" stroke="#f8d5a2"><circle cx="260" cy="511" r="14"/><circle cx="460" cy="511" r="14"/></g>
+</svg>

@@ -1,0 +1,147 @@
+/* Markdown and MDX sections use the active theme even after a mode change. */
+.zs-section {
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+  text-align: start;
+  --zs-justify: flex-start;
+  --zs-accent: color-mix(in srgb, var(--zellij-accent) 68%, var(--zellij-fg));
+  --zs-gradient: linear-gradient(105deg, var(--zellij-fg) 5%, var(--zs-accent) 55%, var(--zellij-accent));
+}
+.zs-section[data-align="center"] { text-align: center; --zs-justify: center; }
+.zs-section[data-align="end"] { text-align: end; --zs-justify: flex-end; }
+.zs-section[data-background="glow"] {
+  background: radial-gradient(ellipse 60% 70% at 53% 38%, color-mix(in srgb, var(--zellij-glow-core) var(--zellij-glow-strength), transparent), transparent);
+}
+.zs-section[data-preset="hero"] { padding: clamp(2rem, 6vw, 5rem) 1rem; }
+.zs-section > * + *, .zs-cell > * + * { margin-block-start: 1rem; }
+.zellij-prose :is(.zs-title, .zs-cell, .zs-section) > :is(h1,h2,h3,h4,h5,h6):first-child {
+  margin-block-start: 0;
+  padding-block-start: 0;
+}
+.zs-section[data-preset="hero"] > .zs-title > :is(h1,h2,h3,h4,h5,h6) {
+  font-size: clamp(2rem, 8cqi, 4rem);
+  font-weight: var(--zellij-heading-weight);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.zs-section[data-preset="hero"] > p { font-size: 1.1rem; text-wrap: pretty; }
+.zs-section[data-preset="hero"][data-align="center"] > p { max-width: 50ch; margin-inline: auto; }
+@supports (background-clip: text) {
+  .zs-title[data-color="gradient"] > :is(h1,h2,h3,h4,h5,h6) {
+    background-image: var(--zs-gradient);
+    background-clip: text;
+    color: transparent;
+    padding-bottom: .09em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (animation-timeline: view()) and (background-clip: text) {
+    .zs-section[data-motion="auto"] > .zs-title[data-color="gradient"][data-reveal="scroll"] > :is(h1,h2,h3,h4,h5,h6) {
+      animation: zs-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+@keyframes zs-reveal { from { color: var(--zellij-fg); } to { color: transparent; } }
+.zs-actions > p { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: var(--zs-justify); }
+.zellij-prose .zs-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--zellij-accent);
+  color: var(--zs-accent);
+  padding: .55rem 1.25rem;
+  border-radius: var(--zellij-radius-button);
+  font-weight: 600;
+  text-decoration: none;
+  min-height: 44px;
+}
+.zellij-prose .zs-actions a:first-of-type {
+  background: var(--zellij-accent);
+  color: var(--zellij-accent-fg);
+}
+.zellij-prose .zs-actions a:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: .22em; }
+
+/* CSS Grid's default sparse placement never fills earlier gaps. The
+   inherited --zs-width clamps wide spans when the container narrows. */
+.zs-items {
+  display: grid;
+  --zs-columns: 1;
+  --zs-width: var(--zs-columns);
+  grid-template-columns: repeat(var(--zs-width), minmax(0, 1fr));
+  gap: 1rem;
+}
+.zs-items[data-columns="2"] { --zs-columns: 2; }
+.zs-items[data-columns="3"] { --zs-columns: 3; }
+.zs-items[data-columns="4"] { --zs-columns: 4; }
+.zs-items[data-columns="5"] { --zs-columns: 5; }
+.zs-items[data-columns="6"] { --zs-columns: 6; }
+.zs-cell {
+  --zs-span: 1;
+  grid-column-end: span min(var(--zs-width), var(--zs-span));
+  min-width: 0;
+}
+.zs-cell[data-row="true"] { grid-column-start: 1; }
+.zs-cell[data-span="2"] { --zs-span: 2; }
+.zs-cell[data-span="3"] { --zs-span: 3; }
+.zs-cell[data-span="4"] { --zs-span: 4; }
+.zs-cell[data-span="5"] { --zs-span: 5; }
+.zs-cell[data-span="6"] { --zs-span: 6; }
+.zs-section[data-surface="soft"] > .zs-items > .zs-cell,
+.zs-section[data-surface="soft"]:not(:has(> .zs-items)) {
+  border-radius: var(--zellij-radius);
+  background-color: var(--zellij-surface);
+  padding: clamp(1rem, 3cqi, 2rem);
+}
+@container (width < 72rem) { .zs-items { --zs-width: min(5, var(--zs-columns)); } }
+@container (width < 60rem) { .zs-items { --zs-width: min(4, var(--zs-columns)); } }
+@container (width < 48rem) { .zs-items { --zs-width: min(3, var(--zs-columns)); } }
+@container (width < 36rem) { .zs-items { --zs-width: min(2, var(--zs-columns)); } }
+@container (width < 24rem) { .zs-items { --zs-width: 1; } }
+@media print, (forced-colors: active) {
+  .zs-title[data-color] > :is(h1,h2,h3,h4,h5,h6) { color: inherit !important; background: none; animation: none !important; }
+}
+@media print {
+  .zs-section[data-preset="hero"] { padding: 1rem 0; }
+  .zs-items { display: block; }
+  .zs-cell { break-inside: avoid; }
+}
+
+.zs-benchmark { text-align: start; }
+.zs-controls { display: flex; align-items: end; flex-wrap: wrap; gap: 1rem; }
+.zs-controls label { display: grid; gap: .35rem; min-width: 0; max-width: 100%; font-size: .875rem; }
+.zs-controls :is(select, button) {
+  font: inherit;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: .5rem .875rem;
+  background: var(--zellij-bg);
+  border: 1px solid var(--zellij-border);
+  border-radius: var(--zellij-radius-button);
+  cursor: pointer;
+  color: var(--zellij-fg);
+}
+.zs-controls button { font-size: .875rem; margin-inline-start: auto; }
+.zs-controls button[aria-pressed="true"] { background: var(--zellij-accent); color: var(--zellij-accent-fg); }
+.zs-bars { display: grid; gap: 1.25rem; padding-block: 1.5rem; }
+.zs-bars > p, .zs-table > p { font-size: .875rem; color: var(--zellij-muted); }
+.zs-bar { display: grid; gap: .5rem; grid-template-columns: minmax(0, 1fr) auto; font-variant-numeric: tabular-nums; }
+.zs-bar > div { grid-column: 1 / -1; background: var(--zellij-border); height: .8rem; border-radius: 1rem; }
+.zs-bar > div > span { display: block; background: var(--zellij-muted); height: 100%; border-radius: inherit; }
+.zs-bar:first-of-type > div > span { background: linear-gradient(100deg, var(--zs-accent), var(--zellij-accent)); }
+.zs-table { overflow-x: auto; }
+@media screen { .zs-table[data-collapsed="true"] { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .zs-section[data-motion="auto"] .zs-bar > div > span { transition: width .35s ease; }
+}
+@media (forced-colors: active) {
+  .zs-bar > div > span { background: Highlight !important; forced-color-adjust: none; }
+}
+@media print {
+  .zs-controls, .zs-bars { display: none; }
+  .zs-table, .zs-table table { overflow: visible; }
+  .zs-table table { width: 100%; table-layout: fixed; }
+}

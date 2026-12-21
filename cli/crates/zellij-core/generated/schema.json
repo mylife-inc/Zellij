@@ -102,6 +102,16 @@
       "name": "kie",
       "label": "Kie",
       "description": "Space Grotesk, blue light, pill buttons and generous API-platform compositions."
+    },
+    {
+      "name": "lagoon",
+      "label": "Lagoon",
+      "description": "Marine teal, rounded surfaces and a light, geometric display face."
+    },
+    {
+      "name": "folio",
+      "label": "Folio",
+      "description": "Garnet ink, book typography and fine double rules on warm ivory."
     }
   ],
   "sectionTemplates": {
@@ -178,6 +188,293 @@
       "yaml": "# Composition preset: media-accordion. Edit this file freely.\ntype: compose\nversion: 1\nlabel: A closer look\nchildren:\n  - type: heading\n    text: A closer look at the details.\n  - type: media-accordion\n    label: Explore the details\n    items:\n      - title: Start with the essentials.\n        body: Explain one useful feature in **plain language**.\n        image: assets/replace-me.svg\n        alt: Describe the first feature illustration\n      - title: Find a new perspective.\n        body: Give the reader another reason to explore.\n        image: assets/replace-me.svg\n        alt: Describe the second feature illustration\n      - title: Make it your own.\n        body: Show how this detail fits the reader’s needs.\n        image: assets/replace-me.svg\n        alt: Describe the third feature illustration\n\n# Replace the placeholder images with your own content/assets files before building.\n"
     }
   },
+  "markdownPresets": [
+    {
+      "name": "section",
+      "description": "A blank section with optional layout, appearance and behavior.",
+      "defaults": {}
+    },
+    {
+      "name": "hero",
+      "description": "A centered headline, copy and actions.",
+      "defaults": {
+        "align": "center"
+      }
+    },
+    {
+      "name": "hero glow",
+      "description": "A gradient title and a soft halo tied to the theme.",
+      "defaults": {
+        "background": "glow",
+        "color": "gradient",
+        "reveal": "scroll"
+      }
+    },
+    {
+      "name": "hero billboard",
+      "description": "A wide campaign image with a large headline and actions.",
+      "defaults": {
+        "look": "billboard",
+        "surface": "soft",
+        "radius": "large"
+      }
+    },
+    {
+      "name": "hero split",
+      "description": "An introduction beside an illustration.",
+      "defaults": {
+        "layout": "split",
+        "align": "start",
+        "side": "end"
+      }
+    },
+    {
+      "name": "section ribbon",
+      "description": "A short announcement with an inline link.",
+      "defaults": {
+        "look": "ribbon",
+        "surface": "soft",
+        "align": "center"
+      }
+    },
+    {
+      "name": "section notes",
+      "description": "Compact supporting notes and references.",
+      "defaults": {
+        "look": "notes"
+      }
+    },
+    {
+      "name": "section faq",
+      "description": "Independent expandable answers.",
+      "defaults": {
+        "layout": "accordion"
+      }
+    },
+    {
+      "name": "grid",
+      "description": "Responsive columns with optional spans and row starts.",
+      "defaults": {
+        "layout": "grid",
+        "columns": "3"
+      }
+    },
+    {
+      "name": "grid bento",
+      "description": "Asymmetric feature cards.",
+      "defaults": {
+        "surface": "soft"
+      }
+    },
+    {
+      "name": "grid promos",
+      "description": "Paired promotions with pictures and actions.",
+      "defaults": {
+        "columns": "2",
+        "align": "center",
+        "surface": "soft",
+        "look": "promos",
+        "radius": "large"
+      }
+    },
+    {
+      "name": "grid metrics",
+      "description": "Large numbers with supporting captions.",
+      "defaults": {
+        "look": "metrics"
+      }
+    },
+    {
+      "name": "grid directory",
+      "description": "Grouped navigation links.",
+      "defaults": {
+        "look": "directory"
+      }
+    },
+    {
+      "name": "grid specs",
+      "description": "Label and description rows for technical details.",
+      "defaults": {
+        "columns": "1",
+        "look": "specs"
+      }
+    },
+    {
+      "name": "selector",
+      "description": "Choose a panel of content.",
+      "defaults": {
+        "select": "one",
+        "controls": "tabs"
+      }
+    },
+    {
+      "name": "selector finishes",
+      "description": "Swatches controlling several product views.",
+      "defaults": {
+        "controls": "swatches"
+      }
+    },
+    {
+      "name": "selector stops",
+      "description": "Labelled stops controlling a picture and caption.",
+      "defaults": {
+        "controls": "steps"
+      }
+    },
+    {
+      "name": "selector pairs",
+      "description": "One expanded description and matching illustration.",
+      "defaults": {
+        "layout": "accordion",
+        "side": "end",
+        "controls": "accordion"
+      }
+    },
+    {
+      "name": "compare upgrade",
+      "description": "A picker with an upgrade summary for each option.",
+      "defaults": {
+        "select": "one",
+        "controls": "picker"
+      }
+    },
+    {
+      "name": "compare models",
+      "description": "Configurable product columns across grouped tables.",
+      "defaults": {
+        "columns": "2"
+      }
+    },
+    {
+      "name": "compare wipe",
+      "description": "A movable divider between before and after pictures.",
+      "defaults": {
+        "position": "50%"
+      }
+    },
+    {
+      "name": "gallery highlights",
+      "description": "A page at a time with optional films and captions.",
+      "defaults": {
+        "wrap": "auto"
+      }
+    },
+    {
+      "name": "gallery turntable",
+      "description": "Drag, swipe or step through ordered views.",
+      "defaults": {
+        "wrap": "auto"
+      }
+    },
+    {
+      "name": "gallery shortcuts",
+      "description": "A scrollable strip of illustrated links.",
+      "defaults": {
+        "layout": "rail",
+        "look": "shortcuts",
+        "align": "center"
+      }
+    },
+    {
+      "name": "gallery lineup",
+      "description": "A product rail with optional category filters.",
+      "defaults": {
+        "layout": "rail",
+        "look": "lineup",
+        "align": "center"
+      }
+    },
+    {
+      "name": "gallery features",
+      "description": "A rail of cards that open more detail.",
+      "defaults": {
+        "layout": "rail",
+        "look": "features",
+        "surface": "soft",
+        "details": "panel",
+        "radius": "large"
+      }
+    },
+    {
+      "name": "gallery editorial",
+      "description": "Pan through wide photographs with captions below each frame.",
+      "defaults": {
+        "layout": "rail",
+        "look": "editorial",
+        "radius": "large"
+      }
+    },
+    {
+      "name": "gallery cinema",
+      "description": "Wide, snap-aligned panels with captions and links.",
+      "defaults": {
+        "layout": "rail",
+        "look": "cinema",
+        "surface": "soft",
+        "radius": "large"
+      }
+    },
+    {
+      "name": "image hotspots",
+      "description": "Labelled points over a picture.",
+      "defaults": {
+        "details": "panel"
+      }
+    },
+    {
+      "name": "story reveal",
+      "description": "Scroll a translucent reading panel over an opening photograph.",
+      "defaults": {
+        "pin": "auto"
+      }
+    },
+    {
+      "name": "story portal",
+      "description": "Expand a photograph or scrub a captioned film beneath a headline.",
+      "defaults": {
+        "pin": "auto",
+        "align": "center"
+      }
+    },
+    {
+      "name": "story sequence",
+      "description": "Crossfade aligned illustrations while their captions scroll.",
+      "defaults": {
+        "pin": "auto",
+        "align": "center",
+        "surface": "dark"
+      }
+    },
+    {
+      "name": "story exploded",
+      "description": "Separate transparent product layers as the reader scrolls.",
+      "defaults": {
+        "pin": "auto",
+        "align": "center",
+        "surface": "dark"
+      }
+    },
+    {
+      "name": "story layers",
+      "description": "Pinned pictures that crossfade with the story.",
+      "defaults": {
+        "pin": "auto"
+      }
+    },
+    {
+      "name": "story film",
+      "description": "Captioned film chapters linked to scroll progress.",
+      "defaults": {
+        "playback": "scroll"
+      }
+    },
+    {
+      "name": "benchmark",
+      "description": "A chart backed by a table and two selections.",
+      "opening": "benchmark unit=fps",
+      "defaults": {}
+    }
+  ],
   "sectionAuthoringRules": {
     "compose": {
       "composeConstraints": true,
@@ -14101,7 +14398,45 @@
             "studio",
             "iris",
             "meridian",
-            "kie"
+            "kie",
+            "lagoon",
+            "folio"
+          ]
+        },
+        "sidebarStyle": {
+          "default": "plain",
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "plain",
+                "panel",
+                "tinted",
+                "contrast"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "light": {
+                  "type": "string",
+                  "minLength": 7,
+                  "maxLength": 7,
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "dark": {
+                  "type": "string",
+                  "minLength": 7,
+                  "maxLength": 7,
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                }
+              },
+              "required": [
+                "light",
+                "dark"
+              ],
+              "additionalProperties": false
+            }
           ]
         },
         "mode": {
@@ -14583,7 +14918,9 @@
             "studio",
             "iris",
             "meridian",
-            "kie"
+            "kie",
+            "lagoon",
+            "folio"
           ]
         },
         "motion": {

@@ -48,7 +48,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Pull the published image and check its HTTP behavior
-        run: node scripts/check-delivery-images.mjs "${{ matrix.kind }}"
+        run: node engine/scripts/check-delivery-images.mjs "${{ matrix.kind }}"
 
   live-providers:
     if: ${{ inputs.mode == 'providers' && github.repository == 'mylife-inc/Zellij' }}
@@ -74,7 +74,7 @@ jobs:
         with:
           node-version: 24
       - name: Validate the disposable destination guard
-        run: node --test scripts/check-live-providers.test.mjs
+        run: node --test engine/scripts/check-live-providers.test.mjs
       - name: Build current zel
         if: ${{ inputs.providers != 'cleanup' }}
         run: cargo build --manifest-path cli/Cargo.toml --locked -p zellij-cli
@@ -94,7 +94,7 @@ jobs:
           RAILWAY_TOKEN: ${{ secrets.ZEL_LIVE_RAILWAY_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ZELLIJ_IMAGE: ghcr.io/mylife-inc/zellij-base:0.2.0-rc.19
-        run: node scripts/check-live-providers.mjs cli/target/debug/zel "$RUNNER_TEMP/live-provider-evidence.json"
+        run: node engine/scripts/check-live-providers.mjs cli/target/debug/zel "$RUNNER_TEMP/live-provider-evidence.json"
       - uses: actions/upload-artifact@v7
         if: always()
         with:

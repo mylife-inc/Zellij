@@ -13,6 +13,6 @@ compression of these four TTFs using fonttools 4.61.1 and brotli 1.2.0, with
 renaming or font-design modification is performed. The web manifest hashes the
 compressed files; the existing offline font verifier retains their license.
 
-`node --test scripts/check-print-fonts.test.mjs` validates the print snapshot.
+`node --test engine/scripts/check-print-fonts.test.mjs` validates the print snapshot.
 Changing this inventory requires real typesetting, embedded-font and visual
 acceptance; do not refresh it during an ordinary build.

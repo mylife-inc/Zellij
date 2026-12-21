@@ -62,10 +62,10 @@ jobs:
           VERSION: ${{ github.ref_name }}
         run: |
           test "$REF_TYPE" = tag || { echo "::error::Dispatch this workflow against a version tag."; exit 1; }
-          node scripts/package-native.mjs "$VERSION" --check-version
-          node scripts/release-policy.mjs outputs "$VERSION" >> "$GITHUB_OUTPUT"
+          node engine/scripts/package-native.mjs "$VERSION" --check-version
+          node engine/scripts/release-policy.mjs outputs "$VERSION" >> "$GITHUB_OUTPUT"
       - run: npm ci
-      - run: node --test scripts/publish-release.test.mjs scripts/homebrew-formula.test.mjs scripts/scoop-manifest.test.mjs scripts/winget-manifest.test.mjs scripts/release-policy.test.mjs scripts/download-release.test.mjs
+      - run: node --test engine/scripts/publish-release.test.mjs engine/scripts/homebrew-formula.test.mjs engine/scripts/scoop-manifest.test.mjs engine/scripts/winget-manifest.test.mjs engine/scripts/release-policy.test.mjs engine/scripts/download-release.test.mjs
       - run: npm run typecheck
       - run: npm test
       - run: npm run build --workspace @shebka/zellij
@@ -121,7 +121,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
-          file: docker/base.Dockerfile
+          file: engine/docker/base.Dockerfile
           platforms: ${{ matrix.platform.name }}
           build-args: ZELLIJ_FEATURES=${{ matrix.features }}
           outputs: type=image,name=${{ env.REGISTRY }}/${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
@@ -175,7 +175,7 @@ jobs:
         env:
           VERSION: ${{ github.ref_name }}
           FEATURES: ${{ matrix.features }}
-        run: node scripts/release-policy.mjs image-tags "$VERSION" "$REGISTRY/$IMAGE" "$FEATURES" > "$RUNNER_TEMP/zellij-image-tags.txt"
+        run: node engine/scripts/release-policy.mjs image-tags "$VERSION" "$REGISTRY/$IMAGE" "$FEATURES" > "$RUNNER_TEMP/zellij-image-tags.txt"
 
       # Says what it is about to do before doing it.
       #
@@ -221,8 +221,8 @@ jobs:
         run: |
           docker build --progress plain \
             --build-arg ZELLIJ_VERSION="$VERSION" \
-            --build-arg CONTENT=examples/showcase/content \
-            -f docker/site.Dockerfile -t smoke .
+            --build-arg CONTENT=docs/examples/showcase/content \
+            -f engine/docker/site.Dockerfile -t smoke .
           docker run -d --name smoke -p 3000:3000 smoke
           for _ in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:3000/ > /dev/null; then echo "serving"; exit 0; fi
@@ -277,7 +277,7 @@ jobs:
       - run: npm run build --workspace @shebka/zellij
 
       - name: Build the site
-        working-directory: examples/zellij-docs
+        working-directory: docs/zellij-docs
         env:
           ZELLIJ_OUTPUT: export
         run: npm run build
@@ -370,8 +370,8 @@ jobs:
       # it belongs to was.
       - name: Include both installers and a combined checksum manifest
         run: |
-          cp scripts/install.sh scripts/install.ps1 artifacts/
-          scripts/publish.sh checksums artifacts
+          cp engine/scripts/install.sh engine/scripts/install.ps1 artifacts/
+          engine/scripts/publish.sh checksums artifacts
 
       - uses: actions/setup-node@v7
         with:
@@ -382,26 +382,26 @@ jobs:
         run: |
           mkdir "$RUNNER_TEMP/template-cli"
           tar -xzf "artifacts/zel-${VERSION}-x86_64-unknown-linux-gnu.tar.gz" -C "$RUNNER_TEMP/template-cli"
-          node scripts/package-templates.mjs "$RUNNER_TEMP/template-cli/zel" "$VERSION" artifacts
+          node engine/scripts/package-templates.mjs "$RUNNER_TEMP/template-cli/zel" "$VERSION" artifacts
 
       - name: Write pinned release installation instructions
         env:
           VERSION: ${{ github.ref_name }}
         run: |
-          node scripts/homebrew-formula.mjs "$VERSION" artifacts/SHA256SUMS > artifacts/zel.rb
-          node scripts/scoop-manifest.mjs "$VERSION" artifacts/SHA256SUMS > artifacts/zel.json
-          node scripts/winget-manifest.mjs "$VERSION" artifacts/SHA256SUMS "$RUNNER_TEMP/winget-manifests"
-          node scripts/package-winget.mjs "$RUNNER_TEMP/winget-manifests" "artifacts/zel-winget-${VERSION}.zip"
-          scripts/publish.sh checksums artifacts
-          node scripts/release-policy.mjs notes "$VERSION" "$GITHUB_REPOSITORY" '' "$REGISTRY/$IMAGE" > "$RUNNER_TEMP/release-notes.md"
-          node scripts/release-policy.mjs notes "$VERSION" "$RELEASES_REPO" zellij "$REGISTRY/$IMAGE" > "$RUNNER_TEMP/shared-release-notes.md"
+          node engine/scripts/homebrew-formula.mjs "$VERSION" artifacts/SHA256SUMS > artifacts/zel.rb
+          node engine/scripts/scoop-manifest.mjs "$VERSION" artifacts/SHA256SUMS > artifacts/zel.json
+          node engine/scripts/winget-manifest.mjs "$VERSION" artifacts/SHA256SUMS "$RUNNER_TEMP/winget-manifests"
+          node engine/scripts/package-winget.mjs "$RUNNER_TEMP/winget-manifests" "artifacts/zel-winget-${VERSION}.zip"
+          engine/scripts/publish.sh checksums artifacts
+          node engine/scripts/release-policy.mjs notes "$VERSION" "$GITHUB_REPOSITORY" '' "$REGISTRY/$IMAGE" > "$RUNNER_TEMP/release-notes.md"
+          node engine/scripts/release-policy.mjs notes "$VERSION" "$RELEASES_REPO" zellij "$REGISTRY/$IMAGE" > "$RUNNER_TEMP/shared-release-notes.md"
 
       - name: Resume verified development release assets
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ github.ref_name }}
         run: |
-          node scripts/publish-release.mjs "$GITHUB_REPOSITORY" "$VERSION" artifacts "$RUNNER_TEMP/release-notes.md" \
+          node engine/scripts/publish-release.mjs "$GITHUB_REPOSITORY" "$VERSION" artifacts "$RUNNER_TEMP/release-notes.md" \
             --target="$GITHUB_SHA" --generate-notes --receipt="$RUNNER_TEMP/release-primary.json"
 
       # Shared releases use `zellij-<version>` because the repository holds
@@ -439,8 +439,8 @@ jobs:
           git checkout -B main
 
           mkdir -p zellij
-          cp "${GITHUB_WORKSPACE}/scripts/install.sh" zellij/install.sh
-          cp "${GITHUB_WORKSPACE}/scripts/install.ps1" zellij/install.ps1
+          cp "${GITHUB_WORKSPACE}/engine/scripts/install.sh" zellij/install.sh
+          cp "${GITHUB_WORKSPACE}/engine/scripts/install.ps1" zellij/install.ps1
           git add zellij/install.sh zellij/install.ps1
 
           # `--cached`, because plain `git diff` does not see a file that is not
@@ -462,7 +462,7 @@ jobs:
           GH_TOKEN: ${{ secrets.RELEASES_GITHUB_TOKEN }}
           VERSION: ${{ github.ref_name }}
         run: |
-          node scripts/publish-release.mjs "$RELEASES_REPO" "$VERSION" artifacts "$RUNNER_TEMP/shared-release-notes.md" \
+          node engine/scripts/publish-release.mjs "$RELEASES_REPO" "$VERSION" artifacts "$RUNNER_TEMP/shared-release-notes.md" \
             --scope=zellij --receipt="$RUNNER_TEMP/release-shared.json"
 
       - name: Retain publication receipts even after interruption

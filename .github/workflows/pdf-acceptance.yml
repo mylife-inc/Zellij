@@ -41,18 +41,18 @@ jobs:
       - name: Generate and inspect a complete PDF book
         env:
           DOCKER_CONTEXT: ${{ matrix.runtime == 'docker' && 'default' || '' }}
-        run: node scripts/check-pdf.mjs
+        run: node engine/scripts/check-pdf.mjs
       - name: Typeset multilingual books and named print fonts
         env:
           DOCKER_CONTEXT: ${{ matrix.runtime == 'docker' && 'default' || '' }}
-        run: node scripts/check-language-pdfs.mjs
+        run: node engine/scripts/check-language-pdfs.mjs
       - name: Keep three-digit chapter numbers inside the contents column
         env:
           DOCKER_CONTEXT: ${{ matrix.runtime == 'docker' && 'default' || '' }}
-        run: node scripts/check-long-book-pdf.mjs
+        run: node engine/scripts/check-long-book-pdf.mjs
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: book-pdf-${{ matrix.runner }}-${{ matrix.runtime }}
-          path: test-results/pdf
+          path: engine/test-results/pdf
           if-no-files-found: warn

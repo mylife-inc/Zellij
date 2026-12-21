@@ -3,11 +3,16 @@ import { components } from './registry';
 import { assetProps, fileHref } from './location';
 // Every collection has an explicit tag; authored objects cannot impersonate an element.
 export type Wire = null | boolean | string | number | ['u'] | ['a', Wire[]] |
-  ['o', [string, Wire][]] | ['e', string, string | null, Wire];
+  ['o', [string, Wire][]] | ['e', string, string | null, Wire] | ['m', number];
 export function decode(value: Wire): unknown {
   if (!Array.isArray(value)) return value;
   switch (value[0]) {
     case 'u': return undefined;
+    case 'm': {
+      const src = document.querySelector('#zellij-file-root [data-zel-media="' + value[1] + '"]')?.getAttribute('src');
+      if (!src || !/^data:(image|video)\//.test(src)) throw new Error('Missing embedded document media.');
+      return src;
+    }
     case 'a': return value[1].map(decode);
     case 'o': return Object.fromEntries(value[1].map(([key, item]) => [key, decode(item)]));
     case 'e': {
@@ -23,7 +28,10 @@ export function decode(value: Wire): unknown {
         }
       }
       if (typeof type === 'string' && typeof props.srcSet === 'string') {
-        props.srcSet = props.srcSet.replace(/(^|,\s*)(\/[^,\s]+)/g, (_, prefix: string, url: string) => prefix + fileHref(url));
+        // A JPEG data URL starts with ",/9j/". Consume the whole URL before
+        // looking for the next root-relative source candidate.
+        props.srcSet = props.srcSet.replace(/(^|,\s*)(data:[^\s]*[^\s,]|\/[^,\s]+)/gi,
+          (_, prefix: string, url: string) => prefix + fileHref(url));
       }
       // React coerces an explicitly supplied null key to the string "null".
       // Keep unkeyed siblings unkeyed, otherwise state updates reconcile them

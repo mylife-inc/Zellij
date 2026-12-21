@@ -13,6 +13,33 @@
    implicitly a descendant and does not select the theme-bearing root itself. */
 @scope ([data-zellij-theme]) to ([data-zellij-theme]) {
 
+/* The two pools meet just below the title. Respect author-supplied backgrounds. */
+:scope[data-zellij-theme='lagoon'] .zellij-hero[data-zellij-background='glow'] {
+  background:
+    radial-gradient(70% 70% at 18% 96%, color-mix(in srgb, var(--zellij-accent) 18%, transparent), transparent),
+    radial-gradient(55% 65% at 90% 38%, rgb(65 153 248 / 0.14), transparent),
+    var(--zellij-bg);
+}
+:scope[data-zellij-theme='lagoon'] .zellij-header {
+  backdrop-filter: blur(20px) saturate(140%);
+}
+:scope[data-zellij-theme='folio'] .zellij-header {
+  border-bottom: 3px double var(--zellij-border);
+}
+:scope[data-zellij-theme='folio'] .zellij-prose > h2 {
+  padding-block-start: 0.65em;
+  border-top: 3px double var(--zellij-border);
+  text-wrap: balance;
+}
+:scope[data-zellij-theme='folio'] .zellij-prose > p {
+  line-height: 1.82;
+  font-variant-numeric: oldstyle-nums;
+}
+:scope[data-zellij-theme='folio'] .zellij-hero-headline {
+  text-wrap: balance;
+  font-optical-sizing: auto;
+}
+
 /* --------------------------------------------------------------- kie -- */
 :scope[data-zellij-theme='kie'] .zellij-container { padding-inline: 2.5rem; }
 :scope[data-zellij-theme='kie'] .zellij-header {
@@ -353,7 +380,8 @@
 }
 
 :scope[data-zellij-theme='cupertino'] .zellij-mega-label {
-  font-size: 1.5rem;
+  font-size: clamp(1.125rem, 1.55vw, 1.4rem);
+  text-wrap: balance;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.3;
@@ -364,13 +392,18 @@
   line-height: 1.4;
 }
 
-/* Icons would compete with the type at this scale. */
+/* A low-contrast tile frames the icon without making it a second button. */
 :scope[data-zellij-theme='cupertino'] .zellij-mega-icon {
-  width: auto;
-  height: auto;
-  background: none;
-  color: var(--zellij-muted);
+  width: 2.125rem;
+  height: 2.125rem;
+  border-radius: 0.675rem;
+  background: color-mix(in srgb, var(--zellij-accent) 8%, var(--zellij-bg));
+  color: var(--zellij-accent);
   align-self: center;
+}
+:scope[data-zellij-theme='cupertino'] .zellij-mega-link:is(:hover, :focus-visible) .zellij-mega-icon {
+  background: var(--zellij-accent);
+  color: var(--zellij-accent-fg);
 }
 
 :scope[data-zellij-theme='cupertino'] .zellij-mega-panel,

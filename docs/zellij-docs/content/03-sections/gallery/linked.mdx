@@ -1,0 +1,40 @@
+---
+title: Linked chart and fact
+description: Change a filter to update both the bars and the companion number.
+---
+
+<DocumentPreview>
+
+```md title="linked.md"
+---
+title: Linked chart and fact
+presentation:
+  layout: showcase
+---
+
+::: section
+::behavior select=one
+
+## A chart and a fact
+
+::data id=runs
+| Size | Scene | Studio | Air | Mini |
+| --- | --- | --- | --- | --- |
+| 13″ | City | 108 | 72 | 54 |
+| 13″ | Forest | 83 | 62 | 44 |
+| 15″ | City | 120 | 90 | 68 |
+| 15″ | Forest | 102 | 79 | 58 |
+
+::choices from=runs keys="Size,Scene" id=run
+::bars from=runs selected=run fields="Air,Mini" unit=fps scale=shared
+::facts from=runs selected=run fields=Studio unit=fps
+:::
+```
+
+</DocumentPreview>
+
+**How to write it**
+
+Name the data table. Give the choices an ID, then use that ID in both the bars and facts directives so they read the same row.
+
+[All examples](/sections/gallery) · [Read the guide](/sections/interactive)

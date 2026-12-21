@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="0 0 720 720">
+<defs>
+<linearGradient id="shell"><stop stop-color="#173533"/><stop offset=".08" stop-color="#5d8978"/><stop offset=".21" stop-color="#c2dfc6"/><stop offset=".42" stop-color="#5d8978"/><stop offset=".91" stop-color="#5d8978"/><stop offset="1" stop-color="#173533"/></linearGradient>
+<linearGradient id="face" x1="0" y1="0" x2=".55" y2="1"><stop stop-color="#c2dfc6"/><stop offset=".4" stop-color="#5d8978"/><stop offset="1" stop-color="#173533"/></linearGradient>
+<pattern id="holes" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.7" fill="#173533"/></pattern>
+<filter id="soft" x="-100%" y="-400%" width="300%" height="900%"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<rect width="720" height="720" fill="#e4eee9"/>
+<ellipse cx="360" cy="613" rx="176" ry="15" fill="#173533" opacity=".35" filter="url(#soft)"/>
+<g transform="translate(360 0) scale(1 1)">
+<rect x="-78" y="90" width="156" height="510" rx="51" fill="url(#shell)"/>
+<path d="M-48 102v485" stroke="#173533" stroke-width="2" opacity=".5"/>
+<rect x="-16" y="163" width="53" height="137" rx="23" fill="url(#face)" stroke="#173533" stroke-width="2"/>
+<path d="M-2 196h25m-12-12v24m-13 56h25" stroke="#173533" stroke-width="4"/>
+<circle cx="10" cy="478" r="21" fill="#242228" stroke="#c2dfc6" stroke-width="4"/>
+<rect x="-87" y="460" width="12" height="96" rx="5" fill="#173533"/>
+</g>
+</svg>

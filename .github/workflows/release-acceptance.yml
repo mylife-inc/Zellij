@@ -53,7 +53,7 @@ jobs:
           node-version: 24.22.3
       - name: Validate published version
         run: >-
-          node --input-type=module -e "import { releasePolicy } from './scripts/release-policy.mjs'; releasePolicy(process.env.VERSION);"
+          node --input-type=module -e "import { releasePolicy } from './engine/scripts/release-policy.mjs'; releasePolicy(process.env.VERSION);"
       - name: Check out the released source
         uses: actions/checkout@v7
         with:
@@ -64,18 +64,18 @@ jobs:
         id: capability
         shell: bash
         run: |
-          if test -f release-source/scripts/check-published-cached-pdf.mjs; then
+          if test -f release-source/engine/scripts/check-published-cached-pdf.mjs || test -f release-source/scripts/check-published-cached-pdf.mjs; then
             echo 'available=true' >> "$GITHUB_OUTPUT"
           fi
       - name: Install public CLI and verify complete compiler/source downloads
         if: steps.capability.outputs.available == 'true'
         working-directory: release-source
-        run: node ../scripts/check-published-cached-pdf.mjs
+        run: node ../engine/scripts/check-published-cached-pdf.mjs
       - uses: actions/upload-artifact@v7
         if: always() && steps.capability.outputs.available == 'true'
         with:
           name: published-cached-pdf-${{ matrix.target }}
-          path: release-source/test-results/pdf-public-packages
+          path: release-source/**/test-results/pdf-public-packages
           if-no-files-found: warn
 
   native:
@@ -116,7 +116,7 @@ jobs:
         run: timeout 60 docker info
       - name: Validate published version
         run: >-
-          node --input-type=module -e "import { releasePolicy } from './scripts/release-policy.mjs'; releasePolicy(process.env.VERSION);"
+          node --input-type=module -e "import { releasePolicy } from './engine/scripts/release-policy.mjs'; releasePolicy(process.env.VERSION);"
       - name: Check out the released source
         uses: actions/checkout@v7
         with:
@@ -129,12 +129,12 @@ jobs:
         # A preinstalled rootless Podman may lack delegated resource controllers.
         env:
           DOCKER_CONTEXT: ${{ contains(matrix.target, 'linux') && 'default' || '' }}
-        run: node ../scripts/check-published-release.mjs
+        run: node ../engine/scripts/check-published-release.mjs
       - uses: actions/upload-artifact@v7
         if: always() && contains(matrix.target, 'linux')
         with:
           name: published-book-pdf-${{ matrix.target }}
-          path: release-source/test-results/pdf
+          path: release-source/**/test-results/pdf
           if-no-files-found: ignore
 
   images:
@@ -157,7 +157,7 @@ jobs:
           node-version: 24
       - name: Validate published version
         run: >-
-          node --input-type=module -e "import { releasePolicy } from './scripts/release-policy.mjs'; releasePolicy(process.env.VERSION);"
+          node --input-type=module -e "import { releasePolicy } from './engine/scripts/release-policy.mjs'; releasePolicy(process.env.VERSION);"
       - name: Check out the released source
         uses: actions/checkout@v7
         with:
@@ -166,7 +166,7 @@ jobs:
           persist-credentials: false
       - name: Pull and execute every published feature variant natively
         working-directory: release-source
-        run: node ../scripts/check-published-images.mjs
+        run: node ../engine/scripts/check-published-images.mjs
 
   next-pdf:
     name: Published Next PDF

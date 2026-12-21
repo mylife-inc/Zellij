@@ -1,3 +1,4 @@
+import { captionEncoder } from './captions';
 import { readFile, writeFile, mkdir, copyFile, readdir, lstat, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -44,6 +45,7 @@ export async function exportOffline(appRoot = process.cwd(), output = path.join(
   const layout = createZellijRootLayout({ appRoot });
   const runtimeDir = path.join(root, '_zellij', target);
   const hosted = target === 'static';
+  const embedCaption = hosted ? undefined : captionEncoder(root, site.config.basePath, inventory);
   await mkdir(runtimeDir, { recursive: true });
   // Bundled at engine publication time; no client-side module imports or HTTP runtime.
   const built = path.dirname(fileURLToPath(import.meta.url));
@@ -79,7 +81,7 @@ export async function exportOffline(appRoot = process.cwd(), output = path.join(
         if (isValidElement(node) && node.type === 'script') { init += renderToStaticMarkup(node); return false; }
         return hosted || !isValidElement(node) || node.type !== Analytics;
       });
-      const tree = await encode(content);
+      const tree = await encode(content, embedCaption);
       const rendered = renderToString(<div id="zellij-file-root" style={{ display: 'contents' }}>{decodeNode(tree)}</div>, { identifierPrefix: 'zel-file-' });
       body = init + rendered + `<script type="application/json" id="zellij-file-page">${jsonForScript({ location, tree, diagrams })}</script>` +
         `<script defer data-zellij-file-runtime src="${escapeAttribute(fileHref(`${site.config.basePath}/_zellij/${target}/runtime.js`))}"></script>`;

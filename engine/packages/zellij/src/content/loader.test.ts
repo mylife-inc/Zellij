@@ -1,3 +1,5 @@
+import { deepCheck } from '../cli/deep-check';
+import { indexGuidePage } from '../search/build-index';
 import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -205,6 +207,32 @@ describe('section references', () => {
 /* ------------------------------------------------------------------ menus */
 
 describe('menu', () => {
+  it('prepends local links to an explicit menu and validates them like shared links', async () => {
+    const files = {
+      'manual/_sidebar.yaml': '- index',
+      'manual/index.mdx': '# Manual',
+      'menu.yaml': '- { name: Manual, page: manual }',
+    };
+    const site = await load({ ...files, 'menu.local.yaml': '- { name: Draft, url: /manual }' });
+    expect(site.menu.map(item => item.label)).toEqual(['Draft', 'Manual']);
+    await expect(load({ ...files, 'menu.local.yaml': 'broken: [' })).rejects.toThrow('menu.local.yaml');
+    expect((await load(files)).menu.map(item => item.label)).toEqual(['Manual']);
+  });
+
+  it('adds a local column to an existing drawer without duplicating the top-level link', async () => {
+    const site = await load({
+      'manual/_sidebar.yaml': '- index',
+      'manual/index.mdx': '# Manual',
+      'menu.yaml': '- { name: Reference, items: [{ name: Basics, items: [{ name: Manual, page: manual }] }] }',
+      'menu.local.yaml': '- { name: Reference, items: [{ name: Basics, items: [{ name: Example, url: /manual }] }, { name: Review, items: [{ name: Draft, url: /manual }] }] }',
+    });
+    expect(site.menu).toHaveLength(1);
+    expect(site.menu[0]?.groups).toMatchObject([
+      { heading: 'Basics', items: [{ label: 'Manual' }, { label: 'Example' }] },
+      { heading: 'Review' },
+    ]);
+  });
+
   const TWO_PAGES =
     '- name: home\n  sections: [hero]\n- name: pricing\n  title: Pricing\n  sections: [hero]\n';
 
@@ -931,5 +959,43 @@ describe('examples/', () => {
 
     expect(site.guides).toEqual([]);
     expect(warnings.filter((w) => w.includes('examples/'))).toEqual([]);
+  });
+});
+
+describe('Markdown section authoring', () => {
+  it('normalizes guides and prose sections before link checks and search indexing', async () => {
+    const contentDir = await materialize({
+      'site.yaml': SITE,
+      'pages.yaml': ONE_PAGE,
+      'sections/hero.md': '::: hero glow\n## Listen\n::actions [Go :: /manual/intro#record]\n:::',
+      'manual/_sidebar.yaml': '- intro\n',
+      'manual/intro.mdx': '# Intro\n\n<Hero variant="glow">\n## Record\n\nUse a microphone.\n</Hero>',
+    });
+    const site = await loadSite(new FolderContentSource({ contentDir }));
+    const page = site.guidePages[0]!;
+    expect(page.title).toBe('Intro');
+    expect(page.body).toContain('data-preset="hero"');
+    expect(site.pages[0]!.sections[0]).toMatchObject({ body: expect.stringContaining('[Go](/manual/intro#record)') });
+    const result = await deepCheck(site, contentDir);
+    expect(result).toEqual({ errors: [], warnings: [] });
+    expect(indexGuidePage(page)).toContainEqual(expect.objectContaining({
+      id: '/manual/intro#record', text: 'Use a microphone.',
+    }));
+  }, 30_000);
+
+  it('checks shorthand destinations against the real guide anchors', async () => {
+    const contentDir = await materialize({
+      'manual/_sidebar.yaml': '- intro\n',
+      'manual/intro.md': '# Intro\n\n@hero\n## Record\n@actions [Go :: #missing]\n@end',
+    });
+    const site = await loadSite(new FolderContentSource({ contentDir }));
+    expect((await deepCheck(site, contentDir)).errors.join(' ')).toContain('#missing');
+  });
+
+  it('keeps source locations through front matter and the leading page title', async () => {
+    await expect(load({
+      'manual/_sidebar.yaml': '- intro\n',
+      'manual/intro.md': '---\r\ntitle: Intro\r\n---\r\n# Intro\r\n\r\n::: grid columns=2\r\n::cell span=3\r\nText\r\n:::',
+    })).rejects.toThrow('manual/intro.md:7:1');
   });
 });

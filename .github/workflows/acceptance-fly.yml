@@ -42,7 +42,7 @@ jobs:
         with:
           node-version: 24
       - name: Verify disposable app lifecycle guards
-        run: node --test scripts/check-fly-live.test.mjs
+        run: node --test engine/scripts/check-fly-live.test.mjs
       - name: Build current zel
         run: cargo build --manifest-path cli/Cargo.toml --locked -p zellij-cli
       - uses: docker/login-action@v3
@@ -55,8 +55,8 @@ jobs:
         env:
           ZELLIJ_IMAGE: ghcr.io/mylife-inc/zellij-base:0.2.0-rc.19
         run: |
-          cli/target/debug/zel si --config scripts/fixtures/release-delivery/portable/portable.yaml --tag zellij-fly-warm-static
-          cli/target/debug/zel ni --config scripts/fixtures/release-delivery/hosted/hosted.yaml --tag zellij-fly-warm-next
+          cli/target/debug/zel si --config engine/scripts/fixtures/release-delivery/portable/portable.yaml --tag zellij-fly-warm-static
+          cli/target/debug/zel ni --config engine/scripts/fixtures/release-delivery/hosted/hosted.yaml --tag zellij-fly-warm-next
       - name: Authenticate the Fly registry without command-line credentials
         env:
           FLY_API_TOKEN: ${{ secrets.ZEL_LIVE_FLY_TOKEN }}
@@ -64,7 +64,7 @@ jobs:
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {spawnSync} from 'node:child_process';
-          import {tokenParts} from './scripts/check-fly-live.mjs';
+          import {tokenParts} from './engine/scripts/check-fly-live.mjs';
           const {raw} = tokenParts(process.env.FLY_API_TOKEN);
           const result = spawnSync('docker',['login','registry.fly.io','--username','x','--password-stdin'], {input:raw+'\n',encoding:'utf8',timeout:30000});
           assert.equal(result.status,0,'Fly registry login failed; provider output omitted');
@@ -77,14 +77,14 @@ jobs:
           FLY_ORG: ${{ inputs.organization }}
           FLY_REGION: ${{ inputs.region }}
           ZEL_FLY_TRIAL_CONFIRMED: ${{ inputs.trial_confirmed }}
-        run: node scripts/check-fly-live.mjs create "$RUNNER_TEMP/fly-live-evidence.json"
+        run: node engine/scripts/check-fly-live.mjs create "$RUNNER_TEMP/fly-live-evidence.json"
       - name: Test portable static and hosted Next image deployments
         timeout-minutes: 15
         env:
           FLY_API_TOKEN: ${{ secrets.ZEL_LIVE_FLY_TOKEN }}
           FLY_ORG: ${{ inputs.organization }}
           ZELLIJ_IMAGE: ghcr.io/mylife-inc/zellij-base:0.2.0-rc.19
-        run: node scripts/check-fly-live.mjs exercise "$RUNNER_TEMP/fly-live-evidence.json" cli/target/debug/zel
+        run: node engine/scripts/check-fly-live.mjs exercise "$RUNNER_TEMP/fly-live-evidence.json" cli/target/debug/zel
       - name: Remove the confirmed temporary app and verify deletion
         if: ${{ always() && steps.create.outcome != 'skipped' }}
         timeout-minutes: 5
@@ -93,7 +93,7 @@ jobs:
           FLY_ORG: ${{ inputs.organization }}
         run: |
           if [ -f "$RUNNER_TEMP/fly-live-evidence.json" ]; then
-            node scripts/check-fly-live.mjs cleanup "$RUNNER_TEMP/fly-live-evidence.json"
+            node engine/scripts/check-fly-live.mjs cleanup "$RUNNER_TEMP/fly-live-evidence.json"
           fi
       - uses: actions/upload-artifact@v7
         if: always()

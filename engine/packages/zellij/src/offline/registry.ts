@@ -1,3 +1,8 @@
+import { ProductCollection } from '../sections/components/product-collection';
+import { ModelTable, ImageWipe } from '../sections/components/section-comparisons';
+import { LinkedPanels } from '../sections/components/linked-panels';
+import { FilmDetail } from '../sections/components/film-detail';
+import { BenchmarkChart } from '../sections/components/benchmark-chart';
 // Shared component identities: offline output hydrates the same controls as Next.
 import { Analytics } from '../chrome/analytics';
 import { GuideSidebar } from '../guide/sidebar';
@@ -18,6 +23,7 @@ import { ThemeToggle } from '../chrome/theme-toggle';
 import { CardCarouselTrack } from '../sections/components/card-carousel-track';
 import { GalleryLightbox } from '../sections/components/gallery-lightbox';
 import { MediaAccordionControl } from '../sections/components/media-accordion-control';
+import { StoryStage } from '../sections/components/story-stage';
 import { StoryScroll } from '../sections/components/story-scroll';
 import { VideoPlayer } from '../sections/components/video-player';
 import { TestimonialCarousel } from '../sections/components/testimonial-carousel';
@@ -26,8 +32,8 @@ import { CopyCommand } from '../sections/components/copy-command';
 import { ComposeScrollStage } from '../sections/components/compose-scroll';
 import { ComposeBackdropMedia } from '../sections/components/compose-backdrop';
 import { PanelVideo } from '../sections/components/panel-video';
-export const components = { Analytics, GuideSidebar, TableOfContents, Mermaid, TabsClient, CodeBlock,
+export const components = { ProductCollection, ModelTable, ImageWipe, LinkedPanels, FilmDetail, BenchmarkChart, Analytics, GuideSidebar, TableOfContents, Mermaid, TabsClient, CodeBlock,
   GradientReveal, ScrollStage, Parallax, CountUp, Reveal, SearchModal, NavBarClient,
   AnnouncementBar, MobileDrawer, ThemeSwitcher, ThemeToggle, CardCarouselTrack,
-  GalleryLightbox, MediaAccordionControl, StoryScroll, VideoPlayer, TestimonialCarousel,
+  GalleryLightbox, MediaAccordionControl, StoryScroll, StoryStage, VideoPlayer, TestimonialCarousel,
   ChoiceControl, CopyCommand, ComposeScrollStage, ComposeBackdropMedia, PanelVideo };

@@ -1,0 +1,534 @@
+---
+title: Configuration
+description: Configure site discovery, portable Markdown, hosted settings and shared CLI defaults with zel.yaml.
+---
+
+<Callout type="tip" title="Site configuration">
+Versioned `zel.yaml` selects a portable or hosted site with separate `content/`
+and `site/` folders. User-level download directories are configured separately
+through `ZELLIJ_HOME`.
+</Callout>
+
+## Zellij home
+
+`ZELLIJ_HOME` is the common directory for Zellij-managed downloads. An unset or
+empty variable defaults to **`~/Dev/config/zellij`**, including
+`%USERPROFILE%\Dev\config\zellij` on Windows. A configured value must be an
+absolute path. Let your shell expand `~`; the CLI does not interpret a literal
+tilde or a relative path as a resource home.
+
+```text
+ZELLIJ_HOME/
+  bin/                  # Standalone installer only
+  cache/
+    engines/            # Version/platform rich renderer packages
+    templates/          # Downloaded catalogs and template archives
+    sources/            # Version-matched editable sources
+```
+
+```bash
+export ZELLIJ_HOME="$HOME/Dev/config/zellij"
+export PATH="$ZELLIJ_HOME/bin:$PATH"
+```
+
+```powershell
+$env:ZELLIJ_HOME = Join-Path $env:USERPROFILE 'Dev\config\zellij'
+$env:PATH = (Join-Path $env:ZELLIJ_HOME 'bin') + ';' + $env:PATH
+```
+
+These commands affect the current shell. Set the resource variable and PATH in
+your shell profile or Windows user environment settings to persist them. The
+installers print guidance and do not edit those settings.
+
+Homebrew owns its Cellar/prefix executable; Scoop owns its package and command
+shim. Keep those locations managed by their package manager. Their `zel` uses
+the same resource home at runtime. Build output remains in the chosen project;
+temporary staging is cleaned up. Docker, Homebrew and Scoop retain their own
+image/package stores.
+
+Default `zel eject` and `zel new app` download
+editable sources into `cache/sources/<CLI-version>/`. Their `--offline` option
+requires an already verified cache. Each generated app receives its own
+`vendor/zellij` copy; editing or installing that app does not modify the cache.
+Generation needs no Node/npm or container. Running the editable app still needs
+Node and npm. `ZEL_SOURCE_BASE_URL` can select an HTTPS mirror that supplies the
+matching archive and checksum; it does not change the cache location.
+
+Specific overrides take precedence:
+
+| Override | Controls |
+| --- | --- |
+| `ZEL_INSTALL_DIR` / PowerShell `-InstallDir` | Standalone executable destination |
+| `ZEL_ENGINE_CACHE` | Rich-renderer cache only |
+| Template `--cache-dir` | Remote-template cache only |
+
+The new default does not silently move or delete existing binaries or caches.
+An existing standalone `zel upgrade` updates its executable in place. To move
+it, install to the desired directory, verify `zel --version` and `command -v zel`
+(Windows: `Get-Command zel`), then update PATH and retire the old standalone
+copy. Use the package manager for a managed installation.
+
+For caches, either let the first build/template download populate the new home,
+or copy a compatible cache into the corresponding directory. Renderer files
+must match the CLI version and platform; integrity checks still run before
+execution. Old renderer directories remain intact. `ZEL_ENGINE_CACHE` can keep
+using an existing location explicitly. `zel doctor` reports the resolved rich
+cache path without downloading or creating it.
+
+<div id="what-it-is-really-for" className="zellij-legacy-anchor" />
+<div id="where-it-is-found" className="zellij-legacy-anchor" />
+
+### Cached Next development
+
+`zel dev` uses the optional `cache/development/<version>-<platform>/` package,
+reuses private Node from `cache/engines/`, and copies matching `cache/sources/`
+files into `cache/development-sessions/zel-dev-…`. Stopping the command removes
+its session directory. Cached packages remain verified and reusable offline.
+`ZEL_DEV_BASE_URL` selects an HTTPS mirror supplying the matching development
+archive and checksum. `ZEL_DEV_BACKEND=container` selects the explicit container
+backend; `--dev-backend` overrides that environment setting. Neither changes
+package-manager ownership of the installed `zel` executable.
+
+## Site layout and discovery
+
+```text
+my-product/
+  docs/
+    specs/
+    zellij/             # Any folder name is allowed
+      zel.yaml
+      content/          # Markdown/assets, or hosted YAML/MDX
+      site/             # Generated output
+```
+
+With no directory argument, deploy/netlify/publish, build/check/fmt/watch/view/serve/dev and image static/next/build/dockerfile
+first look for `./zel.yaml`, then `./docs/zellij/zel.yaml`. They do not search
+parents or recursively scan the repository. A custom folder is explicit:
+`zel build docs/manual`. A missing default reports the expected config path.
+From inside `content/`, change to its parent or pass that parent explicitly.
+
+```yaml title="docs/zellij/zel.yaml"
+version: 1
+renderer: portable
+name: Acme documentation
+build:
+  out: site
+preview:
+  port: 3000
+```
+
+Only `version` and `renderer` are required. The integer version is `1`, source is
+always `content/`, output defaults to `site/`, and preview port defaults to 3000.
+Set the port to `0` to choose an available port. `--out` and `--port` override
+configuration. CLI paths are relative to the working directory; `build.out` is
+relative to `zel.yaml` (an absolute path is also accepted). Existing overlap and
+output-ownership protections still apply.
+
+Hosted sites use `renderer: hosted`. Their `zel.yaml` accepts only `version`,
+`renderer`, `build`, `preview`, `image`, `publish`, and `ci`; put name, theme, navigation and branding in
+`content/site.yaml` and the hosted content files. Renderer mismatches fail with
+an explanation. `dev` provides native watching for portable sites and Next.js development for
+hosted sites. `view` builds and serves either renderer, with optional browser
+launch and watching. Hosted `dev` requires a nonzero port; `view` supports port 0
+for either renderer.
+
+An explicit raw Markdown or hosted content folder remains supported. Existing
+flat portable configurations without `version` keep their original meaning:
+Markdown and `zel.yaml` share one folder, and the default native output is its
+sibling `<folder>-site`. Use an explicit `.` for an unconfigured current folder.
+Existing files are never moved into the new layout automatically. For hosted
+legacy roots, explicit `.` retains the old content-discovery order.
+
+## Book manuscripts
+
+Candidate rc.28 accepts an optional [versioned book manifest](/cli/books)
+in portable `zel.yaml`. It owns the reading order instead of `nav` and supplies
+title, authors, language, cover, parts and chapters. Existing documentation
+without `book` keeps its navigation behavior.
+
+## Working directory and site selection
+
+```bash
+zel --cwd ../my-product build
+zel b --cwd ../my-product --site-root docs/manual
+zel --cwd ../my-product --site-root docs/manual c --strict
+zel b --cwd ../my-product --config docs/manual/preview.yaml
+zel na web --cwd ../my-product --site-root docs/hosted --engine engine/packages/zellij
+```
+
+`--cwd <directory>` runs the command from an existing directory. Its own relative
+path is resolved from the directory where you launched `zel`. Other CLI paths,
+including source, destination, `--out`, `--engine`, `--site-root` and `--config`, are then
+relative to that working directory. It does not change your shell's directory
+or switch Git branches. Missing or non-directory values fail with exit code 2.
+Help and `--version` can be read without accessing the requested directory.
+
+`--site-root <directory>` selects the same input as a positional site argument.
+It works with build, check, doctor, fmt, watch, dev, view, serve, image static/next/build/
+dockerfile, publish/deploy, CI generation, and eject. Serve also accepts an
+existing export folder. New page/guide accept it in place of `--dir`; new app
+uses it for existing hosted content; features uses it for a portable site or
+editable wrapper. Omitted-tag image run can use it to select the hosted site
+from which its legacy default tag is derived.
+
+`--config <file>` selects one existing YAML configuration instead of discovering
+`zel.yaml`. Its parent is the site root. Versioned sites still read `content/`
+and default to `site/`; legacy flat portable configs retain their flat layout
+and sibling output. `build.out` stays relative to the selected file's parent.
+No files are copied, renamed, merged with another config, or moved into place.
+
+It works with the same site-consuming commands listed above. For `features`,
+it selects a portable config; use `--site-root` to select an editable wrapper.
+It does not select the separate `zellij.config.yaml` wrapper format.
+
+All three flags work before or after the command and through shortcuts. Specify each
+flag only once, including across subcommands. Selection is explicit: even two
+identical selectors conflict. Do not combine `--site-root` and `--config`, or either
+with a positional site, `new page/guide --dir`, CI `--content`, `--with-docs`, or
+an explicit image-run tag. Commands that do not consume an existing site, such
+as new portable/docs/project, conversion, list/explain/context, image push and CI dispatch,
+reject both selectors. Use `--cwd` to choose their working directory. Invalid or
+inapplicable combinations fail with exit code 2 before filesystem writes, runtime
+detection or remote operations. A selected missing/invalid site retains its
+command's existing validation and exit behavior.
+
+Changing the working directory does not change configuration-relative paths:
+`build.out` stays relative to the selected configuration, and content links stay
+relative to their source. Without selectors, the current-folder then
+`docs/zellij` convention is unchanged. Explicit legacy content roots remain supported.
+
+The selected config must be a regular file, not a directory, symlink or junction.
+A missing or invalid selected file is an error even if a valid `zel.yaml` exists
+beside it. Build and watch never fall back to another config. Watch modes track
+the selected file, including hidden filenames, and retain the previous export
+when it becomes invalid or disappears; restoring it resumes normal operation.
+`fmt` and portable `features` edit the selected config. JSON check diagnostics
+identify its actual filename. Generated CI passes the same `--config` selection
+to validation, build and delivery commands and includes its folder in change filters.
+
+## Editable wrapper configuration
+
+[`zel new app`](/cli/new#zel-new-app-dir) writes a separate `zellij.config.yaml`
+inside the generated Next.js app:
+
+```yaml
+version: 1
+content: docs/zellij/content
+```
+
+This versioned wrapper selector accepts only `version: 1` and a nonempty
+`content` path, relative to the wrapper or absolute. It selects current hosted
+content for validation, preparation and rendering. Presentation remains in that
+content's `site.yaml`. It does not replace the documentation site's `zel.yaml`
+or support the legacy `marketing/` layout. Existing unversioned legacy wrapper
+configuration retains its validation rules.
+
+<div id="keys" className="zellij-legacy-anchor" />
+<div id="top-level" className="zellij-legacy-anchor" />
+<div id="build" className="zellij-legacy-anchor" />
+<div id="a-worked-example" className="zellij-legacy-anchor" />
+
+## Portable Markdown
+
+Add the following presentation settings to a portable site’s `zel.yaml`.
+Navigation and logo paths are relative to `content/`. The file sets
+site identity, initial theme, a company logo/link, and documentation navigation.
+It does not require Node, Docker, or an internet connection.
+
+```yaml title="docs/zellij/zel.yaml"
+version: 1
+renderer: portable
+name: Acme documentation
+theme: forest
+brand:
+  logo:
+    src: assets/company.svg
+    alt: Acme company
+    href: https://example.com
+nav:
+  - page: README.md
+    label: Overview
+  - label: Getting started
+    children:
+      - page: guide/install.md
+        label: Installation
+      - page: guide/configuration.md
+  - label: Company website
+    href: https://example.com
+```
+
+```bash title="terminal"
+zel build
+zel view --watch
+zel build --name "Release documentation" --theme cupertino
+```
+
+<div id="precedence" className="zellij-legacy-anchor" />
+
+### Selecting settings
+
+`--name` and `--theme` override their respective file settings. If a setting is
+absent from both flags and the file, the site name defaults to the source folder
+name and the theme to `cupertino`.
+Run `zel list themes` for accepted theme names. The complete configuration must
+be valid, even when flags override some settings.
+
+The selected site's configuration controls rendering. A versioned hosted config
+cannot be forced through the portable renderer by `--target portable`. For an
+explicit legacy raw folder without a configuration, `--target` can still select
+the renderer. The complete config must be valid even when flags override settings.
+
+### Mathematics
+
+Math is disabled by default so dollar-sign prose keeps its existing meaning.
+Enable it with a YAML boolean:
+
+```yaml title="docs/zel.yaml"
+markdown:
+  math: true
+```
+
+Use `$...$` for inline equations and `$$...$$` for display equations. The
+[portable math contract](/cli/build#mathematics) describes syntax, offline
+rendering, validation, and supported limits. This is independent of hosted
+Zellij's `features.maths` setting. `view --watch` rereads it after config edits.
+
+### Mermaid
+
+Enable Mermaid independently with `markdown: {mermaid: true}`, or put both
+`math: true` and `mermaid: true` under `markdown`. Mermaid is disabled by default.
+Its [local browser renderer](/cli/build#mermaid-diagrams) works offline, retains
+readable source, and reports diagram syntax errors in the browser. Native
+`zel check` validates source limits rather than Mermaid grammar.
+
+### Navigation
+
+`nav` is an ordered list. Each entry contains exactly one of:
+
+| Field | Meaning | Label |
+| --- | --- | --- |
+| `page` | Exact Markdown source path relative to the content source | Optional; defaults to the document title |
+| `children` | Another list of entries forming a group | Required |
+| `href` | An absolute `http://` or `https://` link | Required |
+
+Groups can nest up to 16 levels and must not be empty. Page paths include their
+`.md` or `.markdown` extension and use `/` separators. Write spaces and Unicode
+characters as they appear in filenames; these fields are filesystem paths, not
+percent-encoded URLs. Missing pages, repeated page entries, traversal, and an
+entry containing both `page` and `href` are errors.
+
+Sidebar links and previous/next links follow the configured page order, walking
+groups in order and skipping external links. Labels affect navigation; the
+page's authored heading, HTML title and search title remain unchanged.
+Breadcrumbs continue to describe source folders. If there is no root index or
+README, the generated home lists the configured navigation.
+
+All discovered Markdown documents are still validated, built, and searchable.
+Omitting a page from `nav` removes it from sidebar and previous/next navigation;
+it does not exclude or protect its content. Such pages remain reachable through
+ordinary links and search. `nav: []` intentionally removes navigation links.
+Omitting `nav` retains the automatic ordering described in [build](/cli/build).
+
+### Company branding
+
+`brand.logo.src` names a local image inside the Markdown folder. The builder
+copies it into the export, using relative links that still work after moving
+or opening the site directly. Remote logo sources, hidden paths, `node_modules`,
+the reserved `_zellij` directory,
+symlinks and Windows junctions are refused. `alt` is required, nonempty text.
+Use an image format supported by your target browsers, such as SVG, PNG or WebP.
+
+The logo appears at the left of the sticky header. Its optional `href` opens the
+company's absolute HTTP(S) website; without it, the logo links to the docs home.
+
+To show both an owner icon and a product icon, add `brand.company` (introduced in
+`v0.2.0-rc.4`):
+
+```yaml title="zel.yaml"
+brand:
+  company:
+    src: assets/company.svg
+    alt: Company website
+    href: https://company.example
+    newTab: true
+  logo:
+    src: assets/product.svg
+    alt: Product documentation home
+```
+
+The company icon appears first, at the far left. Its `href` is required and
+must be an absolute HTTP(S) URL. `newTab` defaults to `false` (the current tab);
+`true` opens a separate tab with `noopener noreferrer`. The product logo still
+links to the documentation home when its own `href` is omitted. Either image
+can be omitted; the documentation name remains a home link. Both local image
+paths follow the containment rules above and keep working after moving the
+exported folder. The portable company object accepts `src`, `alt`, `href` and
+`newTab`; hosted `site.yaml` additionally supports a separate `dark` image.
+The site name beside it always links home. Search and theme controls remain on
+the right. No external request occurs merely from displaying the company link;
+visiting an external website requires connectivity.
+
+<div id="check" className="zellij-legacy-anchor" />
+
+### Editing and validation
+
+Unknown keys, duplicate YAML keys, incorrect value types, invalid theme names,
+and invalid navigation or branding fail before replacing the previous export.
+Names, labels, alt text and paths must be YAML strings; quote values such as
+`"2026"` if they should be text. The config file is not automatically published.
+Source and output ownership rules are the same as for an unconfigured build.
+
+`view --watch` notices config creation, edits, deletion, and logo changes. Invalid
+edits keep the last working site and show the preview error notice. Fixing the
+file rebuilds and reloads. Deleting a versioned config or changing its layout or
+renderer reports an error and retains the last good preview; restore the config
+or restart the command. Deleting a legacy flat config restores its defaults.
+CLI overrides stay in effect. Output and port are fixed when preview starts;
+restart to apply changes to `build.out` or `preview.port`.
+
+An explicit visitor theme/appearance choice takes precedence over the site's
+initial theme and survives navigation. Merely loading a default no longer saves
+it as a visitor choice, so config theme changes can appear on reload. Preferences
+saved by older exports may reset once when switching to this explicit-choice
+format.
+
+Portable settings do not load MkDocs plugins, `mkdocs.yml`, hosted navigation,
+or a TOML defaults file. Use [`zel check --strict`](/cli/check) to validate a
+configured portable site without writing an export; add `--json` for a structured
+report. Use [`zel new portable`](/cli/new) for a working starter.
+
+<div id="deploy" className="zellij-legacy-anchor" />
+
+## Image and publication settings
+
+Both renderers accept these additional fields in a versioned `zel.yaml`:
+
+```yaml
+image:
+  name: ghcr.io/acme/manual:v1
+publish:
+  action: push
+  image: static
+```
+
+`image.name` is a taggable image reference: an optional registry and port,
+lowercase repository path, and optional tag. URL schemes, credentials, digests,
+whitespace and malformed names are rejected. `image.name` must be a YAML string.
+It supplies the default for `image static` / `si` and `image next` / `ni`;
+`--tag` takes precedence. Both kinds use the same configured name, so choose
+separate tags explicitly when retaining both. Without this field, local builds
+retain their separate `-static` and `-next` generated defaults.
+
+For `publish.action: push`, `publish.image` must be `static`
+or `next`. [`zel publish` / `zel pub`](/cli/publish) builds and pushes that image;
+it requires `image.name` or an explicit `--tag` and never chooses a generated
+local name as a remote destination. There are no new environment overrides for
+these settings. `ZELLIJ_IMAGE` still selects the **builder engine image**, not the
+image being produced or published.
+
+Saved delivery has no effect on ordinary `build`, `si` or `ni`: those commands
+never push. Legacy `image build`, `build --target image`, and omitted-tag
+`image run` retain their original tag rules and do not read `image.name`.
+Provider, site-ID and credential fields are rejected in this registry-only
+configuration. Unknown keys and malformed blocks fail before runtime detection.
+The complete config must remain valid even when `--tag` overrides its name.
+
+For static deployment, use the alternative publication block:
+
+```yaml
+publish:
+  action: deploy
+  provider: netlify
+  site: acme-docs.netlify.app
+```
+
+For `netlify`, `site` is an optional string containing
+an existing project ID or full domain. Explicit `--site-id` / `--site` wins over
+`NETLIFY_SITE_ID`, then `publish.site`. `NETLIFY_AUTH_TOKEN` supplies credentials;
+tokens, image kinds and production flags are rejected in this block. A draft
+preview is the default; pass `--prod` explicitly for live publication. See
+[deployment](/cli/deploy) for behavior and limits. Bare `zel deploy` uses the same
+saved plan as `zel pub`. `--to netlify` cannot replace a saved image-push intent.
+
+<div id="planned-cli-defaults" className="zellij-legacy-anchor" />
+
+## Shared CLI defaults
+
+The site layout, build/preview settings, image publication, static delivery,
+and saved `ci` settings are included in rc.21. See [`zel ci`](/cli/ci) for
+`system`, `branch`, `workflow`, `zel-version`, `triggers`, `tags`, `schedules` and
+`production`. CI settings require `version: 1`; they are shared by both renderers.
+`convert`/`migrate --layout site` create this layout; `ship` also saves the selected
+provider destination or image publication settings, without credentials or
+production intent. Global `--cwd` and command-aware `--site-root` / `--config`
+selection are implemented. Shared [output controls](/cli/#output-controls) are
+also implemented. See [deployment](/cli/deploy) for all seven provider adapters
+and their supported destination types.
+
+[Shortcuts](/cli/shortcuts) for working commands and
+[shell completions](/cli/completions) are included in rc.21. They use the
+same configuration and defaults as the full command names.
+
+The [full CLI contract](https://github.com/mylife-inc/Zellij/blob/main/docs/specs/zel-cli-contract-2026-10-18.md)
+records the remaining proposals. Current CI generation is documented in
+[`zel ci`](/cli/ci); runtime diagnostics are in [`zel doctor`](/cli/doctor).
+
+
+### Container platform default
+
+The version-1 `image` block also accepts optional `platform: linux/amd64` or
+`platform: linux/arm64`. For example, `image: {platform: linux/arm64}` is valid
+without a saved name for local image builds. Publication still requires
+`image.name` or `--tag`.
+
+All image build forms and image publication use this setting unless overridden
+by `--platform`. `ship --image --platform ...` saves it in the imported site;
+`ci` records the resolved choice in generated image workflows. It does not
+affect HTML builds or Netlify deployment. Omitting it uses the runtime default.
+Only one of these two Linux architectures is supported; combined manifests and
+other platform values are rejected. See [image platforms](/cli/image#select-the-image-platform).
+
+## See also
+
+- [Workflow generation](/cli/ci)
+- [Runtime diagnostics](/cli/doctor)
+- [Validation](/cli/check)
+
+## Cloudflare Pages destination
+
+Current source accepts `publish: {action: deploy, provider: cloudflare, site: manual}`.
+Here `site` is a Pages project name, overridden by `--site` and then
+`CLOUDFLARE_PAGES_PROJECT_NAME`. `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`
+are environment settings, never saved credentials. An explicit provider change
+does not inherit another provider's destination. See [preview defaults and setup](/cli/deploy#cloudflare-pages).
+
+## Vercel destination
+
+Current source accepts `publish: {action: deploy, provider: vercel, site: prj_YOUR_PROJECT_ID}`.
+The destination may be an existing project ID or name. `--site` / `--site-id`
+overrides `VERCEL_PROJECT_ID`, then saved `publish.site`. `VERCEL_TOKEN` and the
+optional `VERCEL_TEAM_ID` remain environment settings; do not store credentials
+in configuration. Provider changes never inherit another provider's destination.
+See [preview behavior and setup](/cli/deploy#vercel).
+
+## GitHub Pages destination
+
+Current source accepts `publish: {action: deploy, provider: github-pages, site: acme/manual}`.
+The repository is `owner/name`, without a URL or `.git` suffix. `--site` /
+`--site-id` overrides `GITHUB_PAGES_REPOSITORY`, then same-provider saved settings.
+Keep `GITHUB_PAGES_TOKEN` outside configuration. Publication requires `--prod`
+each time; CI generation accepts `--prod` or `ci.production: true`.
+
+The existing Pages URL supplies hosted deployment defaults for the mount and
+site origin without changing authored settings. See
+[GitHub Pages setup and behavior](/cli/deploy#github-pages).
+
+## S3 destination
+
+Current source accepts `publish: {action: deploy, provider: s3, site: acme-docs/manual}`.
+Use `zel pub --prod`; S3 has no preview mode. `--site` / `--site-id` overrides
+`S3_DESTINATION`, then this saved destination. AWS credentials, region and expected
+bucket owner belong in the environment. The production choice is not saved in
+`publish`; generated CI may opt in with `ci.production: true`. Hosted URL defaults
+follow the bucket website origin and destination prefix without editing authored
+settings. See [S3 setup and upload limits](/cli/deploy#aws-s3).

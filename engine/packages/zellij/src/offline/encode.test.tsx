@@ -33,3 +33,11 @@ it('preserves absent keys separately from an authored literal "null" key', async
   expect(decoded[1]!.key).toBeNull();
   expect(decoded[2]!.key).toBe('null');
 });
+
+it('keeps a JPEG data URL intact while localizing other responsive candidates', async () => {
+  setFileLocation({ route: '/guide', basePath: '', routes: ['/guide'] });
+  const jpeg = 'data:image/jpeg;base64,/9j/4AAQSkZJRg==';
+  const original = <source srcSet={jpeg + ' 1x, /assets/large.jpg 2x'} />;
+  const decoded = decodeNode(await encode(original)) as ReactElement<{srcSet: string}>;
+  expect(decoded.props.srcSet).toBe(jpeg + ' 1x, ../assets/large.jpg 2x');
+});

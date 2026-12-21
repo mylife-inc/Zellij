@@ -5,7 +5,7 @@ import type { Wire } from './decode';
 const names = new Map<unknown, string>(Object.entries(components).map(([key, value]) => [value, `$${key}`]));
 
 /** Evaluate server components at build time and preserve the shared client boundaries. */
-export async function encode(value: unknown): Promise<Wire> {
+export async function encode(value: unknown, caption?: (src: string) => Promise<string>, media?: Map<number, [string, Wire]>): Promise<Wire> {
   let serverId = 0;
   async function visit(value: unknown): Promise<Wire> {
   if (value === undefined) return ['u'];
@@ -15,6 +15,22 @@ export async function encode(value: unknown): Promise<Wire> {
   if (isValidElement<Record<string, unknown>>(value)) {
     const { type, key, props } = value;
     const name = names.get(type);
+    // A single-file page already stores each visible image and movie in its
+    // native element. Keep a reference to the encoded src for the second pass.
+    if (media && (type === 'img' || type === 'video') && typeof props.src === 'string' &&
+        /^data:(image|video)\//.test(props.src) && props.src.length > 1024) {
+      const id = media.size;
+      const src: [string, Wire] = ['src', props.src];
+      media.set(id, src);
+      const { src: _src, ...other } = props;
+      const attributes = await visit({ ...other, 'data-zel-media': id });
+      if (!Array.isArray(attributes) || attributes[0] !== 'o') throw new Error('Invalid media attributes.');
+      attributes[1].push(src);
+      return ['e', type, key, attributes];
+    }
+    if (type === 'track' && caption && typeof props.src === 'string') {
+      return ['e', 'track', key, await visit({ ...props, src: await caption(props.src) })];
+    }
     if (name || typeof type === 'string' || type === Fragment) {
       return ['e', name ?? (type === Fragment ? '$fragment' : type as string), key, await visit(props)];
     }

@@ -1,0 +1,534 @@
+---
+title: zel build
+description: Build a rich double-click website, portable Markdown documentation, a hosted export, or a container image.
+---
+
+<Callout type="info" title="Cached PDF and short workflows in rc.21">
+`zel pdf` uses the verified cached compiler by default; `zel bp` builds the
+website and PDF together. Neither needs separately installed Docker, Node.js,
+Python or LaTeX. The [book Quickstart](/guide/quickstart/books) explains editing,
+output locations and offline reuse. `--pdf-backend container` remains available.
+</Callout>
+
+
+<Callout type="tip" title="Available in candidate 0.2.0-rc.28">
+The portable target runs entirely inside `zel`. It needs no Docker, Node, or
+network connection. Rich `file` and `static` targets download a verified renderer
+once; only image builds require a container builder. Use `zel list targets` to inspect the available outputs and prerequisites.
+</Callout>
+
+<Callout type="tip" title="Rich builds with only zel installed">
+For a rich site (`renderer: hosted`), `zel build` now selects the `file` target.
+It downloads a matching renderer once and caches it. No separately installed
+Docker, Node.js, npm or Python is needed. This builder was introduced in rc.12;
+rc.13 adds the common `ZELLIJ_HOME` resource directory.
+</Callout>
+
+```bash title="terminal"
+zel build                               # configured site → docs/zellij/site
+zel build docs/manual                   # custom configured site → docs/manual/site
+zel build ./docs                        # legacy plain Markdown → ./docs-site
+zel build ./docs --out ./published-docs  # choose an output outside the input
+zel build ./docs --target portable --name "Acme docs" --theme forest
+zel build ./content --target static --out ./dist
+zel build ./content --target image --tag acme-docs:v2
+```
+
+<div id="there-are-two-products-not-four" className="zellij-legacy-anchor" />
+<div id="which-one-you-want" className="zellij-legacy-anchor" />
+<div id="what-happened-to-node-and-imagestatic" className="zellij-legacy-anchor" />
+
+## Choose the output
+
+| Target | Input | Output and requirements |
+| --- | --- | --- |
+| `portable` | A plain Markdown folder | HTML with relative links and local support files. Double-click `index.html`; no server required. |
+| `file` | Structured Zellij YAML/MDX content | The rich website with local navigation, search, menus, themes and diagrams. Double-click `index.html`. Downloads a verified renderer once; no separately installed build tools. |
+| `static` | Structured Zellij YAML/MDX content | Rich HTML for an HTTP static host. Uses the same verified renderer as `file`; no separately installed build tools. |
+| `image` | Structured Zellij YAML/MDX content | A container that serves the website on port 3000. Requires a container runtime. |
+
+With no directory, the [site resolver](/cli/config#site-layout-and-discovery)
+selects `./zel.yaml` or `./docs/zellij/zel.yaml`. A versioned config selects its
+renderer and reads `content/`; output defaults to its `site/` or `build.out`.
+An explicit target must match a versioned site's renderer (`image` uses hosted).
+
+For explicit legacy inputs, a flat `zel.yaml` selects portable Markdown;
+otherwise recognized hosted markers select `file`, and plain Markdown selects
+`portable`. An explicit target can override raw-folder inference. Portable
+legacy input is read directly and outputs to a sibling `<folder>-site` by default.
+
+## Portable Markdown
+
+Start a new site with [`zel new portable`](/cli/new), or build an
+existing Markdown folder directly. `zel new portable --minimal` creates
+`zel.yaml` and `content/index.md` in `docs/zellij`.
+
+A folder of `.md` or `.markdown` documents is enough. No `_sidebar.yaml`,
+`site.yaml`, JavaScript project, or MkDocs configuration is required. Hidden
+entries and `node_modules` are excluded. Symbolic links inside the folder are
+rejected. MDX needs the hosted target and is rejected by portable builds.
+
+```text
+docs/                         published-docs/
+├── README.md                 ├── index.html
+├── guide/                    ├── guide/
+│   ├── index.md              │   ├── index.html
+│   └── install.md            │   └── install.html
+└── images/logo.svg           ├── images/logo.svg
+                              └── _zellij/…
+```
+
+The generated folder can be moved, copied to another computer, opened directly,
+or served by an ordinary HTTP file server. Keep the complete folder together.
+Navigation, breadcrumbs, previous/next links, heading anchors, offline search,
+local images, bundled fonts, syntax highlighting, and all bundled Zellij themes work
+without an HTTP server. Content and ordinary navigation remain available with
+JavaScript disabled; search and theme controls need JavaScript.
+
+Candidate rc.28 can build a [book manuscript](/cli/books) with the same
+command. Its manifest defines front matter, parts, chapters and appendices; the
+export includes a publication record. Optional [PDF publishing](/cli/books#optional-pdf-export-current-source) is also available.
+
+### Pages, navigation, and titles
+
+Documents keep their relative folders and change extension to `.html`.
+`index.md` becomes the directory's `index.html`. A `README.md` becomes
+`index.html` when that directory has no index document; otherwise it remains
+`README.html`. If there is no root home document, `zel` generates a home page
+listing documents, or the explicit navigation when configured.
+
+By default, home comes first and other pages sort by optional numeric `order`,
+then by output path. Add [portable configuration](/cli/config#portable-markdown)
+in `zel.yaml` for nested navigation, explicit labels/order, site name/theme, and
+separate company and product logos. The company link can open in the current
+tab or a new one; the product logo defaults to the documentation home.
+The separate company slot is introduced in `v0.2.0-rc.4`.
+The sidebar and previous/next links follow that navigation.
+MkDocs, hosted Zellij YAML, Docusaurus, VitePress, Jekyll, Hugo and Sphinx navigation formats are not read by
+this target.
+
+Optional YAML front matter controls the page's navigation title, HTML title,
+summary metadata, and order:
+
+```markdown
+---
+title: Install the application
+description: Local setup instructions.
+order: 10
+---
+# Installation
+```
+
+Without `title`, the first H1 supplies the title, then the filename. A page
+without an H1 receives a title heading. The visible authored H1 is retained even
+when front matter supplies a different navigation title.
+
+### Links and assets
+
+Use ordinary Markdown links such as `[Install](guide/install.md#setup)` and
+`![Logo](images/logo.svg)`. Reference-style links also work. The builder rewrites
+local document links to their real HTML files, retains queries and fragments,
+validates heading/footnote fragments, and copies referenced local assets.
+References into hidden paths or `node_modules` are rejected, matching the folders
+excluded from discovery and watch mode. Put published assets in a normal source
+folder such as `assets/`.
+Directories with a home document can be linked as `guide/`. Root-relative
+Markdown paths resolve inside the input folder and become portable relative
+links. All referenced local files must be inside that folder.
+
+Heading IDs derive from lowercase heading text with spaces replaced by hyphens
+and punctuation removed. Repeated headings receive `-1`, `-2`, and so on.
+Explicit IDs such as `## Setup {#install}` are supported and checked for
+collisions. Missing links, bad anchors, output collisions, and filenames that
+cannot be copied to Windows fail the build before replacing the previous site.
+
+Explicit `https:`, `http:`, `mailto:`, and `tel:` links remain external. Remote
+images are not downloaded or bundled, so they still require network access.
+Unused local files are not copied.
+
+### Markdown support and current limits
+
+The renderer supports headings, paragraphs, lists, emphasis, links, images,
+quotes, tables, task lists, strikethrough, footnotes, and fenced/indented code.
+Code highlighting is generated during the build and needs no browser library.
+
+Raw HTML is displayed as literal text and produces a warning. MDX components,
+MkDocs plugins/extensions and custom HTML widgets are not supported by this target.
+Built-in YAML mindmaps, optional native math, and opt-in Mermaid diagrams are
+described below. Hosted Zellij sites retain their existing MDX, math, and
+diagram features. Portable build is the first part of the documentation
+workflow; [`serve`](/cli/serve) previews the result and [`view`](/cli/view)
+combines the build, server, and browser launch. Add `view --watch` to rebuild
+and reload the HTTP preview after source edits.
+
+### Mathematics
+
+Enable `markdown: {math: true}` in `zel.yaml` to render LaTeX math into MathML
+during the build. For example:
+
+```markdown
+Inline energy: $E=mc^2$.
+
+$$
+\frac{1}{2} + \sqrt{x}
+$$
+```
+
+Math and the bundled STIX Two Math font work through `file://`, HTTP, and with
+JavaScript disabled. Only pages with equations load the math stylesheet; sites
+without equations omit the math assets. The export contains the font license.
+There is no CDN, Node, TeX installation, or browser math library to run for these
+native equations. Enabled Mermaid pages also include this local font and stylesheet
+for formulas inside diagrams.
+
+Use common LaTeX formulas such as fractions, roots, sums, and matrices. This
+uses `math-core` 0.9.0 rather than the hosted MathJax renderer; arbitrary LaTeX
+documents and full command parity are not supported. Unsupported commands,
+malformed expressions and unresolved equation references fail `check` and
+`build`, retaining the previous export. The diagnostic names the source file
+and expression number. Definitions, equation numbering and references are local
+to each expression; cross-expression equation references are not supported.
+
+With math enabled, escape literal dollar signs as `\$`, or put examples in
+inline/fenced code. Delimiters follow pulldown-cmark's Markdown math syntax;
+`\(...\)` and `\[...\]` are not equation delimiters. Unmatched delimiters remain
+ordinary Markdown. Math in image descriptions remains plain LaTeX text.
+Headings and search keep the LaTeX source as their text; rendered equations
+include that source in a MathML annotation. The original Markdown is unchanged.
+
+Current Chromium and WebKit are covered by automated offline tests. This does
+not establish exhaustive LaTeX layout, older-browser or screen-reader support.
+
+### Mindmaps
+
+A `mindmap` fence renders a YAML hierarchy to SVG during the native build.
+No configuration, extra tool, download, or browser library is needed:
+
+````markdown
+```mindmap
+Documentation:
+  Author: [Markdown, Assets]
+  Build:
+    Output: Static HTML
+  Read: [Double-click index.html, HTTP preview]
+```
+````
+
+Use exactly one root key. Mappings define nodes and children; lists define
+siblings; string, finite number, and boolean values become leaf labels. A key
+with no value is a leaf. Mapping keys must be strings; quote keys such as
+`"true"` or `"2026"`. Quote punctuation as needed for valid YAML. Whitespace
+inside labels is collapsed to spaces, and HTML-like labels remain literal text.
+Duplicate keys, custom tags, multiple roots, null list items, and directly nested
+lists are rejected. Put nested children under a named mapping key instead.
+
+The SVG uses the site's colors and a scrollable viewport for wide trees. Focus
+the diagram and use Left/Right or Home/End to scroll with JavaScript enabled.
+Native keyboard scrolling varies by browser when JavaScript is disabled; open
+**Text outline** below it to read the same hierarchy as nested lists. The SVG
+and outline both work with JavaScript disabled, directly from disk or over HTTP.
+Label layout uses conservative width estimates; complex text shaping and the
+hosted renderer's exact geometry or branch palette are not promised.
+
+Each diagram supports up to 512 nodes, 32 levels including the root, 256 Unicode
+characters per label, and 64 KiB of YAML source. YAML expansion is bounded before
+layout. Invalid diagrams fail `check` and `build` with the source filename and
+diagram number. Failed watch rebuilds retain the last good site and recover
+after an edit. Only pages with mindmaps load their small stylesheet, and it is
+removed from the export when the last mindmap is removed.
+
+This is Zellij's YAML `mindmap` syntax. Mermaid's `mindmap` grammar belongs inside
+a `mermaid` fence; enable Mermaid as described below to render it.
+
+### Mermaid diagrams
+
+Enable `markdown: {mermaid: true}` in `zel.yaml` to draw fenced Mermaid source:
+
+````markdown
+```mermaid
+flowchart LR
+  Markdown --> Build --> Browser
+```
+````
+
+The export includes a local Mermaid runtime, its dependencies, and their license
+notices. Flowcharts, sequences, state diagrams, pie charts and Mermaid mindmaps
+work when opening a nested HTML file directly or moving the entire output folder.
+No HTTP server, Node, Docker, CDN or build-time browser is required. Diagrams redraw
+for the selected theme and light/dark mode, including system appearance changes.
+Formulas inside supported diagram labels use bundled KaTeX MathML and local fonts.
+
+Drawing requires browser JavaScript. Each diagram keeps a source disclosure;
+without JavaScript, or if the runtime cannot load, that source stays visible.
+Invalid Mermaid syntax shows a browser error and the source, without preventing
+other diagrams on the page from rendering. `zel check`, including `--strict`,
+validates nonempty source, at most 64 KiB per fence, and at most 32 diagrams per
+page. It does **not** run the Mermaid parser or guarantee a successful drawing.
+The browser additionally limits graphs to 500 edges.
+
+Mermaid uses strict security; author directives cannot weaken that setting or
+enable the legacy external math stylesheet. Explicit remote images or other
+remote resources in authored diagrams still need network access. Referenced
+diagram images are not discovered/copied by the native Markdown asset resolver;
+use ordinary Markdown images for portable local assets. Mermaid plugins, remote
+icon packs, and server-side rendering are not part of this target.
+
+Only pages containing enabled diagrams load the approximately 3.5 MB runtime.
+Sites without diagrams omit it; removing the last diagram removes it on the next
+build. Its shared math font is retained if native equations still need it.
+`view --watch` reloads changes to the source and the opt-in setting. Native input
+limit failures preserve the previous export; syntax errors appear after the
+successful rebuild, in the browser.
+
+<div id="static--the-html-already-exists" className="zellij-legacy-anchor" />
+<div id="what-you-get" className="zellij-legacy-anchor" />
+<div id="what-it-actually-does" className="zellij-legacy-anchor" />
+
+<div id="rich-offline-website-next-update-after-rc11" className="zellij-legacy-anchor" />
+
+## Rich offline website
+
+```bash title="terminal"
+zel build docs/zellij --target file
+```
+
+This target reuses the rich renderer's sections, typography, navigation, theme
+picker and guide components. It writes each route to `route/index.html`, rewrites
+local links and assets, and bundles the browser runtime and search data. Extract
+or copy the **whole output folder**, then double-click its `index.html`. No local
+server, browser extension or relaxed browser security setting is required.
+The same folder can also be served over HTTP.
+
+The first build downloads the renderer matching the CLI version and operating
+system from the shared `mylife-inc/releases` GitHub release. Its package includes a private Node runtime,
+the prepared rendering engine, styles, fonts and browser code. It does not
+install Node system-wide, run npm, invoke a container, or compile a Next.js app.
+The native CLI download stays small; the renderer is stored separately and
+shared by all sites built with that CLI version. Build only trusted MDX: authored
+expressions execute locally with your user permissions.
+
+Later builds use the cache, including when disconnected. To require a cached
+engine explicitly:
+
+```bash title="terminal"
+zel build docs/zellij --offline
+```
+
+`--offline` fails before downloading when the matching engine is absent. It
+applies to rich `file` and `static` builds. Archived renderer downloads are SHA-256 verified;
+cached files are checked before execution. Failed validation, downloads, rendering
+or cache-integrity checks preserve the previous output. `--features` selects
+maths/diagrams as before; both are available by default in the standalone engine.
+`--base-path`, `--site-url` and `--no-check` remain available without editing source.
+Routes must map to safe portable file paths: traversal, Windows device names,
+URL delimiters and case-insensitive route collisions fail before pages are written.
+
+The cache is `$ZELLIJ_HOME/cache/engines`. An unset or empty `ZELLIJ_HOME`
+defaults to `~/Dev/config/zellij` (under the Windows user profile on Windows).
+Set an absolute path to choose a different resource home. `ZEL_ENGINE_CACHE`
+overrides just the renderer cache. Homebrew and Scoop installations use the same
+resource home while keeping their own executable locations. See
+[resource directories and migration](/cli/config#zellij-home).
+For a disconnected handoff, include a previously populated cache for the
+recipient's platform and CLI version, set `ZEL_ENGINE_CACHE` to that directory,
+then run with `--offline`. `zel doctor` reports the cache location and readiness
+without downloading anything. A CLI upgrade uses its own versioned cache;
+an older cached engine is never silently substituted.
+
+Candidate rc.28 also lets Ctrl-C cancel a stalled first
+download and removes its temporary download/build files while preserving the
+previous site. Cache checks reject unlisted files/directories, missing entries
+and links/junctions. A damaged cache is left intact for inspection: remove only
+the affected version/platform directory reported by `zel doctor`, then retry
+online. `--offline` does not repair or replace a damaged cache.
+
+Packages cover x64 and ARM64 macOS, Windows and GNU/Linux. The CLI's Linux
+build baseline is Ubuntu 22.04/glibc 2.35; Alpine/musl is not supported. The
+private Node runtime requires macOS 13.5 or newer. Native CI tests Ubuntu 22.04,
+macOS 15, Windows Server 2022 x64 and Windows 11 ARM64; it does not establish
+compatibility with every earlier operating-system release.
+Advanced mirrors can use `ZEL_ENGINE_BASE_URL` to select an HTTPS release-asset
+directory with matching archives and `.sha256` files; this explicitly trusts
+the mirror's executable packages. Loopback HTTP is allowed for local testing.
+
+The native `portable` renderer remains the lightweight manual option and does
+not reproduce rich YAML sections. Rich sites use the `file` target by default.
+
+Search, theme controls, menus, local diagrams and section interactions run from
+bundled classic scripts. Analytics and development polling are omitted. Remote
+videos, external links and other externally hosted resources still need their
+original services; exporting does not download them. Next server routes and
+arbitrary custom React application code are outside this content-engine target.
+Standard Zellij section styles are precompiled; adding arbitrary Tailwind utility
+classes to authored content does not compile additional CSS. Use supported
+section properties and theme tokens, or an editable wrapper for custom app CSS.
+
+For an editable Next wrapper, build with `ZELLIJ_OUTPUT=export`, then run
+`npx zellij export-offline` in that wrapper. This transforms its generated `out/`
+folder; the standalone builder shares that export implementation.
+
+## Hosted static website
+
+`--target static` renders structured YAML/MDX content with the same cached
+renderer as `file`. No separately installed Docker, Node.js, npm or Python is
+needed. The result includes flat route HTML files, `_zellij/static` scripts and
+styles, search data and copied assets. Serve it over HTTP with an appropriate
+static host; use `file` for double-click viewing. Both targets share one download.
+`ZELLIJ_IMAGE` continues to select container operations; it no longer selects
+the HTTP folder builder. Pass `--features all` to enable maths and diagrams
+for static output; its default is `none`.
+
+HTTP output preserves deployment prefixes, canonical/social metadata, sitemap,
+robots, redirects and a 404 page with a prefixed home link. Reading, ordinary
+navigation and redirects work without JavaScript; interactive controls require
+it. Configured analytics are included in HTTP output and omitted from file
+output. Reserved or colliding flat routes fail before publishing output.
+`--offline` reuses a verified cache and refuses a download when it is missing.
+
+Static export serves images as authored rather than using a running image
+optimizer. Configure the content's `site.yaml` for branding, theme, site URL,
+and deployment prefix. See [configuration](/cli/config) for the distinction
+between hosted content settings and the site root's shared CLI configuration.
+
+<div id="image--a-server-produces-the-html" className="zellij-legacy-anchor" />
+
+## Container image
+
+```bash title="terminal"
+zel build ./content --target image --tag acme-docs:v2
+docker run -p 3000:3000 acme-docs:v2
+```
+
+The image includes the Next application and runtime and serves on port 3000.
+Use this target when your deployment uses containers or needs server-side image
+optimization. `zel image build` is also available. Both forms accept hosted
+content. Use `zel image next` / `zel ni` to create a Next image from portable
+Markdown. For static HTML with an HTTP server, use `zel image static` / `zel si`;
+it supports both portable and hosted sites. See [image commands](/cli/image).
+
+## Output ownership
+
+Folder outputs (`portable`, `static`, and `file`) require
+output outside the content source (`content/` for a configured site). It must be new, empty,
+or a previous Zellij export containing its `.zellij-output` ownership marker.
+Keep authored files outside generated output: rebuilding replaces the export
+as a whole and removes obsolete generated pages.
+
+Builds stage in a temporary sibling directory. Validation or rendering failures
+leave the previous export intact. For an older unmarked export, choose a new
+output directory; do not add the marker by hand.
+
+## Options
+
+| Option | Meaning | Default |
+| --- | --- | --- |
+| `[dir]` | Configured site or explicit legacy input | `./zel.yaml`, then `./docs/zellij/zel.yaml` |
+| `--target <portable\|static\|file\|image>` | Explicit output target | Configured renderer; legacy inference otherwise |
+| `--out <path>` | Output folder for `portable`, `static`, or `file` | Configured `build.out` or `site/`; legacy portable: sibling `<input-name>-site`; legacy hosted: `./dist` |
+| `--name <text>` | Portable site's header name | `zel.yaml` name, otherwise input folder name |
+| `--theme <name>` | Portable theme; see `zel list themes` | `zel.yaml` theme, otherwise `cupertino` |
+| `--tag <name:version>` | Image tag, image target only | Existing image naming policy |
+| `--features <selection>` | Complete math/diagram selection for this invocation | Both enabled for `file`, disabled for `static`; portable configuration or image selection otherwise |
+| `--offline` | Require an already cached `file`/`static` renderer | Matching renderer downloaded if absent |
+| `--base-path <path>` | Hosted deployment prefix; `/` clears it | Authored `basePath` |
+| `--site-url <origin>` | Hosted public HTTP(S) origin for canonical URLs and SEO metadata | Authored `siteUrl` |
+| `--no-check` | Skip the separate hosted validation preflight | Preflight enabled |
+
+Options that do not apply to the selected target are rejected. `--json` is
+currently limited to inspection commands.
+
+
+For `--target image`, `--platform linux/amd64` or `--platform linux/arm64`
+overrides `image.platform` in the selected configuration. Other build targets
+reject this flag; HTML output has no container architecture. See
+[image platform selection](/cli/image#select-the-image-platform).
+
+
+## Temporary feature selection
+
+```bash
+zel build --features all
+zel b docs/manual --features maths
+zel build docs/hosted --features none
+zel build docs/hosted --target image --features diagrams
+```
+
+`--features` accepts `maths`, `diagrams`, `maths,diagrams` (either order), `all`,
+or `none`. Each value is a complete selection: `maths` turns Mermaid off as well
+as turning math on. Use `all` and `none` alone; duplicates, empty lists and unknown
+names fail before building. Native mindmaps are independent of this selection.
+
+For portable builds this overrides `markdown.math` and `markdown.mermaid` in
+memory, including when `--config` selects a named configuration file. Rich folder builds select the precompiled features in the cached renderer:
+`file` defaults to both enabled, while `static` defaults to both disabled. Image
+builds select rendering and dependency requirements inside the disposable
+wrapper before npm installation. Source files, `zel.yaml`, and any
+authored wrapper manifest stay unchanged. Omission uses the existing defaults.
+
+To save a portable or editable-wrapper selection, use [`zel features`](/cli/features).
+`none` keeps formulas as text and Mermaid fences as code; it does not disable
+validation or change the existing staged-output protections. Container builds
+require engine feature-selection contract version 1; an older distribution
+fails with guidance before dependency installation. This flag does
+not install or start a local container runtime.
+
+## Hosted URL and validation overrides
+
+```bash
+zel b docs/hosted --base-path /products/manual --site-url https://docs.example.com
+zel b docs/hosted --base-path /                  # clear the saved prefix
+zel b docs/hosted --no-check                     # omit the separate preflight
+zel b docs/hosted --target image --tag acme-docs:test --site-url https://preview.example.com
+```
+
+These flags affect one build and leave authored configuration unchanged. An
+explicit `--base-path` takes precedence over the site's prefix. Use `/` to build
+at the host root, or a path such as `/products/manual`; a trailing slash is
+removed. Traversal, URL escapes, whitespace, query strings and fragments are
+rejected. `--site-url` must be an absolute HTTP(S) origin, optionally with a port,
+without credentials, a path, query or fragment. Supply its path separately with
+`--base-path`. Canonical links, sitemap and robots metadata use the selected
+origin and prefix; ordinary navigation stays on the host serving the site.
+
+`--no-check` skips the separate validation command before compilation. Content
+preparation, schema validation and rendering still run and can fail the build.
+Output ownership checks also remain active, and a failed build preserves the
+previous export. Invalid authored configuration must be corrected even when an
+override replaces that setting.
+
+Hosted static and Next.js image commands, including their aliases and Dockerfile
+generation, accept the same flags; see [image overrides](/cli/image#hosted-url-and-validation-overrides).
+Portable Markdown converted into a Next.js image also supports them. Pure
+portable HTML builds and portable static images reject these flags: their URLs
+are relative and their validation is part of native compilation. Deploy,
+publication and import-and-publish commands accept these flags for hosted output;
+[CI generation](/cli/ci#freeze-hosted-url-and-preflight-overrides) can freeze them
+in a workflow.
+Container builds require a current engine supporting build overrides; an older
+image fails with upgrade guidance before installation. The flags do not install
+or start a local container runtime.
+
+## Image build arguments
+
+For `build --target image` (also `b --target image`), candidate rc.28 accepts
+repeatable `--build-arg NAME=VALUE`. Static-folder and portable HTML builds reject
+it before output or runtime work. Prefer `zel ni --build-arg
+NODE_OPTIONS=--max-old-space-size=4096` for the short image form. See
+[image build arguments](/cli/image#image-build-arguments) for value semantics,
+reserved names, generated Dockerfiles and limitations.
+
+## See also
+
+- [Preview an export](/cli/serve)
+- [Container images](/cli/image)
+- [Netlify deployment](/cli/deploy)
+
+For a portable book, `zel build --pdf` also generates a
+LuaLaTeX PDF and download links before publishing either output. Saved
+`pdf.enabled: true` selects this for ordinary builds; `--no-pdf` requests a web-only
+build. `--pdf` and `--no-pdf` apply to the portable target. Rc.21 defaults to the
+verified cached compiler/private Node download; `--offline` reuses prepared
+packages. `zel bp` is the short form of the combined build. Select
+`--pdf-backend container` to use a separate container runtime. See
+[book PDF export](/cli/books#optional-pdf-export-current-source) for prerequisites
+and the first print template’s supported subset.

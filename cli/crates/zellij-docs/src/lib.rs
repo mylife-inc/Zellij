@@ -218,7 +218,7 @@ pub fn check(source: impl Into<SiteInput>, strict: bool) -> CheckReport {
         &mut diagnostics,
         None,
         false,
-        false,
+        None,
         false,
     );
     let pages = compiled.as_ref().ok().map(|site| site.pages);
@@ -273,7 +273,7 @@ pub(crate) fn prepare_layout(
         &mut diagnostics,
         configured,
         false,
-        false,
+        None,
         true,
     )?;
     let stage = StaticOutput::prepare(&compiled.root, output)?;
@@ -298,9 +298,10 @@ fn compile(
     diagnostics: &mut Diagnostics,
     configured: Option<bool>,
     hosted: bool,
-    print: bool,
+    print_layout: Option<pdf::Output>,
     require_fonts: bool,
 ) -> Result<CompiledSite> {
+    let print = print_layout.is_some();
     let selected = diagnostics.capture(
         source.root().canonicalize_utf8().map_err(Error::from),
         Code::Source,
@@ -590,7 +591,7 @@ fn compile(
         company: config.brand.as_ref().and_then(|b| b.company.as_ref()),
         book: publication.as_ref(),
     };
-    let pdf = if print {
+    let pdf = if let Some(layout) = print_layout {
         Some(pdf::compose(
             publication.as_ref().ok_or_else(|| {
                 Error::InvalidArgument("PDF export requires a portable book manifest".into())
@@ -600,6 +601,7 @@ fn compile(
             &assets,
             &site.pdf,
             options.fonts,
+            layout,
         )?)
     } else {
         None
@@ -867,7 +869,7 @@ pub fn adapt_hosted_with_options(
 ) -> Result<HostedReport> {
     let source = source.into();
     let mut diagnostics = Diagnostics::new(source.root());
-    let compiled = compile(&source, options, &mut diagnostics, None, true, false, true)?;
+    let compiled = compile(&source, options, &mut diagnostics, None, true, None, true)?;
     files::disjoint(&compiled.root, output)?;
     files::empty_directory(output)?;
     let writes: Vec<_> = compiled

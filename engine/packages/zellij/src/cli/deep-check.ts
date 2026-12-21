@@ -16,10 +16,13 @@ import { getSection } from '../sections/registry';
 import { flattenSidebar } from '../guide/navigation';
 import { readAnchorIds } from '../mdx/headings';
 import { walkPortable } from '../content/portable-document';
+import { compilePreview } from '../content/document-preview';
+import { previewSource } from '../mdx/remark-document-previews';
 import { loadMaths } from '../mdx/maths';
 
 interface Ast {
   type: string;
+  lang?: string | null;
   value?: unknown;
   url?: string;
   identifier?: string;
@@ -42,12 +45,13 @@ export async function deepCheck(site: Site, contentDir: string): Promise<DeepChe
   const errors: string[] = [];
   const warnings: string[] = [];
   const references: Reference[] = [];
+  const previews: Array<{ node: Ast; location: string; route?: string }> = [];
   const renderedExamples = new Set<string>();
   const anchors = new Map<string, Set<string>>([...site.anchors].map(([route, ids]) => [route, new Set(ids)]));
   const incomplete = new Set<string>();
   const [remarkMaths] = await loadMaths();
   const processor = unified().use(remarkParse).use(remarkMdx).use(remarkGfm).use(remarkMaths!);
-  const knownComponents = new Set(['Callout', 'Steps', 'Step', 'Tabs', 'Tab', 'CodeGroup', 'Card', 'CardGrid', 'Theorem', 'Proof', 'Screenshot', 'SectionPreview']);
+  const knownComponents = new Set(['ModelColumns', 'ImageWipe', 'SectionCollection', 'SectionSwitch', 'SectionViews', 'SectionStory', 'SectionFilm', 'BenchmarkChart', 'Callout', 'Steps', 'Step', 'Tabs', 'Tab', 'CodeGroup', 'Card', 'CardGrid', 'Theorem', 'Proof', 'Screenshot', 'DocumentPreview', 'SectionPreview']);
 
   function addId(id: string, route: string | undefined, where: string): void {
     if (!route) return;
@@ -129,6 +133,7 @@ export async function deepCheck(site: Site, contentDir: string): Promise<DeepChe
         uncertain(location, route, 'MDX JavaScript is not evaluated');
       }
       if (node.type === 'mdxJsxFlowElement' || node.type === 'mdxJsxTextElement') {
+        if (node.name === 'DocumentPreview') previews.push({ node, location, route });
         const custom = node.name && /^[A-Z]/.test(node.name) && !knownComponents.has(node.name);
         if (custom) {
           uncertain(location, route, `custom component <${node.name}> is not evaluated`);
@@ -149,7 +154,7 @@ export async function deepCheck(site: Site, contentDir: string): Promise<DeepChe
             else uncertain(location, route, 'component id props are not guaranteed to produce HTML IDs');
           }
           if (attribute.name === 'href') references.push({ kind: 'href', value, where: location, route });
-          if (attribute.name === 'src' || attribute.name === 'poster') {
+          if (attribute.name === 'src' || attribute.name === 'poster' || (node.name === 'SectionFilm' && attribute.name === 'captions')) {
             references.push({ kind: node.name === 'Screenshot' ? 'asset' : 'url', value, where: location, route });
           }
           if (node.name === 'SectionPreview' && attribute.name === 'example') {
@@ -193,6 +198,20 @@ export async function deepCheck(site: Site, contentDir: string): Promise<DeepChe
     if (!renderedExamples.has(example.name)) addSection(example.section, example.sourceFile, undefined, [example.name]);
   }
 
+  for (const { node, location, route } of previews) {
+    try {
+      const { tree } = await compilePreview(previewSource(node), value => {
+        references.push({ kind: 'url', value, where: location, route });
+      });
+      function ids(node: Root | Root['children'][number]) {
+        if (node.type === 'element' && typeof node.properties.id === 'string') addId(node.properties.id, route, location);
+        if ('children' in node) node.children.forEach(ids);
+      }
+      ids(tree);
+    } catch (error) {
+      errors.push(location + ': ' + (error as Error).message);
+    }
+  }
   const redirects = new Map<string, string>();
   if (site.homeRedirect) redirects.set('/', site.homeRedirect);
   for (const guide of site.guides) {

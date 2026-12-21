@@ -5,7 +5,7 @@
 //! problem nobody should have to debug.
 //!
 //! The argument schema lives in `args`; dispatch and CLI reporting live here.
-//! See `specs/zel-cli-contract-2026-10-18.md` for the agreed command surface.
+//! See `docs/specs/zel-cli-contract-2026-10-18.md` for the agreed command surface.
 use zellij_core::process::CommandExt;
 use zellij_core::site::SiteInput;
 
@@ -23,6 +23,7 @@ mod delivery;
 mod development;
 mod development_package;
 mod doctor;
+mod document;
 mod eject;
 mod features;
 mod fly;
@@ -184,6 +185,8 @@ fn main() {
                 pdf: pdf.selected(),
             },
         ),
+        Command::Html(args) => document::compile(&args, Some(document::Format::Html)),
+        Command::Compile(args) => document::compile(&args, None),
         Command::Export { ref format } => match format {
             args::ExportFormat::Pdf(options) => pdf::standalone(options),
         },
@@ -922,9 +925,25 @@ fn list_presets(as_json: bool) -> zellij_core::Result<()> {
     let presets: Vec<_> = zellij_core::schema::section_presets().iter().map(|(name, p)| {
         json!({"name": name, "sectionType": p["sectionType"], "description": p["description"]})
     }).collect();
+    // Share the live markup vocabulary with the renderer. Keep "presets"
+    // stable for callers that generate editable YAML from snapshots.
+    let markdown = zellij_core::schema::markdown_presets();
     if as_json {
-        return print_json(&json!({"presets": presets}));
+        return print_json(&json!({"presets": presets, "markdownPresets": markdown}));
     }
+    zellij_core::reportln!("Markdown / MDX — inherit a preset, add content and close with :::");
+    for preset in markdown {
+        let opening = preset["opening"]
+            .as_str()
+            .or_else(|| preset["name"].as_str())
+            .unwrap();
+        zellij_core::reportln!(
+            "::: {:<22} {}",
+            opening,
+            preset["description"].as_str().unwrap()
+        );
+    }
+    zellij_core::reportln!("\nEditable YAML compositions");
     for preset in presets {
         zellij_core::reportln!(
             "{:<18} {}",

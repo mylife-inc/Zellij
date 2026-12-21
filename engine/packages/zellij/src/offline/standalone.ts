@@ -12,6 +12,7 @@ import { syncAssets } from '../cli/sync-assets';
 import { writeSearchIndex } from '../cli/write-search-index';
 import { check, type JsonCheckReport } from '../cli/check';
 import { exportOffline } from './export';
+import { compileDocument } from './document';
 import { assetHref } from '../content/asset-href';
 import { validateOfflineRoutes, validateHttpRoutes } from './validate-routes';
 
@@ -22,16 +23,19 @@ async function main() {
   const request = JSON.parse(await readFile(process.argv[2]!, 'utf8'));
   const { content, output, features, noCheck, operation = 'build', target = 'file' } = request;
   if (!['file', 'static'].includes(target)) throw new Error('Unknown renderer target');
-  if (!['build', 'check'].includes(operation)) throw new Error('Unknown renderer operation');
+  if (!['build', 'check', 'document'].includes(operation)) throw new Error('Unknown renderer operation');
   if (typeof content !== 'string' || !path.isAbsolute(content)) throw new Error('Expected absolute content path');
   if (operation === 'build' && (typeof output !== 'string' || !path.isAbsolute(output))) throw new Error('Expected absolute output path');
   if (!Array.isArray(features) || features.some(f => !['maths', 'diagrams'].includes(f))) throw new Error('Invalid feature selection');
   // All writes stay in the CLI-owned temporary work directory and staged output.
   const appRoot = process.cwd();
   await writeFile(path.join(appRoot, 'package.json'), JSON.stringify({ zellij: { features } }));
-  await writeFile(path.join(appRoot, 'zellij.config.yaml'), JSON.stringify({ version: 1, content }));
   process.env.ZELLIJ_MATHS = String(features.includes('maths'));
   process.env.NEXT_PUBLIC_ZELLIJ_DIAGRAMS = String(features.includes('diagrams'));
+  if (operation === 'document') {
+    return compileDocument(content, request.format, appRoot, path.dirname(fileURLToPath(import.meta.url)));
+  }
+  await writeFile(path.join(appRoot, 'zellij.config.yaml'), JSON.stringify({ version: 1, content }));
   if (operation === 'check') {
     if (typeof request.deep !== 'boolean' || typeof request.strict !== 'boolean') throw new Error('Invalid validation options');
     let report: JsonCheckReport | undefined;

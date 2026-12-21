@@ -32,6 +32,27 @@ const PALETTE_KEYS = [
   'invertedFg',
 ] as const;
 
+describe('guide sidebar', () => {
+  it('keeps the unstyled default and validates every named style', () => {
+    expect(configFor('paper').sidebarStyle).toBe('plain');
+    for (const sidebarStyle of ['plain', 'panel', 'tinted', 'contrast']) {
+      expect(siteConfigSchema.parse({ name: 'Example', sidebarStyle }).sidebarStyle).toBe(sidebarStyle);
+    }
+    for (const sidebarStyle of ['none', { light: '#fff000' }, { light: '#fff000', dark: '#000000;' }]) {
+      expect(siteConfigSchema.safeParse({ name: 'Example', sidebarStyle }).success).toBe(false);
+    }
+  });
+
+  it.each([false, true])('picks contrasting sidebar text for light, dark and system modes (switcher %s)', themeSwitcher => {
+    const css = emitThemeCss(siteConfigSchema.parse({
+      name: 'Example', nav: { themeSwitcher },
+      sidebarStyle: { light: '#E1F1EE', dark: '#143F46' },
+    }));
+    expect(css).toContain('--zellij-sidebar-bg: #E1F1EE;--zellij-sidebar-ink: #000;');
+    expect(css.match(/--zellij-sidebar-bg: #143F46;--zellij-sidebar-ink: #fff;/g)).toHaveLength(2);
+  });
+});
+
 describe('theme inventory', () => {
   it('defines tokens for every declared theme name', () => {
     for (const name of THEME_NAMES) {

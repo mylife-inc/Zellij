@@ -4,7 +4,8 @@ use std::fs;
 use zellij_docs::{BuildOptions, adapt_hosted, build, check};
 
 fn fixture(root: &Utf8Path) -> Utf8PathBuf {
-    let input = Utf8Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../scripts/fixtures/book");
+    let input =
+        Utf8Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../engine/scripts/fixtures/book");
     let source = root.join("book");
     for entry in walkdir::WalkDir::new(&input) {
         let entry = entry.unwrap();

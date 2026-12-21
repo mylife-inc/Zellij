@@ -10,25 +10,25 @@ on:
     paths:
       - .gitattributes
       - .github/workflows/pdf-wasm-probe.yml
-      - scripts/pdf-wasm/**
-      - scripts/check-cached-pdf.mjs
-      - scripts/check-published-cached-pdf.mjs
-      - scripts/verify-pdf-release*
-      - scripts/build-standalone-engine.mjs
-      - scripts/package-standalone-engine.mjs
-      - scripts/standalone-runtime.json
+      - engine/scripts/pdf-wasm/**
+      - engine/scripts/check-cached-pdf.mjs
+      - engine/scripts/check-published-cached-pdf.mjs
+      - engine/scripts/verify-pdf-release*
+      - engine/scripts/build-standalone-engine.mjs
+      - engine/scripts/package-standalone-engine.mjs
+      - engine/scripts/standalone-runtime.json
       - cli/Cargo.toml
       - cli/Cargo.lock
       - cli/vendor/biblatex/**
       - cli/vendor/hayagriva/**
       - cli/crates/zellij-docs/src/bibliography.rs
       - cli/crates/zellij-docs/src/bibliography/**
-      - scripts/fixtures/bibliography/**
-      - scripts/fixtures/bibtex.mjs
-      - scripts/check-csl-pdf.mjs
-      - scripts/fixtures/book-fonts.mjs
-      - scripts/check-font-pdf.mjs
-      - scripts/fonts/**
+      - engine/scripts/fixtures/bibliography/**
+      - engine/scripts/fixtures/bibtex.mjs
+      - engine/scripts/check-csl-pdf.mjs
+      - engine/scripts/fixtures/book-fonts.mjs
+      - engine/scripts/check-font-pdf.mjs
+      - engine/scripts/fonts/**
       - cli/crates/zellij-core/src/fonts.rs
       - cli/crates/zellij-core/src/book.rs
       - cli/crates/zellij-core/src/pdf.rs
@@ -37,8 +37,8 @@ on:
       - cli/crates/zellij-docs/src/print_language.rs
       - cli/crates/zellij-docs/examples/support/**
       - cli/crates/zellij-cli/src/font_package.rs
-      - scripts/fixtures/csl.mjs
-      - scripts/fixtures/csl/**
+      - engine/scripts/fixtures/csl.mjs
+      - engine/scripts/fixtures/csl/**
       - cli/crates/zellij-docs/assets/csl*
       - cli/crates/zellij-docs/examples/pdf_probe_inputs.rs
       - cli/crates/zellij-core/src/process.rs
@@ -58,10 +58,10 @@ on:
       - cli/crates/zellij-cli/src/user_home.rs
       - cli/crates/zellij-docs/src/pdf.rs
       - cli/crates/zellij-docs/assets/book*.tex
-      - scripts/fixtures/long-book.mjs
-      - scripts/fixtures/pdf-book/**
-      - scripts/fixtures/install-cached-renderer.mjs
-      - scripts/fixtures/build-cached-engine.mjs
+      - engine/scripts/fixtures/long-book.mjs
+      - engine/scripts/fixtures/pdf-book/**
+      - engine/scripts/fixtures/install-cached-renderer.mjs
+      - engine/scripts/fixtures/build-cached-engine.mjs
 permissions:
   contents: read
 jobs:
@@ -75,18 +75,18 @@ jobs:
         with:
           node-version: 24.22.3
           cache: npm
-      - run: node --test scripts/verify-pdf-release.test.mjs
+      - run: node --test engine/scripts/verify-pdf-release.test.mjs
       - run: npm ci
       - name: Compile the real renderer used by the installed PDF path
         env:
           NODE_OPTIONS: --max-old-space-size=4096
         run: |
           npm run build --workspace @shebka/zellij
-          node scripts/build-standalone-engine.mjs
+          node engine/scripts/build-standalone-engine.mjs
       - uses: actions/upload-artifact@v7
         with:
           name: pdf-standalone-engine
-          path: dist/standalone-engine/
+          path: engine/dist/standalone-engine/
           if-no-files-found: error
           retention-days: 7
 
@@ -103,11 +103,11 @@ jobs:
       matrix:
         runner: [ubuntu-latest, ubuntu-24.04-arm, macos-15-intel, macos-latest, windows-latest, windows-11-arm]
     env:
-      ZEL_PDF_PROBE_BUNDLE: ${{ github.workspace }}/test-results/pdf-wasm-bundle
-      ZEL_PDF_FORMAT_INPUTS: ${{ github.workspace }}/test-results/pdf-format-inputs
-      ZEL_PDF_FONT_INPUTS: ${{ github.workspace }}/test-results/pdf-font-inputs
-      ZELLIJ_FONT_TEST_ROOT: ${{ github.workspace }}/test-results/book-font-assets
-      ZELLIJ_FONT_PACKAGES: ${{ github.workspace }}/test-results/font-packages
+      ZEL_PDF_PROBE_BUNDLE: ${{ github.workspace }}/engine/test-results/pdf-wasm-bundle
+      ZEL_PDF_FORMAT_INPUTS: ${{ github.workspace }}/engine/test-results/pdf-format-inputs
+      ZEL_PDF_FONT_INPUTS: ${{ github.workspace }}/engine/test-results/pdf-font-inputs
+      ZELLIJ_FONT_TEST_ROOT: ${{ github.workspace }}/engine/test-results/book-font-assets
+      ZELLIJ_FONT_PACKAGES: ${{ github.workspace }}/engine/test-results/font-packages
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -130,102 +130,102 @@ jobs:
         working-directory: cli
       - run: cargo build --locked -p zellij-cli --example pdf_cache
         working-directory: cli
-      - run: node --test scripts/pdf-wasm/download.test.mjs
+      - run: node --test engine/scripts/pdf-wasm/download.test.mjs
       - name: Prepare unchanged original resources from their pinned archives
         shell: bash
-        run: python scripts/pdf-wasm/originals.py "$RUNNER_TEMP/pdf-format-sources" test-results/pdf-originals
+        run: python engine/scripts/pdf-wasm/originals.py "$RUNNER_TEMP/pdf-format-sources" engine/test-results/pdf-originals
       - name: Fetch the pinned feasibility inputs (not release assets)
         shell: bash
-        run: node scripts/pdf-wasm/download.mjs "$ZEL_PDF_PROBE_BUNDLE" test-results/pdf-originals
-      - run: node --test scripts/pdf-wasm/probe.test.mjs
-      - run: node --test scripts/pdf-wasm/originals.test.mjs
+        run: node engine/scripts/pdf-wasm/download.mjs "$ZEL_PDF_PROBE_BUNDLE" engine/test-results/pdf-originals
+      - run: node --test engine/scripts/pdf-wasm/probe.test.mjs
+      - run: node --test engine/scripts/pdf-wasm/originals.test.mjs
       - name: Prepare the original format sources and notices
         shell: bash
         run: |
-          python scripts/pdf-wasm/format_sources.py fetch "$RUNNER_TEMP/pdf-format-sources"
-          python scripts/pdf-wasm/format_sources.py prepare "$RUNNER_TEMP/pdf-format-sources" "$ZEL_PDF_FORMAT_INPUTS"
+          python engine/scripts/pdf-wasm/format_sources.py fetch "$RUNNER_TEMP/pdf-format-sources"
+          python engine/scripts/pdf-wasm/format_sources.py prepare "$RUNNER_TEMP/pdf-format-sources" "$ZEL_PDF_FORMAT_INPUTS"
       - name: Rebuild INITEX twice without the old format or generated metadata
         shell: bash
-        run: node scripts/pdf-wasm/format.mjs "$ZEL_PDF_PROBE_BUNDLE" "$ZEL_PDF_FORMAT_INPUTS" test-results/pdf-format
-      - run: node --test scripts/pdf-wasm/format.test.mjs
+        run: node engine/scripts/pdf-wasm/format.mjs "$ZEL_PDF_PROBE_BUNDLE" "$ZEL_PDF_FORMAT_INPUTS" engine/test-results/pdf-format
+      - run: node --test engine/scripts/pdf-wasm/format.test.mjs
       - name: Prepare the original font generator, Unicode data and selected fonts
         shell: bash
         run: |
-          python scripts/pdf-wasm/font_sources.py fetch "$RUNNER_TEMP/pdf-format-sources"
-          python scripts/pdf-wasm/font_sources.py prepare "$RUNNER_TEMP/pdf-format-sources" "$ZEL_PDF_FONT_INPUTS"
+          python engine/scripts/pdf-wasm/font_sources.py fetch "$RUNNER_TEMP/pdf-format-sources"
+          python engine/scripts/pdf-wasm/font_sources.py prepare "$RUNNER_TEMP/pdf-format-sources" "$ZEL_PDF_FONT_INPUTS"
       - name: Build compact font metadata twice using only the verified Wasm engine
         shell: bash
-        run: node scripts/pdf-wasm/fonts.mjs "$ZEL_PDF_PROBE_BUNDLE" "$ZEL_PDF_FONT_INPUTS" test-results/pdf-font-metadata
-      - run: node --test scripts/pdf-wasm/fonts.test.mjs
+        run: node engine/scripts/pdf-wasm/fonts.mjs "$ZEL_PDF_PROBE_BUNDLE" "$ZEL_PDF_FONT_INPUTS" engine/test-results/pdf-font-metadata
+      - run: node --test engine/scripts/pdf-wasm/fonts.test.mjs
       - name: Assemble the experimental resource archive without upstream generated data
         shell: bash
-        run: python scripts/pdf-wasm/compact.py "$ZEL_PDF_PROBE_BUNDLE" test-results/pdf-format test-results/pdf-font-metadata test-results/pdf-compact
-      - run: node --test scripts/pdf-wasm/compact.test.mjs
+        run: python engine/scripts/pdf-wasm/compact.py "$ZEL_PDF_PROBE_BUNDLE" engine/test-results/pdf-format engine/test-results/pdf-font-metadata engine/test-results/pdf-compact
+      - run: node --test engine/scripts/pdf-wasm/compact.test.mjs
         env:
-          ZEL_PDF_COMPACT_PACKAGE: test-results/pdf-compact/package
-          ZEL_PDF_REBUILT_FORMAT: test-results/pdf-format/zellij-lualatex.fmt
-          ZEL_PDF_FONT_METADATA: test-results/pdf-font-metadata
+          ZEL_PDF_COMPACT_PACKAGE: engine/test-results/pdf-compact/package
+          ZEL_PDF_REBUILT_FORMAT: engine/test-results/pdf-format/zellij-lualatex.fmt
+          ZEL_PDF_FONT_METADATA: engine/test-results/pdf-font-metadata
       - name: Qualify process cancellation, parent shutdown, crashes and preservation
-        run: node --test scripts/pdf-wasm/process.test.mjs
+        run: node --test engine/scripts/pdf-wasm/process.test.mjs
         env:
-          ZEL_PDF_COMPACT_PACKAGE: test-results/pdf-compact/package
+          ZEL_PDF_COMPACT_PACKAGE: engine/test-results/pdf-compact/package
       - name: Exercise the Rust owner with the real compiler and malformed protocol/artifacts
-        run: node --test scripts/pdf-wasm/rust-process.test.mjs
+        run: node --test engine/scripts/pdf-wasm/rust-process.test.mjs
         env:
-          ZEL_PDF_COMPACT_PACKAGE: test-results/pdf-compact/package
+          ZEL_PDF_COMPACT_PACKAGE: engine/test-results/pdf-compact/package
       - name: Bind the versioned qualification package to exact original sources and notices
         shell: bash
         run: |
-          python scripts/pdf-wasm/sources.py fetch "$RUNNER_TEMP/pdf-format-sources"
-          python scripts/pdf-wasm/distribution.py "$RUNNER_TEMP/pdf-format-sources" test-results/pdf-toolchain-distribution
+          python engine/scripts/pdf-wasm/sources.py fetch "$RUNNER_TEMP/pdf-format-sources"
+          python engine/scripts/pdf-wasm/distribution.py "$RUNNER_TEMP/pdf-format-sources" engine/test-results/pdf-toolchain-distribution
           version=$(python -c "import tomllib; print(tomllib.load(open('cli/Cargo.toml', 'rb'))['workspace']['package']['version'])")
-          python scripts/pdf-wasm/toolchain.py test-results/pdf-compact/package test-results/pdf-toolchain-distribution test-results/pdf-toolchain --version "$version"
-          python scripts/pdf-wasm/release.py "$RUNNER_TEMP/pdf-format-sources" test-results/pdf-compact/package test-results/pdf-release --version "$version"
+          python engine/scripts/pdf-wasm/toolchain.py engine/test-results/pdf-compact/package engine/test-results/pdf-toolchain-distribution engine/test-results/pdf-toolchain --version "$version"
+          python engine/scripts/pdf-wasm/release.py "$RUNNER_TEMP/pdf-format-sources" engine/test-results/pdf-compact/package engine/test-results/pdf-release --version "$version"
       - name: Download, verify, cache and run the real package with an empty system PATH
-        run: node --test scripts/pdf-wasm/cache.test.mjs
+        run: node --test engine/scripts/pdf-wasm/cache.test.mjs
       - name: Exercise installed CLI PDF commands and offline watched previews
-        run: node --test scripts/pdf-wasm/installed.test.mjs
+        run: node --test engine/scripts/pdf-wasm/installed.test.mjs
       - uses: actions/download-artifact@v8
         with:
           name: pdf-standalone-engine
-          path: dist/standalone-engine
+          path: engine/dist/standalone-engine
       - name: Package the real private Node and website renderer
-        run: node scripts/package-standalone-engine.mjs
+        run: node engine/scripts/package-standalone-engine.mjs
       - name: Reproduce immutable original book-font packs
-        run: python scripts/fonts/package.py --sources test-results/font-originals --out test-results/font-packages --assets test-results/book-font-assets
+        run: python engine/scripts/fonts/package.py --sources engine/test-results/font-originals --out engine/test-results/font-packages --assets engine/test-results/book-font-assets
       - name: Verify the real compiler/source pair and offline PDF and rich builds
-        run: node scripts/check-cached-pdf.mjs
+        run: node engine/scripts/check-cached-pdf.mjs
       - name: Install maintainer PDF comparison tools
         if: matrix.runner == 'ubuntu-latest'
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils qpdf
-      - run: node scripts/pdf-wasm/check.mjs
+      - run: node engine/scripts/pdf-wasm/check.mjs
         env:
           ZEL_PDF_PROBE_BASELINE: ${{ matrix.runner == 'ubuntu-latest' && '1' || '' }}
-          ZEL_PDF_PROBE_BUNDLE: ${{ github.workspace }}/test-results/pdf-compact/package
+          ZEL_PDF_PROBE_BUNDLE: ${{ github.workspace }}/engine/test-results/pdf-compact/package
           ZEL_PDF_RUST_SUPERVISOR: '1'
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: pdf-wasm-probe-${{ matrix.runner }}
-          path: test-results/pdf-wasm
+          path: engine/test-results/pdf-wasm
           if-no-files-found: warn
           retention-days: 14
       - uses: actions/upload-artifact@v7
         with:
           name: pdf-format-receipts-${{ matrix.runner }}
           path: |
-            test-results/pdf-format/verification.json
-            test-results/pdf-format-inputs/verification.json
-            test-results/pdf-font-inputs/verification.json
-            test-results/pdf-font-metadata/verification.json
-            test-results/pdf-compact/verification.json
-            test-results/pdf-originals/verification.json
-            test-results/pdf-toolchain/verification.json
-            test-results/pdf-cache/verification.json
-            test-results/pdf-installed/verification.json
-            test-results/pdf-release/verification.json
-            test-results/pdf-release/toolchain/verification.json
-            test-results/pdf-real-packages/verification.json
+            engine/test-results/pdf-format/verification.json
+            engine/test-results/pdf-format-inputs/verification.json
+            engine/test-results/pdf-font-inputs/verification.json
+            engine/test-results/pdf-font-metadata/verification.json
+            engine/test-results/pdf-compact/verification.json
+            engine/test-results/pdf-originals/verification.json
+            engine/test-results/pdf-toolchain/verification.json
+            engine/test-results/pdf-cache/verification.json
+            engine/test-results/pdf-installed/verification.json
+            engine/test-results/pdf-release/verification.json
+            engine/test-results/pdf-release/toolchain/verification.json
+            engine/test-results/pdf-real-packages/verification.json
           if-no-files-found: error
           retention-days: 14
       - name: Retain the exact paired assets for a gated release caller
@@ -233,7 +233,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: pdf-release-assets
-          path: test-results/pdf-release/artifacts/*
+          path: engine/test-results/pdf-release/artifacts/*
           if-no-files-found: error
           retention-days: 7
       # Ordinary PR checks publish receipts only. The release caller additionally
@@ -249,47 +249,47 @@ jobs:
         with:
           python-version: '3.13'
       - name: Check source-verifier failure cases
-        run: python -m unittest discover -s scripts/pdf-wasm -p 'test_*.py' -v
+        run: python -m unittest discover -s engine/scripts/pdf-wasm -p 'test_*.py' -v
       - name: Download pinned source inputs (maintainer only)
-        run: python scripts/pdf-wasm/sources.py fetch "${{ runner.temp }}/pdf-source-cache"
+        run: python engine/scripts/pdf-wasm/sources.py fetch "${{ runner.temp }}/pdf-source-cache"
       - name: Verify original package bytes and collect notices
-        run: python scripts/pdf-wasm/sources.py verify "${{ runner.temp }}/pdf-source-cache" test-results/pdf-source-verification
+        run: python engine/scripts/pdf-wasm/sources.py verify "${{ runner.temp }}/pdf-source-cache" engine/test-results/pdf-source-verification
       - name: Complete the original format and font source cache
         run: |
-          python scripts/pdf-wasm/format_sources.py fetch "${{ runner.temp }}/pdf-source-cache"
-          python scripts/pdf-wasm/font_sources.py fetch "${{ runner.temp }}/pdf-source-cache"
+          python engine/scripts/pdf-wasm/format_sources.py fetch "${{ runner.temp }}/pdf-source-cache"
+          python engine/scripts/pdf-wasm/font_sources.py fetch "${{ runner.temp }}/pdf-source-cache"
       - name: Package original notices and self-contained sources (private qualification only)
-        run: python scripts/pdf-wasm/distribution.py "${{ runner.temp }}/pdf-source-cache" test-results/pdf-source-distribution
+        run: python engine/scripts/pdf-wasm/distribution.py "${{ runner.temp }}/pdf-source-cache" engine/test-results/pdf-source-distribution
       - name: Independently build reviewed matching sources
         run: |
           version=$(python -c "import tomllib; print(tomllib.load(open('cli/Cargo.toml', 'rb'))['workspace']['package']['version'])")
-          python scripts/pdf-wasm/distribution.py "${{ runner.temp }}/pdf-source-cache" test-results/pdf-reviewed-source-distribution --version "$version"
+          python engine/scripts/pdf-wasm/distribution.py "${{ runner.temp }}/pdf-source-cache" engine/test-results/pdf-reviewed-source-distribution --version "$version"
       - name: Replay source checks using only the packaged programs and upstream files
         env:
           PYTHONDONTWRITEBYTECODE: '1'
         run: |
-          root="$PWD/test-results/pdf-reviewed-source-distribution/sources"
-          python "$root/scripts/pdf-wasm/sources.py" verify "$root/upstream" test-results/pdf-distribution-replay/runtime
-          python "$root/scripts/pdf-wasm/format_sources.py" prepare "$root/upstream" test-results/pdf-distribution-replay/format-inputs
-          python "$root/scripts/pdf-wasm/font_sources.py" prepare "$root/upstream" test-results/pdf-distribution-replay/font-inputs
-          python "$root/scripts/pdf-wasm/review.py" "$root/upstream" test-results/pdf-distribution-replay/review-inputs.json
-          python -c "import json; from pathlib import Path; root=Path('$root'); assert json.loads((root/'scripts/pdf-wasm/distribution-review.json').read_text())['inputs'] == json.loads(Path('test-results/pdf-distribution-replay/review-inputs.json').read_text())"
+          root="$PWD/engine/test-results/pdf-reviewed-source-distribution/sources"
+          python "$root/scripts/pdf-wasm/sources.py" verify "$root/upstream" engine/test-results/pdf-distribution-replay/runtime
+          python "$root/scripts/pdf-wasm/format_sources.py" prepare "$root/upstream" engine/test-results/pdf-distribution-replay/format-inputs
+          python "$root/scripts/pdf-wasm/font_sources.py" prepare "$root/upstream" engine/test-results/pdf-distribution-replay/font-inputs
+          python "$root/scripts/pdf-wasm/review.py" "$root/upstream" engine/test-results/pdf-distribution-replay/review-inputs.json
+          python -c "import json; from pathlib import Path; root=Path('$root'); assert json.loads((root/'scripts/pdf-wasm/distribution-review.json').read_text())['inputs'] == json.loads(Path('engine/test-results/pdf-distribution-replay/review-inputs.json').read_text())"
       - uses: actions/upload-artifact@v7
         with:
           name: pdf-source-correspondence
-          path: test-results/pdf-source-verification/verification.json
+          path: engine/test-results/pdf-source-verification/verification.json
           if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@v7
         with:
           name: pdf-distribution-receipt
-          path: test-results/pdf-source-distribution/verification.json
+          path: engine/test-results/pdf-source-distribution/verification.json
           if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@v7
         with:
           name: pdf-reviewed-distribution-receipt
-          path: test-results/pdf-reviewed-source-distribution/verification.json
+          path: engine/test-results/pdf-reviewed-source-distribution/verification.json
           if-no-files-found: error
           retention-days: 14
       # Keep source archives, notices and engine/data binaries out of PR artifacts.
@@ -307,19 +307,19 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           pattern: pdf-format-receipts-*
-          path: test-results/pdf-package-receipts
+          path: engine/test-results/pdf-package-receipts
       - uses: actions/download-artifact@v8
         with:
           name: pdf-distribution-receipt
-          path: test-results/pdf-package-source-receipt
+          path: engine/test-results/pdf-package-source-receipt
       - uses: actions/download-artifact@v8
         with:
           name: pdf-reviewed-distribution-receipt
-          path: test-results/pdf-reviewed-package-source-receipt
-      - run: node scripts/pdf-wasm/receipts.mjs
+          path: engine/test-results/pdf-reviewed-package-source-receipt
+      - run: node engine/scripts/pdf-wasm/receipts.mjs
       - uses: actions/upload-artifact@v7
         with:
           name: pdf-package-parity
-          path: test-results/pdf-package-parity.json
+          path: engine/test-results/pdf-package-parity.json
           if-no-files-found: error
           retention-days: 14

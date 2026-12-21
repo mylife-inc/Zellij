@@ -93,6 +93,28 @@ function overrideVars(overrides: SiteConfig['overrides']): string[] {
   return vars;
 }
 
+// Choose the higher-contrast ink by relative luminance. Keep the two colours
+// on the root so switching themes never changes an explicit sidebar palette.
+function sidebarCss(style: SiteConfig['sidebarStyle']): string {
+  if (typeof style !== 'object') return '';
+  const pair = (hex: string) => {
+    if (!/^#[0-9a-fA-F]{6}$/.test(hex)) throw new Error('Invalid sidebar colour');
+    const linear = (i: number) => {
+      const v = parseInt(hex.slice(i, i + 2), 16) / 255;
+      return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    };
+    const luminance = 0.2126 * linear(1) + 0.7152 * linear(3) + 0.0722 * linear(5);
+    const ink = (luminance + 0.05) ** 2 >= 1.05 * 0.05 ? '#000' : '#fff';
+    return `--zellij-sidebar-bg: ${hex};--zellij-sidebar-ink: ${ink};`;
+  };
+  const dark = pair(style.dark);
+  return [
+    `:root{${pair(style.light)}}`,
+    `:root[data-zellij-mode="dark"]{${dark}}`,
+    `@media (prefers-color-scheme: dark){:root[data-zellij-mode="system"]{${dark}}}`,
+  ].join('');
+}
+
 /**
  * Builds the stylesheet for the active theme only, so a site ships one theme's
  * tokens rather than the entire inventory. Dark values are emitted for both the explicit
@@ -105,12 +127,14 @@ export function emitThemeCss(config: SiteConfig): string {
   const root = [...structuralVars(theme), ...paletteVars(theme.light), ...overrides];
   const dark = [...paletteVars(theme.dark), ...overrides];
 
-  if (config.nav.themeSwitcher) return emitAllThemes(config);
+  const sidebar = sidebarCss(config.sidebarStyle);
+  if (config.nav.themeSwitcher) return sidebar + emitAllThemes(config);
 
   // Selectors are deliberately doubled (`:root:root`) to raise specificity above
   // the fallback tokens in zellij.css. That keeps this correct no matter which
   // order Next emits the stylesheet link and this inline <style>.
   return [
+    sidebar,
     `:root:root{${root.join('')}}`,
     `:root[data-zellij-mode="dark"]{${dark.join('')}}`,
     `@media (prefers-color-scheme: dark){:root[data-zellij-mode="system"]{${dark.join('')}}}`,

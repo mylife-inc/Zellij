@@ -5,7 +5,8 @@ dist/
 *.tsbuildinfo
 
 # Zellij copies content assets here during the sync step (see spec §13.4)
-examples/*/public/_zellij/
+docs/examples/*/public/_zellij/
+docs/zellij-docs/public/_zellij/
 
 .DS_Store
 *.log
@@ -19,9 +20,9 @@ playwright-report/
 engine/packages/zellij/dist/
 # PayOS guide pages are converted from MkDocs sources by scripts/convert-docs.mjs.
 # The sidebars and the hand-written index are not, so they stay tracked.
-examples/payos/content/01-guide/*.mdx
-!examples/payos/content/01-guide/index.mdx
-examples/payos/content/02-using-payos/*.mdx
+docs/examples/payos/content/01-guide/*.mdx
+!docs/examples/payos/content/01-guide/index.mdx
+docs/examples/payos/content/02-using-payos/*.mdx
 
 # Rust build output
 cli/target/
@@ -35,8 +36,8 @@ cli/target/
 cli/target-gnu/
 cli/.cargo-gnu/
 
-# Local production snapshots retained before hosting migrations.
-/backups/
+# Local backups, migration snapshots, workspace reports and analysis caches.
+/engine/.local/
 
 # Local graphify knowledge maps and extraction caches.
 /graphify-out/
@@ -44,3 +45,9 @@ cli/.cargo-gnu/
 
 # Maintainer Python source-inventory checks.
 __pycache__/
+
+# Local documentation previews and unpublished chapter material.
+/docs/zellij-docs/site/
+/docs/zellij-docs/.build/
+/docs/zellij-docs/content/**/local-only/
+/docs/zellij-docs/content/menu.local.yaml

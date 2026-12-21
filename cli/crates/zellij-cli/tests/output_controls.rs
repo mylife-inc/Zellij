@@ -22,6 +22,27 @@ fn text(bytes: &[u8]) -> String {
 fn ok(output: &Output) {
     assert!(output.status.success(), "{}", text(&output.stderr));
 }
+#[test]
+fn preset_listing_tolerates_a_reader_that_already_exited() {
+    use std::process::Stdio;
+    let temp = tempfile::tempdir().unwrap();
+    let mut reader = command(temp.path())
+        .arg("--version")
+        .stdin(Stdio::piped())
+        .stdout(Stdio::null())
+        .spawn()
+        .unwrap();
+    let writer = reader.stdin.take().unwrap();
+    assert!(reader.wait().unwrap().success());
+    let output = command(temp.path())
+        .arg("presets")
+        .stdout(writer)
+        .output()
+        .unwrap();
+    ok(&output);
+    assert!(output.stderr.is_empty(), "{}", text(&output.stderr));
+}
+
 fn site(root: &Path) {
     fs::create_dir_all(root.join("docs/zellij/content")).unwrap();
     fs::write(

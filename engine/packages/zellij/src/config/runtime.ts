@@ -75,7 +75,7 @@ export async function createContentSource(
   if (layout === 'legacy') {
     warn(
       `${contentDir} uses the legacy marketing/ layout. It still builds, but the layout is ` +
-        `deprecated — see specs/zellij-content-model-design.md §12 for the migration.`,
+        `deprecated — see docs/specs/zellij-content-model-design.md §12 for the migration.`,
     );
     return {
       source: new LegacyContentSource({ contentDir, configFile, basePath, siteUrl: overrides.siteUrl, onWarning: warn }),

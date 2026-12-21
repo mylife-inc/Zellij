@@ -24,6 +24,8 @@ export const THEME_NAMES = [
   'iris',
   'meridian',
   'kie',
+  'lagoon',
+  'folio',
 ] as const;
 
 export const themeNameSchema = z.enum(THEME_NAMES);
@@ -187,6 +189,8 @@ export const overridesSchema = z
   })
   .strip();
 
+const sidebarColor = z.string().regex(/^#[0-9a-fA-F]{6}$/).length(7);
+
 /**
  * `site.yaml` — the content root's own identity (design §4).
  *
@@ -204,6 +208,10 @@ export const siteConfigSchema = z.object({
   brand: brandSchema.prefault({}),
 
   theme: themeNameSchema.default('paper'),
+  sidebarStyle: z.union([
+    z.enum(['plain', 'panel', 'tinted', 'contrast']),
+    z.object({ light: sidebarColor, dark: sidebarColor }).strict(),
+  ]).default('plain'),
   mode: z.enum(['light', 'dark', 'system']).default('system'),
   motion: motionPresetSchema.default('subtle'),
   overrides: overridesSchema.default({}),

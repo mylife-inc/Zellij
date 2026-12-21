@@ -35,42 +35,42 @@ jobs:
         with:
           node-version: 24
       - name: Check exact-scope deletion safeguards
-        run: node --test scripts/retire-release-images.test.mjs scripts/review-release-retention.test.mjs scripts/retire-reviewed-distributions.test.mjs
+        run: node --test engine/scripts/retire-release-images.test.mjs engine/scripts/review-release-retention.test.mjs engine/scripts/retire-reviewed-distributions.test.mjs
       - name: Check native release deletion safeguards without networking
-        run: python3 scripts/retire-native-releases.test.py specs/evidence/zellij-rc15-native-retirement-plan-2026-11-20.json
+        run: python3 engine/scripts/retire-native-releases.test.py docs/specs/evidence/zellij-rc15-native-retirement-plan-2026-11-20.json
       - name: Test rc.21 scope and resumption guards
-        run: node --test scripts/retire-rc21-assets.test.mjs
+        run: node --test engine/scripts/retire-rc21-assets.test.mjs
       - name: Check committed rc.21 plan without deleting
         if: inputs.mode == 'rc21-preflight' || inputs.mode == 'rc21-verify'
         env:
           GH_TOKEN: ${{ github.token }}
           RETENTION_MODE: ${{ inputs.mode }}
         run: |
-          plan=specs/evidence/zellij-rc21-execution-plan-2026-11-29.json
+          plan=docs/specs/evidence/zellij-rc21-execution-plan-2026-11-29.json
           RETIRE_PLAN_SHA256="$(sha256sum "$plan" | cut -d ' ' -f1)"
           export RETIRE_PLAN_SHA256
           mode=preflight
           if [ "$RETENTION_MODE" = rc21-verify ]; then mode=verify; fi
-          node scripts/retire-rc21-assets.mjs "$mode" "$plan" "$RUNNER_TEMP/rc21-check.json"
+          node engine/scripts/retire-rc21-assets.mjs "$mode" "$plan" "$RUNNER_TEMP/rc21-check.json"
       - name: List exact Zellij release and image version identities
         env:
           GH_TOKEN: ${{ github.token }}
-        run: node scripts/inspect-release-inventory.mjs "$RUNNER_TEMP/retirement-inventory.json"
+        run: node engine/scripts/inspect-release-inventory.mjs "$RUNNER_TEMP/retirement-inventory.json"
       - name: Review exact superseded releases and manifest dependencies without deleting
         if: inputs.mode == 'review'
-        run: node scripts/review-release-retention.mjs "$RUNNER_TEMP/retirement-inventory.json" "$RUNNER_TEMP/retention-review.json"
+        run: node engine/scripts/review-release-retention.mjs "$RUNNER_TEMP/retirement-inventory.json" "$RUNNER_TEMP/retention-review.json"
       - name: Check the execution plan without deleting
         if: inputs.mode == 'review' || inputs.mode == 'verify-retained'
         env:
           GH_TOKEN: ${{ github.token }}
           RETENTION_MODE: ${{ inputs.mode }}
         run: |
-          plan=specs/evidence/zellij-rc16-rc18-execution-plan-2026-11-26.json
+          plan=docs/specs/evidence/zellij-rc16-rc18-execution-plan-2026-11-26.json
           RETIRE_PLAN_SHA256="$(sha256sum "$plan" | cut -d ' ' -f1)"
           export RETIRE_PLAN_SHA256
           mode=preflight
           if [ "$RETENTION_MODE" = verify-retained ]; then mode=verify; fi
-          node scripts/retire-reviewed-distributions.mjs "$mode" "$plan" "$RUNNER_TEMP/retention-check.json"
+          node engine/scripts/retire-reviewed-distributions.mjs "$mode" "$plan" "$RUNNER_TEMP/retention-check.json"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -100,12 +100,12 @@ jobs:
         with:
           node-version: 24
       - name: Check exact-scope deletion safeguards
-        run: node --test scripts/retire-release-images.test.mjs
+        run: node --test engine/scripts/retire-release-images.test.mjs
       - name: Retire reviewed old image versions and preserve current dependencies
         env:
           GH_TOKEN: ${{ github.token }}
           RETIRE_PLAN_SHA256: ${{ inputs.plan_sha256 }}
-        run: node scripts/retire-release-images.mjs apply specs/evidence/zellij-rc15-image-retirement-plan-2026-11-20.json "$RUNNER_TEMP/image-retirement.json"
+        run: node engine/scripts/retire-release-images.mjs apply docs/specs/evidence/zellij-rc15-image-retirement-plan-2026-11-20.json "$RUNNER_TEMP/image-retirement.json"
       - uses: actions/upload-artifact@v7
         if: always()
         with:

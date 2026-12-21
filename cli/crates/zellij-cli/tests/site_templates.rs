@@ -99,7 +99,7 @@ fn local_template_is_editable_and_has_no_network_or_engine_dependency() {
     let t = tempfile::tempdir().unwrap();
     let root = t.path();
     let source = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("../../../templates/book-classic")
+        .join("../../templates/book-classic")
         .canonicalize()
         .unwrap();
     run(

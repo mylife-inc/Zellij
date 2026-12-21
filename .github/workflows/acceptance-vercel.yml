@@ -32,7 +32,7 @@ jobs:
         with:
           node-version: 24
       - name: Verify disposable project lifecycle guards
-        run: node --test scripts/check-vercel-live.test.mjs
+        run: node --test engine/scripts/check-vercel-live.test.mjs
       - name: Build current zel
         run: cargo build --manifest-path cli/Cargo.toml --locked -p zellij-cli
       - uses: docker/login-action@v3
@@ -45,14 +45,14 @@ jobs:
         env:
           VERCEL_TOKEN: ${{ secrets.ZEL_LIVE_VERCEL_TOKEN }}
           VERCEL_TEAM_ID: ${{ inputs.team_id }}
-        run: node scripts/check-vercel-live.mjs create "$RUNNER_TEMP/vercel-live-evidence.json"
+        run: node engine/scripts/check-vercel-live.mjs create "$RUNNER_TEMP/vercel-live-evidence.json"
       - name: Test portable and hosted preview and production deployments
         timeout-minutes: 25
         env:
           VERCEL_TOKEN: ${{ secrets.ZEL_LIVE_VERCEL_TOKEN }}
           VERCEL_TEAM_ID: ${{ inputs.team_id }}
           ZELLIJ_IMAGE: ghcr.io/mylife-inc/zellij-base:0.2.0-rc.19
-        run: node scripts/check-vercel-live.mjs exercise "$RUNNER_TEMP/vercel-live-evidence.json" cli/target/debug/zel
+        run: node engine/scripts/check-vercel-live.mjs exercise "$RUNNER_TEMP/vercel-live-evidence.json" cli/target/debug/zel
       - name: Remove the confirmed temporary project and verify deletion
         if: ${{ always() && steps.create.outcome != 'skipped' }}
         timeout-minutes: 5
@@ -61,7 +61,7 @@ jobs:
           VERCEL_TEAM_ID: ${{ inputs.team_id }}
         run: |
           if [ -f "$RUNNER_TEMP/vercel-live-evidence.json" ]; then
-            node scripts/check-vercel-live.mjs cleanup "$RUNNER_TEMP/vercel-live-evidence.json"
+            node engine/scripts/check-vercel-live.mjs cleanup "$RUNNER_TEMP/vercel-live-evidence.json"
           fi
       - uses: actions/upload-artifact@v7
         if: always()

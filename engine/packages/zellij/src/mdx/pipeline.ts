@@ -6,6 +6,7 @@ import remarkGfm from 'remark-gfm';
 import type { Pluggable } from 'unified';
 
 import { rehypeDiagrams } from './rehype-mermaid';
+import { remarkDocumentPreviews } from './remark-document-previews';
 import { rehypeInlineImages } from './rehype-inline-images';
 
 import { loadMaths } from './maths';
@@ -69,7 +70,7 @@ export async function mdxOptions() {
       // theorems ships as SVG with no maths library, no stylesheet and no web
       // fonts behind it — and the glyphs inherit `currentColor`, so a formula
       // follows the theme into dark mode like any other text.
-      remarkPlugins: [remarkGfm, ...remarkMaths!] as Pluggable[],
+      remarkPlugins: [remarkGfm, remarkDocumentPreviews, ...remarkMaths!] as Pluggable[],
       rehypePlugins: [
         rehypeSlug,
         rehypeInlineImages,

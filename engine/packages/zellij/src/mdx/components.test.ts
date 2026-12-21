@@ -29,7 +29,7 @@ it('keeps prose images inline, including linked images, without changing standal
 
 it('renders imported Markdown images beneath the site basePath, preserving external images and alt text', async () => {
   const site = await loadSite(new FolderContentSource({
-    contentDir: path.resolve('../../../examples/showcase/content'),
+    contentDir: path.resolve('../../../docs/examples/showcase/content'),
     basePath: '/products/docs',
   }));
   const { content } = await compileMDX({
@@ -45,7 +45,7 @@ it('renders imported Markdown images beneath the site basePath, preserving exter
 
 it.each(['', '/products/docs'])('renders public asset links under basePath %j with encoded filenames, queries and fragments intact', async (basePath) => {
   const site = await loadSite(new FolderContentSource({
-    contentDir: path.resolve('../../../examples/showcase/content'),
+    contentDir: path.resolve('../../../docs/examples/showcase/content'),
     basePath,
   }));
   const { content } = await compileMDX({

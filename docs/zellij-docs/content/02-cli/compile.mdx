@@ -1,0 +1,201 @@
+---
+title: zel compile
+description: Turn one Markdown, MDX or YAML file into a self-contained HTML page or a typeset PDF.
+---
+
+<Callout type="info" title="Development builds after rc.28">
+Use a matching development CLI and renderer. The published rc.28 packages
+do not include single-document compilation.
+</Callout>
+
+For a complete photo and film tour with scroll effects, follow the
+[immersive product story tutorial](/sections/immersive).
+
+## Write one document
+
+Save this as `chapter.md`. You can work in an empty folder. There is no
+site configuration, menu, navigation or book manifest to maintain.
+
+```md
+# Field notes
+
+::: hero glow
+## Start listening
+::actions [Choose a location :: #location]
+:::
+
+::: section
+::behavior select=one controls=tabs
+## Location
+### Ridge
+Face the microphones away from the wind.
+### Valley
+Check for an echo before recording.
+:::
+```
+
+Choose one of the two equivalent commands below. Double-click
+`chapter.html` and switch between **Ridge** and **Valley**. You can move
+the HTML file by itself. It contains the fonts, styles, local media, math
+and interaction code it needs. Outbound links still take readers online.
+
+```sh
+zel html chapter.md
+```
+
+```sh
+zel compile chapter.md -o chapter.html
+```
+
+Generate a PDF from the same file. The PDF opens directly on the document.
+Both locations appear in source order. A comparison chart prints the full
+table and unit. A film prints its stills and transcript link.
+
+```sh
+zel pdf chapter.md
+zel compile chapter.md -o editions/field-notes.pdf
+```
+
+## File names and replacement
+
+| Command | Default output | Explicit output |
+| --- | --- | --- |
+| `zel html notes/chapter.md` | `notes/chapter.html` | `-o page.html` |
+| `zel compile notes/chapter.md` | `notes/chapter.html` | `-o page.html` or `-o page.pdf` |
+| `zel pdf notes/chapter.mdx` | `notes/chapter.pdf` | `-o page.pdf` |
+
+Use `-o` or `--out` for a path relative to the working directory. The
+extension selects the format for `compile`. A conflicting extension on
+`html` or `pdf` is an error. The compiler creates missing output folders.
+Use `--force` to intentionally replace an existing regular output file.
+Compilation must succeed before the replacement. The source itself, a
+link to it or a directory cannot be used as the output file.
+
+```sh
+zel compile chapter.md --offline --force
+```
+
+The renderer and the default PDF compiler use verified downloads under
+[`$ZELLIJ_HOME`](/cli/config#zellij-home). Run once for each format with
+internet access before using `--offline`. The default requires no separate
+Node.js, Python or Docker installation.
+
+With a folder or no positional argument, [`zel pdf`](/cli/books) still
+builds a book. Its `--out` names a directory. Use `--check` for books only.
+A directory whose name ends in `.md` remains a directory.
+
+## Choose an input format
+
+Use [sections in Markdown](/sections/authoring) and
+[interactive presets](/sections/interactive) in `.md` and `.mdx` files.
+You can also use the literal built-in component form in MDX. Imports,
+JavaScript expressions, executable attributes and arbitrary HTML are
+unsupported. Keep code samples in fenced blocks. Diagram fences require
+a website build.
+
+A `.yaml` or `.yml` input describes one `markdown-prose` section. Give it a
+`body` and, optionally, a plain one-line `heading`. Save the example as
+`summary.yaml` and run `zel html summary.yaml` or `zel pdf summary.yaml`.
+Site configurations and other section types are outside this file format.
+
+```yaml
+type: markdown-prose
+heading: Session notes
+body: |
+  @hero glow
+  ## Sound check
+  Keep ten seconds of room tone.
+  @end
+```
+
+## Make a wide product page
+
+Single-file Markdown and MDX use an article layout by default. Add
+`presentation` to the front matter to choose a built-in theme and a wider
+layout for [product presets](/sections/products). Save this as `kit.md`,
+add the three local pictures and run `zel html kit.md`.
+
+```md
+---
+title: Field kit
+presentation:
+  layout: showcase
+  theme: cupertino
+  mode: light
+  navigation: true
+  images:
+    assets/recorder.jpg:
+      mobile: assets/portrait.jpg
+      ink: light
+    assets/pack.jpg:
+      colors: { Ink: "#293b52", Clay: "#ac583e" }
+---
+
+::: section
+[Field kit :: #field-kit] [Compare :: #compare]
+:::
+
+# Field kit
+
+::: gallery cinema
+## Featured gear
+
+### Recorder
+![Recorder at night :: assets/recorder.jpg]
+
+Record a quiet scene.
+
+### Travel pack
+![Two packs :: assets/pack.jpg]
+
+Keep a spare battery handy.
+:::
+
+::: grid metrics columns=2
+## Compare
+### 80 g
+Recorder
+### 95 g
+Travel pack
+:::
+```
+
+- Choose `article` or `showcase` for layout. Choose `light`, `dark` or
+  `system` for mode. Each setting is optional. The showcase layout places
+  cinema titles and actions over the picture. Leave room for text near
+  the top. Use the group title as the gallery's accessible name.
+- With `navigation: true`, begin with a plain section containing one
+  paragraph of links. The first link stays visible on phones. Other text
+  links move into a menu. Linked icons remain in the bar.
+- Each key under `images` names an image referenced in the document.
+  Supply an optional `mobile` crop for screens up to 734 pixels wide,
+  `ink: light` or `ink: dark` for cinema text, or up to 24 named
+  `colors` with quoted six-digit hex values. Both crops travel inside
+  the HTML. Choose colors on a product picture in `gallery lineup` to
+  display a row of finish samples below it.
+- On a desktop, `gallery features` and `grid promos` cards grow slightly
+  on hover. Set `::behavior motion=none` on the section to turn that off.
+  The reader's reduced-motion preference also disables the effect.
+  In a nested `hero split`, the first outlined action fills on hover or
+  keyboard focus. In `selector pairs`, a tall illustration can fill the
+  desktop panel even when its description is short.
+- These presentation options apply to standalone HTML. PDF keeps the
+  document's reading order and original images.
+
+## Keep media portable
+
+Use local inline images such as `![A waveform :: assets/wave.png]`.
+Paths start in the input file's folder. Use real files in that folder or
+its subfolders. Parent paths, symbolic links, absolute paths and remote
+media fail the build. Use heading fragments and external HTTP, HTTPS,
+email or telephone links. The compiler never collects adjacent chapters.
+
+- Both formats support PNG and JPEG images. Use these for a shared source.
+- HTML also supports SVG, GIF, WebP and AVIF images, local MP4 or WebM
+  films and WebVTT caption tracks. Playback depends on browser codecs.
+- Keep the UTF-8 source within 4 MiB and media within 48 MiB. Repeated
+  HTML media count each time. The PDF renderer supports tables up to
+  six columns. It reports unsupported image formats during compilation.
+
+For a complete reading website with a downloadable book, use
+[the book workflow](/guide/quickstart/books).

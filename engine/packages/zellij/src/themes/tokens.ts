@@ -54,6 +54,36 @@ export interface ThemeTokens {
 const NEUTRAL_INVERT = { invertedBg: '#14161a', invertedFg: '#f7f8fa' };
 
 export const THEMES: Record<ThemeName, ThemeTokens> = {
+  lagoon: {
+    label: 'Lagoon',
+    description: 'Marine teal, rounded surfaces and a light, geometric display face.',
+    fonts: { heading: FONT_STACKS.outfit, body: FONT_STACKS.plexSans, mono: FONT_STACKS.plexMono },
+    geometry: { radius: '1.125rem', radiusButton: '999px', radiusMedia: '1.75rem',
+      container: '76rem', sectionGap: '5.5rem', navHeight: '4rem' },
+    type: { tracking: '-0.035em', headingWeight: '600', displayScale: '1.04' },
+    shadow: { card: '0 4px 20px -10px rgb(4 64 79 / 0.18)',
+      float: '0 28px 64px -20px rgb(4 64 79 / 0.32)' },
+    motion: { duration: '550ms', ease: 'cubic-bezier(0.16, 1, 0.3, 1)', distance: '14px', stagger: '60ms' },
+    light: { bg: '#f8fdfc', fg: '#082e39', muted: '#41616b', surface: '#e6f5f2',
+      border: '#c3dfdc', accent: '#006c69', accentFg: '#ffffff', invertedBg: '#042d39', invertedFg: '#e8fffa' },
+    dark: { bg: '#061f28', fg: '#e5fcf6', muted: '#a4c8c8', surface: '#0c313b',
+      border: '#25505a', accent: '#55e7cf', accentFg: '#032729', invertedBg: '#ddfaf4', invertedFg: '#092e39' },
+  },
+  folio: {
+    label: 'Folio',
+    description: 'Garnet ink, book typography and fine double rules on warm ivory.',
+    fonts: { heading: FONT_STACKS.fraunces, body: FONT_STACKS.sourceSerif, mono: FONT_STACKS.mono },
+    geometry: { radius: '0.25rem', radiusButton: '0.25rem', radiusMedia: '0.125rem',
+      container: '71rem', sectionGap: '5rem', navHeight: '3.75rem' },
+    type: { tracking: '-0.028em', headingWeight: '550', displayScale: '0.96' },
+    shadow: { card: '0 2px 0 rgb(74 42 25 / 0.06)',
+      float: '0 16px 44px -16px rgb(52 24 18 / 0.28)' },
+    motion: { duration: '380ms', ease: 'ease-out', distance: '8px', stagger: '40ms' },
+    light: { bg: '#fffbf1', fg: '#32221f', muted: '#695853', surface: '#f6eddd',
+      border: '#e0cfb7', accent: '#922642', accentFg: '#fff9ed', invertedBg: '#401326', invertedFg: '#fff4e4' },
+    dark: { bg: '#21191b', fg: '#fff3dd', muted: '#d2bba9', surface: '#312428',
+      border: '#594146', accent: '#ff9fae', accentFg: '#350a1a', invertedBg: '#fff2d8', invertedFg: '#441627' },
+  },
   // Measured from kie.ai's public design tokens, 2026-11-17. See the theme spec.
   kie: {
     label: 'Kie',

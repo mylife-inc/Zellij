@@ -1,0 +1,46 @@
+---
+title: Tabbed content
+description: Switch listening modes to change the explanation and action.
+---
+
+<DocumentPreview>
+
+```md title="tabs.md"
+---
+title: Tabbed content
+presentation:
+  layout: showcase
+---
+
+::: selector
+## Listening mode
+
+### Quiet
+Keep the gain low.
+::actions [Read the notes :: #method]
+
+### Outdoors
+Use a windscreen.
+::actions [Check gain :: #gain]
+:::
+
+::: section notes
+## Method
+
+Record a quiet passage first and listen for background noise before increasing gain.
+:::
+
+::: section notes
+## Gain
+
+Rehearse the loudest passage and lower the gain until the meter stays below its limit.
+:::
+```
+
+</DocumentPreview>
+
+**How to write it**
+
+Use `selector` for tabs or set `select=one controls=tabs` on a bare section. Use a third-level heading for each tab and place its content immediately below.
+
+[All examples](/sections/gallery) · [Read the guide](/sections/interactive)

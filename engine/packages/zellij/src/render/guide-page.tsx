@@ -32,7 +32,7 @@ export async function GuidePageView({ site, page }: { site: Site; page: GuidePag
 
   return (
     <div className="zellij-guide">
-      <aside className="zellij-guide-sidebar">
+      <aside className="zellij-guide-sidebar" data-style={typeof site.config.sidebarStyle === 'object' ? 'custom' : site.config.sidebarStyle}>
         <GuideSidebar sidebar={sidebar} label={tree?.title ?? 'Guide'} />
       </aside>
 

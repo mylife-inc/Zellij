@@ -11,7 +11,7 @@ let site: Site;
 const warnings: string[] = [];
 beforeAll(async () => {
   site = await loadSite(new FolderContentSource({
-    contentDir: path.resolve('../../../examples/codeseal-docs/content'),
+    contentDir: path.resolve('../../../docs/examples/codeseal-docs/content'),
     onWarning: message => warnings.push(message),
   }));
 });

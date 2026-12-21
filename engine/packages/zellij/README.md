@@ -8,15 +8,15 @@ The name comes from Moroccan *zellij* mosaic: intricate walls composed from a fi
 
 ---
 
-## Three sites in this repo
+## Documentation and examples
 
-Zellij is developed against real content, not fixtures.
+The [documentation workspace](../../../docs/README.md) contains the product site. Other sites live under `docs/examples/`.
 
 | App | What it is | Port |
 | --- | --- | --- |
-| `examples/showcase` | The visual test bed and design showpiece — every section, theme and layout | 4300 |
-| `examples/zellij-docs` | **Zellij's own documentation, built with Zellij** — two guide trees plus a marketing page set | 4320 |
-| `examples/payos` | A real product's documentation, converted from MkDocs sources | 4310 |
+| `docs/examples/showcase` | The visual test bed and design showpiece — every section, theme and layout | 4300 |
+| `docs/zellij-docs` | Zellij product website and guides | 4320 |
+| `docs/examples/payos` | A real product's documentation, converted from MkDocs sources | 4310 |
 
 ```bash
 npm run dev        # the demo

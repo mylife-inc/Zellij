@@ -5,8 +5,8 @@ use zellij_core::site::SiteInput;
 use zellij_docs::{BuildOptions, adapt_hosted, build, check, pdf};
 
 fn fixture(root: &Utf8Path, bibtex: bool) -> Utf8PathBuf {
-    let input =
-        Utf8Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../scripts/fixtures/bibliography");
+    let input = Utf8Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../../engine/scripts/fixtures/bibliography");
     let source = root.join(if bibtex { "bibtex" } else { "json" });
     for entry in walkdir::WalkDir::new(&input) {
         let entry = entry.unwrap();
@@ -40,7 +40,7 @@ fn set_catalog(source: &Utf8Path, extra: &str) {
         source.join("content/references.bib"),
         format!(
             "{}\n{extra}",
-            include_str!("../../../../scripts/fixtures/bibliography/content/references.bib")
+            include_str!("../../../../engine/scripts/fixtures/bibliography/content/references.bib")
         ),
     )
     .unwrap();

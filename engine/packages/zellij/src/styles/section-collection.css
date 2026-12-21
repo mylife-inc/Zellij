@@ -1,0 +1,488 @@
+/* Section looks are theme roles. A local override changes only one role. */
+:where(.zellij-prose) > .zs-section + .zs-section {
+  margin-block-start: clamp(2rem, 6vw, 5rem);
+}
+:where(.zellij-prose) > .zs-section[data-look='ribbon'] + .zs-section {
+  margin-block-start: 1rem;
+}
+.zs-section:has(> .zs-collection, > .zs-items) > :is(h2, h3, h4):first-child {
+  font-size: clamp(1.8rem, 4.25cqi, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  margin-block-end: clamp(1.5rem, 3cqi, 2.5rem);
+}
+.zs-section[data-look='ribbon'] {
+  padding: 0.85rem 1.25rem;
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+.zs-section[data-look='ribbon'] > p {
+  margin: 0;
+  font-size: inherit;
+}
+.zs-section[data-look='notes'] {
+  border-block-start: 1px solid var(--zellij-border);
+  color: var(--zellij-muted);
+  padding-block: 1rem;
+}
+.zellij-prose .zs-section[data-look='notes'] :is(p, li) {
+  font-size: 0.83rem;
+  line-height: 1.55;
+}
+.zs-section[data-look='billboard'][data-surface] {
+  padding: clamp(1.8rem, 6vw, 4rem) 0 0;
+  overflow: clip;
+}
+.zs-section[data-look='billboard'] > :not(p:has(> img:only-child)) {
+  padding-inline: 1rem;
+}
+.zs-section[data-look='billboard'] > p:has(> img:only-child) {
+  max-width: 100%;
+  margin-bottom: 0;
+}
+.zs-section[data-look='billboard'] > p > img:only-child {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2;
+  max-height: 32rem;
+  object-fit: cover;
+  margin: 1.5rem auto 0;
+  border-radius: 0;
+}
+.zs-split {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.25rem, 4cqi, 3.5rem);
+}
+.zs-split > div {
+  min-width: 0;
+}
+.zs-split > div > p {
+  margin-block: 1rem;
+}
+.zs-split > div:last-child img {
+  width: 100%;
+  border-radius: var(--zellij-radius);
+  margin: 0;
+}
+.zs-split .zs-title > :is(h1, h2, h3, h4) {
+  font-size: clamp(2rem, 5.8cqi, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  margin: 0;
+  text-wrap: balance;
+}
+@container (width >= 38rem) {
+  .zs-split {
+    grid-template-columns: 1fr 1fr;
+  }
+  [data-side='start'] > .zs-split > div:last-child {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+.zs-section[data-look='promos'] > .zs-items > .zs-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.zs-section[data-look='promos'] > .zs-items > .zs-cell > p:has(> img:only-child) {
+  margin-block: auto 0;
+  padding-top: 1rem;
+}
+.zs-section[data-look='promos'] > .zs-items > .zs-cell > p > img:only-child {
+  margin: 0 auto;
+  max-height: 19rem;
+  object-fit: contain;
+}
+.zs-section[data-look='metrics'] > .zs-items > .zs-cell {
+  padding-block: 1.25rem;
+  border-block-start: 1px solid var(--zellij-border);
+}
+.zs-section[data-look='metrics'] > .zs-items > .zs-cell > :is(h2, h3, h4, h5, h6):first-child {
+  font-size: clamp(1.9rem, 5.25cqi, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+  color: var(--zs-accent);
+}
+.zs-section[data-look='directory'] > .zs-items > .zs-cell :is(ul, ol) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.zs-section[data-look='directory'] > .zs-items > .zs-cell li {
+  margin: 0;
+  padding: 0;
+}
+.zs-section[data-look='directory'] > .zs-items > .zs-cell li a {
+  display: inline-block;
+  padding-block: 0.55rem;
+  text-decoration: none;
+}
+.zs-section[data-look='directory'] > .zs-items > .zs-cell li a:hover {
+  text-decoration: underline;
+}
+.zs-section[data-look='specs'] > .zs-items > .zs-cell {
+  border-block-start: 1px solid var(--zellij-border);
+  padding-block: 1rem;
+  text-align: start;
+}
+@container (width >= 34rem) {
+  .zs-section[data-look='specs'] > .zs-items[data-columns='1'] > .zs-cell {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    column-gap: 2rem;
+  }
+  .zs-section[data-look='specs'] > .zs-items[data-columns='1'] > .zs-cell > :not(:first-child) {
+    grid-column: 2;
+    margin-top: 0;
+  }
+}
+
+/* Rails use the same native scroll snapping as YAML card carousels. */
+.zs-collection {
+  min-width: 0;
+  --zellij-rail-inset: 0px;
+}
+.zs-section[data-surface='soft']:has(> .zs-collection[data-mode='rail']) {
+  padding: 0;
+  background: none;
+}
+.zs-collection .zellij-carousel-arrows {
+  margin-inline: 0;
+  padding-inline: 0;
+}
+.zs-collection .zellij-carousel-arrows button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--zellij-surface);
+  color: var(--zellij-fg);
+}
+.zs-collection:dir(rtl) > .zellij-carousel-arrows svg {
+  transform: scaleX(-1);
+}
+.zs-collection > .zellij-carousel-track {
+  gap: 1.1rem;
+}
+.zs-section[data-motion='none'] > .zs-collection > .zellij-carousel-track {
+  scroll-behavior: auto;
+}
+.zs-card {
+  position: relative;
+  scroll-snap-align: start;
+  flex: 0 0 min(19rem, 88%);
+  min-width: 0;
+  padding: 0.5rem;
+  border-radius: var(--zellij-radius);
+}
+.zs-card:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.zs-card > *,
+.zs-card [data-slot] > :first-child,
+.zs-fold [data-slot] > :first-child {
+  margin-block-start: 0;
+}
+.zs-card [data-slot] > :last-child,
+.zs-fold [data-slot] > :last-child {
+  margin-block-end: 0;
+}
+.zs-collection [data-slot='title'] > :is(h2, h3, h4, h5, h6) {
+  margin: 0;
+  padding: 0;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  font-size: clamp(1.24rem, 2.6cqi, 1.625rem);
+  text-wrap: balance;
+}
+.zs-collection [data-slot='picture'] img {
+  margin: 0 auto;
+  width: 100%;
+  max-height: 22rem;
+  object-fit: contain;
+  border-radius: var(--zellij-radius);
+}
+.zs-collection [data-slot='picture'] p {
+  margin: 0;
+}
+.zs-section[data-surface='soft'] > .zs-collection > .zellij-carousel-track > .zs-card {
+  background: var(--zellij-surface);
+  padding: clamp(1rem, 3cqi, 1.75rem);
+}
+.zs-section[data-look='shortcuts'] > .zs-collection > .zellij-carousel-track > .zs-card {
+  flex-basis: min(8.5rem, 75%);
+  gap: 0.5rem;
+}
+.zs-section[data-look='shortcuts'] .zs-card [data-slot='title'] > * {
+  font-size: 1rem;
+}
+.zs-section[data-look='shortcuts'] .zs-card .zs-actions a {
+  font-size: 0.85rem;
+  color: var(--zs-accent);
+  background: transparent;
+  border: 0;
+  padding: 0.25rem;
+}
+.zs-section:is([data-look='shortcuts'], [data-look='lineup']) .zs-card > [data-slot='picture'] {
+  order: -1;
+}
+.zs-section[data-look='shortcuts'] .zs-card > [data-slot='picture'] img {
+  height: 5.5rem;
+}
+.zs-section[data-look='lineup'] .zs-card > [data-slot='picture'] img {
+  height: clamp(10rem, 32cqi, 16rem);
+}
+.zs-section[data-look='lineup'] .zs-card > [data-slot='copy'] {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.zs-section[data-look='lineup'] .zs-card > [data-slot='copy'] > .zs-actions {
+  margin-top: auto;
+}
+.zs-card > .zs-category {
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  color: var(--zs-accent);
+  margin: 0;
+}
+.zs-section[data-look='cinema'] .zs-card {
+  flex-basis: 94%;
+}
+.zs-section[data-look='cinema'] .zs-card > [data-slot='picture'] {
+  order: -1;
+}
+.zs-section[data-look='cinema'] .zs-card > [data-slot='picture'] img {
+  aspect-ratio: 2.1;
+  object-fit: cover;
+  max-height: none;
+}
+.zs-collection .zellij-carousel-arrows:has(.zs-cinema) {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.zs-cinema {
+  margin-inline-end: auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
+  gap: 0.1rem;
+}
+.zs-cinema button.zs-play,
+.zs-cinema button.zs-dot {
+  display: grid;
+  place-items: center;
+  border: 0;
+  cursor: pointer;
+}
+.zs-cinema button.zs-play {
+  margin-inline-end: 0.5rem;
+}
+.zs-cinema button.zs-dot {
+  width: 26px;
+  background: transparent;
+  padding: 0;
+}
+.zs-cinema .zs-dot::before {
+  content: '';
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.35;
+}
+.zs-cinema .zs-dot[aria-current]::before {
+  background: var(--zs-accent);
+  opacity: 1;
+  width: 18px;
+  border-radius: 6px;
+}
+.zs-cinema button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+.zs-more,
+.zs-sheet > button {
+  display: grid;
+  place-items: center;
+  margin-inline-start: auto;
+  width: 2.8rem;
+  height: 2.8rem;
+  flex: none;
+  color: var(--zellij-bg);
+  background: var(--zellij-fg);
+  border: 0;
+  border-radius: 50%;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.zs-more {
+  margin-block-start: auto;
+}
+.zs-sheet {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(45rem, 94vw);
+  max-height: 88dvh;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  background: var(--zellij-bg);
+  color: var(--zellij-fg);
+  border: 0;
+  border-radius: var(--zellij-radius);
+  text-align: start;
+  overscroll-behavior: contain;
+}
+.zs-sheet::backdrop {
+  background: rgb(0 0 0 / 0.48);
+  backdrop-filter: blur(10px);
+}
+.zs-sheet-name {
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  line-height: 1.18;
+}
+.zs-sheet > button {
+  position: sticky;
+  top: 0;
+}
+.zs-sheet > [data-slot='detail'] {
+  margin-top: 1rem;
+}
+
+/* The source order remains heading, copy, image on phones and in print. */
+.zs-fold-text {
+  border-block-start: 1px solid var(--zellij-border);
+  min-width: 0;
+}
+.zs-fold-heading {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  min-height: 4.2rem;
+  padding-block: 0.5rem;
+}
+.zs-fold-heading button {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 1.65rem;
+  color: var(--zs-accent);
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+.zs-fold-heading button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.zs-fold-heading:has(button:focus-visible) {
+  outline: 2px solid var(--zs-accent);
+  outline-offset: 2px;
+}
+.zs-fold-body {
+  padding-block-end: 1rem;
+}
+.zs-fold-media {
+  align-self: center;
+  min-width: 0;
+  padding-block: 0.5rem 1.2rem;
+}
+@media screen {
+  @container (width >= 35rem) {
+    .zs-collection[data-mode='pairs'][data-ready='true'] {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      column-gap: clamp(1rem, 4cqi, 3rem);
+      align-content: center;
+    }
+    .zs-collection[data-mode='pairs'][data-ready='true'] > .zs-fold {
+      display: contents;
+    }
+    .zs-collection[data-mode='pairs'][data-ready='true'] > .zs-fold > .zs-fold-text {
+      grid-column: 1;
+    }
+    .zs-collection[data-mode='pairs'][data-ready='true'] > .zs-fold > .zs-fold-media {
+      grid-column: 2;
+      grid-row: 1 / span var(--zs-fold-count);
+    }
+    [data-side='start'] > .zs-collection[data-mode='pairs'][data-ready='true'] {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    }
+    [data-side='start'] > .zs-collection[data-mode='pairs'][data-ready='true'] > .zs-fold > .zs-fold-text {
+      grid-column: 2;
+    }
+    [data-side='start'] > .zs-collection[data-mode='pairs'][data-ready='true'] > .zs-fold > .zs-fold-media {
+      grid-column: 1;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .zs-section[data-motion='auto'] > .zs-collection :is(.zs-sheet[open], .zs-fold-media:not([hidden])) {
+    animation: zs-collection-enter 0.32s ease-out both;
+  }
+}
+@keyframes zs-collection-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (forced-colors: active) {
+  .zs-sheet,
+  .zs-more,
+  .zs-sheet > button,
+  .zs-card {
+    border: 1px solid ButtonText;
+  }
+}
+@media print {
+  .zs-collection > .zellij-carousel-track {
+    display: block;
+    overflow: visible;
+  }
+  .zs-sheet {
+    position: static;
+    width: auto;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+  }
+  .zs-sheet-name,
+  .zs-collection > .zs-options,
+  .zs-collection > .zellij-carousel-arrows,
+  .zs-more,
+  .zs-sheet > button,
+  .zs-fold-heading button {
+    display: none !important;
+  }
+  .zs-card,
+  .zs-fold {
+    break-inside: avoid;
+  }
+}
+@layer base {
+  @media print {
+    .zs-card[hidden],
+    .zs-sheet:not([open]),
+    .zs-fold-body[hidden],
+    .zs-fold-media[hidden] {
+      display: block !important;
+    }
+  }
+}

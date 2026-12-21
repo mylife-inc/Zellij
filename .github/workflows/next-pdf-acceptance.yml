@@ -38,7 +38,7 @@ jobs:
       - name: Validate published version
         if: inputs.version != ''
         run: >-
-          node --input-type=module -e "import { releasePolicy } from './scripts/release-policy.mjs'; releasePolicy(process.env.VERSION);"
+          node --input-type=module -e "import { releasePolicy } from './engine/scripts/release-policy.mjs'; releasePolicy(process.env.VERSION);"
       - name: Check out the released source
         if: inputs.version != ''
         uses: actions/checkout@v7
@@ -51,8 +51,10 @@ jobs:
         if: inputs.version != ''
         working-directory: release-source
         run: |
-          node scripts/package-native.mjs "$VERSION" --check-version
-          node --input-type=module -e "import fs from 'node:fs'; const available = fs.existsSync('scripts/check-next-pdf.mjs'); fs.appendFileSync(process.env.GITHUB_OUTPUT, 'available=' + available + '\n'); if (!available) console.log('This older release predates Next PDF delivery; native/template/image acceptance still applies.');"
+          scripts=engine/scripts
+          if [ ! -f "$scripts/package-native.mjs" ]; then scripts=scripts; fi
+          node "$scripts/package-native.mjs" "$VERSION" --check-version
+          node --input-type=module -e "import fs from 'node:fs'; const available = fs.existsSync('engine/scripts/check-next-pdf.mjs') || fs.existsSync('scripts/check-next-pdf.mjs'); fs.appendFileSync(process.env.GITHUB_OUTPUT, 'available=' + available + '\n'); if (!available) console.log('This older release predates Next PDF delivery; native/template/image acceptance still applies.');"
       - uses: dtolnay/rust-toolchain@stable
         if: inputs.version == ''
       - uses: Swatinem/rust-cache@v2
@@ -72,23 +74,23 @@ jobs:
         if: inputs.version == '' || steps.capability.outputs.available == 'true'
       - name: Build the matching Next engine
         if: inputs.version == ''
-        run: docker build -f docker/base.Dockerfile -t zellij-next-pdf-ci .
+        run: docker build -f engine/docker/base.Dockerfile -t zellij-next-pdf-ci .
       - name: Publish and serve PDF-enabled Next books
         if: inputs.version == ''
         env:
           DOCKER_CONTEXT: default
           ZELLIJ_IMAGE: zellij-next-pdf-ci
-        run: node scripts/check-next-pdf.mjs
+        run: node engine/scripts/check-next-pdf.mjs
       - name: Verify public CLI and Next-image PDF delivery
         if: inputs.version != '' && steps.capability.outputs.available == 'true'
         working-directory: release-source
         env:
           DOCKER_CONTEXT: default
-        run: node ../scripts/check-published-next-pdf.mjs
+        run: node ../engine/scripts/check-published-next-pdf.mjs
       - uses: actions/upload-artifact@v7
         if: always() && (inputs.version == '' || steps.capability.outputs.available == 'true')
         with:
           name: next-pdf-${{ matrix.runner }}
-          path: ${{ inputs.version != '' && 'release-source/test-results/next-pdf' || 'test-results/next-pdf' }}
+          path: ${{ inputs.version != '' && 'release-source/**/test-results/next-pdf' || 'engine/test-results/next-pdf' }}
           if-no-files-found: warn
           retention-days: 14

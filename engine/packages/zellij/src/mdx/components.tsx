@@ -1,3 +1,6 @@
+import { ImageWipe } from '../sections/components/section-comparisons';
+import { SectionCollection, SectionSwitch, SectionViews, SectionStory, ModelColumns, SectionFilm } from './section-controls';
+import { BenchmarkChart } from '../sections/components/benchmark-chart';
 import Link from 'next/link';
 import { Children, isValidElement, type AnchorHTMLAttributes, type ImgHTMLAttributes, type ReactNode } from 'react';
 
@@ -5,6 +8,7 @@ import { Callout } from './callout';
 import { Mermaid } from './mermaid';
 import { Proof, Theorem } from './theorem';
 import { Card, CardGrid } from './card';
+import { DocumentPreview } from './document-preview';
 import { CodeBlock } from './code-block';
 import { Screenshot } from './screenshot';
 import { SectionPreview, type SectionPreviewProps } from './section-preview';
@@ -97,9 +101,15 @@ export function mdxComponents(site?: Site) {
       />
     ),
     pre: CodeBlock,
+    DocumentPreview: ({source, children}: {source: string; children?: ReactNode}): ReactNode =>
+      <DocumentPreview source={source} site={site} components={mdxComponents(site)}>{children}</DocumentPreview>,
     h2: heading('h2'),
     h3: heading('h3'),
     h4: heading('h4'),
+    BenchmarkChart,
+    SectionCollection, SectionSwitch, SectionViews, SectionStory, ModelColumns, ImageWipe,
+    SectionFilm: (props: Omit<Parameters<typeof SectionFilm>[0], 'basePath' | 'language'>) =>
+      <SectionFilm {...props} basePath={basePath} language={site?.config.language ?? 'en'} />,
     Callout,
     Steps,
     Step,

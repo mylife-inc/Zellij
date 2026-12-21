@@ -43,6 +43,30 @@ fn failed(message: impl std::fmt::Display) -> Error {
     Error::PdfFailed(format!("{message}; previous output was preserved"))
 }
 pub(crate) fn standalone(args: &crate::args::PdfArgs) -> Result<()> {
+    if let Some(SiteInput::Directory(file)) = &args.dir
+        && !file.is_dir()
+        && (file.is_file() || crate::document::supported(file))
+    {
+        if args.check {
+            return Err(Error::InvalidArgument(
+                "--check applies to book projects only".into(),
+            ));
+        }
+        return crate::document::compile(
+            &crate::args::DocumentArgs {
+                file: file.to_string(),
+                out: args.out.clone(),
+                force: args.force,
+                offline: args.offline,
+            },
+            Some(crate::document::Format::Pdf),
+        );
+    }
+    if args.force {
+        return Err(Error::InvalidArgument(
+            "--force applies to individual document files only".into(),
+        ));
+    }
     let source = crate::select_site(args.dir.as_ref())?;
     if args.check {
         zellij_docs::pdf::check(&source)?;
@@ -207,7 +231,7 @@ pub(crate) fn adapt_hosted_to(
     })
 }
 
-fn typeset(
+pub(crate) fn typeset(
     prepared: zellij_docs::pdf::Prepared,
     offline: bool,
     stop: &AtomicBool,

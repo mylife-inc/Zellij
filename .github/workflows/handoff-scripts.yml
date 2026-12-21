@@ -4,13 +4,13 @@ on:
     branches: ['codex/handoff-*']
     paths:
       - '.github/workflows/handoff-scripts.yml'
-      - 'scripts/check-handoff-scripts.mjs'
-      - 'scripts/fixtures/handoff/**'
+      - 'engine/scripts/check-handoff-scripts.mjs'
+      - 'engine/scripts/fixtures/handoff/**'
   pull_request:
     paths:
       - '.github/workflows/handoff-scripts.yml'
-      - 'scripts/check-handoff-scripts.mjs'
-      - 'scripts/fixtures/handoff/**'
+      - 'engine/scripts/check-handoff-scripts.mjs'
+      - 'engine/scripts/fixtures/handoff/**'
   workflow_dispatch:
     inputs:
       version:
@@ -46,4 +46,4 @@ jobs:
           VERSION: ${{ inputs.version || 'v0.2.0-rc.14' }}
           TARGET: ${{ matrix.target }}
           ZEL_HANDOFF_SHELL: ${{ matrix.shell }}
-        run: node scripts/check-handoff-scripts.mjs
+        run: node engine/scripts/check-handoff-scripts.mjs

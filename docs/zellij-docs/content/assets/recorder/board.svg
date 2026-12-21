@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420">
+<g transform="matrix(1 .28 -.9 .54 285 53)">
+<rect y="17" width="600" height="230" rx="42" fill="#154b42" stroke="#647890" stroke-width="3"/>
+<rect width="600" height="230" rx="42" fill="#277359" stroke="#9eb1bd" stroke-width="3"/>
+<g fill="none" stroke="#b9d9af" stroke-width="3"><path d="M50 56h145l35 -35h120l50 50h150"/><path d="M50 71h145l35 -35h120l50 50h150"/><path d="M50 86h145l35 -35h120l50 50h150"/><path d="M50 101h145l35 -35h120l50 50h150"/><path d="M50 116h145l35 -35h120l50 50h150"/><path d="M50 131h145l35 -35h120l50 50h150"/><path d="M50 146h145l35 -35h120l50 50h150"/><path d="M50 161h145l35 -35h120l50 50h150"/></g><g fill="#202632" stroke="#819e9e" stroke-width="4"><rect x="245" y="50" width="105" height="92"/><rect x="81" y="97" width="58" height="75"/><rect x="427" y="65" width="65" height="93"/></g>
+<g fill="#a3aeb6"><circle cx="29" cy="27" r="8"/><circle cx="571" cy="27" r="8"/><circle cx="29" cy="203" r="8"/><circle cx="571" cy="203" r="8"/></g>
+</g></svg>

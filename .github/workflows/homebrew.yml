@@ -27,6 +27,6 @@ jobs:
         with:
           pattern: binary-*
           merge-multiple: true
-          path: dist
+          path: engine/dist
       - name: Install, upgrade and uninstall the native formula
-        run: node scripts/check-homebrew.mjs
+        run: node engine/scripts/check-homebrew.mjs

@@ -1,6 +1,7 @@
 import { writeFile } from 'node:fs/promises';
 import { z } from 'zod';
 import { buildSectionTemplates } from './section-templates';
+import markdownPresets from '../content/markdown-presets.json';
 import { buildSectionPresets } from './section-presets';
 import { sectionAuthoringRules } from '../sections/authoring-rules';
 
@@ -232,6 +233,41 @@ description: Get running in ten minutes.
 Prose, with the components below available without importing them.
 \`\`\`
 
+### Inherited Markdown sections
+
+In a guide or Markdown prose file, open a block with one of the lines below.
+Add layout, appearance and behavior overrides before the body. Close with
+\`:::\`. Alternative forms include \`@grid promos\` through \`@end\`, or
+\`<Grid variant="promos">\` through \`</Grid>\` in MDX. Use one syntax per tree.
+A link may use \`[Label :: #heading]\`. An image may use \`![Description :: assets/photo.jpg]\`.
+Use \`::actions [Read :: #topic]\` for a button.
+
+\`\`\`md
+::: grid promos
+::layout columns=2
+## Places
+### Forest
+Listen for birds.
+### Shore
+Listen for waves.
+:::
+\`\`\`
+
+Use headings one level below the title to start items. In a product rail
+put \`::group name=Travel\` after each item heading for category filters.
+For feature cards include \`::more\` before the extra detail in each card.
+A paired accordion needs a picture and text for every option. Keep local
+media under assets/. See /sections/products, /sections/interactive and
+/sections/authoring in the documentation for complete examples.
+
+| Opening line | Inherited pattern |
+| --- | --- |
+${markdownPresets.map(entry => '| \`::: ' + (entry.opening ?? entry.name) + '\` | ' + entry.description + ' |').join('\n')}
+
+Use \`zel html chapter.md\` or \`zel compile chapter.md -o chapter.html\` for
+one self-contained HTML file. Use \`zel pdf chapter.md\` for its reading
+edition with PNG or JPEG images. Use no imports or JavaScript expressions.
+
 ### Components available in MDX
 
 \`<Callout type="info|tip|warning|danger" title="…">\`, \`<Steps>\` / \`<Step>\`,
@@ -357,6 +393,7 @@ export function buildSchemaJson(): string {
       })),
       sectionTemplates: buildSectionTemplates(),
       sectionPresets: buildSectionPresets(),
+      markdownPresets,
       sectionAuthoringRules,
       sections,
       files: {

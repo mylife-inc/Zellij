@@ -403,6 +403,22 @@ export function NavBarClient({ model }: { model: NavModel }) {
 
   const navHighlight = model.navHighlights[pathname];
 
+  // A shortcut and its parent can both appear in the bar or a drawer.
+  // Keep the closest route highlighted, including on its descendant pages.
+  const currentRoute = useMemo(() => {
+    let best = '';
+    for (const item of model.items) {
+      const links = item.href ? [item] : item.children ?? item.mega?.groups.flatMap(g => g.items) ?? [];
+      for (const link of links) {
+        if (!link.href) continue;
+        const [route, anchor] = splitHref(link.href);
+        if (!anchor && route.length > best.length &&
+            (pathname === route || pathname.startsWith(`${route}/`))) best = route;
+      }
+    }
+    return best;
+  }, [model.items, pathname]);
+
   const isActive = useCallback(
     (href: string): boolean => {
       const [routePart, anchor] = splitHref(href);
@@ -413,11 +429,9 @@ export function NavBarClient({ model }: { model: NavModel }) {
       if (routePart === '' && anchor) {
         return activeAnchor === anchor;
       }
-      if (routePart === '/') return pathname === '/';
-      // Guide sub-pages keep the top-level "Docs" item active.
-      return pathname === routePart || pathname.startsWith(`${routePart}/`);
+      return !anchor && !!currentRoute && routePart === currentRoute;
     },
-    [pathname, activeAnchor],
+    [pathname, activeAnchor, currentRoute],
   );
 
   const isItemActive = useCallback(

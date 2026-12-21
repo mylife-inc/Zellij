@@ -52,7 +52,8 @@ a complete site.
 | `name` | string | **required** |
 | `tagline` | string |  |
 | `brand` | object { company, logo, title } | default `{}` |
-| `theme` | `midnight` \| `paper` \| `terracotta` \| `mono` \| `aurora` \| `slate` \| `forest` \| `sunburst` \| `carbon` \| `porcelain` \| `cupertino` \| `studio` \| `iris` \| `meridian` \| `kie` | default `"paper"` |
+| `theme` | `midnight` \| `paper` \| `terracotta` \| `mono` \| `aurora` \| `slate` \| `forest` \| `sunburst` \| `carbon` \| `porcelain` \| `cupertino` \| `studio` \| `iris` \| `meridian` \| `kie` \| `lagoon` \| `folio` | default `"paper"` |
+| `sidebarStyle` | `plain` \| `panel` \| `tinted` \| `contrast` \| object { light, dark } | default `"plain"` |
 | `mode` | `light` \| `dark` \| `system` | default `"system"` |
 | `motion` | `none` \| `subtle` \| `expressive` | default `"subtle"` |
 | `overrides` | object { accent, accentForeground, radius, fontHeading, fontBody } | default `{}` |
@@ -92,6 +93,13 @@ a complete site.
 | `alt` | string |  |
 | `href` | string |  |
 | `height` | string |  |
+
+**`sidebarStyle`**
+
+| field | type | |
+| --- | --- | --- |
+| `light` | string | **required** |
+| `dark` | string | **required** |
 
 **`overrides`**
 
@@ -245,7 +253,7 @@ presentation overrides.
 | `description` | string |  |
 | `route` | string |  |
 | `layout` | `stack` \| `stack-narrow` \| `stack-sidebar` \| `landing` | default `"stack"` |
-| `theme` | `midnight` \| `paper` \| `terracotta` \| `mono` \| `aurora` \| `slate` \| `forest` \| `sunburst` \| `carbon` \| `porcelain` \| `cupertino` \| `studio` \| `iris` \| `meridian` \| `kie` |  |
+| `theme` | `midnight` \| `paper` \| `terracotta` \| `mono` \| `aurora` \| `slate` \| `forest` \| `sunburst` \| `carbon` \| `porcelain` \| `cupertino` \| `studio` \| `iris` \| `meridian` \| `kie` \| `lagoon` \| `folio` |  |
 | `motion` | `none` \| `subtle` \| `expressive` |  |
 | `navHighlight` | string |  |
 | `sections` | list of string \| object { id, background, motion, padding, titleGradient, section } | default `[]` |
@@ -297,6 +305,76 @@ description: Get running in ten minutes.
 
 Prose, with the components below available without importing them.
 ```
+
+### Inherited Markdown sections
+
+In a guide or Markdown prose file, open a block with one of the lines below.
+Add layout, appearance and behavior overrides before the body. Close with
+`:::`. Alternative forms include `@grid promos` through `@end`, or
+`<Grid variant="promos">` through `</Grid>` in MDX. Use one syntax per tree.
+A link may use `[Label :: #heading]`. An image may use `![Description :: assets/photo.jpg]`.
+Use `::actions [Read :: #topic]` for a button.
+
+```md
+::: grid promos
+::layout columns=2
+## Places
+### Forest
+Listen for birds.
+### Shore
+Listen for waves.
+:::
+```
+
+Use headings one level below the title to start items. In a product rail
+put `::group name=Travel` after each item heading for category filters.
+For feature cards include `::more` before the extra detail in each card.
+A paired accordion needs a picture and text for every option. Keep local
+media under assets/. See /sections/products, /sections/interactive and
+/sections/authoring in the documentation for complete examples.
+
+| Opening line | Inherited pattern |
+| --- | --- |
+| `::: section` | A blank section with optional layout, appearance and behavior. |
+| `::: hero` | A centered headline, copy and actions. |
+| `::: hero glow` | A gradient title and a soft halo tied to the theme. |
+| `::: hero billboard` | A wide campaign image with a large headline and actions. |
+| `::: hero split` | An introduction beside an illustration. |
+| `::: section ribbon` | A short announcement with an inline link. |
+| `::: section notes` | Compact supporting notes and references. |
+| `::: section faq` | Independent expandable answers. |
+| `::: grid` | Responsive columns with optional spans and row starts. |
+| `::: grid bento` | Asymmetric feature cards. |
+| `::: grid promos` | Paired promotions with pictures and actions. |
+| `::: grid metrics` | Large numbers with supporting captions. |
+| `::: grid directory` | Grouped navigation links. |
+| `::: grid specs` | Label and description rows for technical details. |
+| `::: selector` | Choose a panel of content. |
+| `::: selector finishes` | Swatches controlling several product views. |
+| `::: selector stops` | Labelled stops controlling a picture and caption. |
+| `::: selector pairs` | One expanded description and matching illustration. |
+| `::: compare upgrade` | A picker with an upgrade summary for each option. |
+| `::: compare models` | Configurable product columns across grouped tables. |
+| `::: compare wipe` | A movable divider between before and after pictures. |
+| `::: gallery highlights` | A page at a time with optional films and captions. |
+| `::: gallery turntable` | Drag, swipe or step through ordered views. |
+| `::: gallery shortcuts` | A scrollable strip of illustrated links. |
+| `::: gallery lineup` | A product rail with optional category filters. |
+| `::: gallery features` | A rail of cards that open more detail. |
+| `::: gallery editorial` | Pan through wide photographs with captions below each frame. |
+| `::: gallery cinema` | Wide, snap-aligned panels with captions and links. |
+| `::: image hotspots` | Labelled points over a picture. |
+| `::: story reveal` | Scroll a translucent reading panel over an opening photograph. |
+| `::: story portal` | Expand a photograph or scrub a captioned film beneath a headline. |
+| `::: story sequence` | Crossfade aligned illustrations while their captions scroll. |
+| `::: story exploded` | Separate transparent product layers as the reader scrolls. |
+| `::: story layers` | Pinned pictures that crossfade with the story. |
+| `::: story film` | Captioned film chapters linked to scroll progress. |
+| `::: benchmark unit=fps` | A chart backed by a table and two selections. |
+
+Use `zel html chapter.md` or `zel compile chapter.md -o chapter.html` for
+one self-contained HTML file. Use `zel pdf chapter.md` for its reading
+edition with PNG or JPEG images. Use no imports or JavaScript expressions.
 
 ### Components available in MDX
 

@@ -111,8 +111,14 @@ pub fn prepare_hosted(
     prepare_output(source, output, options, Output::Hosted)
 }
 
+/// Use the same checked inputs and typesetter with no book front matter.
+pub fn prepare_document(source: &SiteInput, output: &Utf8Path) -> Result<Prepared> {
+    prepare_output(source, output, BuildOptions::default(), Output::Document)
+}
+
 #[derive(Clone, Copy, PartialEq, Eq)]
-enum Output {
+pub(crate) enum Output {
+    Document,
     Standalone,
     Portable,
     Hosted,
@@ -131,11 +137,11 @@ fn prepare_output(
         &mut diagnostics,
         None,
         layout == Output::Hosted,
-        true,
+        Some(layout),
         true,
     )?;
     let stage = StaticOutput::prepare(&compiled.root, output)?;
-    if layout != Output::Standalone {
+    if matches!(layout, Output::Portable | Output::Hosted) {
         files::write_files(
             &stage.directory,
             &compiled
@@ -148,7 +154,7 @@ fn prepare_output(
     }
     let delivery = (layout == Output::Hosted).then(|| stage.directory.join("assets/pdf"));
     let destination = match layout {
-        Output::Standalone => stage.directory.clone(),
+        Output::Standalone | Output::Document => stage.directory.clone(),
         Output::Portable => stage.directory.join("_zellij/pdf"),
         Output::Hosted => stage.directory.join(".zel-pdf-work"),
     };
@@ -175,7 +181,7 @@ pub fn check(source: &SiteInput) -> Result<()> {
         &mut diagnostics,
         None,
         false,
-        true,
+        Some(Output::Standalone),
         false,
     )?;
     Ok(())
@@ -549,7 +555,9 @@ pub(crate) fn compose(
     assets: &BTreeMap<Utf8PathBuf, Vec<u8>>,
     settings: &zellij_core::pdf::Settings,
     selected_fonts: Option<&crate::fonts::Assets>,
+    layout: Output,
 ) -> Result<Source> {
+    let document = layout == Output::Document;
     settings.validate()?;
     let m = &book.manifest;
     let language = crate::print_language::Language::resolve(m, settings)?;
@@ -734,44 +742,48 @@ pub(crate) fn compose(
         // reading direction. Replacing it with raggedleft would align left.
         out.push_str("\\hypersetup{pdflang=ar}\n");
     }
-    out.push_str(&format!("\\hypersetup{{pdftitle={{{}}},pdfauthor={{{}}},pdfsubject={{{}}}}}\n\\begin{{document}}\n\\frontmatter\n", tex(&m.title), tex(&m.authors.iter().map(|a|a.0.as_str()).collect::<Vec<_>>().join(", ")), book.revision));
-    if m.edition.is_classic() {
-        out.push_str(&format!("\\begin{{titlepage}}\\centering\n\\vspace*{{0.08\\textheight}}\n{{\\Huge{}\\bfseries\\color{{zelaccent}} {}\\par}}\n", title_font, tex(&m.title)));
+    if document {
+        out.push_str(&format!("\\hypersetup{{pdftitle={{{}}}}}\n\\begin{{document}}\n\\pagestyle{{plain}}\n\\setcounter{{secnumdepth}}{{-1}}\n",tex(&m.title)));
     } else {
+        out.push_str(&format!("\\hypersetup{{pdftitle={{{}}},pdfauthor={{{}}},pdfsubject={{{}}}}}\n\\begin{{document}}\n\\frontmatter\n", tex(&m.title), tex(&m.authors.iter().map(|a|a.0.as_str()).collect::<Vec<_>>().join(", ")), book.revision));
+        if m.edition.is_classic() {
+            out.push_str(&format!("\\begin{{titlepage}}\\centering\n\\vspace*{{0.08\\textheight}}\n{{\\Huge{}\\bfseries\\color{{zelaccent}} {}\\par}}\n", title_font, tex(&m.title)));
+        } else {
+            out.push_str(&format!(
+                "\\begin{{titlepage}}\\zelcover{{{}}}\n",
+                tex(&m.title)
+            ));
+        }
+        if book.entries[0].source.is_none() {
+            out.push_str(&format!(
+                "\\hypertarget{{{}}}{{}}\n",
+                label(book.entries[0].index, "")
+            ));
+            out.push_str(&format!(
+                "\\hypertarget{{{}}}{{}}\n",
+                label(book.entries[0].index, "_zel-title")
+            ));
+        }
+        if let Some(s) = &m.subtitle {
+            out.push_str(&format!(
+                "\\vspace{{1.2em}}{{\\Large {}\\par}}\n",
+                tex(&s.0)
+            ));
+        }
+        if let Some(c) = &m.cover {
+            let name = w.image(Utf8Path::new(&c.image))?;
+            out.push_str(&format!("\\vfill\\includegraphics[width=0.65\\linewidth,height=0.45\\textheight,keepaspectratio]{{{name}}}\\par\n"));
+        }
         out.push_str(&format!(
-            "\\begin{{titlepage}}\\zelcover{{{}}}\n",
-            tex(&m.title)
+            "\\vfill{{\\large {}\\par}}\\end{{titlepage}}\n\\tableofcontents\n",
+            tex(&m
+                .authors
+                .iter()
+                .map(|a| a.0.as_str())
+                .collect::<Vec<_>>()
+                .join(" · "))
         ));
     }
-    if book.entries[0].source.is_none() {
-        out.push_str(&format!(
-            "\\hypertarget{{{}}}{{}}\n",
-            label(book.entries[0].index, "")
-        ));
-        out.push_str(&format!(
-            "\\hypertarget{{{}}}{{}}\n",
-            label(book.entries[0].index, "_zel-title")
-        ));
-    }
-    if let Some(s) = &m.subtitle {
-        out.push_str(&format!(
-            "\\vspace{{1.2em}}{{\\Large {}\\par}}\n",
-            tex(&s.0)
-        ));
-    }
-    if let Some(c) = &m.cover {
-        let name = w.image(Utf8Path::new(&c.image))?;
-        out.push_str(&format!("\\vfill\\includegraphics[width=0.65\\linewidth,height=0.45\\textheight,keepaspectratio]{{{name}}}\\par\n"));
-    }
-    out.push_str(&format!(
-        "\\vfill{{\\large {}\\par}}\\end{{titlepage}}\n\\tableofcontents\n",
-        tex(&m
-            .authors
-            .iter()
-            .map(|a| a.0.as_str())
-            .collect::<Vec<_>>()
-            .join(" · "))
-    ));
     let mut main = false;
     let mut appendix = false;
     let mut part = None;
@@ -855,7 +867,11 @@ pub(crate) fn compose(
         if entry.source.is_none() {
             continue;
         }
-        if entry.kind == "title-page" {
+        if document {
+            if page.markdown.has_h1 {
+                out.push_str(&format!("\\chapter*{{{}}}\n", tex(&page.markdown.title)));
+            }
+        } else if entry.kind == "title-page" {
             // Authored home content follows the printed contents on its own
             // page; it must not become part of the contents page's body.
             let title = tex(&page.markdown.title);

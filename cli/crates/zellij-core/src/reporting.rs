@@ -37,8 +37,11 @@ pub fn emit(args: fmt::Arguments<'_>, stderr: bool) {
     };
     if stderr {
         eprint!("{text}");
-    } else {
-        print!("{text}");
+    } else if let Err(error) = std::io::stdout().lock().write_all(text.as_bytes()) {
+        // A downstream reader such as `head` can finish before a long listing.
+        if error.kind() != std::io::ErrorKind::BrokenPipe {
+            panic!("failed printing to stdout: {error}");
+        }
     }
 }
 

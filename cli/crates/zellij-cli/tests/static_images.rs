@@ -1,5 +1,5 @@
 //! Build-context and failure tests without a daemon. Actual image HTTP behavior
-//! is tested by scripts/check-static-images.mjs in container acceptance.
+//! is tested by engine/scripts/check-static-images.mjs in container acceptance.
 #![cfg(unix)]
 #[path = "support/cached_renderer.rs"]
 mod cached_renderer;

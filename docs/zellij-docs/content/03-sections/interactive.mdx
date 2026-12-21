@@ -1,0 +1,1083 @@
+---
+title: Interactive sections
+description: Link controls, media, comparisons and scroll stories to Markdown content.
+---
+
+<Callout type="info" title="Development builds after rc.28">
+Use a matching development engine for these rich site examples. They
+work in guides and Markdown prose sections. The separate portable and
+book renderers do not yet provide these interactions.
+</Callout>
+
+For a scrolling cover, a full-width film and exploded diagrams, see
+[immersive product stories](/sections/immersive).
+
+The same selection can control an entire group of images, text, facts,
+actions and nested blocks. Start with a heading, then give each choice a
+heading one level below it. The following example builds a selector
+without a preset.
+
+```md
+::: section
+::behavior select=one controls=tabs
+## Listening mode
+
+### Quiet
+Keep the gain low.
+::actions [Read the notes :: #method]
+
+### Outdoors
+Use a windscreen.
+::actions [Check gain :: #gain]
+:::
+```
+
+Choose `tabs`, `steps`, `picker` or `swatches`. Each block owns its selection.
+Use two to 24 uniquely labelled choices unless an example specifies
+a different range. Tab to the control, then use the arrow keys or
+select directly. Direct links to a heading open its choice. On narrow
+screens the controls wrap. Print and script-free reading preserve every
+choice in order. Supply a description with each image.
+
+Each example below runs the colon form. The other two forms show one
+override. Keep the same style throughout a nested block. See also
+[stack, grid and benchmark examples](/sections/authoring).
+
+::: selector finishes
+::views areas="1 1 2 / 1 1 3"
+## Choose a finish
+
+### Clay
+::swatch color=#bd6d47
+![Clay recorder from the front :: assets/recorder/clay-front.svg]
+![Clay volume rocker :: assets/recorder/clay-side.svg]
+![Clay battery cover :: assets/recorder/clay-back.svg]
+
+Warm copper finish.
+
+::actions [Explore the controls :: #find-a-control]
+
+### Ink
+::swatch color=#364964
+![Ink recorder from the front :: assets/recorder/ink-front.svg]
+![Ink volume rocker :: assets/recorder/ink-side.svg]
+![Ink battery cover :: assets/recorder/ink-back.svg]
+
+Deep blue finish.
+
+::actions [Explore the controls :: #find-a-control]
+
+### Sage
+::swatch color=#5d8978
+![Sage recorder from the front :: assets/recorder/sage-front.svg]
+![Sage volume rocker :: assets/recorder/sage-side.svg]
+![Sage battery cover :: assets/recorder/sage-back.svg]
+
+Soft green finish.
+
+::actions [Explore the controls :: #find-a-control]
+
+### Slate
+::swatch color=#818387
+![Slate recorder from the front :: assets/recorder/slate-front.svg]
+![Slate volume rocker :: assets/recorder/slate-side.svg]
+![Slate battery cover :: assets/recorder/slate-back.svg]
+
+Cool silver finish.
+
+::actions [Explore the controls :: #find-a-control]
+:::
+
+Each swatch selects three views, a caption and a link. Use two to nine
+standalone pictures per option, with the same count for every option.
+The optional view map gives each numbered picture a rectangle. Here the
+first image covers two columns on the left. Views stack on narrow screens.
+Omit the map for the default arrangement. Use a six-digit hex swatch and
+a text label. To replace the swatches with tabs, add `::behavior controls=tabs`.
+
+<details>
+<summary>Show the three source examples</summary>
+
+Markdown with colons
+
+```md
+::: selector finishes
+::views areas="1 1 2 / 1 1 3"
+## Choose a finish
+
+### Clay
+::swatch color=#bd6d47
+![Clay recorder from the front :: assets/recorder/clay-front.svg]
+![Clay volume rocker :: assets/recorder/clay-side.svg]
+![Clay battery cover :: assets/recorder/clay-back.svg]
+
+Warm copper finish.
+
+::actions [Explore the controls :: #find-a-control]
+
+### Ink
+::swatch color=#364964
+![Ink recorder from the front :: assets/recorder/ink-front.svg]
+![Ink volume rocker :: assets/recorder/ink-side.svg]
+![Ink battery cover :: assets/recorder/ink-back.svg]
+
+Deep blue finish.
+
+::actions [Explore the controls :: #find-a-control]
+
+### Sage
+::swatch color=#5d8978
+![Sage recorder from the front :: assets/recorder/sage-front.svg]
+![Sage volume rocker :: assets/recorder/sage-side.svg]
+![Sage battery cover :: assets/recorder/sage-back.svg]
+
+Soft green finish.
+
+::actions [Explore the controls :: #find-a-control]
+
+### Slate
+::swatch color=#818387
+![Slate recorder from the front :: assets/recorder/slate-front.svg]
+![Slate volume rocker :: assets/recorder/slate-side.svg]
+![Slate battery cover :: assets/recorder/slate-back.svg]
+
+Cool silver finish.
+
+::actions [Explore the controls :: #find-a-control]
+:::
+```
+
+Markdown with at signs and an override
+
+```md
+@selector finishes
+@views areas="1 1 2 / 1 1 3"
+@behavior controls=tabs
+## Choose a finish
+
+### Clay
+@swatch color=#bd6d47
+![Clay recorder from the front :: assets/recorder/clay-front.svg]
+![Clay volume rocker :: assets/recorder/clay-side.svg]
+![Clay battery cover :: assets/recorder/clay-back.svg]
+
+Warm copper finish.
+
+@actions [Explore the controls :: #find-a-control]
+
+### Ink
+@swatch color=#364964
+![Ink recorder from the front :: assets/recorder/ink-front.svg]
+![Ink volume rocker :: assets/recorder/ink-side.svg]
+![Ink battery cover :: assets/recorder/ink-back.svg]
+
+Deep blue finish.
+
+@actions [Explore the controls :: #find-a-control]
+
+### Sage
+@swatch color=#5d8978
+![Sage recorder from the front :: assets/recorder/sage-front.svg]
+![Sage volume rocker :: assets/recorder/sage-side.svg]
+![Sage battery cover :: assets/recorder/sage-back.svg]
+
+Soft green finish.
+
+@actions [Explore the controls :: #find-a-control]
+
+### Slate
+@swatch color=#818387
+![Slate recorder from the front :: assets/recorder/slate-front.svg]
+![Slate volume rocker :: assets/recorder/slate-side.svg]
+![Slate battery cover :: assets/recorder/slate-back.svg]
+
+Cool silver finish.
+
+@actions [Explore the controls :: #find-a-control]
+@end
+```
+
+MDX with the same override
+
+```mdx
+<Selector variant="finishes">
+<Views areas="1 1 2 / 1 1 3" />
+<Behavior controls="tabs" />
+## Choose a finish
+
+### Clay
+<Swatch color="#bd6d47" />
+![Clay recorder from the front :: assets/recorder/clay-front.svg]
+![Clay volume rocker :: assets/recorder/clay-side.svg]
+![Clay battery cover :: assets/recorder/clay-back.svg]
+
+Warm copper finish.
+
+<Actions>[Explore the controls :: #find-a-control]</Actions>
+
+### Ink
+<Swatch color="#364964" />
+![Ink recorder from the front :: assets/recorder/ink-front.svg]
+![Ink volume rocker :: assets/recorder/ink-side.svg]
+![Ink battery cover :: assets/recorder/ink-back.svg]
+
+Deep blue finish.
+
+<Actions>[Explore the controls :: #find-a-control]</Actions>
+
+### Sage
+<Swatch color="#5d8978" />
+![Sage recorder from the front :: assets/recorder/sage-front.svg]
+![Sage volume rocker :: assets/recorder/sage-side.svg]
+![Sage battery cover :: assets/recorder/sage-back.svg]
+
+Soft green finish.
+
+<Actions>[Explore the controls :: #find-a-control]</Actions>
+
+### Slate
+<Swatch color="#818387" />
+![Slate recorder from the front :: assets/recorder/slate-front.svg]
+![Slate volume rocker :: assets/recorder/slate-side.svg]
+![Slate battery cover :: assets/recorder/slate-back.svg]
+
+Cool silver finish.
+
+<Actions>[Explore the controls :: #find-a-control]</Actions>
+</Selector>
+```
+
+</details>
+
+::: selector stops
+## Change the depth of field
+
+### ƒ/1.8
+![A flower in front of a blurred valley :: assets/recorder/focus-0.svg]
+Isolate the flower.
+
+### ƒ/2.8
+![A faint ridge behind the flower :: assets/recorder/focus-1.svg]
+Bring the ridges into view.
+
+### ƒ/4
+![The tree line emerging at sunset :: assets/recorder/focus-2.svg]
+Pick out the trees.
+
+### ƒ/8
+![Sharp trees and distant peaks :: assets/recorder/focus-3.svg]
+See the whole valley.
+:::
+
+Use one labelled frame per position. The heading, frame and caption
+change together. The four illustrations simulate focus with different
+amounts of blur. The stepped buttons accept arrow keys, Home and End.
+Use `::behavior controls=tabs` for a tab strip.
+
+<details>
+<summary>Show the three source examples</summary>
+
+Markdown with colons
+
+```md
+::: selector stops
+## Change the depth of field
+
+### ƒ/1.8
+![A flower in front of a blurred valley :: assets/recorder/focus-0.svg]
+Isolate the flower.
+
+### ƒ/2.8
+![A faint ridge behind the flower :: assets/recorder/focus-1.svg]
+Bring the ridges into view.
+
+### ƒ/4
+![The tree line emerging at sunset :: assets/recorder/focus-2.svg]
+Pick out the trees.
+
+### ƒ/8
+![Sharp trees and distant peaks :: assets/recorder/focus-3.svg]
+See the whole valley.
+:::
+```
+
+Markdown with at signs and an override
+
+```md
+@selector stops
+@behavior controls=tabs
+## Change the depth of field
+
+### ƒ/1.8
+![A flower in front of a blurred valley :: assets/recorder/focus-0.svg]
+Isolate the flower.
+
+### ƒ/2.8
+![A faint ridge behind the flower :: assets/recorder/focus-1.svg]
+Bring the ridges into view.
+
+### ƒ/4
+![The tree line emerging at sunset :: assets/recorder/focus-2.svg]
+Pick out the trees.
+
+### ƒ/8
+![Sharp trees and distant peaks :: assets/recorder/focus-3.svg]
+See the whole valley.
+@end
+```
+
+MDX with the same override
+
+```mdx
+<Selector variant="stops">
+<Behavior controls="tabs" />
+## Change the depth of field
+
+### ƒ/1.8
+![A flower in front of a blurred valley :: assets/recorder/focus-0.svg]
+Isolate the flower.
+
+### ƒ/2.8
+![A faint ridge behind the flower :: assets/recorder/focus-1.svg]
+Bring the ridges into view.
+
+### ƒ/4
+![The tree line emerging at sunset :: assets/recorder/focus-2.svg]
+Pick out the trees.
+
+### ƒ/8
+![Sharp trees and distant peaks :: assets/recorder/focus-3.svg]
+See the whole valley.
+</Selector>
+```
+
+</details>
+
+::: compare upgrade
+## Moving to Studio
+
+### From Pocket
+- Four more hours of playback
+- Two additional inputs
+
+[How we measured :: #method]
+
+### From Air
+- Two more hours of playback
+- One additional input
+
+[How we measured :: #method]
+:::
+
+Choose an earlier model from the picker. Write the actual differences
+and links under its heading. Zellij preserves your figures and notes.
+Set `::behavior controls=tabs` for direct selection. The figures here
+are fictional.
+
+<details>
+<summary>Show the three source examples</summary>
+
+Markdown with colons
+
+```md
+::: compare upgrade
+## Moving to Studio
+
+### From Pocket
+- Four more hours of playback
+- Two additional inputs
+
+[How we measured :: #method]
+
+### From Air
+- Two more hours of playback
+- One additional input
+
+[How we measured :: #method]
+:::
+```
+
+Markdown with at signs and an override
+
+```md
+@compare upgrade
+@behavior controls=tabs
+## Moving to Studio
+
+### From Pocket
+- Four more hours of playback
+- Two additional inputs
+
+[How we measured :: #method]
+
+### From Air
+- Two more hours of playback
+- One additional input
+
+[How we measured :: #method]
+@end
+```
+
+MDX with the same override
+
+```mdx
+<Compare variant="upgrade">
+<Behavior controls="tabs" />
+## Moving to Studio
+
+### From Pocket
+- Four more hours of playback
+- Two additional inputs
+
+[How we measured :: #method]
+
+### From Air
+- Two more hours of playback
+- One additional input
+
+[How we measured :: #method]
+</Compare>
+```
+
+</details>
+
+::: compare models
+## Compare recorders
+
+### Hardware
+
+| Specification | Pocket | Air | Studio |
+| --- | --- | --- | --- |
+| Inputs | 1 | 2 | 3 |
+| Storage | 8 GB | 16 GB | 64 GB |
+
+### Battery
+
+| Specification | Pocket | Air | Studio |
+| --- | --- | --- | --- |
+| Playback | 8 h | 10 h | 12 h |
+| Test | [Method :: #method] | [Method :: #method] | [Method :: #method] |
+:::
+
+Choose two models. Each selector excludes the other selection and
+updates all groups in the same order. Every table must use the same
+model names and order. The first column supplies row labels. Add
+`columns=3` on the opening line to show three models. A narrow table
+scrolls horizontally. Print includes every model.
+
+<details>
+<summary>Show the three source examples</summary>
+
+Markdown with colons
+
+```md
+::: compare models
+## Compare recorders
+
+### Hardware
+
+| Specification | Pocket | Air | Studio |
+| --- | --- | --- | --- |
+| Inputs | 1 | 2 | 3 |
+| Storage | 8 GB | 16 GB | 64 GB |
+
+### Battery
+
+| Specification | Pocket | Air | Studio |
+| --- | --- | --- | --- |
+| Playback | 8 h | 10 h | 12 h |
+| Test | [Method :: #method] | [Method :: #method] | [Method :: #method] |
+:::
+```
+
+Markdown with at signs and an override
+
+```md
+@compare models columns=3
+## Compare recorders
+
+### Hardware
+
+| Specification | Pocket | Air | Studio |
+| --- | --- | --- | --- |
+| Inputs | 1 | 2 | 3 |
+| Storage | 8 GB | 16 GB | 64 GB |
+
+### Battery
+
+| Specification | Pocket | Air | Studio |
+| --- | --- | --- | --- |
+| Playback | 8 h | 10 h | 12 h |
+| Test | [Method :: #method] | [Method :: #method] | [Method :: #method] |
+@end
+```
+
+MDX with the same override
+
+```mdx
+<Compare variant="models" columns="3">
+## Compare recorders
+
+### Hardware
+
+| Specification | Pocket | Air | Studio |
+| --- | --- | --- | --- |
+| Inputs | 1 | 2 | 3 |
+| Storage | 8 GB | 16 GB | 64 GB |
+
+### Battery
+
+| Specification | Pocket | Air | Studio |
+| --- | --- | --- | --- |
+| Playback | 8 h | 10 h | 12 h |
+| Test | [Method :: #method] | [Method :: #method] | [Method :: #method] |
+</Compare>
+```
+
+</details>
+
+::: gallery highlights
+## Explore the highlights
+
+### Layer by layer
+![Three sheets of paper :: assets/media-layers.svg]
+::film src=assets/compose-motion.mp4 captions=assets/compose-motion.en.vtt
+[Transcript :: #film-transcript]
+
+### Ready to record
+![Blue recorder :: assets/recorder/ink-front.svg]
+::actions [Find a control :: #find-a-control]
+:::
+
+Use Previous, Next, the slide labels or a horizontal swipe. Slides
+never advance automatically. An optional film requires a poster, a
+local MP4 or WebM, local VTT captions and a transcript link. Open the
+film to play it. Escape closes it, pauses playback and restores focus.
+Use `::appearance surface=soft` for a tinted background.
+
+<details>
+<summary>Show the three source examples</summary>
+
+Markdown with colons
+
+```md
+::: gallery highlights
+## Explore the highlights
+
+### Layer by layer
+![Three sheets of paper :: assets/media-layers.svg]
+::film src=assets/compose-motion.mp4 captions=assets/compose-motion.en.vtt
+[Transcript :: #film-transcript]
+
+### Ready to record
+![Blue recorder :: assets/recorder/ink-front.svg]
+::actions [Find a control :: #find-a-control]
+:::
+```
+
+Markdown with at signs and an override
+
+```md
+@gallery highlights
+@appearance surface=soft
+## Explore the highlights
+
+### Layer by layer
+![Three sheets of paper :: assets/media-layers.svg]
+@film src=assets/compose-motion.mp4 captions=assets/compose-motion.en.vtt
+[Transcript :: #film-transcript]
+
+### Ready to record
+![Blue recorder :: assets/recorder/ink-front.svg]
+@actions [Find a control :: #find-a-control]
+@end
+```
+
+MDX with the same override
+
+```mdx
+<Gallery variant="highlights">
+<Appearance surface="soft" />
+## Explore the highlights
+
+### Layer by layer
+![Three sheets of paper :: assets/media-layers.svg]
+<Film src="assets/compose-motion.mp4" captions="assets/compose-motion.en.vtt" />
+[Transcript :: #film-transcript]
+
+### Ready to record
+![Blue recorder :: assets/recorder/ink-front.svg]
+<Actions>[Find a control :: #find-a-control]</Actions>
+</Gallery>
+```
+
+</details>
+
+::: image hotspots
+## Find a control
+
+![Recorder with grille, meter and gain dial :: assets/recorder/sage-front.svg]
+
+### Meter
+::point x=50% y=55%
+Check the recording level before starting.
+
+### Gain
+::point x=50% y=71%
+Adjust the dial to leave headroom.
+:::
+
+Coordinates are percentages of the uncropped picture measured from
+the left and top. Provide a unique point for each detail. Select a
+number or a text label below the image. Escape or Close detail returns
+focus to that trigger. Use `::behavior details=inline` to keep the
+selected explanation visible.
+
+<details>
+<summary>Show the three source examples</summary>
+
+Markdown with colons
+
+```md
+::: image hotspots
+## Find a control
+
+![Recorder with grille, meter and gain dial :: assets/recorder/sage-front.svg]
+
+### Meter
+::point x=50% y=55%
+Check the recording level before starting.
+
+### Gain
+::point x=50% y=71%
+Adjust the dial to leave headroom.
+:::
+```
+
+Markdown with at signs and an override
+
+```md
+@image hotspots
+@behavior details=inline
+## Find a control
+
+![Recorder with grille, meter and gain dial :: assets/recorder/sage-front.svg]
+
+### Meter
+@point x=50% y=55%
+Check the recording level before starting.
+
+### Gain
+@point x=50% y=71%
+Adjust the dial to leave headroom.
+@end
+```
+
+MDX with the same override
+
+```mdx
+<Image variant="hotspots">
+<Behavior details="inline" />
+## Find a control
+
+![Recorder with grille, meter and gain dial :: assets/recorder/sage-front.svg]
+
+### Meter
+<Point x="50%" y="55%" />
+Check the recording level before starting.
+
+### Gain
+<Point x="50%" y="71%" />
+Adjust the dial to leave headroom.
+</Image>
+```
+
+</details>
+
+::: story layers
+## From the front to the back
+
+### Front panel
+![Meter and control dial :: assets/recorder/clay-front.svg]
+Check the level before recording.
+
+### Back panel
+::layer over=previous effect=fade
+![Battery door and connector :: assets/recorder/clay-back.svg]
+Connect the charging cable here.
+:::
+
+The second scene fades from the first still to the second while the
+reader scrolls. Use matching frames and place `::layer` beneath a
+subsequent heading. Set `::behavior pin=none` for an ordinary sequence.
+Reduced motion, small containers and print show the labelled stills.
+
+<details>
+<summary>Show the three source examples</summary>
+
+Markdown with colons
+
+```md
+::: story layers
+## From the front to the back
+
+### Front panel
+![Meter and control dial :: assets/recorder/clay-front.svg]
+Check the level before recording.
+
+### Back panel
+::layer over=previous effect=fade
+![Battery door and connector :: assets/recorder/clay-back.svg]
+Connect the charging cable here.
+:::
+```
+
+Markdown with at signs and an override
+
+```md
+@story layers
+@behavior pin=none
+## From the front to the back
+
+### Front panel
+![Meter and control dial :: assets/recorder/clay-front.svg]
+Check the level before recording.
+
+### Back panel
+@layer over=previous effect=fade
+![Battery door and connector :: assets/recorder/clay-back.svg]
+Connect the charging cable here.
+@end
+```
+
+MDX with the same override
+
+```mdx
+<Story variant="layers">
+<Behavior pin="none" />
+## From the front to the back
+
+### Front panel
+![Meter and control dial :: assets/recorder/clay-front.svg]
+Check the level before recording.
+
+### Back panel
+<Layer over="previous" effect="fade" />
+![Battery door and connector :: assets/recorder/clay-back.svg]
+Connect the charging cable here.
+</Story>
+```
+
+</details>
+
+::: story film
+::film src=assets/compose-motion.mp4 captions=assets/compose-motion.en.vtt
+## Follow the layers
+
+[Read the transcript :: #film-transcript]
+
+### First second
+::clip start=0 end=1
+![The first layer :: assets/media-overview.svg]
+Watch the first sheet appear.
+
+### Second second
+::clip start=1 end=2
+![The completed stack :: assets/media-layers.svg]
+Look for the next two layers.
+:::
+
+Provide a local film and caption track, a transcript link and a still
+per chapter. Intervals use seconds and must increase without overlap.
+Use `::behavior playback=manual` for standard playback. Scrubbing
+requires enough space and seekable video. Readers can turn off scroll
+effects. Print keeps the stills and text.
+
+<details>
+<summary>Show the three source examples</summary>
+
+Markdown with colons
+
+```md
+::: story film
+::film src=assets/compose-motion.mp4 captions=assets/compose-motion.en.vtt
+## Follow the layers
+
+[Read the transcript :: #film-transcript]
+
+### First second
+::clip start=0 end=1
+![The first layer :: assets/media-overview.svg]
+Watch the first sheet appear.
+
+### Second second
+::clip start=1 end=2
+![The completed stack :: assets/media-layers.svg]
+Look for the next two layers.
+:::
+```
+
+Markdown with at signs and an override
+
+```md
+@story film
+@film src=assets/compose-motion.mp4 captions=assets/compose-motion.en.vtt
+@behavior playback=manual
+## Follow the layers
+
+[Read the transcript :: #film-transcript]
+
+### First second
+@clip start=0 end=1
+![The first layer :: assets/media-overview.svg]
+Watch the first sheet appear.
+
+### Second second
+@clip start=1 end=2
+![The completed stack :: assets/media-layers.svg]
+Look for the next two layers.
+@end
+```
+
+MDX with the same override
+
+```mdx
+<Story variant="film">
+<Film src="assets/compose-motion.mp4" captions="assets/compose-motion.en.vtt" />
+<Behavior playback="manual" />
+## Follow the layers
+
+[Read the transcript :: #film-transcript]
+
+### First second
+<Clip start="0" end="1" />
+![The first layer :: assets/media-overview.svg]
+Watch the first sheet appear.
+
+### Second second
+<Clip start="1" end="2" />
+![The completed stack :: assets/media-layers.svg]
+Look for the next two layers.
+</Story>
+```
+
+</details>
+
+::: compare wipe
+## Before and after
+
+![Blurred background :: assets/recorder/focus-0.svg]
+![Focused background :: assets/recorder/focus-3.svg]
+:::
+
+Supply two pictures with matching framing and proportions. The
+divider starts halfway across. Set `::behavior position=35%` for
+a different starting point. Drag the slider, use its arrow keys or
+choose either endpoint. When proportions differ the reader sees both
+pictures separately. Print includes both.
+
+<details>
+<summary>Show the three source examples</summary>
+
+Markdown with colons
+
+```md
+::: compare wipe
+## Before and after
+
+![Blurred background :: assets/recorder/focus-0.svg]
+![Focused background :: assets/recorder/focus-3.svg]
+:::
+```
+
+Markdown with at signs and an override
+
+```md
+@compare wipe
+@behavior position=35%
+## Before and after
+
+![Blurred background :: assets/recorder/focus-0.svg]
+![Focused background :: assets/recorder/focus-3.svg]
+@end
+```
+
+MDX with the same override
+
+```mdx
+<Compare variant="wipe">
+<Behavior position="35%" />
+## Before and after
+
+![Blurred background :: assets/recorder/focus-0.svg]
+![Focused background :: assets/recorder/focus-3.svg]
+</Compare>
+```
+
+</details>
+
+::: gallery turntable
+## Every angle
+
+![Front :: assets/recorder/ink-front.svg]
+![Right :: assets/recorder/ink-side.svg]
+![Back :: assets/recorder/ink-back.svg]
+![Left :: assets/recorder/ink-left.svg]
+:::
+
+Use two to 72 labelled frames in rotation order. Drag, swipe, use
+the previous and next buttons or pick a named view. By default the
+last view leads to the first. Use `::behavior wrap=none` to stop at
+each end. This is a sequence of stills. Print includes all views.
+
+<details>
+<summary>Show the three source examples</summary>
+
+Markdown with colons
+
+```md
+::: gallery turntable
+## Every angle
+
+![Front :: assets/recorder/ink-front.svg]
+![Right :: assets/recorder/ink-side.svg]
+![Back :: assets/recorder/ink-back.svg]
+![Left :: assets/recorder/ink-left.svg]
+:::
+```
+
+Markdown with at signs and an override
+
+```md
+@gallery turntable
+@behavior wrap=none
+## Every angle
+
+![Front :: assets/recorder/ink-front.svg]
+![Right :: assets/recorder/ink-side.svg]
+![Back :: assets/recorder/ink-back.svg]
+![Left :: assets/recorder/ink-left.svg]
+@end
+```
+
+MDX with the same override
+
+```mdx
+<Gallery variant="turntable">
+<Behavior wrap="none" />
+## Every angle
+
+![Front :: assets/recorder/ink-front.svg]
+![Right :: assets/recorder/ink-side.svg]
+![Back :: assets/recorder/ink-back.svg]
+![Left :: assets/recorder/ink-left.svg]
+</Gallery>
+```
+
+</details>
+
+## Share one selection across views
+
+Use `benchmark` when every value should be a bar. Use a plain section
+to choose which measurements appear in each chart or list of facts.
+Try another scene below. Both the bars and the highlighted Studio
+figure use the selected row.
+
+::: section
+::behavior select=one
+
+## A chart and a fact
+
+::data id=runs
+| Size | Scene | Studio | Air | Mini |
+| --- | --- | --- | --- | --- |
+| 13″ | City | 108 | 72 | 54 |
+| 13″ | Forest | 83 | 62 | 44 |
+| 15″ | City | 120 | 90 | 68 |
+| 15″ | Forest | 102 | 79 | 58 |
+
+::choices from=runs keys="Size,Scene" id=run
+::bars from=runs selected=run fields="Air,Mini" unit=fps scale=shared
+::facts from=runs selected=run fields=Studio unit=fps
+:::
+
+The data name and choice name belong only to this block. Use different
+names for them. The keys are the first two headings, in order. Reference
+the table with `from` and the choice with `selected`. A view can list
+fields in display order or omit `fields` for every measurement. Use one
+unit for the whole table. All charts share the maximum of the complete
+table. The current form accepts one table with two keys and one or more
+bar or fact views. Print always includes the full table.
+
+<details>
+<summary>Show the three source examples</summary>
+
+```md
+::: section
+::behavior select=one
+
+## A chart and a fact
+
+::data id=runs
+| Size | Scene | Studio | Air | Mini |
+| --- | --- | --- | --- | --- |
+| 13″ | City | 108 | 72 | 54 |
+| 13″ | Forest | 83 | 62 | 44 |
+| 15″ | City | 120 | 90 | 68 |
+| 15″ | Forest | 102 | 79 | 58 |
+
+::choices from=runs keys="Size,Scene" id=run
+::bars from=runs selected=run fields="Air,Mini" unit=fps scale=shared
+::facts from=runs selected=run fields=Studio unit=fps
+:::
+```
+
+```md
+@section
+@behavior select=one
+
+## A chart and a fact
+
+@data id=runs
+| Size | Scene | Studio | Air | Mini |
+| --- | --- | --- | --- | --- |
+| 13″ | City | 108 | 72 | 54 |
+| 13″ | Forest | 83 | 62 | 44 |
+| 15″ | City | 120 | 90 | 68 |
+| 15″ | Forest | 102 | 79 | 58 |
+
+@choices from=runs keys="Size,Scene" id=run
+@bars from=runs selected=run fields="Air,Mini" unit=fps scale=shared
+@facts from=runs selected=run fields=Studio unit=fps
+@end
+```
+
+```mdx
+<Section>
+<Behavior select="one" />
+
+## A chart and a fact
+
+<Data id="runs" />
+| Size | Scene | Studio | Air | Mini |
+| --- | --- | --- | --- | --- |
+| 13″ | City | 108 | 72 | 54 |
+| 13″ | Forest | 83 | 62 | 44 |
+| 15″ | City | 120 | 90 | 68 |
+| 15″ | Forest | 102 | 79 | 58 |
+
+<Choices from="runs" keys="Size,Scene" id="run" />
+<Bars from="runs" selected="run" fields="Air,Mini" unit="fps" scale="shared" />
+<Facts from="runs" selected="run" fields="Studio" unit="fps" />
+</Section>
+```
+
+</details>
+
+## Method
+
+The recorder names, figures and drawings are illustrative. The example compares playback times under the same conditions.
+
+## Film transcript
+
+Three colored sheets fade into view over two seconds. The clip is silent.

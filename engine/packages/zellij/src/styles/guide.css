@@ -48,6 +48,60 @@
   }
 }
 
+.zellij-guide-sidebar:is([data-style='panel'], [data-style='tinted'], [data-style='contrast'], [data-style='custom']) {
+  padding: 1rem;
+  border: 1px solid var(--zellij-border);
+  border-radius: var(--zellij-radius);
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.zellij-guide-sidebar[data-style='panel'] {
+  background: var(--zellij-surface);
+  box-shadow: var(--zellij-shadow-card);
+}
+.zellij-guide-sidebar[data-style='tinted'] {
+  background: color-mix(in srgb, var(--zellij-accent) 6%, var(--zellij-bg));
+  border-color: color-mix(in srgb, var(--zellij-accent) 18%, var(--zellij-bg));
+}
+/* Preserve the root colour values for the duration of the inversion. */
+.zellij-guide-sidebar[data-style='contrast'] {
+  background: var(--zellij-fg);
+  color: var(--zellij-bg);
+}
+.zellij-guide-sidebar[data-style='contrast'] .zellij-guide-sidebar-nav {
+  --zellij-fg: var(--zellij-bg);
+  --zellij-muted: color-mix(in srgb, var(--zellij-bg) 80%, transparent);
+  --zellij-accent: var(--zellij-bg);
+  --zellij-border: color-mix(in srgb, var(--zellij-bg) 25%, transparent);
+}
+.zellij-guide-sidebar:is([data-style='panel'], [data-style='tinted'], [data-style='contrast'], [data-style='custom'])
+  .zellij-guide-sidebar-link:is(:hover, [data-active='true']) {
+  background: color-mix(in srgb, var(--zellij-accent) 10%, transparent);
+  color: var(--zellij-fg);
+  border-radius: 0 min(var(--zellij-radius), 0.5rem) min(var(--zellij-radius), 0.5rem) 0;
+}
+.zellij-guide-sidebar[data-style='contrast'] :focus-visible {
+  outline: 2px solid var(--zellij-bg);
+  outline-offset: 2px;
+}
+
+.zellij-guide-sidebar[data-style='custom'] {
+  background: var(--zellij-sidebar-bg);
+  color: var(--zellij-sidebar-ink);
+  --zellij-muted: var(--zellij-sidebar-ink);
+  --zellij-fg: var(--zellij-sidebar-ink);
+  --zellij-accent: var(--zellij-sidebar-ink);
+  --zellij-border: color-mix(in srgb, var(--zellij-sidebar-ink) 28%, transparent);
+}
+.zellij-guide-sidebar[data-style='custom'] .zellij-guide-sidebar-link:is(:hover, [data-active='true']) {
+  background: var(--zellij-sidebar-ink);
+  color: var(--zellij-sidebar-bg);
+}
+.zellij-guide-sidebar[data-style='custom'] :focus-visible {
+  outline: 2px solid var(--zellij-sidebar-ink);
+  outline-offset: 2px;
+}
+
 .zellij-guide-sidebar-nav {
   font-size: 0.9375rem;
 }

@@ -37,7 +37,7 @@ fn main() {
     );
     println!("cargo:rerun-if-changed=build.rs");
     let root = Path::new(&env::var("CARGO_MANIFEST_DIR").unwrap())
-        .join("../../../templates")
+        .join("../../templates")
         .canonicalize()
         .unwrap();
     println!("cargo:rerun-if-changed={}", root.display());

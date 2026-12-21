@@ -42,14 +42,14 @@ fn tables_preserve_cells_headers_blocks_unicode_references_and_assets() {
     let s = t.path().join("source");
     let o = t.path().join("out");
     basic(&s);
-    let source = include_str!("../../../../scripts/fixtures/sphinx-tables.rst");
+    let source = include_str!("../../../../engine/scripts/fixtures/sphinx-tables.rst");
     write(&s, "index.rst", source);
     write(
         &s,
         "data/values%20.csv",
         format!(
             "\u{feff}{}",
-            include_str!("../../../../scripts/fixtures/sphinx-external-table.csv")
+            include_str!("../../../../engine/scripts/fixtures/sphinx-external-table.csv")
                 .replace("\r\n", "\n")
                 .replace('\n', "\r\n")
         ),
@@ -331,7 +331,7 @@ fn nested_lists_preserve_numbering_blocks_references_assets_and_empty_items() {
         "index.rst",
         "Home\n====\n\n.. toctree::\n\n   lists\n   details\n",
     );
-    let fixture = include_str!("../../../../scripts/fixtures/sphinx-lists.rst");
+    let fixture = include_str!("../../../../engine/scripts/fixtures/sphinx-lists.rst");
     write(&source, "lists.rst", fixture);
     write(
         &source,
@@ -1360,7 +1360,7 @@ fn substitutions_preserve_forward_references_inline_markup_images_links_and_scop
         "conf.py",
         "project='Manual'\nversion='2.4'\nrelease='2.4.1'\n",
     );
-    let fixture = include_str!("../../../../scripts/fixtures/sphinx-substitutions.rst");
+    let fixture = include_str!("../../../../engine/scripts/fixtures/sphinx-substitutions.rst");
     write(
         &source,
         "index.rst",
@@ -1520,9 +1520,9 @@ fn literalinclude_preserves_code_and_resolves_nested_blocks_without_asset_copyin
     let t = tempfile::tempdir().unwrap();
     let source = t.path().join("s");
     basic(&source);
-    let rst = include_str!("../../../../scripts/fixtures/sphinx-literalinclude.rst");
-    let code =
-        include_str!("../../../../scripts/fixtures/sphinx-literal-code.txt").replace("\r\n", "\n");
+    let rst = include_str!("../../../../engine/scripts/fixtures/sphinx-literalinclude.rst");
+    let code = include_str!("../../../../engine/scripts/fixtures/sphinx-literal-code.txt")
+        .replace("\r\n", "\n");
     // Exercise CRLF input on every host, independently of Git checkout settings.
     let source_code = code.replace('\n', "\r\n");
     write(&source, "index.rst", rst);

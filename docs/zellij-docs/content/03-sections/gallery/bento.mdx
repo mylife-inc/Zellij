@@ -1,0 +1,42 @@
+---
+title: Bento grid
+description: Compare the widths of the panels and try the narrow view.
+---
+
+<DocumentPreview>
+
+```md title="bento.md"
+---
+title: Bento grid
+presentation:
+  layout: showcase
+---
+
+::: grid bento columns=3
+## Field notes
+
+::cell span=2
+### Capture
+Choose a quiet location and leave a few seconds before each take.
+
+::cell
+### Monitor
+Listen for wind.
+
+::row
+### Review
+Mark the best take.
+
+::cell span=2
+### Share
+Export a listening copy and preserve the original.
+:::
+```
+
+</DocumentPreview>
+
+**How to write it**
+
+Start with three columns. Use `::cell span=2` for a wider panel and `::row` to end a row early.
+
+[All examples](/sections/gallery) · [Read the guide](/sections/authoring)

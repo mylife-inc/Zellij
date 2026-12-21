@@ -16,9 +16,10 @@ export function TabsClient({
   variant = 'default',
 }: {
   panels: TabPanel[];
-  variant?: 'default' | 'code';
+  variant?: 'default' | 'code' | 'document';
 }) {
   const [active, setActive] = useState(0);
+  const [wide, setWide] = useState(false);
   const baseId = useId();
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
@@ -54,7 +55,30 @@ export function TabsClient({
   };
 
   return (
-    <div className="zellij-tabs" data-variant={variant}>
+    <div className="zellij-tabs" data-variant={variant} data-wide={wide || undefined}>
+      {variant === 'document' && (
+        <button
+          type="button"
+          className="zellij-preview-width"
+          aria-pressed={wide}
+          onClick={() => setWide((value) => !value)}
+        >
+          <svg
+            aria-hidden="true"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d={wide ? 'M1 6h5V1M15 10h-5v5M1 1l5 5m4 4 5 5' : 'M1 6V1h5M15 10v5h-5M1 1l5 5m4 4 5 5'} />
+          </svg>
+          {wide ? 'Show sidebar' : 'Full width'}
+        </button>
+      )}
       <div className="zellij-tablist" role="tablist">
         {panels.map((panel, index) => (
           <button

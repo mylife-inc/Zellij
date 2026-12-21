@@ -1,0 +1,1417 @@
+---
+title: Product page presets
+description: Build a page from inherited Markdown sections, from the first announcement through the product lineup, specifications and supporting notes.
+---
+
+<Callout type="info" title="Development builds after rc.28">
+Use a matching development CLI and renderer. The released rc.28 renderer does not understand these examples.
+</Callout>
+
+Run `zel presets` to browse the Markdown openings. The first word selects
+a base preset. The second word inherits a variant. For example, `grid promos`
+inherits the grid layout, then selects two centered columns. A local
+`::layout columns=3` changes just the width of the group. Remove it to
+inherit two columns again. Defaults are resolved at each build. No extra
+files are required on the reader's machine.
+
+### Choose a pattern
+
+| For this part of the page | Start here |
+| --- | --- |
+| [Announcement strip](#announcement-strip) | `::: section ribbon` |
+| [Product billboard](#product-billboard) | `::: hero billboard` |
+| [Illustrated shortcuts](#illustrated-shortcuts) | `::: gallery shortcuts` |
+| [Filtered product lineup](#filtered-product-lineup) | `::: gallery lineup` |
+| [Cards with deeper stories](#cards-with-deeper-stories) | `::: gallery features` |
+| [Split introduction](#split-introduction) | `::: hero split` |
+| [Numbers at a glance](#numbers-at-a-glance) | `::: grid metrics` |
+| [Paired promotions](#paired-promotions) | `::: grid promos` |
+| [Illustrated accordion](#illustrated-accordion) | `::: selector pairs` |
+| [Wide story panels](#wide-story-panels) | `::: gallery cinema` |
+| [Technical specifications](#technical-specifications) | `::: grid specs` |
+| [Frequently asked questions](#frequently-asked-questions) | `::: section faq` |
+| [Link directory](#link-directory) | `::: grid directory` |
+| [Supporting notes](#supporting-notes) | `::: section notes` |
+
+The [first guide](/sections/authoring) covers hero glows, asymmetric
+grids and benchmark tables. The [interactive guide](/sections/interactive)
+covers linked controls, finish and lens selectors, upgrades, model tables,
+film galleries, points, layers, chapters, wipes and turntables.
+For a complete scrolling product tour, see [immersive product stories](/sections/immersive).
+
+### How to use the examples
+
+Each example below is live. Expand its source for the colon, at-sign and
+component forms. The last two lines of guidance show a local override and
+the underlying settings. Put settings just below the opening line. In MDX
+use quoted literal attributes and put structural tags on their own lines.
+Replace the example pictures with files under `assets/` and update the
+fragment links if you copy only part of this page.
+
+- In a rail or accordion, give the group a heading. Start each item with
+  a heading one level below it. Use 2–24 items with unique labels. Each
+  item can have supporting Markdown, a standalone image and actions.
+- Use touch, a trackpad or the arrow buttons to browse a rail. Tab to the
+  headings and buttons. Use Enter or Space to expand an item. Up, Down,
+  Home and End move between accordion controls.
+- Readers without JavaScript get all details and answers. Print shows
+  every category. [Single-document HTML](/cli/compile) embeds the assets.
+  For a one-file PDF use PNG or JPEG versions of the example illustrations.
+  The PDF includes content in source order. Portable site and book projects
+  still require separate support for these blocks.
+- Change a soft surface to plain or set the radius to small with an
+  appearance directive. Motion follows the reader's reduced-motion preference.
+  For a still presentation set `::behavior motion=none`.
+
+## Announcement strip
+
+`::: section ribbon`
+
+One short paragraph with a normal link. It inherits centered text and a soft surface.
+
+::: section ribbon
+Need help before your first session? [Read the answers :: #before-you-record]
+:::
+
+<details>
+<summary>Show source and overrides</summary>
+
+Colon form
+
+```md
+::: section ribbon
+Need help before your first session? [Read the answers :: #before-you-record]
+:::
+```
+
+At-sign form
+
+```md
+@section ribbon
+Need help before your first session? [Read the answers :: #before-you-record]
+@end
+```
+
+MDX form
+
+```mdx
+<Section variant="ribbon">
+Need help before your first session? [Read the answers :: #before-you-record]
+</Section>
+```
+
+To change one setting, add `::layout align=start` immediately after the opening line. Remove that line to restore the inherited setting.
+
+To compose the same layout from the base, replace the colon opening with these lines and keep the content and closing marker.
+
+```md
+::: section
+::appearance look=ribbon surface=soft
+::layout align=center
+```
+
+</details>
+
+## Product billboard
+
+`::: hero billboard`
+
+Combine a large headline, a short line of copy, actions and a wide picture. The image is part of the reading order. The soft background, large corners and centering are inherited.
+
+::: hero billboard
+### Bring the outside in.
+
+A pocket recorder for the quietest parts of your day.
+
+::actions [Meet the family :: #find-your-recorder] [Get started :: #before-you-record]
+
+![Sunset behind the ridgeline :: assets/recorder/focus-3.svg]
+:::
+
+<details>
+<summary>Show source and overrides</summary>
+
+Colon form
+
+```md
+::: hero billboard
+## Bring the outside in.
+
+A pocket recorder for the quietest parts of your day.
+
+::actions [Meet the family :: #find-your-recorder] [Get started :: #before-you-record]
+
+![Sunset behind the ridgeline :: assets/recorder/focus-3.svg]
+:::
+```
+
+At-sign form
+
+```md
+@hero billboard
+## Bring the outside in.
+
+A pocket recorder for the quietest parts of your day.
+
+@actions [Meet the family :: #find-your-recorder] [Get started :: #before-you-record]
+
+![Sunset behind the ridgeline :: assets/recorder/focus-3.svg]
+@end
+```
+
+MDX form
+
+```mdx
+<Hero variant="billboard">
+## Bring the outside in.
+
+A pocket recorder for the quietest parts of your day.
+
+<Actions>[Meet the family :: #find-your-recorder] [Get started :: #before-you-record]</Actions>
+
+![Sunset behind the ridgeline :: assets/recorder/focus-3.svg]
+</Hero>
+```
+
+To change one setting, add `::appearance surface=plain` immediately after the opening line. Remove that line to restore the inherited setting.
+
+To compose the same layout from the base, replace the colon opening with these lines and keep the content and closing marker.
+
+```md
+::: hero
+::appearance look=billboard surface=soft radius=large
+```
+
+</details>
+
+## Illustrated shortcuts
+
+`::: gallery shortcuts`
+
+Use an image and an action in every item. Short headings keep the strip compact. Change the item alignment with one layout setting.
+
+::: gallery shortcuts
+### Jump to a task
+
+#### Choose
+![Blue recorder :: assets/recorder/ink-front.svg]
+::actions [Models :: #find-your-recorder]
+
+#### Connect
+![Recorder connectors :: assets/recorder/sage-back.svg]
+::actions [Partners :: #better-together]
+
+#### Adjust
+![Level rocker :: assets/recorder/clay-side.svg]
+::actions [Gain :: #inside-the-shell]
+:::
+
+<details>
+<summary>Show source and overrides</summary>
+
+Colon form
+
+```md
+::: gallery shortcuts
+## Jump to a task
+
+### Choose
+![Blue recorder :: assets/recorder/ink-front.svg]
+::actions [Models :: #find-your-recorder]
+
+### Connect
+![Recorder connectors :: assets/recorder/sage-back.svg]
+::actions [Partners :: #better-together]
+
+### Adjust
+![Level rocker :: assets/recorder/clay-side.svg]
+::actions [Gain :: #inside-the-shell]
+:::
+```
+
+At-sign form
+
+```md
+@gallery shortcuts
+## Jump to a task
+
+### Choose
+![Blue recorder :: assets/recorder/ink-front.svg]
+@actions [Models :: #find-your-recorder]
+
+### Connect
+![Recorder connectors :: assets/recorder/sage-back.svg]
+@actions [Partners :: #better-together]
+
+### Adjust
+![Level rocker :: assets/recorder/clay-side.svg]
+@actions [Gain :: #inside-the-shell]
+@end
+```
+
+MDX form
+
+```mdx
+<Gallery variant="shortcuts">
+## Jump to a task
+
+### Choose
+![Blue recorder :: assets/recorder/ink-front.svg]
+<Actions>[Models :: #find-your-recorder]</Actions>
+
+### Connect
+![Recorder connectors :: assets/recorder/sage-back.svg]
+<Actions>[Partners :: #better-together]</Actions>
+
+### Adjust
+![Level rocker :: assets/recorder/clay-side.svg]
+<Actions>[Gain :: #inside-the-shell]</Actions>
+</Gallery>
+```
+
+To change one setting, add `::layout align=start` immediately after the opening line. Remove that line to restore the inherited setting.
+
+To compose the same layout from the base, replace the colon opening with these lines and keep the content and closing marker.
+
+```md
+::: section
+::layout rail align=center
+::appearance look=shortcuts
+```
+
+</details>
+
+## Filtered product lineup
+
+`::: gallery lineup`
+
+The group name belongs to one item. Omit every group for an unfiltered rail. For filters, name every item and use at least two different groups. All is reserved. Each name has a 48-character limit. Change the alignment without losing the filters.
+
+::: gallery lineup
+### Find your recorder
+
+#### Pocket
+::group name=Travel
+![Pocket in clay :: assets/recorder/clay-front.svg]
+
+Fits in a jacket pocket.
+
+::actions [See details :: #inside-the-shell]
+
+#### Field
+::group name=Travel
+![Field in sage :: assets/recorder/sage-front.svg]
+
+A wind screen for outdoor sessions.
+
+::actions [Explore :: #better-together]
+
+#### Studio
+::group name=Desk
+![Studio in ink :: assets/recorder/ink-front.svg]
+
+Monitor while recording.
+
+::actions [Setup :: #before-you-record]
+
+#### Studio Plus
+::group name=Desk
+![Studio Plus in slate :: assets/recorder/slate-front.svg]
+
+Independent microphone inputs.
+
+::actions [Technical details :: #on-the-bench]
+:::
+
+<details>
+<summary>Show source and overrides</summary>
+
+Colon form
+
+```md
+::: gallery lineup
+## Find your recorder
+
+### Pocket
+::group name=Travel
+![Pocket in clay :: assets/recorder/clay-front.svg]
+
+Fits in a jacket pocket.
+
+::actions [See details :: #inside-the-shell]
+
+### Field
+::group name=Travel
+![Field in sage :: assets/recorder/sage-front.svg]
+
+A wind screen for outdoor sessions.
+
+::actions [Explore :: #better-together]
+
+### Studio
+::group name=Desk
+![Studio in ink :: assets/recorder/ink-front.svg]
+
+Monitor while recording.
+
+::actions [Setup :: #before-you-record]
+
+### Studio Plus
+::group name=Desk
+![Studio Plus in slate :: assets/recorder/slate-front.svg]
+
+Independent microphone inputs.
+
+::actions [Technical details :: #on-the-bench]
+:::
+```
+
+At-sign form
+
+```md
+@gallery lineup
+## Find your recorder
+
+### Pocket
+@group name=Travel
+![Pocket in clay :: assets/recorder/clay-front.svg]
+
+Fits in a jacket pocket.
+
+@actions [See details :: #inside-the-shell]
+
+### Field
+@group name=Travel
+![Field in sage :: assets/recorder/sage-front.svg]
+
+A wind screen for outdoor sessions.
+
+@actions [Explore :: #better-together]
+
+### Studio
+@group name=Desk
+![Studio in ink :: assets/recorder/ink-front.svg]
+
+Monitor while recording.
+
+@actions [Setup :: #before-you-record]
+
+### Studio Plus
+@group name=Desk
+![Studio Plus in slate :: assets/recorder/slate-front.svg]
+
+Independent microphone inputs.
+
+@actions [Technical details :: #on-the-bench]
+@end
+```
+
+MDX form
+
+```mdx
+<Gallery variant="lineup">
+## Find your recorder
+
+### Pocket
+<Group name="Travel" />
+![Pocket in clay :: assets/recorder/clay-front.svg]
+
+Fits in a jacket pocket.
+
+<Actions>[See details :: #inside-the-shell]</Actions>
+
+### Field
+<Group name="Travel" />
+![Field in sage :: assets/recorder/sage-front.svg]
+
+A wind screen for outdoor sessions.
+
+<Actions>[Explore :: #better-together]</Actions>
+
+### Studio
+<Group name="Desk" />
+![Studio in ink :: assets/recorder/ink-front.svg]
+
+Monitor while recording.
+
+<Actions>[Setup :: #before-you-record]</Actions>
+
+### Studio Plus
+<Group name="Desk" />
+![Studio Plus in slate :: assets/recorder/slate-front.svg]
+
+Independent microphone inputs.
+
+<Actions>[Technical details :: #on-the-bench]</Actions>
+</Gallery>
+```
+
+To change one setting, add `::layout align=start` immediately after the opening line. Remove that line to restore the inherited setting.
+
+To compose the same layout from the base, replace the colon opening with these lines and keep the content and closing marker.
+
+```md
+::: section
+::layout rail align=center
+::appearance look=lineup
+```
+
+</details>
+
+## Cards with deeper stories
+
+`::: gallery features`
+
+Start a card with a short introduction. Put its extended content after a single more directive. The plus button opens a dialog. Escape or Close details returns focus to the opener. Use inline details to remove the extra step.
+
+::: gallery features
+### Inside the shell
+
+#### Set the level
+![Gain knob and level display :: assets/recorder/ink-front.svg]
+
+Make space for the loud parts.
+
+::more
+##### Leave some headroom
+
+Watch the level meter as you rehearse the loudest verse. Lower the gain until the red indicator stays off.
+
+#### Monitor quietly
+![Side volume control :: assets/recorder/ink-side.svg]
+
+Listen as you go.
+
+::more
+##### Independent monitoring
+
+Turn down the headphones without changing the recorded signal.
+
+#### Power for the day
+![Back cover :: assets/recorder/ink-back.svg]
+
+Prepare for a long session.
+
+::more
+##### Swap the battery
+
+Stop and save your recording before opening the rear cover.
+:::
+
+<details>
+<summary>Show source and overrides</summary>
+
+Colon form
+
+```md
+::: gallery features
+## Inside the shell
+
+### Set the level
+![Gain knob and level display :: assets/recorder/ink-front.svg]
+
+Make space for the loud parts.
+
+::more
+#### Leave some headroom
+
+Watch the level meter as you rehearse the loudest verse. Lower the gain until the red indicator stays off.
+
+### Monitor quietly
+![Side volume control :: assets/recorder/ink-side.svg]
+
+Listen as you go.
+
+::more
+#### Independent monitoring
+
+Turn down the headphones without changing the recorded signal.
+
+### Power for the day
+![Back cover :: assets/recorder/ink-back.svg]
+
+Prepare for a long session.
+
+::more
+#### Swap the battery
+
+Stop and save your recording before opening the rear cover.
+:::
+```
+
+At-sign form
+
+```md
+@gallery features
+## Inside the shell
+
+### Set the level
+![Gain knob and level display :: assets/recorder/ink-front.svg]
+
+Make space for the loud parts.
+
+@more
+#### Leave some headroom
+
+Watch the level meter as you rehearse the loudest verse. Lower the gain until the red indicator stays off.
+
+### Monitor quietly
+![Side volume control :: assets/recorder/ink-side.svg]
+
+Listen as you go.
+
+@more
+#### Independent monitoring
+
+Turn down the headphones without changing the recorded signal.
+
+### Power for the day
+![Back cover :: assets/recorder/ink-back.svg]
+
+Prepare for a long session.
+
+@more
+#### Swap the battery
+
+Stop and save your recording before opening the rear cover.
+@end
+```
+
+MDX form
+
+```mdx
+<Gallery variant="features">
+## Inside the shell
+
+### Set the level
+![Gain knob and level display :: assets/recorder/ink-front.svg]
+
+Make space for the loud parts.
+
+<More />
+#### Leave some headroom
+
+Watch the level meter as you rehearse the loudest verse. Lower the gain until the red indicator stays off.
+
+### Monitor quietly
+![Side volume control :: assets/recorder/ink-side.svg]
+
+Listen as you go.
+
+<More />
+#### Independent monitoring
+
+Turn down the headphones without changing the recorded signal.
+
+### Power for the day
+![Back cover :: assets/recorder/ink-back.svg]
+
+Prepare for a long session.
+
+<More />
+#### Swap the battery
+
+Stop and save your recording before opening the rear cover.
+</Gallery>
+```
+
+To change one setting, add `::behavior details=inline` immediately after the opening line. Remove that line to restore the inherited setting.
+
+To compose the same layout from the base, replace the colon opening with these lines and keep the content and closing marker.
+
+```md
+::: section
+::layout rail
+::appearance look=features surface=soft radius=large
+::behavior details=panel
+```
+
+</details>
+
+## Split introduction
+
+`::: hero split`
+
+Supply one standalone picture and some copy. The image starts on the end side of the reading direction. On small screens the text comes first.
+
+::: hero split
+### Hear the smallest details.
+
+Turn one dial. Watch the meter. Press record.
+
+::actions [See the controls :: #inside-the-shell]
+
+![Recorder in sage :: assets/recorder/sage-front.svg]
+:::
+
+<details>
+<summary>Show source and overrides</summary>
+
+Colon form
+
+```md
+::: hero split
+## Hear the smallest details.
+
+Turn one dial. Watch the meter. Press record.
+
+::actions [See the controls :: #inside-the-shell]
+
+![Recorder in sage :: assets/recorder/sage-front.svg]
+:::
+```
+
+At-sign form
+
+```md
+@hero split
+## Hear the smallest details.
+
+Turn one dial. Watch the meter. Press record.
+
+@actions [See the controls :: #inside-the-shell]
+
+![Recorder in sage :: assets/recorder/sage-front.svg]
+@end
+```
+
+MDX form
+
+```mdx
+<Hero variant="split">
+## Hear the smallest details.
+
+Turn one dial. Watch the meter. Press record.
+
+<Actions>[See the controls :: #inside-the-shell]</Actions>
+
+![Recorder in sage :: assets/recorder/sage-front.svg]
+</Hero>
+```
+
+To change one setting, add `::layout side=start` immediately after the opening line. Remove that line to restore the inherited setting.
+
+To compose the same layout from the base, replace the colon opening with these lines and keep the content and closing marker.
+
+```md
+::: hero
+::layout split side=end align=start
+```
+
+</details>
+
+## Numbers at a glance
+
+`::: grid metrics`
+
+Use one short number or measurement as each item heading. Give it a label and a qualifying note. Three columns are inherited from the base grid.
+
+::: grid metrics
+### Travel light
+
+#### 84 g
+Pocket weight
+
+#### 16 h
+Estimated battery life
+
+#### 96 kHz
+Maximum sample rate
+:::
+
+<details>
+<summary>Show source and overrides</summary>
+
+Colon form
+
+```md
+::: grid metrics
+## Travel light
+
+### 84 g
+Pocket weight
+
+### 16 h
+Estimated battery life
+
+### 96 kHz
+Maximum sample rate
+:::
+```
+
+At-sign form
+
+```md
+@grid metrics
+## Travel light
+
+### 84 g
+Pocket weight
+
+### 16 h
+Estimated battery life
+
+### 96 kHz
+Maximum sample rate
+@end
+```
+
+MDX form
+
+```mdx
+<Grid variant="metrics">
+## Travel light
+
+### 84 g
+Pocket weight
+
+### 16 h
+Estimated battery life
+
+### 96 kHz
+Maximum sample rate
+</Grid>
+```
+
+To change one setting, add `::layout columns=2` immediately after the opening line. Remove that line to restore the inherited setting.
+
+To compose the same layout from the base, replace the colon opening with these lines and keep the content and closing marker.
+
+```md
+::: grid
+::layout grid columns=3
+::appearance look=metrics
+```
+
+</details>
+
+## Paired promotions
+
+`::: grid promos`
+
+Two columns, centered copy, soft surfaces and large corners are inherited. Actions can lead to different parts of the page. Explicit cell spans and row starts work as in a regular grid.
+
+::: grid promos
+### Pick a setting
+
+#### Outside
+Start with the sound of the wind.
+
+::actions [Field tips :: #before-you-record]
+
+![Recorder on the trail :: assets/recorder/clay-front.svg]
+
+#### At home
+Add a microphone and headphones.
+
+::actions [Desk setup :: #better-together]
+
+![Recorder on the desk :: assets/recorder/ink-front.svg]
+:::
+
+<details>
+<summary>Show source and overrides</summary>
+
+Colon form
+
+```md
+::: grid promos
+## Pick a setting
+
+### Outside
+Start with the sound of the wind.
+
+::actions [Field tips :: #before-you-record]
+
+![Recorder on the trail :: assets/recorder/clay-front.svg]
+
+### At home
+Add a microphone and headphones.
+
+::actions [Desk setup :: #better-together]
+
+![Recorder on the desk :: assets/recorder/ink-front.svg]
+:::
+```
+
+At-sign form
+
+```md
+@grid promos
+## Pick a setting
+
+### Outside
+Start with the sound of the wind.
+
+@actions [Field tips :: #before-you-record]
+
+![Recorder on the trail :: assets/recorder/clay-front.svg]
+
+### At home
+Add a microphone and headphones.
+
+@actions [Desk setup :: #better-together]
+
+![Recorder on the desk :: assets/recorder/ink-front.svg]
+@end
+```
+
+MDX form
+
+```mdx
+<Grid variant="promos">
+## Pick a setting
+
+### Outside
+Start with the sound of the wind.
+
+<Actions>[Field tips :: #before-you-record]</Actions>
+
+![Recorder on the trail :: assets/recorder/clay-front.svg]
+
+### At home
+Add a microphone and headphones.
+
+<Actions>[Desk setup :: #better-together]</Actions>
+
+![Recorder on the desk :: assets/recorder/ink-front.svg]
+</Grid>
+```
+
+To change one setting, add `::appearance radius=small` immediately after the opening line. Remove that line to restore the inherited setting.
+
+To compose the same layout from the base, replace the colon opening with these lines and keep the content and closing marker.
+
+```md
+::: grid
+::layout grid columns=2 align=center
+::appearance look=promos surface=soft radius=large
+```
+
+</details>
+
+## Illustrated accordion
+
+`::: selector pairs`
+
+Every option needs one standalone picture and a description. Exactly one option stays expanded when enhanced. Its image follows the open heading on phones and sits alongside the choices on larger screens. Use the side setting to swap the two columns.
+
+::: selector pairs
+### Better together
+
+#### With headphones
+![Volume rocker :: assets/recorder/sage-side.svg]
+
+Listen to the noise floor before you begin.
+
+#### With a microphone
+![Microphone grille :: assets/recorder/ink-front.svg]
+
+Connect a second microphone for an interview.
+
+#### With a stand
+![Mounting face :: assets/recorder/slate-back.svg]
+
+Leave the recorder untouched during a take.
+:::
+
+<details>
+<summary>Show source and overrides</summary>
+
+Colon form
+
+```md
+::: selector pairs
+## Better together
+
+### With headphones
+![Volume rocker :: assets/recorder/sage-side.svg]
+
+Listen to the noise floor before you begin.
+
+### With a microphone
+![Microphone grille :: assets/recorder/ink-front.svg]
+
+Connect a second microphone for an interview.
+
+### With a stand
+![Mounting face :: assets/recorder/slate-back.svg]
+
+Leave the recorder untouched during a take.
+:::
+```
+
+At-sign form
+
+```md
+@selector pairs
+## Better together
+
+### With headphones
+![Volume rocker :: assets/recorder/sage-side.svg]
+
+Listen to the noise floor before you begin.
+
+### With a microphone
+![Microphone grille :: assets/recorder/ink-front.svg]
+
+Connect a second microphone for an interview.
+
+### With a stand
+![Mounting face :: assets/recorder/slate-back.svg]
+
+Leave the recorder untouched during a take.
+@end
+```
+
+MDX form
+
+```mdx
+<Selector variant="pairs">
+## Better together
+
+### With headphones
+![Volume rocker :: assets/recorder/sage-side.svg]
+
+Listen to the noise floor before you begin.
+
+### With a microphone
+![Microphone grille :: assets/recorder/ink-front.svg]
+
+Connect a second microphone for an interview.
+
+### With a stand
+![Mounting face :: assets/recorder/slate-back.svg]
+
+Leave the recorder untouched during a take.
+</Selector>
+```
+
+To change one setting, add `::layout side=start` immediately after the opening line. Remove that line to restore the inherited setting.
+
+To compose the same layout from the base, replace the colon opening with these lines and keep the content and closing marker.
+
+```md
+::: section
+::layout accordion side=end
+::behavior select=one controls=accordion
+```
+
+</details>
+
+## Wide story panels
+
+`::: gallery cinema`
+
+Use one wide image per panel with supporting text and optional links.
+Swipe, use the arrows or choose a dot to jump to a panel. **Play slideshow**
+advances every six seconds and loops. It starts only on request. Interacting
+with a panel, changing tabs or scrolling the gallery out of view stops it.
+With reduced motion or `::behavior motion=none`, readers still have manual
+navigation and the play button stays hidden. Longer galleries show a panel
+number in place of the dots.
+
+::: gallery cinema
+### A morning in the hills
+
+#### Blue hour
+![Soft mountain silhouettes :: assets/recorder/focus-0.svg]
+
+Listen for the first bird before sunrise.
+
+#### First light
+![A clear view over the forest :: assets/recorder/focus-3.svg]
+
+Set the gain before the valley wakes up.
+:::
+
+<details>
+<summary>Show source and overrides</summary>
+
+Colon form
+
+```md
+::: gallery cinema
+## A morning in the hills
+
+### Blue hour
+![Soft mountain silhouettes :: assets/recorder/focus-0.svg]
+
+Listen for the first bird before sunrise.
+
+### First light
+![A clear view over the forest :: assets/recorder/focus-3.svg]
+
+Set the gain before the valley wakes up.
+:::
+```
+
+At-sign form
+
+```md
+@gallery cinema
+## A morning in the hills
+
+### Blue hour
+![Soft mountain silhouettes :: assets/recorder/focus-0.svg]
+
+Listen for the first bird before sunrise.
+
+### First light
+![A clear view over the forest :: assets/recorder/focus-3.svg]
+
+Set the gain before the valley wakes up.
+@end
+```
+
+MDX form
+
+```mdx
+<Gallery variant="cinema">
+## A morning in the hills
+
+### Blue hour
+![Soft mountain silhouettes :: assets/recorder/focus-0.svg]
+
+Listen for the first bird before sunrise.
+
+### First light
+![A clear view over the forest :: assets/recorder/focus-3.svg]
+
+Set the gain before the valley wakes up.
+</Gallery>
+```
+
+To change one setting, add `::behavior motion=none` immediately after the opening line. Remove that line to restore the inherited setting.
+
+To compose the same layout from the base, replace the colon opening with these lines and keep the content and closing marker.
+
+```md
+::: section
+::layout rail
+::appearance look=cinema surface=soft radius=large
+```
+
+</details>
+
+## Technical specifications
+
+`::: grid specs`
+
+Each item starts with a label. The following paragraphs, lists and links stay together in the value column. Narrow layouts stack the two.
+
+::: grid specs
+### On the bench
+
+#### Recording formats
+WAV and compressed audio
+
+#### Inputs
+- Built-in stereo pair
+- External microphone
+
+#### Power
+Replaceable battery or USB power
+:::
+
+<details>
+<summary>Show source and overrides</summary>
+
+Colon form
+
+```md
+::: grid specs
+## On the bench
+
+### Recording formats
+WAV and compressed audio
+
+### Inputs
+- Built-in stereo pair
+- External microphone
+
+### Power
+Replaceable battery or USB power
+:::
+```
+
+At-sign form
+
+```md
+@grid specs
+## On the bench
+
+### Recording formats
+WAV and compressed audio
+
+### Inputs
+- Built-in stereo pair
+- External microphone
+
+### Power
+Replaceable battery or USB power
+@end
+```
+
+MDX form
+
+```mdx
+<Grid variant="specs">
+## On the bench
+
+### Recording formats
+WAV and compressed audio
+
+### Inputs
+- Built-in stereo pair
+- External microphone
+
+### Power
+Replaceable battery or USB power
+</Grid>
+```
+
+To change one setting, add `::appearance surface=soft` immediately after the opening line. Remove that line to restore the inherited setting.
+
+To compose the same layout from the base, replace the colon opening with these lines and keep the content and closing marker.
+
+```md
+::: grid
+::layout grid columns=1
+::appearance look=specs
+```
+
+</details>
+
+## Frequently asked questions
+
+`::: section faq`
+
+Questions open independently. Each answer can contain ordinary Markdown or nested sections. Turn motion off locally or change the background without changing the questions.
+
+::: section faq
+### Before you record
+
+#### Where should I start?
+Record ten seconds of silence. Listen for a hum or a fan.
+
+#### How do I avoid clipping?
+Rehearse the loudest passage and lower the input gain.
+
+#### Can I change the monitoring level?
+Yes. The side rocker adjusts the headphones independently.
+:::
+
+<details>
+<summary>Show source and overrides</summary>
+
+Colon form
+
+```md
+::: section faq
+## Before you record
+
+### Where should I start?
+Record ten seconds of silence. Listen for a hum or a fan.
+
+### How do I avoid clipping?
+Rehearse the loudest passage and lower the input gain.
+
+### Can I change the monitoring level?
+Yes. The side rocker adjusts the headphones independently.
+:::
+```
+
+At-sign form
+
+```md
+@section faq
+## Before you record
+
+### Where should I start?
+Record ten seconds of silence. Listen for a hum or a fan.
+
+### How do I avoid clipping?
+Rehearse the loudest passage and lower the input gain.
+
+### Can I change the monitoring level?
+Yes. The side rocker adjusts the headphones independently.
+@end
+```
+
+MDX form
+
+```mdx
+<Section variant="faq">
+## Before you record
+
+### Where should I start?
+Record ten seconds of silence. Listen for a hum or a fan.
+
+### How do I avoid clipping?
+Rehearse the loudest passage and lower the input gain.
+
+### Can I change the monitoring level?
+Yes. The side rocker adjusts the headphones independently.
+</Section>
+```
+
+To change one setting, add `::appearance surface=soft` immediately after the opening line. Remove that line to restore the inherited setting.
+
+To compose the same layout from the base, replace the colon opening with these lines and keep the content and closing marker.
+
+```md
+::: section
+::layout accordion
+```
+
+</details>
+
+## Link directory
+
+`::: grid directory`
+
+Use ordinary Markdown lists under the item headings. The default is three columns. Change the column count to fit your navigation.
+
+::: grid directory
+### Explore the field guide
+
+#### Recorders
+- [Models :: #find-your-recorder]
+- [Features :: #inside-the-shell]
+
+#### Accessories
+- [Headphones :: #with-headphones]
+- [Stands :: #with-a-stand]
+
+#### Support
+- [Questions :: #before-you-record]
+- [Specifications :: #on-the-bench]
+:::
+
+<details>
+<summary>Show source and overrides</summary>
+
+Colon form
+
+```md
+::: grid directory
+## Explore the field guide
+
+### Recorders
+- [Models :: #find-your-recorder]
+- [Features :: #inside-the-shell]
+
+### Accessories
+- [Headphones :: #with-headphones]
+- [Stands :: #with-a-stand]
+
+### Support
+- [Questions :: #before-you-record]
+- [Specifications :: #on-the-bench]
+:::
+```
+
+At-sign form
+
+```md
+@grid directory
+## Explore the field guide
+
+### Recorders
+- [Models :: #find-your-recorder]
+- [Features :: #inside-the-shell]
+
+### Accessories
+- [Headphones :: #with-headphones]
+- [Stands :: #with-a-stand]
+
+### Support
+- [Questions :: #before-you-record]
+- [Specifications :: #on-the-bench]
+@end
+```
+
+MDX form
+
+```mdx
+<Grid variant="directory">
+## Explore the field guide
+
+### Recorders
+- [Models :: #find-your-recorder]
+- [Features :: #inside-the-shell]
+
+### Accessories
+- [Headphones :: #with-headphones]
+- [Stands :: #with-a-stand]
+
+### Support
+- [Questions :: #before-you-record]
+- [Specifications :: #on-the-bench]
+</Grid>
+```
+
+To change one setting, add `::layout columns=2` immediately after the opening line. Remove that line to restore the inherited setting.
+
+To compose the same layout from the base, replace the colon opening with these lines and keep the content and closing marker.
+
+```md
+::: grid
+::layout grid columns=3
+::appearance look=directory
+```
+
+</details>
+
+## Supporting notes
+
+`::: section notes`
+
+Use paragraphs or an ordered list for supporting details. Normal links keep their destinations. A muted role follows the current theme.
+
+::: section notes
+1. All product names and figures in this example are illustrative.
+2. Battery life depends on microphone power, gain and monitoring level.
+:::
+
+<details>
+<summary>Show source and overrides</summary>
+
+Colon form
+
+```md
+::: section notes
+1. All product names and figures in this example are illustrative.
+2. Battery life depends on microphone power, gain and monitoring level.
+:::
+```
+
+At-sign form
+
+```md
+@section notes
+1. All product names and figures in this example are illustrative.
+2. Battery life depends on microphone power, gain and monitoring level.
+@end
+```
+
+MDX form
+
+```mdx
+<Section variant="notes">
+1. All product names and figures in this example are illustrative.
+2. Battery life depends on microphone power, gain and monitoring level.
+</Section>
+```
+
+To change one setting, add `::layout align=center` immediately after the opening line. Remove that line to restore the inherited setting.
+
+To compose the same layout from the base, replace the colon opening with these lines and keep the content and closing marker.
+
+```md
+::: section
+::appearance look=notes
+```
+
+</details>

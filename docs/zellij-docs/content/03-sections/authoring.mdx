@@ -1,0 +1,323 @@
+---
+title: Sections in Markdown
+description: Write a hero, an interactive comparison or a responsive grid directly in a guide or a prose section.
+---
+
+<Callout type="info" title="Development builds after rc.28">
+These examples require a matching development engine or file renderer.
+The released rc.28 renderer does not understand these blocks. The separate
+YAML templates from `zel presets` still generate editable copies.
+</Callout>
+
+See [product page presets](/sections/products) for a live lineup, feature
+dialogs and paired accordions, with each preset shown in all three forms.
+
+A section can live between paragraphs of a guide or inside a
+`sections/*.md` or `sections/*.mdx` prose file. Keep markers at the start
+of a line. Leave a blank line between paragraphs as usual.
+
+::: hero glow
+::title reveal=none
+## Listen closely.
+
+Learn how a recording moves from the field to the studio.
+
+::actions [Explore :: #field-notes] [Compare the syntax :: #three-ways-to-write-it]
+:::
+
+## Three ways to write it
+
+Start with the **hero** preset and its **glow** variant. The example above
+turns off only the title animation. Its gradient, glow and buttons still
+follow the selected theme. Remove the title directive to inherit the reveal
+on browsers that support scroll animations. Readers who request reduced
+motion see the final colors immediately.
+
+Use colons in Markdown or MDX.
+
+```md
+::: hero glow
+::title reveal=none
+## Listen closely.
+
+Learn how a recording moves from the field to the studio.
+
+::actions [Explore :: #field-notes] [Compare the syntax :: #three-ways-to-write-it]
+:::
+```
+
+Use at signs in either format.
+
+```md
+@hero glow
+@title reveal=none
+## Listen closely.
+
+Learn how a recording moves from the field to the studio.
+
+@actions [Explore](#field-notes) [Compare the syntax](#three-ways-to-write-it)
+@end
+```
+
+Or write built-in components directly in MDX. Put each tag on its own line,
+except for the action links. Supply quoted, literal values without imports.
+
+```mdx
+<Hero variant="glow">
+<Title reveal="none" />
+## Listen closely.
+
+Learn how a recording moves from the field to the studio.
+
+<Actions>[Explore :: #field-notes] [Compare the syntax :: #three-ways-to-write-it]</Actions>
+</Hero>
+```
+
+The link spellings `[Explore](#field-notes)` and `[Explore :: #field-notes]`
+have the same destination. Put spaces around `::`. For an image in the
+site's assets folder, write `![Recorder :: assets/recorder.webp]`. Use
+standard Markdown for complex labels. Code samples and escaped opening
+brackets remain literal.
+
+## Build a comparison from a table
+
+The `benchmark` preset turns a table into two linked selectors and a set
+of bars. Try changing size or scene in this example. The measurements are
+fictional. Choose **All values** to inspect every combination.
+
+::: benchmark unit=fps
+## Rendering speed
+
+| Size | Scene | Studio | Air | Mini |
+| --- | --- | --- | --- | --- |
+| 13″ | City | 108 | 72 | 54 |
+| 13″ | Forest | 83 | 62 | 44 |
+| 15″ | City | 120 | 90 | 68 |
+| 15″ | Forest | 102 | 79 | 58 |
+:::
+
+Use the first two columns for choices and each remaining column for a
+measurement in the same unit. A combination may be absent. For example,
+delete the last row to make Forest available only for 13″. The second
+control keeps the previous choice when possible. Otherwise it selects the
+first available row. All bars share the scale from zero to the largest
+value in the entire table.
+
+```md
+::: benchmark unit=fps
+## Rendering speed
+
+| Size | Scene | Studio | Air | Mini |
+| --- | --- | --- | --- | --- |
+| 13″ | City | 108 | 72 | 54 |
+| 13″ | Forest | 83 | 62 | 44 |
+| 15″ | City | 120 | 90 | 68 |
+| 15″ | Forest | 102 | 79 | 58 |
+:::
+```
+
+Override just the heading with `::title color=gradient` above it.
+Here is the same table with that override in at-sign form.
+
+```md
+@benchmark unit=fps
+@title color=gradient
+## Rendering speed
+
+| Size | Scene | Studio | Air | Mini |
+| --- | --- | --- | --- | --- |
+| 13″ | City | 108 | 72 | 54 |
+| 13″ | Forest | 83 | 62 | 44 |
+| 15″ | City | 120 | 90 | 68 |
+| 15″ | Forest | 102 | 79 | 58 |
+@end
+```
+
+In MDX, use the built-in component with the same override.
+
+```mdx
+<Benchmark unit="fps">
+<Title color="gradient" />
+## Rendering speed
+
+| Size | Scene | Studio | Air | Mini |
+| --- | --- | --- | --- | --- |
+| 13″ | City | 108 | 72 | 54 |
+| 13″ | Forest | 83 | 62 | 44 |
+| 15″ | City | 120 | 90 | 68 |
+| 15″ | Forest | 102 | 79 | 58 |
+</Benchmark>
+```
+
+Keep the heading and pipe table together. Use unique column names, plain
+text labels, one row per combination and nonnegative decimal numbers.
+A zero is a real value. Give the unit once on the opening line, starting
+with a letter and using up to 20 letters, digits and hyphens.
+
+Use Tab to reach each selector and arrow keys to change its value.
+The controls wrap on narrow screens. Reduced motion disables bar animation.
+Print and the static reading view show the full table even if a particular
+row is selected. The current implementation infers both selectors from
+the table. Wiring additional views to those selectors is future work.
+
+## Start from scratch
+
+Open with `section` instead of a preset. Give settings before the content.
+A title directive applies to the next heading only. Other headings retain
+their own style.
+
+```md
+::: section
+::layout stack align=center
+::appearance background=glow
+::behavior motion=none
+
+::title color=gradient
+## The sound of a room
+
+Capture a moment of silence before the performance.
+:::
+```
+
+| Setting | Choices |
+| --- | --- |
+| Layout | `stack` or `grid`, with `align=start`, `center` or `end` |
+| Appearance | `background=none` or `glow`, `surface=plain` or `soft` |
+| Behavior | `motion=auto` or `none` |
+| Title | `color=solid` or `gradient`, `reveal=scroll` or `none` |
+
+In at-sign form use `@layout`, `@appearance` and `@behavior`. Their MDX
+equivalents include `<Layout kind="stack" align="center" />`,
+`<Appearance background="glow" />` and `<Behavior motion="none" />`.
+Keep one writing style inside a nested section and close the inner one
+first. Each document supports up to 128 blocks and eight levels of nesting.
+
+::: grid bento columns=3
+## Field notes
+
+::cell span=2
+### Capture
+Choose a quiet location and leave a few seconds before each take.
+
+::cell
+### Monitor
+Listen for wind.
+
+::row
+### Review
+Mark the best take.
+
+::cell span=2
+### Share
+Export a listening copy and preserve the original.
+:::
+
+## Show the source with its preview
+
+In a rich MDX guide, put one Markdown fence inside `<DocumentPreview>`.
+The **Preview** tab runs that source through the single-document compiler.
+The **Markdown source** tab shows the same text with a Copy button. Try
+**Full width** on a desktop to hide the sidebar while you scroll.
+
+<DocumentPreview>
+
+```md title="ridge.md"
+---
+title: At the ridge
+presentation:
+  layout: showcase
+---
+
+::: story reveal
+# At the ridge
+
+![A ridge at sunset :: assets/recorder/focus-3.svg]
+
+## Wait for the wind to fall.
+
+## Record ten seconds of quiet.
+:::
+```
+
+</DocumentPreview>
+
+To create your own example, replace the content of this fence. Keep the
+opening and closing tags on separate lines.
+
+````mdx
+<DocumentPreview>
+
+```md
+::: hero
+# My first recording
+
+Choose a quiet place.
+:::
+```
+
+</DocumentPreview>
+````
+
+Keep media in the guide site's `assets/` folder. If you copy the example
+into a standalone file, place those assets beside the file under the same
+relative paths. Headings need unique names across the guide and its previews.
+The embedded version inherits the guide theme. Compile with `zel html` to
+use the document's own theme and color mode.
+
+## Controlling the grid
+
+For an automatic grid, the first heading labels the collection. Each heading
+one level deeper starts a new cell. Deeper subheadings stay with their cell.
+Use one to six columns. The default is three. The grid reduces its column
+count as the available space narrows.
+
+```md
+::: grid columns=2
+## Recording kit
+
+### Microphone
+Capture the performance.
+
+### Headphones
+Check the signal.
+:::
+```
+
+To place items explicitly, begin the first item with `::cell`. From then
+on, only a cell or row marker starts an item. A wide item wraps intact.
+Use `::row` for the first cell of a new row. A gap left by an early row
+stays empty. The **bento** variant gives each tile a soft surface.
+
+```md
+::: grid bento columns=3
+## Field notes
+
+::cell span=2
+### Capture
+Choose a quiet location and leave a few seconds before each take.
+
+::cell
+### Monitor
+Listen for wind.
+
+::row
+### Review
+Mark the best take.
+
+::cell span=2
+### Share
+Export a listening copy and preserve the original.
+:::
+```
+
+In MDX use `<Grid variant="bento" columns="3">`, `<Cell span="2" />`,
+`<Row />` and `</Grid>`. In at-sign form use `@grid bento columns=3`,
+`@cell span=2`, `@row` and `@end`. Cells keep their reading order on
+narrow screens and stack in print.
+
+For a complete page built from five scroll and gallery presets, follow the
+[immersive product story tutorial](/sections/immersive).
+
+Use [single-document compilation](/cli/compile) for one HTML file or a PDF
+with every choice in reading order. The separate portable site and book
+project paths still need support for this syntax.

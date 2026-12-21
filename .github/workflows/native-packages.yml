@@ -23,7 +23,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: node scripts/check-prepared-file-windows.mjs
+      - run: node engine/scripts/check-prepared-file-windows.mjs
 
   renderer:
     name: Compile shared rich renderer
@@ -42,19 +42,19 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=4096
         run: |
           npm run build --workspace @shebka/zellij
-          node scripts/build-standalone-engine.mjs
-          node scripts/package-editable-sources.mjs
+          node engine/scripts/build-standalone-engine.mjs
+          node engine/scripts/package-editable-sources.mjs
       - uses: actions/upload-artifact@v7
         with:
           name: standalone-engine
-          path: dist/standalone-engine/
+          path: engine/dist/standalone-engine/
           if-no-files-found: error
           retention-days: 14
 
       - uses: actions/upload-artifact@v7
         with:
           name: editable-sources
-          path: dist/source-packages/*
+          path: engine/dist/source-packages/*
           if-no-files-found: error
           retention-days: 14
 
@@ -90,26 +90,26 @@ jobs:
         env:
           VERSION: ${{ inputs.version || 'workspace' }}
           TARGET: ${{ matrix.target }}
-        run: node scripts/package-native.mjs "$env:VERSION" "$env:TARGET" dist
+        run: node engine/scripts/package-native.mjs "$env:VERSION" "$env:TARGET" engine/dist
         shell: pwsh
         if: runner.os == 'Windows'
       - name: Build the exact release archive and checksum
         env:
           VERSION: ${{ inputs.version || 'workspace' }}
           TARGET: ${{ matrix.target }}
-        run: node scripts/package-native.mjs "$VERSION" "$TARGET" dist
+        run: node engine/scripts/package-native.mjs "$VERSION" "$TARGET" engine/dist
         if: runner.os != 'Windows'
       - name: Install downloaded archives and exercise the installed binary
         env:
           TARGET: ${{ matrix.target }}
-        run: node scripts/check-native-install.mjs
+        run: node engine/scripts/check-native-install.mjs
       - name: Windows upgrade ownership, lock recovery and preservation
         if: runner.os == 'Windows'
         run: cargo test --manifest-path cli/Cargo.toml --locked --release --target '${{ matrix.target }}' -p zellij-cli --bin zel maintenance::upgrade
       - uses: actions/download-artifact@v8
         with:
           name: standalone-engine
-          path: dist/standalone-engine
+          path: engine/dist/standalone-engine
       - name: Package the private runtime and verify tool-free builds
         env:
           TARGET: ${{ matrix.target }}
@@ -123,20 +123,20 @@ jobs:
             x86_64-pc-windows-msvc) platform=win-x64 ;;
             aarch64-pc-windows-msvc) platform=win-arm64 ;;
           esac
-          node scripts/package-standalone-engine.mjs "$platform"
+          node engine/scripts/package-standalone-engine.mjs "$platform"
           binary="cli/target/$TARGET/release/zel"
           case "$TARGET" in *-windows-msvc) binary="$binary.exe" ;; esac
-          node scripts/check-standalone-engine.mjs "$binary"
+          node engine/scripts/check-standalone-engine.mjs "$binary"
       - uses: actions/download-artifact@v8
         with:
           name: editable-sources
-          path: dist/source-packages
+          path: engine/dist/source-packages
       - name: Package cached Next development dependencies
         shell: bash
         run: |
-          node scripts/development-runtime/prepare.mjs --check
-          npm ci --ignore-scripts --no-audit --no-fund --prefix scripts/development-runtime
-          node scripts/package-development.mjs
+          node engine/scripts/development-runtime/prepare.mjs --check
+          npm ci --ignore-scripts --no-audit --no-fund --prefix engine/scripts/development-runtime
+          node engine/scripts/package-development.mjs
       - name: Cached Next development with an empty system PATH
         env:
           TARGET: ${{ matrix.target }}
@@ -150,7 +150,7 @@ jobs:
             npm run build --workspace @shebka/zellij
             npx playwright install --with-deps chromium
           fi
-          node scripts/check-cached-development.mjs "$binary"
+          node engine/scripts/check-cached-development.mjs "$binary"
       - name: Cached editable sources and installed Next wrapper
         env:
           TARGET: ${{ matrix.target }}
@@ -159,22 +159,22 @@ jobs:
         run: |
           binary="cli/target/$TARGET/release/zel"
           case "$TARGET" in *-windows-msvc) binary="$binary.exe" ;; esac
-          node scripts/check-editable-sources.mjs "$binary"
+          node engine/scripts/check-editable-sources.mjs "$binary"
       - uses: actions/upload-artifact@v7
         with:
           name: development-${{ matrix.target }}
-          path: dist/development-packages/*
+          path: engine/dist/development-packages/*
           if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@v7
         with:
           name: renderer-${{ matrix.target }}
-          path: dist/renderer-packages/*
+          path: engine/dist/renderer-packages/*
           if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@v7
         with:
           name: binary-${{ matrix.target }}
-          path: dist/zel-v*
+          path: engine/dist/zel-v*
           if-no-files-found: error
           retention-days: 14

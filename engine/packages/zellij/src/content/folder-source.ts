@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parse as parseYaml } from 'yaml';
 import { parseFrontmatter } from './frontmatter';
+import { compileSectionSource } from './section-authoring';
 
 import { ZellijContentError, aggregateErrors, formatZodError } from '../errors';
 import { KNOWN_SITE_KEYS, siteConfigSchema, type SiteConfig } from '../config/schema';
@@ -113,13 +114,35 @@ export class FolderContentSource implements ContentSource {
   }
 
   async loadMenu(): Promise<AuthoredMenuItem[] | undefined> {
-    const target = this.file(MENU_FILE);
-    if (!(await exists(target))) return undefined;
-
-    const parsed = await readYaml(target, MENU_FILE);
-    const result = menuFileSchema.safeParse(parsed ?? []);
-    if (!result.success) throw formatZodError(MENU_FILE, result.error);
-    return result.data;
+    // A local review chapter can add links without editing the shared menu.
+    // Keep the normal derived menu when there is no explicit menu.yaml.
+    if (!(await exists(this.file(MENU_FILE)))) return undefined;
+    const readMenu = async (label: string) => {
+      const parsed = await readYaml(this.file(label), label);
+      const result = menuFileSchema.safeParse(parsed ?? []);
+      if (!result.success) throw formatZodError(label, result.error);
+      return result.data;
+    };
+    const items = await readMenu(MENU_FILE);
+    const local = 'menu.local.yaml';
+    if (await exists(this.file(local))) {
+      const extra: AuthoredMenuItem[] = [];
+      for (const entry of await readMenu(local)) {
+        // A matching drawer gains local columns without copying its public links.
+        const drawer = items.find(item => item.name === entry.name && item.items);
+        if (!drawer?.items || !entry.items) {
+          extra.push(entry);
+          continue;
+        }
+        for (const child of entry.items) {
+          const column = drawer.items.find(group => group.name === child.name && 'items' in group);
+          if (column && 'items' in column && 'items' in child) column.items.push(...child.items);
+          else drawer.items.push(child);
+        }
+      }
+      items.unshift(...extra);
+    }
+    return items;
   }
 
   /**
@@ -143,7 +166,7 @@ export class FolderContentSource implements ContentSource {
           name,
           sourceFile: label,
           raw: /\.mdx?$/i.test(relFile)
-            ? readProseSection(label, raw)
+            ? await readProseSection(label, raw)
             : ((await parseYamlString(label, raw)) as Record<string, unknown>),
         });
       } catch (err) {
@@ -355,13 +378,16 @@ export class FolderContentSource implements ContentSource {
  * different type, and the body is the content. Defaults to `markdown-prose`,
  * which is what a plain prose file is.
  */
-function readProseSection(label: string, raw: string): Record<string, unknown> {
+async function readProseSection(label: string, raw: string): Promise<Record<string, unknown>> {
   const { data, content } = parseFrontmatter(raw);
   const fm = sectionFrontmatterSchema.safeParse(data ?? {});
   if (!fm.success) throw formatZodError(label, fm.error);
 
   const { type, ...presentation } = fm.data;
-  return { ...data, ...presentation, type: type ?? 'markdown-prose', body: content.trim() };
+  const body = !type || type === 'markdown-prose'
+    ? await compileSectionSource(content, label, raw)
+    : content;
+  return { ...data, ...presentation, type: type ?? 'markdown-prose', body: body.trim() };
 }
 
 async function readYaml(absolute: string, label: string): Promise<unknown> {

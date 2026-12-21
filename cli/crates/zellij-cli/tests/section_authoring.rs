@@ -670,8 +670,24 @@ fn named_presets_are_listed_and_generated_offline_as_editable_yaml() {
     );
     let value: Value = serde_json::from_slice(&catalog.stdout).unwrap();
     assert_eq!(value["presets"].as_array().unwrap().len(), 9);
+    let markup = value["markdownPresets"].as_array().unwrap();
+    assert_eq!(markup.len(), 36);
+    let lineup = markup
+        .iter()
+        .find(|p| p["name"] == "gallery lineup")
+        .unwrap();
+    assert_eq!(lineup["defaults"]["layout"], "rail");
+    let text = String::from_utf8(run(temp.path(), &["presets"], "", 0).stdout).unwrap();
+    for entry in markup {
+        let name = entry["opening"]
+            .as_str()
+            .or_else(|| entry["name"].as_str())
+            .unwrap();
+        assert!(text.contains(&format!("::: {name} ")), "{name}");
+    }
     let context: Value =
         serde_json::from_slice(&run(temp.path(), &["context", "--json"], "", 0).stdout).unwrap();
+    assert_eq!(value["markdownPresets"], context["markdownPresets"]);
     for preset in value["presets"].as_array().unwrap() {
         let name = preset["name"].as_str().unwrap();
         let inferred = run(temp.path(), &["ns", "-p", name], "", 0);

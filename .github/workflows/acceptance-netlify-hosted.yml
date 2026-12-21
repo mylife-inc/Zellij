@@ -8,8 +8,8 @@ defaults:
   run:
     shell: bash
 env:
-  SITE_CONFIG: ./scripts/fixtures/release-delivery/hosted/netlify-hosted.yaml
-  SITE_ROOT: ./scripts/fixtures/release-delivery/hosted
+  SITE_CONFIG: ./engine/scripts/fixtures/release-delivery/hosted/netlify-hosted.yaml
+  SITE_ROOT: ./engine/scripts/fixtures/release-delivery/hosted
   ZELLIJ_IMAGE: ghcr.io/mylife-inc/zellij-base:0.2.0-rc.28
 jobs:
   publish:
@@ -65,7 +65,7 @@ name: Documentation (acceptance-netlify-hosted.yml)
 on:
   pull_request:
     paths:
-    - scripts/fixtures/release-delivery/hosted/**
+    - engine/scripts/fixtures/release-delivery/hosted/**
     - .github/workflows/acceptance-netlify-hosted.yml
   workflow_dispatch: {}
 permissions:

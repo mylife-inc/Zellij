@@ -58,12 +58,12 @@ jobs:
         with:
           pattern: binary-*-pc-windows-msvc
           merge-multiple: true
-          path: dist
+          path: engine/dist
       - name: Download verified public Windows packages
         if: inputs.version != ''
         env:
           VERSION: ${{ inputs.version }}
-        run: node scripts/fetch-scoop-release.mjs "$env:VERSION" dist
+        run: node engine/scripts/fetch-scoop-release.mjs "$env:VERSION" engine/dist
       - name: Install, reject invalid updates, update and uninstall through Scoop
         env:
           TARGET: ${{ matrix.platform.target }}
@@ -71,4 +71,4 @@ jobs:
           ZEL_SCOOP_PUBLIC_VERSION: ${{ inputs.version }}
           ZEL_SCOOP_PUBLIC_BUCKET: ${{ inputs.public_bucket || false }}
           ZEL_SCOOP_UPGRADE_FROM: ${{ inputs.upgrade_from }}
-        run: node scripts/check-scoop.mjs dist .scoop-source
+        run: node engine/scripts/check-scoop.mjs engine/dist .scoop-source

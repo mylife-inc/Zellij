@@ -38,7 +38,7 @@ jobs:
       - name: Validate published version
         if: inputs.version != ''
         run: >-
-          node --input-type=module -e "import { releasePolicy } from './scripts/release-policy.mjs'; releasePolicy(process.env.VERSION);"
+          node --input-type=module -e "import { releasePolicy } from './engine/scripts/release-policy.mjs'; releasePolicy(process.env.VERSION);"
       - name: Check out the released source
         if: inputs.version != ''
         uses: actions/checkout@v7
@@ -51,8 +51,10 @@ jobs:
         if: inputs.version != ''
         working-directory: release-source
         run: |
-          node scripts/package-native.mjs "$VERSION" --check-version
-          node --input-type=module -e "import fs from 'node:fs'; const available = fs.existsSync('scripts/check-website-release.mjs'); fs.appendFileSync(process.env.GITHUB_OUTPUT, 'available=' + available + '\n'); if (!available) console.log('This older release predates the website collection; native/template/image acceptance still applies.');"
+          scripts=engine/scripts
+          if [ ! -f "$scripts/package-native.mjs" ]; then scripts=scripts; fi
+          node "$scripts/package-native.mjs" "$VERSION" --check-version
+          node --input-type=module -e "import fs from 'node:fs'; const available = fs.existsSync('engine/scripts/check-website-release.mjs') || fs.existsSync('scripts/check-website-release.mjs'); fs.appendFileSync(process.env.GITHUB_OUTPUT, 'available=' + available + '\n'); if (!available) console.log('This older release predates the website collection; native/template/image acceptance still applies.');"
       - uses: dtolnay/rust-toolchain@stable
         if: inputs.version == ''
       - uses: Swatinem/rust-cache@v2
@@ -71,22 +73,22 @@ jobs:
       - name: Prepare the matching cached website renderer
         if: inputs.version == ''
         run: |
-          node scripts/build-standalone-engine.mjs
-          node scripts/prepare-standalone-test-cache.mjs "$RUNNER_TEMP/current-renderer"
+          node engine/scripts/build-standalone-engine.mjs
+          node engine/scripts/prepare-standalone-test-cache.mjs "$RUNNER_TEMP/current-renderer"
           printf 'ZEL_ENGINE_CACHE=%s\n' "$RUNNER_TEMP/current-renderer" >> "$GITHUB_ENV"
       - name: Build and inspect website templates and navigation
         if: inputs.version == ''
-        run: node scripts/check-website-release.mjs
+        run: node engine/scripts/check-website-release.mjs
       - name: Verify public CLI and website templates
         if: inputs.version != '' && steps.capability.outputs.available == 'true'
         working-directory: release-source
         env:
           DOCKER_CONTEXT: default
-        run: node ../scripts/check-published-websites.mjs
+        run: node ../engine/scripts/check-published-websites.mjs
       - uses: actions/upload-artifact@v7
         if: always() && (inputs.version == '' || steps.capability.outputs.available == 'true')
         with:
           name: websites-${{ matrix.runner }}
-          path: ${{ inputs.version != '' && 'release-source/test-results/websites' || 'test-results/websites' }}
+          path: ${{ inputs.version != '' && 'release-source/**/test-results/websites' || 'engine/test-results/websites' }}
           if-no-files-found: warn
           retention-days: 14

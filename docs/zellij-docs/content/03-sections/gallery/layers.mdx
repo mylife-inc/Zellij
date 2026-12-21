@@ -1,0 +1,35 @@
+---
+title: Layer transition
+description: Scroll to fade from the front panel to the rear.
+---
+
+<DocumentPreview>
+
+```md title="layers.md"
+---
+title: Layer transition
+presentation:
+  layout: showcase
+---
+
+::: story layers
+## From the front to the back
+
+### Front panel
+![Meter and control dial :: assets/recorder/clay-front.svg]
+Check the level before recording.
+
+### Back panel
+::layer over=previous effect=fade
+![Battery door and connector :: assets/recorder/clay-back.svg]
+Connect the charging cable here.
+:::
+```
+
+</DocumentPreview>
+
+**How to write it**
+
+Give each step a heading and image. Place the second image over the previous layer to preserve the position as the view changes.
+
+[All examples](/sections/gallery) · [Read the guide](/sections/interactive)
