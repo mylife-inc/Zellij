@@ -341,3 +341,20 @@ Remaining work before the next candidate
    catalog and bundled CSS agree with the release assets.
 3. Publish the next candidate after qualification. Keep stable 1.0 gated
    and leave outstanding live provider verification until the end.
+
+### 21 December · Authored positions and the documentation home
+
+The first item above is implemented in `e2049f4e`. Normalized values retain
+authored positions where one exists. The deep checker falls back to labeled
+body coordinates for generated lines. The single-page compiler also reports
+positions for links and missing fragments. See [the check guide](../zellij-docs/content/02-cli/check.mdx).
+
+The documentation homepage now demonstrates the responsive hero stage and
+showcase tiles from `29e833b3`. The palette click correction in `d36cb910`
+has passing Chromium and WebKit coverage. The [project context](../ZELLIJ_CONTEXT.md)
+records the local checks and initial probe timeout.
+
+The next gate is cross-platform qualification of
+[rc.29](releases/v0.2.0-rc.29.md) in [PR #315](https://github.com/mylife-inc/Zellij/pull/315).
+After qualification, verify the tagged publisher and public downloads
+independently. Keep stable 1.0 gated and live provider checks last.

@@ -8,6 +8,38 @@ External test projects are not Zellij deliverables or product backlog.
 Last refreshed: **2026-12-21**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
 
+## Documentation home and rc.29 qualification · 2026-12-21
+
+[PR #315](https://github.com/mylife-inc/Zellij/pull/315) prepares
+`0.2.0-rc.29` at `a7d3c2c7`. The tag and public download acceptance
+are separate gates. The current published candidate is still rc.28.
+
+- `e2049f4e` traces normalized rows, page references and compiled body
+  positions through the content loader, standalone compiler and deep
+  checker. The origin map is internal. Unmapped generated lines use body
+  coordinates. See [the example](zellij-docs/content/02-cli/check.mdx).
+- `29e833b3` rebuilds the [home sections](zellij-docs/content/sections/home)
+  around a reusable 5∶2 hero stage with mode-specific artwork and a
+  full-width showcase grid. The CLI schema includes the new options.
+  Keep the matching artwork in the content assets folder. Edit the source
+  and use the [workspace builds](README.md) for both editions.
+- `d36cb910` fixes a WebKit reproduction where a click following mouse
+  entry immediately dismissed the theme picker. The regression exercises
+  hover, two clicks and keyboard activation on Chromium and WebKit.
+
+The engine suite passed 720 tests. The initial local Rust run timed out on
+one simulated Docker info probe. Its 20-test suite passed in isolation,
+then the full workspace passed 953 tests with five ignored at three test
+threads. The packaged Intel Mac renderer checked and built the 105 tracked
+documentation routes offline with an empty executable path. The HTML
+shortcut and explicit compile produced identical bytes. The nested YAML
+failure matched line 5, column 13. The hosted export preserved 46 original
+routes and 59 additions, 282 heading IDs, 82 mappings and 29 original
+assets. Local file checks exercised all 19 themes at four widths,
+mode switching, 14 homepage links, navigation and theme persistence in
+Chromium and WebKit. The two focused browser regressions passed without
+retries. These are local checks, independent of native package CI.
+
 ## Campaign documents and reading order · 2026-12-21
 
 The renderer after rc.28 supports responsive campaign pages (`fbfa36a0`).
