@@ -150,7 +150,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node --test engine/scripts/publish-release.test.mjs engine/scripts/publish-docs.test.mjs engine/scripts/check-print-fonts.test.mjs engine/scripts/retire-release-images.test.mjs engine/scripts/review-release-retention.test.mjs engine/scripts/retire-reviewed-distributions.test.mjs engine/scripts/retire-rc21-assets.test.mjs engine/scripts/homebrew-formula.test.mjs engine/scripts/scoop-manifest.test.mjs engine/scripts/winget-manifest.test.mjs engine/scripts/release-policy.test.mjs engine/scripts/download-release.test.mjs engine/scripts/check-delivery-http.test.mjs engine/scripts/check-live-providers.test.mjs engine/scripts/check-vercel-live.test.mjs engine/scripts/check-fly-live.test.mjs engine/scripts/check-s3-live.test.mjs engine/scripts/preview-client.test.mjs engine/scripts/browser-failure-state.test.mjs engine/scripts/report-browser-results.test.mjs
-      - run: node --test engine/scripts/check-dependency-audit.test.mjs
+      - run: node --test engine/scripts/check-dependency-audit.test.mjs engine/scripts/local-registry.test.mjs
       - name: Audit production and development dependencies
         run: node engine/scripts/check-dependency-audit.mjs
       - name: Optional Next development dependency lock and audit

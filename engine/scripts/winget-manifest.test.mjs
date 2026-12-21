@@ -1,7 +1,18 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { readFile, access } from 'node:fs/promises';
 import { wingetManifests, manifestYaml, wingetId } from './winget-manifest.mjs';
 import yaml from 'js-yaml';
+
+test('WinGet lifecycle provisions the checked-in PowerShell script from the repository root', async () => {
+  const root = new URL('../../', import.meta.url);
+  const workflow = yaml.load(await readFile(new URL('.github/workflows/winget.yml', root), 'utf8'));
+  const step = workflow.jobs.install.steps.find(s => s.run?.endsWith('prepare-winget.ps1'));
+  assert.equal(step.shell, 'powershell');
+  const script = step.run.replaceAll('\\', '/');
+  assert.equal(script, './engine/scripts/prepare-winget.ps1');
+  await access(new URL(script, root));
+});
 
 const sums = tag => `${'a'.repeat(64)}  zel-${tag}-x86_64-pc-windows-msvc.zip\n${'b'.repeat(64)}  zel-${tag}-aarch64-pc-windows-msvc.zip\n`;
 test('WinGet pins both public archives and installs one managed portable command', () => {

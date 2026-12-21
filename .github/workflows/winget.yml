@@ -90,7 +90,7 @@ jobs:
         run: node engine/scripts/fetch-winget-release.mjs "$env:VERSION" engine/dist
       - name: Provision checksum-pinned Microsoft WinGet
         shell: powershell
-        run: .\scripts\prepare-winget.ps1
+        run: .\engine\scripts\prepare-winget.ps1
       - name: Validate manifests and test managed lifecycle
         env:
           ZEL_WINGET_PUBLIC: ${{ inputs.public_version != '' && 'true' || 'false' }}

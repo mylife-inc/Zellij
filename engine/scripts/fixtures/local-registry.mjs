@@ -1,11 +1,32 @@
 // A disposable loopback registry for acceptance. Nothing is published to an
 // external account. The caller owns cleanup through its containers list.
 import assert from 'node:assert/strict';
+import { setTimeout as wait } from 'node:timers/promises';
+
+const registryImage = 'registry:3';
+
+// Retry only the public fixture image download. A registry start or a push
+// can already have changed state when its client reports a failure.
+export async function prepareRegistryImage(docker, delay = wait) {
+  if (docker(['image', 'ls', '--quiet', registryImage])) return;
+  for (let attempt = 0; ; attempt++) {
+    try {
+      docker(['pull', registryImage]);
+      return;
+    } catch (error) {
+      if (attempt >= 2 || !/\b(?:502 Bad Gateway|503 Service Unavailable|504 Gateway Timeout)\b/i.test(String(error.stderr))) {
+        throw error;
+      }
+      await delay(2000 * (attempt + 1));
+    }
+  }
+}
 
 export async function localRegistry(docker, containers, suffix) {
+  await prepareRegistryImage(docker);
   const name = `zel-publication-registry-${suffix}`;
   containers.push(name);
-  docker(['run', '--rm', '-d', '--name', name, '-e', 'OTEL_TRACES_EXPORTER=none', '-p', '127.0.0.1::5000', 'registry:3']);
+  docker(['run', '--rm', '-d', '--name', name, '-e', 'OTEL_TRACES_EXPORTER=none', '-p', '127.0.0.1::5000', registryImage]);
   const info = JSON.parse(docker(['inspect', name]))[0];
   const port = info.NetworkSettings.Ports['5000/tcp'][0].HostPort;
   const host = `localhost:${port}`;
