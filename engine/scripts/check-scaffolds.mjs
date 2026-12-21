@@ -30,6 +30,8 @@ try {
       export { FeatureGrid } from './engine/packages/zellij/src/sections/components/feature-grid';
     `, resolveDir: repo },
     bundle: true, packages: 'external', platform: 'node', format: 'esm', jsx: 'automatic', outfile: helper,
+    // Shared feature-config.cjs loads Node builtins when the engine is imported.
+    banner: { js: "import { createRequire as __createRequire } from 'node:module'; const require = __createRequire(import.meta.url);" },
     plugins: [{ name: 'next-node-paths', setup(builder) {
       builder.onResolve({ filter: /^next\// }, ({ path: name }) => ({ path: require.resolve(name), external: true }));
     } }],
