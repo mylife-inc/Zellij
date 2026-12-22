@@ -95,6 +95,36 @@ still covers rc.15. Validation passed and community review remains pending.
 The rc.29 manifest archive is available separately. Keep the submitted
 Windows assets available through catalog review.
 
+## Renderer follow-up · 2026-12-22 UTC
+
+A clean public-content rehearsal used the tagged Intel Mac CLI, renderer
+and PDF compiler from [the release run](https://github.com/mylife-inc/Zellij/actions/runs/51037929453).
+The staged installation guides and release assets were tested locally.
+They do not establish public availability. With an empty tool search path,
+the build after cache warmup produced 105 routes with 8,332 resolved
+internal references. The Quickstart chapter produced identical HTML
+through both commands. Its one-page PDFs and the two 12-page technical
+book exports matched in extracted text and rendered pixels. The product
+starter built offline.
+
+The 320px WebKit crawl exposed eight pixels of horizontal overflow on
+the detailed Quickstart. Chromium reproduced this on the hosted export.
+`b6842f45` removes the extra list indent on steps, gives narrow screens
+the full width below a numbered title, and wraps long code labels before
+they displace the Copy control. The hosted regression failed before the
+change and passed afterward. The rebuilt offline guide passed Chromium
+and WebKit checks at ten widths with all 19 themes. Both crawls of the
+105 routes passed after rebuilding with this change.
+
+A direct invocation of the internal renderer from a project directory
+can replace project files in earlier bundles. The Rust CLI and the docs
+preview both use isolated workspaces. `f1280db8` checks the request
+directory and the staged output before writing. Three fixture tests
+failed against the old bundle and passed against the rebuilt one.
+The tagged CLI with the rebuilt cache passed strict offline validation,
+file and HTTP builds and single-document compilation with an empty tool
+search path. Both renderer changes postdate the rc.30 tag.
+
 ## Published rc.29 · 2026-12-21
 
 [Source PR #315](https://github.com/mylife-inc/Zellij/pull/315) merged as `20fe8109`.
