@@ -10,6 +10,7 @@ import { createHash } from 'node:crypto';
 import os from 'node:os';
 import path from 'node:path';
 import { installCachedRenderer } from '../fixtures/install-cached-renderer.mjs';
+import { withPreview, waitForValue } from './preview-watch.mjs';
 
 const repo = process.cwd();
 const zel = path.join(repo, `cli/target/debug/zel${process.platform === 'win32' ? '.exe' : ''}`);
@@ -40,9 +41,12 @@ function launch(args, extra = {}) {
   child.stdout.on('data', b => { stdout += b; });
   child.stderr.on('data', b => { stderr += b; });
   const done = new Promise((resolve, reject) => {
-    const timer = setTimeout(() => { child.kill(); reject(new Error(`CLI deadline: ${stderr}`)); }, 120_000);
+    const timer = args.includes('--watch') ? undefined : setTimeout(() => {
+      child.kill();
+      reject(new Error(`CLI deadline: ${stdout}${stderr}`));
+    }, 120_000);
     child.once('error', e => { clearTimeout(timer); reject(e); });
-    child.once('close', code => { clearTimeout(timer); resolve({ code, stdout, stderr }); });
+    child.once('close', (code, signal) => { clearTimeout(timer); resolve({ code, signal, stdout, stderr }); });
   });
   return { child, done, output: () => stdout + stderr };
 }
@@ -50,14 +54,6 @@ async function good(args, env) {
   const result = await launch(args, env).done;
   assert.equal(result.code, 0, result.stderr);
   return result;
-}
-async function until(check, detail) {
-  const end = Date.now() + 90_000;
-  while (Date.now() < end) {
-    if (await check()) return;
-    await new Promise(resolve => setTimeout(resolve, 50));
-  }
-  throw new Error(`Missing ${detail}`);
 }
 function archive(input, output) {
   execFileSync(process.platform === 'win32' ? 'python' : 'python3', ['-c',
@@ -163,24 +159,35 @@ test('installed CLI uses cached PDF execution and its verified private Node', { 
   });
   await t.test('watched preview rebuilds cached PDFs offline and serves the matching download', async () => {
     const run = launch(['view', site, '--pdf', '--offline', '--watch', '--no-open', '--port', '0']);
-    try {
-      await until(() => /http:\/\/127\.0\.0\.1:\d+/.test(run.output()), 'preview URL');
-      const url = run.output().match(/http:\/\/127\.0\.0\.1:\d+/)[0];
-      const download = await fetch(url + '/_zellij/pdf/book.pdf');
-      assert.equal(download.status, 200);
-      assert(Buffer.from(await download.arrayBuffer()).subarray(0, 5).equals(Buffer.from('%PDF-')));
+    await withPreview(run, async phase => {
       const receiptPath = path.join(site, 'site/_zellij/pdf/pdf.json');
+      const url = await phase('initial PDF build', signal => waitForValue(signal,
+        () => run.output().match(/http:\/\/127\.0\.0\.1:\d+/)?.[0]));
+      const download = (name, receipt) => phase(name, async signal => {
+        const response = await fetch(url + '/_zellij/pdf/book.pdf', { signal });
+        assert.equal(response.status, 200);
+        const bytes = Buffer.from(await response.arrayBuffer());
+        assert.equal(bytes.subarray(0, 5).toString(), '%PDF-');
+        assert.equal(hash(bytes), receipt.pdf_sha256);
+      }, 15_000);
       const before = await json(receiptPath);
+      await download('first PDF download', before);
       const file = path.join(site, 'content/principles.md');
       await writeFile(file, await readFile(file, 'utf8') + '\nA saved revision for the offline preview.\n');
-      await until(async () => { try { return (await json(receiptPath)).revision !== before.revision; } catch { return false; } }, 'new PDF revision');
-      const after = await json(receiptPath);
+      const after = await phase('offline PDF rebuild', signal => waitForValue(signal, async () => {
+        try {
+          const current = await json(receiptPath);
+          if (current.revision && current.revision !== before.revision) return current;
+        } catch (error) {
+          // The publication directory can be absent briefly during its swap.
+          if (error.code !== 'ENOENT') throw error;
+        }
+      }));
+      assert.notEqual(after.pdf_sha256, before.pdf_sha256);
       assert.equal(after.pdf_sha256, hash(await readFile(path.join(site, 'site/_zellij/pdf/book.pdf'))));
-      const updated = await fetch(url + '/_zellij/pdf/book.pdf');
-      assert.equal(updated.status, 200);
-      assert.equal(hash(Buffer.from(await updated.arrayBuffer())), after.pdf_sha256);
+      await download('rebuilt PDF download', after);
       assert.equal(requests.length, 4);
-    } finally { run.child.kill(); await run.done; }
+    });
     passed++;
   });
   assert.equal(passed, 4, 'Do not emit a passing receipt for failed subtests');

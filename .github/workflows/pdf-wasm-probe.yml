@@ -130,7 +130,7 @@ jobs:
         working-directory: cli
       - run: cargo build --locked -p zellij-cli --example pdf_cache
         working-directory: cli
-      - run: node --test engine/scripts/pdf-wasm/download.test.mjs
+      - run: node --test engine/scripts/pdf-wasm/download.test.mjs engine/scripts/pdf-wasm/preview-watch.test.mjs
       - name: Prepare unchanged original resources from their pinned archives
         shell: bash
         run: python engine/scripts/pdf-wasm/originals.py "$RUNNER_TEMP/pdf-format-sources" engine/test-results/pdf-originals
