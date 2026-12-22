@@ -282,12 +282,13 @@ space. This does not turn third-party logs into structured diagnostics.
 
 ## How a command finds your content
 
-Common workflows also have short forms: `zel init`, `zel c`, `zel b`, and
-`zel v --watch`. See [the full shortcut table](/cli/shortcuts). Both forms accept
-the same arguments; help and shell completion show the available names.
+You can pass a site directory to `publish`, `build`, `check`, `fmt`, `watch`,
+`view`, `serve` and `dev`. The `image` subcommands `static`, `next`, `build`
+and `dockerfile` follow the same rule. If you leave out the directory, `zel`
+looks for `./zel.yaml` first and then `./docs/zellij/zel.yaml`.
 
-Publish, build/check/fmt/watch/view/serve/dev and image static/next/build/dockerfile accept a site directory.
-Without one, they select `./zel.yaml`, then `./docs/zellij/zel.yaml`.
+[Shortcuts](/cli/shortcuts) such as `zel c`, `zel b` and `zel v --watch`
+accept the same arguments as their full commands.
 
 ```bash
 zel new portable                     # creates docs/zellij/zel.yaml and content/

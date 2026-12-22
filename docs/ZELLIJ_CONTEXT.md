@@ -154,6 +154,43 @@ still covers rc.15. Validation passed and community review remains pending.
 The rc.29 manifest archive is available separately. Keep the submitted
 Windows assets available through catalog review.
 
+## Release verification and mobile guides · 2026-12-22 UTC
+
+The [rc.30 release workflow](https://github.com/mylife-inc/Zellij/actions/runs/51037929453)
+completed with 56 successful checks, including all 18 public artifact jobs.
+The Apple Silicon PDF installation check received no runner on attempt
+six and passed on attempt seven. [The release record](specs/evidence/zellij-rc30-release-2026-12-22.json)
+includes the source revision, job IDs, inventory comparison and upgrade
+results. The [Homebrew](https://github.com/mylife-inc/homebrew-tap/actions/runs/51093726147)
+and [Scoop](https://github.com/mylife-inc/scoop-bucket/actions/runs/51088804464)
+logs each confirm four actual rc.29 to rc.30 upgrades. WinGet community
+review is independent of the native manifest checks.
+
+[PR #321](https://github.com/mylife-inc/Zellij/pull/321) merged at `20d18a5b`
+after both Windows architectures passed the corrected discovery harness
+in Windows PowerShell and PowerShell 7. [PR #322](https://github.com/mylife-inc/Zellij/pull/322)
+merged at `4a692c27`. Its [production deployment](https://github.com/mylife-inc/Zellij/actions/runs/51122263074)
+confirmed the nested Quickstart steps and Copy controls fit a 320px
+viewport. That deployment still pins rc.29 in the guides.
+
+The subsequent Orchid crawl covered 105 pages in Chromium and WebKit at
+320px. Only the CLI overview and configuration guide widened the page,
+both to 322px. Slash-separated command names could not break across lines.
+`fd49a314` rewrites both lists and lets long identifiers break in ordinary
+paragraphs. The hosted regression also injects a long plain path so the
+protection is independent of the example wording. The rebuilt preview
+passed all 210 route visits at 320px, the nested steps matrix passed 380
+checks, and all six hosted preservation regressions passed.
+
+In [the initial showcase run](https://github.com/mylife-inc/Zellij/actions/runs/51124387966/job/157878161330),
+Ubuntu downloaded 140 MB of system packages in 20m08s. The browser
+installation step took 20m56s overall. All 569 applicable Playwright
+cases passed with no retries or runner errors and 183 conditional skips.
+The deployment prefix check also passed. The job reached its 30-minute
+limit during the subsequent development reload check. `73d151c9` raises
+only this combined job limit to 45 minutes. Actionlint passed. The
+cancelled development check still needs a complete run.
+
 ## Renderer follow-up · 2026-12-22 UTC
 
 A clean public-content rehearsal used the tagged Intel Mac CLI, renderer

@@ -130,6 +130,22 @@ try {
   assert.ok(procedure.nested && procedure.titles > 0, 'Missing nested steps or code titles');
   assert.ok(procedure.overflow <= 1, 'Nested steps widened the guide by ' + procedure.overflow + 'px');
   assert.deepEqual(procedure.clipped, [], 'Code controls outside their toolbar');
+  for (const route of ['/cli', '/cli/config']) {
+    await visit(route);
+    const widths = await page.locator('main .zellij-prose').first().evaluate(async article => {
+      await document.fonts.ready;
+      const original = document.documentElement.scrollWidth;
+      // Authors also use long slash-separated paths outside inline code.
+      const path = document.createElement('p');
+      path.textContent = 'guides/'.repeat(12) + 'index.md';
+      article.append(path);
+      const withPath = document.documentElement.scrollWidth;
+      path.remove();
+      return { original, withPath };
+    });
+    assert.equal(widths.original, 320, route + ' should fit the phone viewport');
+    assert.equal(widths.withPath, 320, route + ' should wrap a long path in prose');
+  }
   await page.setViewportSize(guideViewport);
   await visit('/sections/compact');
   for (const type of ['feature-grid', 'hero-split']) {

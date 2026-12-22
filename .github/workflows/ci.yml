@@ -734,9 +734,9 @@ jobs:
   e2e:
     name: Showcase end to end
     runs-on: ubuntu-latest
-    # Include slow Ubuntu package setup plus the complete browser/dev suite.
-    # Test-level deadlines and assertions remain unchanged.
-    timeout-minutes: 30
+    # Ubuntu browser setup has taken 21 minutes before the build, browser
+    # suite and dev reload checks. Keep the individual test deadlines intact.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

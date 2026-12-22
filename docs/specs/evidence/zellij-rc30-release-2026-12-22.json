@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 1,
+  "version": "v0.2.0-rc.30",
+  "tagObject": "3f7af66a309d3ae0f6281c0a8753245734d0eed1",
+  "merge": "950a7bb20591c664c4fd82fc708d7779ea11f8a5",
+  "release": {
+    "id": 51037929453,
+    "head": "950a7bb20591c664c4fd82fc708d7779ea11f8a5",
+    "attempt": 7,
+    "conclusion": "success",
+    "url": "https://github.com/mylife-inc/Zellij/actions/runs/51037929453",
+    "jobs": [
+      {
+        "id": 157761112736,
+        "name": "Verify",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761113404,
+        "name": "pdf / Offline LuaHBTeX (macos-latest)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761113748,
+        "name": "binaries / Package and install (x86_64-apple-darwin)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761114498,
+        "name": "binaries / Package and install (x86_64-pc-windows-msvc)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761114509,
+        "name": "binaries / Package and install (aarch64-apple-darwin)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761114685,
+        "name": "pdf / Offline LuaHBTeX (macos-15-intel)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761114707,
+        "name": "pdf / Offline LuaHBTeX (windows-latest)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761114876,
+        "name": "pdf / Offline LuaHBTeX (windows-11-arm)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761114928,
+        "name": "Image none · arm64",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761114986,
+        "name": "Image all · arm64",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761115390,
+        "name": "binaries / Package and install (aarch64-unknown-linux-gnu)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761115397,
+        "name": "Publish image all",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761115468,
+        "name": "Publish image maths",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761115473,
+        "name": "binaries / Package and install (aarch64-pc-windows-msvc)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761115727,
+        "name": "Publish image none",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761115874,
+        "name": "binaries / Package and install (x86_64-unknown-linux-gnu)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761116080,
+        "name": "pdf / PDF package and source parity",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761116268,
+        "name": "Publish image diagrams",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761116667,
+        "name": "winget / WinGet binary (${{ matrix.target }})",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 157761116694,
+        "name": "scoop / Scoop (x86_64-pc-windows-msvc, pwsh)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761117054,
+        "name": "scoop / Scoop (x86_64-pc-windows-msvc, powershell.exe)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761117675,
+        "name": "scoop / Scoop (aarch64-pc-windows-msvc, pwsh)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761117735,
+        "name": "winget / WinGet lifecycle (x86_64-pc-windows-msvc)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761118412,
+        "name": "winget / WinGet lifecycle (aarch64-pc-windows-msvc)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761118591,
+        "name": "Verify published artifacts / Published cached PDF (aarch64-apple-darwin)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761119273,
+        "name": "Publish the release",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761120544,
+        "name": "Verify published artifacts / Published Next PDF / Next PDF (ubuntu-24.04-arm)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761120833,
+        "name": "Verify published artifacts / Published install (x86_64-apple-darwin)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761120860,
+        "name": "Verify published artifacts / Published install (x86_64-unknown-linux-gnu)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761121414,
+        "name": "Verify published artifacts / Published Next PDF / Next PDF (ubuntu-latest)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761121453,
+        "name": "Verify published artifacts / Published install (x86_64-pc-windows-msvc)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761121519,
+        "name": "Verify published artifacts / Published images (ubuntu-latest)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761121692,
+        "name": "Verify published artifacts / Published websites / Websites (ubuntu-24.04-arm)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761121810,
+        "name": "Verify published artifacts / Published cached PDF (x86_64-apple-darwin)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761121822,
+        "name": "Verify published artifacts / Published websites / Websites (ubuntu-latest)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761121920,
+        "name": "Verify published artifacts / Published cached PDF (aarch64-unknown-linux-gnu)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761122036,
+        "name": "Verify published artifacts / Published install (aarch64-apple-darwin)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761122107,
+        "name": "Verify published artifacts / Published install (aarch64-pc-windows-msvc)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761122265,
+        "name": "Verify published artifacts / Published cached PDF (x86_64-pc-windows-msvc)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761122530,
+        "name": "Verify published artifacts / Published cached PDF (x86_64-unknown-linux-gnu)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761122893,
+        "name": "Verify published artifacts / Published install (aarch64-unknown-linux-gnu)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761126691,
+        "name": "Verify published artifacts / Published cached PDF (aarch64-pc-windows-msvc)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761129831,
+        "name": "Verify published artifacts / Published images (ubuntu-24.04-arm)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761131560,
+        "name": "scoop / Scoop (aarch64-pc-windows-msvc, powershell.exe)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761185748,
+        "name": "pdf / Offline LuaHBTeX (ubuntu-24.04-arm)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761192543,
+        "name": "Image maths · arm64",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761198013,
+        "name": "Image all · amd64",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761200844,
+        "name": "Image maths · amd64",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761211412,
+        "name": "Image diagrams · arm64",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761212349,
+        "name": "pdf / Compile PDF companion renderer",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761220162,
+        "name": "pdf / Offline LuaHBTeX (ubuntu-latest)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761228546,
+        "name": "Documentation site",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761229126,
+        "name": "Image none · amd64",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761229295,
+        "name": "binaries / Compile shared rich renderer",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761238399,
+        "name": "Image diagrams · amd64",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761247362,
+        "name": "binaries / Windows preparation locks",
+        "conclusion": "success"
+      },
+      {
+        "id": 157761249549,
+        "name": "pdf / PDF source correspondence",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "mirrors": {
+    "assetCount": 58,
+    "totalBytes": 1543622538,
+    "archiveChecksums": 31,
+    "matchingLengthsAndDigests": true,
+    "installersMatchSource": true,
+    "recipesMatchRegeneration": true
+  },
+  "homebrew": {
+    "checks": {
+      "id": 51085602169,
+      "head": "0b5cb2a5b3e5901a79202d08dcfea275e2de2d54",
+      "attempt": 2,
+      "conclusion": "success",
+      "url": "https://github.com/mylife-inc/homebrew-tap/actions/runs/51085602169",
+      "jobs": [
+        {
+          "id": 157767011755,
+          "name": "Install, upgrade and uninstall (macos-15)",
+          "conclusion": "success"
+        },
+        {
+          "id": 157767014721,
+          "name": "Install, upgrade and uninstall (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 157767089617,
+          "name": "Install, upgrade and uninstall (ubuntu-24.04-arm)",
+          "conclusion": "success"
+        },
+        {
+          "id": 157767112996,
+          "name": "Install, upgrade and uninstall (macos-15-intel)",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "upgrades": {
+      "id": 51093726147,
+      "head": "f190328ae33efeb2c73d49bbd8b2a7282ba9ffdf",
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/mylife-inc/homebrew-tap/actions/runs/51093726147",
+      "jobs": [
+        {
+          "id": 157770246177,
+          "name": "Install, upgrade and uninstall (macos-15)",
+          "conclusion": "success",
+          "actualUpgradeFrom": "0.2.0-rc.29",
+          "actualUpgradeTo": "0.2.0-rc.30"
+        },
+        {
+          "id": 157770246696,
+          "name": "Install, upgrade and uninstall (ubuntu-24.04-arm)",
+          "conclusion": "success",
+          "actualUpgradeFrom": "0.2.0-rc.29",
+          "actualUpgradeTo": "0.2.0-rc.30"
+        },
+        {
+          "id": 157770246820,
+          "name": "Install, upgrade and uninstall (macos-15-intel)",
+          "conclusion": "success",
+          "actualUpgradeFrom": "0.2.0-rc.29",
+          "actualUpgradeTo": "0.2.0-rc.30"
+        },
+        {
+          "id": 157770246922,
+          "name": "Install, upgrade and uninstall (ubuntu-latest)",
+          "conclusion": "success",
+          "actualUpgradeFrom": "0.2.0-rc.29",
+          "actualUpgradeTo": "0.2.0-rc.30"
+        }
+      ]
+    }
+  },
+  "scoop": {
+    "checks": {
+      "id": 51085631613,
+      "head": "5fe4f221aabf45cec98a7331ecd2289875405e2e",
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/mylife-inc/scoop-bucket/actions/runs/51085631613",
+      "jobs": [
+        {
+          "id": 157741970824,
+          "name": "Scoop (x86_64-pc-windows-msvc, powershell.exe)",
+          "conclusion": "success"
+        },
+        {
+          "id": 157741971339,
+          "name": "Scoop (aarch64-pc-windows-msvc, powershell.exe)",
+          "conclusion": "success"
+        },
+        {
+          "id": 157741971358,
+          "name": "Scoop (x86_64-pc-windows-msvc, pwsh)",
+          "conclusion": "success"
+        },
+        {
+          "id": 157741971593,
+          "name": "Scoop (aarch64-pc-windows-msvc, pwsh)",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "upgrades": {
+      "id": 51088804464,
+      "head": "0d110f5d17f0fcf1c11419d7190e99a74688b7b4",
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/mylife-inc/scoop-bucket/actions/runs/51088804464",
+      "jobs": [
+        {
+          "id": 157753065868,
+          "name": "Scoop (aarch64-pc-windows-msvc, powershell.exe)",
+          "conclusion": "success",
+          "actualUpgradeFrom": "0.2.0-rc.29",
+          "actualUpgradeTo": "0.2.0-rc.30"
+        },
+        {
+          "id": 157753066402,
+          "name": "Scoop (x86_64-pc-windows-msvc, powershell.exe)",
+          "conclusion": "success",
+          "actualUpgradeFrom": "0.2.0-rc.29",
+          "actualUpgradeTo": "0.2.0-rc.30"
+        },
+        {
+          "id": 157753066413,
+          "name": "Scoop (x86_64-pc-windows-msvc, pwsh)",
+          "conclusion": "success",
+          "actualUpgradeFrom": "0.2.0-rc.29",
+          "actualUpgradeTo": "0.2.0-rc.30"
+        },
+        {
+          "id": 157753066421,
+          "name": "Scoop (aarch64-pc-windows-msvc, pwsh)",
+          "conclusion": "success",
+          "actualUpgradeFrom": "0.2.0-rc.29",
+          "actualUpgradeTo": "0.2.0-rc.30"
+        }
+      ]
+    }
+  }
+}
