@@ -401,7 +401,8 @@
     scroll-margin-top: calc(var(--zellij-nav-height) + 1.5rem);
   }
 
-  :scope :is(ul, ol) {
+  /* Numbered steps already reserve a column for the marker. */
+  :scope :is(ul, ol):not(:where(.zellij-steps)) {
     padding-left: 1.5rem;
   }
 
@@ -577,6 +578,11 @@
   color: var(--zellij-muted);
 }
 
+.zellij-code-title,
+.zellij-code-lang {
+  overflow-wrap: anywhere;
+}
+
 .zellij-code-title {
   font-family: var(--zellij-font-mono);
 }
@@ -589,6 +595,7 @@
 
 .zellij-code-copy {
   display: inline-flex;
+  flex: none;
   align-items: center;
   gap: 0.375rem;
   padding: 0.25rem 0.5rem;
@@ -702,6 +709,7 @@
  */
 .zellij-callout-body {
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .zellij-callout-body > * + * {
@@ -771,6 +779,31 @@
   font-weight: 600;
   font-size: 1.0625rem;
   margin: 0.25rem 0 0;
+}
+
+/* On phones, reserve the marker column only alongside the title. Nested
+ * steps, callouts and code blocks can then use the full reading width. */
+@media (max-width: 36rem) {
+  .zellij-step {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .zellij-step:not(:last-child)::before {
+    display: none;
+  }
+
+  .zellij-step:has(> .zellij-step-body > .zellij-step-content > .zellij-step-title) > .zellij-step-marker {
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0;
+  }
+
+  .zellij-step-title {
+    padding-inline-start: 2.75rem;
+    min-height: 2rem;
+    overflow-wrap: anywhere;
+  }
 }
 
 /* ------------------------------------------------------------------ tabs -- */
