@@ -41,6 +41,20 @@ export async function checkShowcase(page) {
     ]),
     [ink, 'none'],
   );
+  // The controls must not float over the preceding section when the track
+  // is just below the fold. A manual start there would pause immediately.
+  const cinema = page.locator('.zs-section[data-look=cinema]').first();
+  const track = cinema.locator('.zellij-carousel-track');
+  await cinema.locator('.zs-play').waitFor();
+  await track.evaluate(node => {
+    const top = node.getBoundingClientRect().top;
+    window.scrollBy({ top: top - innerHeight - 16, behavior: 'instant' });
+  });
+  const slide = await track.boundingBox();
+  const button = await cinema.locator('.zs-play').boundingBox();
+  assert.ok(slide.y >= page.viewportSize().height, 'Expected the slide just below the fold');
+  assert.ok(button.y >= slide.y, 'Playback control appears above its slide');
+
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const selector of cards) {
     const card = page.locator(selector).first();
