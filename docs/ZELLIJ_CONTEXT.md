@@ -5,8 +5,64 @@ tests only. Keep third-party project identities, local case studies and delivery
 details out of tracked files, pull requests, release notes, logs and artifacts.
 External test projects are not Zellij deliverables or product backlog.
 
-Last refreshed: **2026-12-21**. Initial review baseline: local `main` at
+Last refreshed: **2026-12-22**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
+
+## Editorial artwork and reliability review · 2026-12-22 UTC
+
+Local review after rc.29. The published release and website are unchanged.
+Use the [documentation workspace](README.md) for review builds.
+
+- `c78a133a` replaces the old hero and panel art with a typeset 4000 × 1600
+  triptych, a single photograph-style illustration and a paper palette.
+  Prefer book design, natural history and architecture over invented electronic
+  hardware for future demonstrations. The gallery uses a coordinated series
+  of four books. Rebuild the typography and book views with
+  [editorial.mjs](../engine/scripts/artwork/editorial.mjs) and
+  [editions.mjs](../engine/scripts/artwork/editions.mjs) on macOS. The
+  photographic illustrations are generated assets. Keep the text, plot
+  and KaTeX formulas in the scripts.
+- The same commit repairs the offline CI guide link to custom print styling.
+  Use site-root links to other pages. A relative sibling resolves differently
+  under an exported directory index. The preservation check catches this
+  and checks the dimensions of the two main illustrations.
+- `f78288ff` fixes premature slideshow controls. At a viewport height of
+  800 px, the play button started at 742 px while the track started at
+  816 px. Offscreen playback protection immediately paused playback.
+  Moving the overlap onto the track keeps sticky controls inside the slide.
+  Campaign controls stay below it. The combined example reproduced the
+  failure with rc.29 and passed on the rebuilt renderer in Chromium and
+  WebKit, with and without scripts. Both engines passed the fold geometry,
+  hover, reduced motion and tall portrait checks. Include this CSS in the
+  next qualified renderer.
+- `fbf2b01c` fixes a deadline conflict in the installed PDF acceptance
+  harness. A shared 120-second process timer could cut short the second
+  90-second build and report the rejection late. Each build now has its
+  own budget, each download has 15 seconds and child exits are observed
+  immediately. Three timer and exit regressions passed. The four installed
+  cases passed with the published PDF archive, matching Intel Mac release
+  receipt, renderer fixture and pinned Node 24.22.3. The watched case took
+  53.8 seconds and verified both served hashes. This explains a harness
+  failure mode. The reason for the original runner slowdown remains unknown.
+
+The engine suite passed 720 tests. All 37 gallery documents compiled offline
+with rc.29. Both browsers opened every mobile source and preview tab with
+external HTTP blocked. The double-click build passed 19 themes at four widths
+and the hosted export preserved 46 original routes, 59 additions, 282 original
+heading IDs, 82 mappings and 29 byte-identical images. The local offline crawl
+found no missing internal destinations after the link correction.
+
+The equation test passed 48 times without retries across Chromium and WebKit,
+four initial widths and both script settings. Retain the earlier Ubuntu
+finding below. In a separate hosted smoke check, rapid forced navigations
+produced WebKit errors while Next route prefetches were cancelled. Both
+browsers passed when navigation followed the completed page loads. Keep
+the rapid-navigation observation separate from equation readiness.
+
+[WinGet submission #484934](https://github.com/microsoft/winget-pkgs/pull/484934)
+still covers rc.15. Validation passed and community review remains pending.
+The rc.29 manifest archive is available separately. Keep the submitted
+Windows assets available through catalog review.
 
 ## Published rc.29 · 2026-12-21
 
