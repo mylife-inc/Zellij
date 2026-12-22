@@ -401,6 +401,11 @@
     scroll-margin-top: calc(var(--zellij-nav-height) + 1.5rem);
   }
 
+  /* Plain paths and identifiers can exceed a phone viewport, too. */
+  :scope p {
+    overflow-wrap: break-word;
+  }
+
   /* Numbered steps already reserve a column for the marker. */
   :scope :is(ul, ol):not(:where(.zellij-steps)) {
     padding-left: 1.5rem;

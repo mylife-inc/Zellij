@@ -101,10 +101,14 @@ my-product/
       site/             # Generated output
 ```
 
-With no directory argument, deploy/netlify/publish, build/check/fmt/watch/view/serve/dev and image static/next/build/dockerfile
-first look for `./zel.yaml`, then `./docs/zellij/zel.yaml`. They do not search
-parents or recursively scan the repository. A custom folder is explicit:
-`zel build docs/manual`. A missing default reports the expected config path.
+If you omit the site directory, `zel` checks `./zel.yaml` first and then
+`./docs/zellij/zel.yaml`. It never searches parent directories or scans the
+whole repository. If neither file exists, the error names the expected path.
+For a custom folder, use `zel build docs/manual`.
+
+This lookup applies to `deploy`, `netlify`, `publish`, `build`, `check`, `fmt`,
+`watch`, `view`, `serve` and `dev`. The `image` subcommands `static`, `next`,
+`build` and `dockerfile` use the same lookup.
 From inside `content/`, change to its parent or pass that parent explicitly.
 
 ```yaml title="docs/zellij/zel.yaml"
