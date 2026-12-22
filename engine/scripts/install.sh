@@ -105,43 +105,75 @@ if [ -n "${ZEL_RELEASE_BASE_URL:-}" ] && [ -z "${ZEL_VERSION:-}" ]; then
   die "ZEL_RELEASE_BASE_URL requires an explicit ZEL_VERSION."
 fi
 
+# Keep the single-file installer usable without a JSON runtime. GitHub returns
+# an array of releases. Read only direct members of each release, never a
+# nested asset or the contents of a string such as the release notes.
+stable_on_page() {
+  LC_ALL=C awk -v scope="$SCOPE" '
+    function finish_release(    version) {
+      count++
+      if (found || !published || !stable || index(tag, scope "-") != 1) return
+      version = substr(tag, length(scope) + 2)
+      if (version ~ /^v[0-9]+\.[0-9]+\.[0-9]+$/) found = version
+    }
+    {
+      # Mask escape pairs before splitting on quotes. Escaped text cannot
+      # contribute delimiters or match a literal version or field name.
+      gsub(/\\./, "~")
+      n = split($0, pieces, /"/)
+      for (i = 1; i <= n; i++) {
+        if (i % 2 == 0) {
+          if (depth == 2) {
+            if (key == "") key = pieces[i]
+            else if (key == "tag_name") tag = pieces[i]
+          }
+          continue
+        }
+        outside = pieces[i]
+        while (match(outside, /[][{},]|false/)) {
+          token = substr(outside, RSTART, RLENGTH)
+          outside = substr(outside, RSTART + RLENGTH)
+          if (token == "{" || token == "[") {
+            if (++depth == 2) { tag = key = ""; published = stable = 0 }
+          } else if (token == "}" || token == "]") {
+            if (depth == 2 && token == "}") finish_release()
+            depth--
+          } else if (depth == 2) {
+            if (token == ",") key = ""
+            else if (key == "draft") published = 1
+            else if (key == "prerelease") stable = 1
+          }
+        }
+      }
+    }
+    END {
+      if (depth != 0) exit 1
+      if (found) print found
+      else if (count == 100) print "more"
+    }'
+}
+
 if [ -n "${ZEL_VERSION:-}" ]; then
   version="$ZEL_VERSION"
 else
   say "Finding the latest release"
-  # The shared repository holds releases for several projects, so `latest` is
-  # not ours. Take the newest tag carrying our scope.
-  #
-  # Pre-releases are skipped: somebody running an install one-liner is asking
-  # for the stable version. A pinned ZEL_VERSION still installs whatever it
-  # names, which is how a release candidate gets tested.
-  #
-  # The filtering is in the pattern rather than a second `grep -v -- '-'`,
-  # because a lone dash as a grep argument is exactly the sort of thing one
-  # implementation somewhere reads as an option. `v0.1.0-rc.1` does not match
-  # here: the closing quote has to follow the digits.
-  # The request and the parse are separate, and the request's failure is not
-  # swallowed. `|| true` on the whole pipeline turned every transport failure
-  # into "found no stable release" — a sentence about the wrong thing. A 403
-  # from rate limiting reported a missing release, and the release was there.
-  if ! releases="$(fetch "https://api.github.com/repos/$REPO/releases?per_page=100")"; then
-    die "Could not ask GitHub which $SCOPE releases exist.
-    The request to api.github.com failed — commonly rate limiting, which is
-    per-IP and applies to anonymous requests even on a public repository.
-    Set GITHUB_TOKEN (Actions injects one) to raise the limit, or pin a
-    version with ZEL_VERSION to skip the lookup entirely."
-  fi
-
-  version="$(
-    printf '%s' "$releases" |
-      sed -n 's/.*"tag_name": *"'"$SCOPE"'-\(v[0-9][0-9.]*\)".*/\1/p' |
-      head -1
-  )"
-
+  # The shared release history includes other projects. Follow up to ten
+  # full pages, just like the Windows installer. A pinned version skips this.
+  need awk
+  page=1
+  while :; do
+    if ! releases="$(fetch "https://api.github.com/repos/$REPO/releases?per_page=100&page=$page")"; then
+      die "Could not ask GitHub which $SCOPE releases exist (page $page).
+    Set GITHUB_TOKEN to raise the rate limit, or pin a version with ZEL_VERSION."
+    fi
+    version="$(printf '%s\n' "$releases" | stable_on_page)" ||
+      die "Could not parse GitHub release page $page."
+    [ "$version" = more ] || break
+    [ "$page" -lt 10 ] || die "No stable $SCOPE release in the first 1000 records. Pin ZEL_VERSION."
+    page=$((page + 1))
+  done
   [ -n "$version" ] || die "Found no stable $SCOPE release in $REPO.
-    There may be a pre-release: see
-    https://github.com/$REPO/releases
-    and install it with ZEL_VERSION=v0.0.0-rc.1"
+    See https://github.com/$REPO/releases and pin a published tag with ZEL_VERSION."
 fi
 
 printf '%s\n' "$version" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$' ||

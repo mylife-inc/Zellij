@@ -99,6 +99,8 @@ jobs:
           TARGET: ${{ matrix.target }}
         run: node engine/scripts/package-native.mjs "$VERSION" "$TARGET" engine/dist
         if: runner.os != 'Windows'
+      - name: Check stable release discovery and explicit preview pins
+        run: node --test engine/scripts/installer-discovery.test.mjs
       - name: Install downloaded archives and exercise the installed binary
         env:
           TARGET: ${{ matrix.target }}

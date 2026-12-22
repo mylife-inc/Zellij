@@ -33,14 +33,15 @@ try {
         if (-not $token) { $token = $env:GH_TOKEN }
         if ($token) { $headers.Authorization = "Bearer $token" }
         for ($page = 1; $page -le 10 -and -not $Version; $page++) {
-            $releases = @(Invoke-RestMethod -Uri "https://api.github.com/repos/$Repository/releases?per_page=100&page=$page" -Headers $headers -TimeoutSec 60)
+            # Assign the response directly so Count measures the release records.
+            $releases = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repository/releases?per_page=100&page=$page" -Headers $headers -TimeoutSec 60
             foreach ($release in $releases) {
                 if (-not $release.draft -and -not $release.prerelease -and $release.tag_name -match "^$([regex]::Escape($Scope))-(v[0-9]+\.[0-9]+\.[0-9]+)$") {
                     $Version = $Matches[1]
                     break
                 }
             }
-            if ($releases.Count -lt 100) { break }
+            if (@($releases).Count -lt 100) { break }
         }
         if (-not $Version) { throw "No stable $Scope release found in $Repository; specify -Version for a prerelease." }
     }
