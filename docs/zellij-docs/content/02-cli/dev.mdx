@@ -5,7 +5,7 @@ description: Edit portable Markdown with native preview or hosted content with N
 
 <div id="what-it-is-for" className="zellij-legacy-anchor" />
 
-<Callout type="tip" title="Cached development in rc.29">
+<Callout type="tip" title="Cached development in rc.30">
 Hosted Next.js development runs from a verified optional cache, without
 separately installed Docker, Node.js, npm or Python. Portable `dev` builds, serves
 and watches natively. Add `--open` to open the ready site in your
@@ -28,7 +28,7 @@ The selected site's renderer determines the editing workflow. A configured site
 reads `content/`; the folder containing `zel.yaml` can have any name.
 `--port` overrides `preview.port`, which defaults to 3000.
 
-On Windows, rc.29 retries pending preparation after sharing errors. When a lock
+On Windows, rc.30 retries pending preparation after sharing errors. When a lock
 prevents replacing the asset directory, the previous assets and reload marker
 remain in place. Once the lock clears, the pending edit recovers without another
 save or restart. Repeated identical lock errors are reported once. Invalid
@@ -58,7 +58,7 @@ See [editing documents](/cli/view#editing-documents) for watching and recovery l
 
 ## Hosted YAML and MDX
 
-In rc.29, `dev` downloads a version- and platform-matched development
+In rc.30, `dev` downloads a version- and platform-matched development
 package, the editable wrapper sources and the private Node runtime. An existing
 renderer download supplies Node; it is not downloaded a second time. The CLI
 verifies the archive checksum and every extracted file before starting Next.
