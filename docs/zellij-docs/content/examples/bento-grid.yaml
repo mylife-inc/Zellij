@@ -1,8 +1,8 @@
-bento-grid: One engine, not five tools
+bento-grid: Inside a Zellij project
 items:
   - title: A folder is the whole input
     body: site.yaml, a menu, some sections, a guide folder. That is the build.
-    image: assets/bento-model.png
+    image: assets/editorial/valley.webp
     span: large
     href: /guide/content-model
   - title: Themes

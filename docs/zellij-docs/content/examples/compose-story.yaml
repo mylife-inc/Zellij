@@ -30,6 +30,6 @@ children:
           tracks: [{src: assets/compose-motion.en.vtt, srclang: en, label: English}]
           transcript: "#composed-story"
       - heading: Keep what matters.
-        body: The result is quiet, clear, and ready to become part of an everyday ritual.
-        media: {kind: image, src: assets/choice-silver.svg, alt: A silver speaker with a fine woven grille}
+        body: Gather the folded sheets into a book. The curve on the cover echoes the gallery inside.
+        media: {kind: image, src: assets/editions/slate-front.webp, alt: A clothbound architectural monograph}
         cta: {label: Explore the composition, href: /sections/compose}

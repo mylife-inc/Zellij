@@ -11,7 +11,7 @@ async function build() {
   const out = path.join(here, 'generated');
   const source = path.join(here, '../../zellij-docs/content/assets');
   await mkdir(path.join(out, 'assets'), { recursive: true });
-  for (const name of ['compose-study.svg', 'compose-motion.mp4', 'compose-motion.en.vtt', 'recorder'])
+  for (const name of ['compose-study.svg', 'compose-motion.mp4', 'compose-motion.en.vtt', 'editorial', 'editions'])
     await cp(path.join(source, name), path.join(out, 'assets', name), { recursive: true });
   await copyFile(path.join(here, 'immersive.md'), path.join(out, 'immersive.md'));
   const zel = process.env.ZEL || path.resolve('cli/target/debug/zel');

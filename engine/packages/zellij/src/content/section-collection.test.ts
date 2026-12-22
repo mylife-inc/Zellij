@@ -28,7 +28,7 @@ it('checks every live example against all three spellings and its expanded defau
     const reading = await compileSectionSource(colon, 'products.md', colon, 'reading');
     expect(reading).not.toMatch(/^::/m);
     expect(reading.match(/^#+ .+/gm)).toEqual(colon.match(/^#+ .+/gm));
-    if (colon.includes('::more')) expect(reading).toContain('red indicator stays off.');
+    if (colon.includes('::more')) expect(reading).toContain('border of blue cloth draws the eye towards the light.');
     if (colon.includes('::group')) expect(reading).toContain('**Desk**');
   }
 }, 30000);

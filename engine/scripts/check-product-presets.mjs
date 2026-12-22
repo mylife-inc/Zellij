@@ -63,27 +63,27 @@ export async function checkProducts(page) {
   const faq = page.locator('.zs-collection[data-mode=faq]');
   const pairs = page.locator('.zs-collection[data-mode=pairs]');
   const card = lineup.locator('.zs-card:visible');
-  const detail = features.getByRole('button', { name: 'More about Set the level' });
+  const detail = features.getByRole('button', { name: 'More about Choose the crop' });
   await detail.waitFor();
   assert.equal(await card.count(), 4);
   await lineup.getByRole('button', { name: 'Desk' }).click();
   assert.equal(await card.count(), 2);
-  assert.equal(await card.first().locator('img').getAttribute('alt'), 'Studio in ink');
+  assert.equal(await card.first().locator('img').getAttribute('alt'), 'Studio edition of Tidal');
   assert.equal(await features.locator('.zs-card:visible').count(), 3);
   await detail.click();
   const dialog = features.locator('dialog[open]');
   await dialog.waitFor();
-  assert.match(await dialog.innerText(), /red indicator stays off/);
+  assert.match(await dialog.innerText(), /crest of the wave/);
   await page.keyboard.press('Escape');
   await dialog.waitFor({ state: 'hidden' });
   await page.waitForFunction(() => document.activeElement?.classList.contains('zs-more'));
-  await pairs.getByRole('button', { name: 'With a microphone' }).click();
-  assert.match(await pairs.locator('.zs-fold-body:visible').innerText(), /second microphone/);
-  assert.equal(await pairs.locator('.zs-fold-media:visible img').getAttribute('alt'), 'Microphone grille');
-  await pairs.getByRole('button', { name: 'With a microphone' }).focus();
+  await pairs.getByRole('button', { name: 'With a print' }).click();
+  assert.match(await pairs.locator('.zs-fold-body:visible').innerText(), /ocean print/);
+  assert.equal(await pairs.locator('.zs-fold-media:visible img').getAttribute('alt'), 'A turquoise wave');
+  await pairs.getByRole('button', { name: 'With a print' }).focus();
   await page.keyboard.press('End');
   await page.keyboard.press('Enter');
-  assert.match(await pairs.locator('.zs-fold-body:visible').innerText(), /untouched/);
+  assert.match(await pairs.locator('.zs-fold-body:visible').innerText(), /reading stand/);
   const cinema = page.locator('.zs-section[data-look=cinema]');
   const dot = (name) => cinema.locator('.zs-dot[aria-current=true][aria-label="Show ' + name + '"]');
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -120,9 +120,9 @@ export async function checkProducts(page) {
   await lineup.locator('#pocket').waitFor();
   assert.equal(await card.count(), 4);
   await page.evaluate(() => {
-    location.hash = 'with-headphones';
+    location.hash = 'with-a-field-guide';
   });
-  await pairs.getByRole('button', { name: 'With headphones', expanded: true }).waitFor();
+  await pairs.getByRole('button', { name: 'With a field guide', expanded: true }).waitFor();
   for (const width of [900, 390, 320]) {
     await page.setViewportSize({ width, height: 860 });
     assert.ok(
@@ -158,7 +158,7 @@ async function offline(file) {
           if (m.type() === 'error') errors.push(m.text().slice(0, 200));
         });
         await page.route(/^https?:/, (r) => r.abort());
-        await page.goto(url + '#leave-some-headroom');
+        await page.goto(url + '#a-frame-within-a-frame');
         assert.equal(await page.locator('section.zs-section').count(), 14);
         assert.ok(
           await page
@@ -166,7 +166,7 @@ async function offline(file) {
             .evaluateAll((imgs) => imgs.length > 10 && imgs.every((i) => i.naturalWidth > 0)),
         );
         if (javaScriptEnabled) {
-          const deepLink = page.locator('dialog[open] #leave-some-headroom');
+          const deepLink = page.locator('dialog[open] #a-frame-within-a-frame');
           await deepLink.waitFor();
           await page.keyboard.press('Escape');
           await deepLink.waitFor({ state: 'hidden' });

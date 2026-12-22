@@ -1,5 +1,5 @@
 ---
-title: Field Notes · A walk through a recorder
+title: Field Notes · A book in the making
 presentation:
   layout: showcase
   theme: cupertino
@@ -9,20 +9,20 @@ presentation:
 ::: story reveal
 # Field Notes
 
-![The ridge at dusk :: assets/recorder/focus-3.svg]
+![A hiker on a ridge above a winding river :: assets/editorial/valley.webp]
 
-An evening walk with a pocket recorder.
+A photographer follows a river through the highlands.
 
-::actions [See the hardware :: #inside-the-recorder]
+::actions [See the binding :: #inside-the-book]
 
 ## Stop on the ridge.
 
-## Listen for the first sound beyond the wind.
+## Follow the river to the edge of the frame.
 :::
 
 ::: story portal
 ::film src=assets/compose-motion.mp4 captions=assets/compose-motion.en.vtt
-## Three takes, one mix.
+## Three layers, one page.
 
 ![Three overlapping sheets :: assets/compose-study.svg]
 
@@ -30,46 +30,46 @@ An evening walk with a pocket recorder.
 :::
 
 ::: gallery editorial
-## Finding the right spot
+## Where the water takes us
 
-### Exposed ridge
-![A view across the hills :: assets/recorder/focus-1.svg]
+### The river
+![A river seen from above :: assets/editorial/valley.webp]
 
-Here the wind reaches the microphones first.
+From the ridge, a whole river fits in the frame.
 
-### Behind the rocks
-![The hills in sharp focus :: assets/recorder/focus-3.svg]
+### The sea
+![Sunlight under a breaking wave :: assets/editorial/wave.webp]
 
-A few steps downhill, the quieter sounds come through.
+At the coast, a single wave fills it.
 :::
 
 ::: story exploded
-## Inside the recorder
+## Inside the book
 
-The cap, circuit board and base separate as you scroll.
+The front cover, pages and back cover separate as you scroll.
 
-![Top plate :: assets/recorder/cap.svg]
-![Circuit board :: assets/recorder/board.svg]
-![Lower shell :: assets/recorder/shell.svg]
+![Front cover of Tidal :: assets/editions/lid.webp]
+![Book pages :: assets/editions/pages.webp]
+![Back cover :: assets/editions/base.webp]
 :::
 
 ::: story sequence
-## Find the gain dial
+## Check a print proof
 
 ### Front
-![Recorder from the front :: assets/recorder/ink-front.svg]
+![Tidal front cover :: assets/editions/ink-front.webp]
 
-Check the meter before recording.
+Check the title against the photograph.
 
 ### Side
-![Recorder from the side :: assets/recorder/ink-side.svg]
+![Tidal spine :: assets/editions/ink-side.webp]
 
-Turn the dial until the loudest sounds leave space at the top of the meter.
+Read the spine at shelf distance. Leave a margin on both sides of the title.
 
 ### Back
-![Recorder from the back :: assets/recorder/ink-back.svg]
+![Tidal back cover :: assets/editions/ink-back.webp]
 
-Check the battery cover before packing up.
+Check the back cover for the volume number and the short description.
 :::
 
 ::: section notes

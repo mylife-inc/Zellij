@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { compileMDX } from 'next-mdx-remote/rsc';
 import { renderToStaticMarkup } from 'react-dom/server';
 import presets from '../content/markdown-presets.json';
@@ -21,7 +21,13 @@ it('compiles the public gallery and covers every registered Markdown preset', as
     const page = readFileSync(root + file, 'utf8');
     const source = page.match(/<DocumentPreview>\s+```md [^\n]+\n([\s\S]+?)\n```\s+<\/DocumentPreview>/)?.[1];
     expect(source, file).toBeDefined();
-    await compilePreview(source!);
+    await compilePreview(source!, href => {
+      // The source tab is a copyable, standalone document. Check hidden
+      // swatches, print frames and caption tracks as well as the first image.
+      const asset = decodeURIComponent(href.replace(/^\/_zellij\//, ''));
+      expect(asset, file).toMatch(/^assets\//);
+      expect(statSync(root + '../../' + asset).isFile(), file + ': ' + asset).toBe(true);
+    });
     const opening = source!.match(/^::: (.+)$/m)![1]!.split(/ \w+=/)[0]!;
     covered.add(opening);
   }
@@ -38,7 +44,7 @@ it('renders a live document and a copyable source tab from a single literal Mark
   expect(html).toContain('Markdown source');
   expect(html).toContain('data-stage="reveal"');
   expect(html).toContain('data-layout="showcase"');
-  expect(html).toContain('../_zellij/assets/recorder/focus-3.svg');
+  expect(html).toContain('../_zellij/assets/editorial/valley.webp');
   expect(html).toContain('Copy code to clipboard');
   expect(html.match(/id="at-the-ridge"/g)).toHaveLength(1);
 }, 30000);

@@ -1,26 +1,27 @@
 promo-grid:
 gap: tight
 items:
-  - eyebrow: The engine
-    title: A folder of content is a website.
-    body: Point it at a directory and it builds the marketing pages and the docs.
-    image: assets/example/promo-wide.png
+  - eyebrow: Field studies
+    title: From the hills to the sea.
+    body: Tell a story with a full-width photograph and a short caption.
+    image: assets/editorial/valley.webp
     height: short
     tone: dark
     scrim: 0.5
-    links: "[Read the guide :: /guide] [Browse sections :: /sections]"
+    links: "[See the photo essay :: /sections/gallery/editorial] [Browse sections :: /sections]"
   - eyebrow: Themes
-    title: Nineteen of them.
-    image: assets/example/promo-1.png
+    title: Explore the palette.
+    image: assets/editorial/betta.webp
     width: half
     height: short
     tone: dark
     scrim: 0.45
     links: "[Learn more :: /guide/themes]"
-  - eyebrow: CLI
-    title: Check before you ship.
-    image: assets/example/promo-2.png
+  - eyebrow: Print
+    title: Make a book.
+    image: assets/editorial/museum.webp
     width: half
     height: short
-    tone: light
-    href: /cli
+    tone: dark
+    scrim: 0.55
+    href: /guide/quickstart/books

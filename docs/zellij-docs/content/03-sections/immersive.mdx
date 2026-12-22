@@ -8,9 +8,9 @@ Use a matching renderer and CLI. These examples run in rich
 guides and single-file HTML.
 </Callout>
 
-Imagine a product tour that starts on a hillside and ends inside a pocket
-recorder. Scroll down to separate its parts. Scroll back up to bring them
-together. Each example is live, followed by the Markdown that creates it.
+Follow a photographic essay from the hillside to the bindery.
+Scroll down to separate the covers from the pages. Scroll back up to bring
+them together. Each example is live, followed by the Markdown that creates it.
 
 | Part of a product tour | What the reader sees | Opening |
 | --- | --- | --- |
@@ -38,7 +38,7 @@ presentation:
 
 Put media in `assets/` next to the file. Use your own files or copy the
 matching folders from `docs/zellij-docs/content/assets/` in the source
-tree. The examples use `recorder/`, `compose-study.svg`,
+tree. The examples use `editorial/`, `editions/`, `compose-study.svg`,
 `compose-motion.mp4` and `compose-motion.en.vtt`. Include the
 [film description](#film-description) at the end. If you use one section
 by itself, update its fragment links to match headings in your file.
@@ -57,20 +57,20 @@ for the media limit and output options.
 Put one labelled photograph beside the main title in the source. Follow it
 with one or more headings exactly one level deeper. Those headings and
 their paragraphs form the panel that slides over the photograph. The
-button below jumps to the hardware tour.
+button below jumps to the binding study.
 
 ::: story reveal
 ### Field Notes
 
-![The ridge at dusk :: assets/recorder/focus-3.svg]
+![A hiker on a ridge above a winding river :: assets/editorial/valley.webp]
 
-An evening walk with a pocket recorder.
+A photographer follows a river through the highlands.
 
-::actions [See the hardware :: #inside-the-recorder]
+::actions [See the binding :: #inside-the-book]
 
 #### Stop on the ridge.
 
-#### Listen for the first sound beyond the wind.
+#### Follow the river to the edge of the frame.
 :::
 
 **Markdown**
@@ -79,15 +79,15 @@ An evening walk with a pocket recorder.
 ::: story reveal
 # Field Notes
 
-![The ridge at dusk :: assets/recorder/focus-3.svg]
+![A hiker on a ridge above a winding river :: assets/editorial/valley.webp]
 
-An evening walk with a pocket recorder.
+A photographer follows a river through the highlands.
 
-::actions [See the hardware :: #inside-the-recorder]
+::actions [See the binding :: #inside-the-book]
 
 ## Stop on the ridge.
 
-## Listen for the first sound beyond the wind.
+## Follow the river to the edge of the frame.
 :::
 ```
 
@@ -98,15 +98,15 @@ An evening walk with a pocket recorder.
 @story reveal
 # Field Notes
 
-![The ridge at dusk :: assets/recorder/focus-3.svg]
+![A hiker on a ridge above a winding river :: assets/editorial/valley.webp]
 
-An evening walk with a pocket recorder.
+A photographer follows a river through the highlands.
 
-@actions [See the hardware :: #inside-the-recorder]
+@actions [See the binding :: #inside-the-book]
 
 ## Stop on the ridge.
 
-## Listen for the first sound beyond the wind.
+## Follow the river to the edge of the frame.
 @end
 ```
 
@@ -114,15 +114,15 @@ An evening walk with a pocket recorder.
 <Story variant="reveal">
 # Field Notes
 
-![The ridge at dusk :: assets/recorder/focus-3.svg]
+![A hiker on a ridge above a winding river :: assets/editorial/valley.webp]
 
-An evening walk with a pocket recorder.
+A photographer follows a river through the highlands.
 
-<Actions>[See the hardware :: #inside-the-recorder]</Actions>
+<Actions>[See the binding :: #inside-the-book]</Actions>
 
 ## Stop on the ridge.
 
-## Listen for the first sound beyond the wind.
+## Follow the river to the edge of the frame.
 </Story>
 ```
 
@@ -141,7 +141,7 @@ the opening frame.
 
 ::: story portal
 ::film src=assets/compose-motion.mp4 captions=assets/compose-motion.en.vtt
-### Three takes, one mix.
+### Three layers, one page.
 
 ![Three overlapping sheets :: assets/compose-study.svg]
 
@@ -153,7 +153,7 @@ the opening frame.
 ```md
 ::: story portal
 ::film src=assets/compose-motion.mp4 captions=assets/compose-motion.en.vtt
-## Three takes, one mix.
+## Three layers, one page.
 
 ![Three overlapping sheets :: assets/compose-study.svg]
 
@@ -167,7 +167,7 @@ the opening frame.
 ```md
 @story portal
 @film src=assets/compose-motion.mp4 captions=assets/compose-motion.en.vtt
-## Three takes, one mix.
+## Three layers, one page.
 
 ![Three overlapping sheets :: assets/compose-study.svg]
 
@@ -178,7 +178,7 @@ the opening frame.
 ```mdx
 <Story variant="portal">
 <Film src="assets/compose-motion.mp4" captions="assets/compose-motion.en.vtt" />
-## Three takes, one mix.
+## Three layers, one page.
 
 ![Three overlapping sheets :: assets/compose-study.svg]
 
@@ -202,34 +202,34 @@ Give it a title, then two to 24 headings one level below it. Each entry
 needs one labelled picture and a caption or action. Swipe or use the arrows.
 
 ::: gallery editorial
-### Finding the right spot
+### Where the water takes us
 
-#### Exposed ridge
-![A view across the hills :: assets/recorder/focus-1.svg]
+#### The river
+![A river seen from above :: assets/editorial/valley.webp]
 
-Here the wind reaches the microphones first.
+From the ridge, a whole river fits in the frame.
 
-#### Behind the rocks
-![The hills in sharp focus :: assets/recorder/focus-3.svg]
+#### The sea
+![Sunlight under a breaking wave :: assets/editorial/wave.webp]
 
-A few steps downhill, the quieter sounds come through.
+At the coast, a single wave fills it.
 :::
 
 **Markdown**
 
 ```md
 ::: gallery editorial
-## Finding the right spot
+## Where the water takes us
 
-### Exposed ridge
-![A view across the hills :: assets/recorder/focus-1.svg]
+### The river
+![A river seen from above :: assets/editorial/valley.webp]
 
-Here the wind reaches the microphones first.
+From the ridge, a whole river fits in the frame.
 
-### Behind the rocks
-![The hills in sharp focus :: assets/recorder/focus-3.svg]
+### The sea
+![Sunlight under a breaking wave :: assets/editorial/wave.webp]
 
-A few steps downhill, the quieter sounds come through.
+At the coast, a single wave fills it.
 :::
 ```
 
@@ -238,33 +238,33 @@ A few steps downhill, the quieter sounds come through.
 
 ```md
 @gallery editorial
-## Finding the right spot
+## Where the water takes us
 
-### Exposed ridge
-![A view across the hills :: assets/recorder/focus-1.svg]
+### The river
+![A river seen from above :: assets/editorial/valley.webp]
 
-Here the wind reaches the microphones first.
+From the ridge, a whole river fits in the frame.
 
-### Behind the rocks
-![The hills in sharp focus :: assets/recorder/focus-3.svg]
+### The sea
+![Sunlight under a breaking wave :: assets/editorial/wave.webp]
 
-A few steps downhill, the quieter sounds come through.
+At the coast, a single wave fills it.
 @end
 ```
 
 ```mdx
 <Gallery variant="editorial">
-## Finding the right spot
+## Where the water takes us
 
-### Exposed ridge
-![A view across the hills :: assets/recorder/focus-1.svg]
+### The river
+![A river seen from above :: assets/editorial/valley.webp]
 
-Here the wind reaches the microphones first.
+From the ridge, a whole river fits in the frame.
 
-### Behind the rocks
-![The hills in sharp focus :: assets/recorder/focus-3.svg]
+### The sea
+![Sunlight under a breaking wave :: assets/editorial/wave.webp]
 
-A few steps downhill, the quieter sounds come through.
+At the coast, a single wave fills it.
 </Gallery>
 ```
 
@@ -282,26 +282,26 @@ part first. Later parts paint in front as the pieces separate vertically.
 An opaque rectangle around a part will hide the layers behind it.
 
 ::: story exploded
-### Inside the recorder
+### Inside the book
 
-The cap, circuit board and base separate as you scroll.
+The front cover, pages and back cover separate as you scroll.
 
-![Top plate :: assets/recorder/cap.svg]
-![Circuit board :: assets/recorder/board.svg]
-![Lower shell :: assets/recorder/shell.svg]
+![Front cover of Tidal :: assets/editions/lid.webp]
+![Book pages :: assets/editions/pages.webp]
+![Back cover :: assets/editions/base.webp]
 :::
 
 **Markdown**
 
 ```md
 ::: story exploded
-## Inside the recorder
+## Inside the book
 
-The cap, circuit board and base separate as you scroll.
+The front cover, pages and back cover separate as you scroll.
 
-![Top plate :: assets/recorder/cap.svg]
-![Circuit board :: assets/recorder/board.svg]
-![Lower shell :: assets/recorder/shell.svg]
+![Front cover of Tidal :: assets/editions/lid.webp]
+![Book pages :: assets/editions/pages.webp]
+![Back cover :: assets/editions/base.webp]
 :::
 ```
 
@@ -310,25 +310,25 @@ The cap, circuit board and base separate as you scroll.
 
 ```md
 @story exploded
-## Inside the recorder
+## Inside the book
 
-The cap, circuit board and base separate as you scroll.
+The front cover, pages and back cover separate as you scroll.
 
-![Top plate :: assets/recorder/cap.svg]
-![Circuit board :: assets/recorder/board.svg]
-![Lower shell :: assets/recorder/shell.svg]
+![Front cover of Tidal :: assets/editions/lid.webp]
+![Book pages :: assets/editions/pages.webp]
+![Back cover :: assets/editions/base.webp]
 @end
 ```
 
 ```mdx
 <Story variant="exploded">
-## Inside the recorder
+## Inside the book
 
-The cap, circuit board and base separate as you scroll.
+The front cover, pages and back cover separate as you scroll.
 
-![Top plate :: assets/recorder/cap.svg]
-![Circuit board :: assets/recorder/board.svg]
-![Lower shell :: assets/recorder/shell.svg]
+![Front cover of Tidal :: assets/editions/lid.webp]
+![Book pages :: assets/editions/pages.webp]
+![Back cover :: assets/editions/base.webp]
 </Story>
 ```
 
@@ -347,44 +347,44 @@ changes. Matching crops work especially well for an unlit and lit display,
 a camera array or several processor highlights.
 
 ::: story sequence
-### Find the gain dial
+### Check a print proof
 
 #### Front
-![Recorder from the front :: assets/recorder/ink-front.svg]
+![Tidal front cover :: assets/editions/ink-front.webp]
 
-Check the meter before recording.
+Check the title against the photograph.
 
 #### Side
-![Recorder from the side :: assets/recorder/ink-side.svg]
+![Tidal spine :: assets/editions/ink-side.webp]
 
-Turn the dial until the loudest sounds leave space at the top of the meter.
+Read the spine at shelf distance. Leave a margin on both sides of the title.
 
 #### Back
-![Recorder from the back :: assets/recorder/ink-back.svg]
+![Tidal back cover :: assets/editions/ink-back.webp]
 
-Check the battery cover before packing up.
+Check the back cover for the volume number and the short description.
 :::
 
 **Markdown**
 
 ```md
 ::: story sequence
-## Find the gain dial
+## Check a print proof
 
 ### Front
-![Recorder from the front :: assets/recorder/ink-front.svg]
+![Tidal front cover :: assets/editions/ink-front.webp]
 
-Check the meter before recording.
+Check the title against the photograph.
 
 ### Side
-![Recorder from the side :: assets/recorder/ink-side.svg]
+![Tidal spine :: assets/editions/ink-side.webp]
 
-Turn the dial until the loudest sounds leave space at the top of the meter.
+Read the spine at shelf distance. Leave a margin on both sides of the title.
 
 ### Back
-![Recorder from the back :: assets/recorder/ink-back.svg]
+![Tidal back cover :: assets/editions/ink-back.webp]
 
-Check the battery cover before packing up.
+Check the back cover for the volume number and the short description.
 :::
 ```
 
@@ -393,43 +393,43 @@ Check the battery cover before packing up.
 
 ```md
 @story sequence
-## Find the gain dial
+## Check a print proof
 
 ### Front
-![Recorder from the front :: assets/recorder/ink-front.svg]
+![Tidal front cover :: assets/editions/ink-front.webp]
 
-Check the meter before recording.
+Check the title against the photograph.
 
 ### Side
-![Recorder from the side :: assets/recorder/ink-side.svg]
+![Tidal spine :: assets/editions/ink-side.webp]
 
-Turn the dial until the loudest sounds leave space at the top of the meter.
+Read the spine at shelf distance. Leave a margin on both sides of the title.
 
 ### Back
-![Recorder from the back :: assets/recorder/ink-back.svg]
+![Tidal back cover :: assets/editions/ink-back.webp]
 
-Check the battery cover before packing up.
+Check the back cover for the volume number and the short description.
 @end
 ```
 
 ```mdx
 <Story variant="sequence">
-## Find the gain dial
+## Check a print proof
 
 ### Front
-![Recorder from the front :: assets/recorder/ink-front.svg]
+![Tidal front cover :: assets/editions/ink-front.webp]
 
-Check the meter before recording.
+Check the title against the photograph.
 
 ### Side
-![Recorder from the side :: assets/recorder/ink-side.svg]
+![Tidal spine :: assets/editions/ink-side.webp]
 
-Turn the dial until the loudest sounds leave space at the top of the meter.
+Read the spine at shelf distance. Leave a margin on both sides of the title.
 
 ### Back
-![Recorder from the back :: assets/recorder/ink-back.svg]
+![Tidal back cover :: assets/editions/ink-back.webp]
 
-Check the battery cover before packing up.
+Check the back cover for the volume number and the short description.
 </Story>
 ```
 

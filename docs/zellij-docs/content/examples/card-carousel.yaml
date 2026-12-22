@@ -1,30 +1,30 @@
-card-carousel: Why teams pick Zellij
-subhead: Everything below ships in the engine.
+card-carousel: Explore Zellij
+subhead: Follow a project from its first page to publication.
 link: { label: Browse the guide, href: /guide }
 cardWidth: medium
 items:
   - eyebrow: Content
-    title: Write YAML, not components.
+    title: Start with one file.
     body: A section is a file with a type and some fields.
-    image: assets/card-content.png
+    image: assets/editorial/museum.webp
     href: /guide/content-model
   - eyebrow: Sections
     title: Twenty-five ways to say it.
     body: Each one is documented with its source and its output.
-    image: assets/card-sections.png
+    image: assets/editorial/wave.webp
     href: /sections
   - eyebrow: Themes
     title: Nineteen looks, no redesign.
     body: Swap a single line in site.yaml.
-    image: assets/card-themes.png
+    image: assets/editorial/egret.webp
     background: tinted
   - eyebrow: Guides
     title: MDX with the parts you actually want.
     body: Callouts, steps, tabs, code groups and a table of contents.
-    image: assets/card-guides.png
+    image: assets/editorial/valley.webp
     href: /guide
   - eyebrow: CLI
     title: Check before you ship.
     body: One command validates the whole content folder.
-    image: assets/card-cli.png
+    image: assets/editions/ink-front.webp
     href: /cli

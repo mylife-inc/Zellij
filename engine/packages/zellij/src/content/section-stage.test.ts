@@ -37,7 +37,7 @@ it('allows a photo-only portal, a linear reveal and a light sequence', async () 
   );
   expect(styled).toMatch(/motion="none" mode="reveal"/);
   expect(styled).toMatch(
-    /data-surface="plain"[^>]*>\n<div className="zs-stage-lead">\n## Find the gain dial/,
+    /data-surface="plain"[^>]*>\n<div className="zs-stage-lead">\n## Check a print proof/,
   );
 });
 

@@ -13,45 +13,45 @@ children:
   - type: explorer
     label: Explore the features
     items:
-      - id: silver
-        label: Sound
-        heading: Space for every note.
-        body: Hear the details that bring a familiar track to life.
+      - id: slate
+        label: Architecture
+        heading: A line of shadow.
+        body: See how a single curve frames the sky.
         media:
-          image: assets/choice-silver.svg
-          alt: Sound illustrated by an original studio speaker study
+          image: assets/editions/slate-front.webp
+          alt: Form with a curved white gallery against a blue sky
         facts:
           - label: At a glance
-            value: 360°
+            value: 24 plates
         cta:
-          label: Explore sound
+          label: Explore architecture
           href: /sections/compose
           style: ghost
       - id: copper
-        label: Battery
-        heading: A longer conversation.
-        body: Keep listening from your first idea to your last page.
+        label: Wildlife
+        heading: The instant of flight.
+        body: Catch the moment the bird leaves the water.
         media:
-          image: assets/choice-copper.svg
-          alt: Battery illustrated by an original studio speaker study
+          image: assets/editions/clay-front.webp
+          alt: First light with a white egret taking flight
         facts:
           - label: At a glance
-            value: 40 hours
+            value: 36 plates
         cta:
-          label: Explore battery
+          label: Explore wildlife
           href: /sections/compose
           style: ghost
       - id: night
-        label: Design
-        heading: Considered from every side.
-        body: A quiet silhouette, original materials and room to breathe.
+        label: Ocean
+        heading: A wave from below.
+        body: Follow the arc of a wave as the light bends through it.
         media:
-          image: assets/choice-night.svg
-          alt: Design illustrated by an original studio speaker study
+          image: assets/editions/ink-front.webp
+          alt: Tidal with a turquoise wave seen from below
         facts:
           - label: At a glance
-            value: 3 finishes
+            value: 48 plates
         cta:
-          label: Explore design
+          label: Explore the ocean
           href: /sections/compose
           style: ghost

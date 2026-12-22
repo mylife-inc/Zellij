@@ -84,6 +84,11 @@ try {
       // Keep the causal browser error if it prevented mounting altogether.
       assertNoErrors();
     }
+    // A sibling URL such as ./books works on /cli/ci but resolves under
+    // /cli/ci/ when the same document opens from cli/ci/index.html.
+    const relativeLinks = await page.locator('main a[href^="./"], main a[href^="../"]')
+      .evaluateAll(links => links.map(link => link.getAttribute('href')));
+    assert.deepEqual(relativeLinks, [], route + ' needs site-root links for the offline edition');
   };
   let headingCount = 0;
   for (const entry of baseline.pages) {
@@ -168,7 +173,7 @@ try {
   await page.locator('.zs-models th:visible').filter({ hasText: /^Studio$/ }).first().waitFor();
   const points = page.locator('.zs-point');
   await points.last().click();
-  await page.locator('#gain').waitFor();
+  await page.locator('#cover-title').waitFor();
   await page.keyboard.press('Escape');
   assert.equal(await points.last().evaluate(node => node === document.activeElement), true);
   await page.emulateMedia({ media: 'print' });
@@ -201,7 +206,7 @@ try {
   await visit('/sections/media-accordion');
   const accordion = page.locator('[data-example="media-accordion"]');
   await accordion.getByRole('button', { name: 'Make room for ideas.', exact: true }).click();
-  await accordion.getByRole('img', { name: 'An open notebook with text on the left and a green illustration on the right', exact: true }).waitFor();
+  await accordion.getByRole('img', { name: 'A white curve of architecture against a cobalt sky', exact: true }).waitFor();
   await accordion.getByRole('tab', { name: 'Source', exact: true }).click();
   assert.match(await accordion.getByRole('tabpanel').filter({ visible: true }).innerText(), /type: media-accordion/);
   await accordion.getByRole('tab', { name: 'Preview', exact: true }).click();
@@ -224,12 +229,23 @@ try {
     const art = stage.locator('img:visible');
     assert.equal(await art.count(), 1);
     assert.ok((await art.getAttribute('src')).includes('/home/' + name + '.webp'));
-    await art.evaluate(image => image.decode());
+    const dimensions = await art.evaluate(async image => {
+      await image.decode();
+      return [image.naturalWidth, image.naturalHeight];
+    });
+    assert.ok(dimensions[0] >= 3840 && dimensions[0] * 2 === dimensions[1] * 5,
+      'Both editorial hero images must fill a 5:2 stage at 4K width');
   };
   for (const colorScheme of ['dark', 'light']) {
     await page.emulateMedia({ colorScheme });
     await checkArt(colorScheme === 'dark' ? 'book-night' : 'book');
   }
+  const feature = page.locator('#what .zellij-promo-media img');
+  await feature.scrollIntoViewIfNeeded();
+  assert.ok(await feature.evaluate(async image => {
+    await image.decode();
+    return image.naturalWidth >= 1920 && image.naturalHeight >= 768;
+  }), 'The second showcase must have a high-definition source');
   const tiles = page.locator('#themes .zellij-promo-tile');
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 850 });

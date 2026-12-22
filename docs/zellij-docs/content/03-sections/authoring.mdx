@@ -19,9 +19,9 @@ of a line. Leave a blank line between paragraphs as usual.
 
 ::: hero glow
 ::title reveal=none
-## Listen closely.
+## Look closely.
 
-Learn how a recording moves from the field to the studio.
+Follow a photograph from the field to the printed page.
 
 ::actions [Explore :: #field-notes] [Compare the syntax :: #three-ways-to-write-it]
 :::
@@ -39,9 +39,9 @@ Use colons in Markdown or MDX.
 ```md
 ::: hero glow
 ::title reveal=none
-## Listen closely.
+## Look closely.
 
-Learn how a recording moves from the field to the studio.
+Follow a photograph from the field to the printed page.
 
 ::actions [Explore :: #field-notes] [Compare the syntax :: #three-ways-to-write-it]
 :::
@@ -52,9 +52,9 @@ Use at signs in either format.
 ```md
 @hero glow
 @title reveal=none
-## Listen closely.
+## Look closely.
 
-Learn how a recording moves from the field to the studio.
+Follow a photograph from the field to the printed page.
 
 @actions [Explore](#field-notes) [Compare the syntax](#three-ways-to-write-it)
 @end
@@ -66,9 +66,9 @@ except for the action links. Supply quoted, literal values without imports.
 ```mdx
 <Hero variant="glow">
 <Title reveal="none" />
-## Listen closely.
+## Look closely.
 
-Learn how a recording moves from the field to the studio.
+Follow a photograph from the field to the printed page.
 
 <Actions>[Explore :: #field-notes] [Compare the syntax :: #three-ways-to-write-it]</Actions>
 </Hero>
@@ -76,7 +76,7 @@ Learn how a recording moves from the field to the studio.
 
 The link spellings `[Explore](#field-notes)` and `[Explore :: #field-notes]`
 have the same destination. Put spaces around `::`. For an image in the
-site's assets folder, write `![Recorder :: assets/recorder.webp]`. Use
+site's assets folder, write `![Book :: assets/editions/ink-front.webp]`. Use
 standard Markdown for complex labels. Code samples and escaped opening
 brackets remain literal.
 
@@ -174,9 +174,9 @@ their own style.
 ::behavior motion=none
 
 ::title color=gradient
-## The sound of a room
+## A study of light
 
-Capture a moment of silence before the performance.
+Follow the edge of a shadow across a white gallery wall.
 :::
 ```
 
@@ -198,19 +198,19 @@ first. Each document supports up to 128 blocks and eight levels of nesting.
 
 ::cell span=2
 ### Capture
-Choose a quiet location and leave a few seconds before each take.
+Choose a vantage point and wait for the light.
 
 ::cell
 ### Monitor
-Listen for wind.
+Watch the sky.
 
 ::row
 ### Review
-Mark the best take.
+Mark the best frame.
 
 ::cell span=2
 ### Share
-Export a listening copy and preserve the original.
+Export a print copy and preserve the original.
 :::
 
 ## Show the source with its preview
@@ -232,11 +232,11 @@ presentation:
 ::: story reveal
 # At the ridge
 
-![A ridge at sunset :: assets/recorder/focus-3.svg]
+![A misty valley :: assets/editorial/valley.webp]
 
 ## Wait for the wind to fall.
 
-## Record ten seconds of quiet.
+## Wait for the light.
 :::
 ```
 
@@ -250,7 +250,7 @@ opening and closing tags on separate lines.
 
 ```md
 ::: hero
-# My first recording
+# My first photograph
 
 Choose a quiet place.
 :::
@@ -274,13 +274,13 @@ count as the available space narrows.
 
 ```md
 ::: grid columns=2
-## Recording kit
+## Field kit
 
-### Microphone
-Capture the performance.
+### Camera
+Frame the view.
 
-### Headphones
-Check the signal.
+### Sketchbook
+Draw the details.
 :::
 ```
 
@@ -295,19 +295,19 @@ stays empty. The **bento** variant gives each tile a soft surface.
 
 ::cell span=2
 ### Capture
-Choose a quiet location and leave a few seconds before each take.
+Choose a vantage point and wait for the light.
 
 ::cell
 ### Monitor
-Listen for wind.
+Watch the sky.
 
 ::row
 ### Review
-Mark the best take.
+Mark the best frame.
 
 ::cell span=2
 ### Share
-Export a listening copy and preserve the original.
+Export a print copy and preserve the original.
 :::
 ```
 
@@ -339,7 +339,7 @@ save it as `location.yaml` and run `zel html location.yaml` or
 - preset: selector
   title: Location
   items:
-    - [Ridge, Record the wind.]
+    - [Ridge, Frame the path.]
     - [Valley, Listen for an echo.]
 ```
 
@@ -356,13 +356,13 @@ save it as `location.yaml` and run `zel html location.yaml` or
 
 ```yaml
 preset: grid bento
-title: Recording kit
+title: Field kit
 columns: 2
 items:
-  - [Microphone, Capture the performance.]
-  - title: Headphones
-    body: Check the signal.
-    actions: "[Review :: #recording-kit]"
+  - [Camera, Frame the view.]
+  - title: Sketchbook
+    body: Draw the details.
+    actions: "[Review :: #field-kit]"
 ```
 
 This format selects a [universal preset](/sections/gallery).
@@ -380,13 +380,13 @@ Save this as `content/first.md` in a portable project. In a book, use
 the filename of a chapter already listed in `zel.yaml`.
 
 ```md
-# Recording notes
+# Photography notes
 
 ::: selector
 ## Location
 
 ### Ridge
-Record the wind.
+Frame the path.
 
 ### Valley
 Listen for an echo.

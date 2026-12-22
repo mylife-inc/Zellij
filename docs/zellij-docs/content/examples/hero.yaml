@@ -1,6 +1,9 @@
-hero: A folder of content is a website
+hero: From field notes to a book
 badge: Zellij
-subhead: Write YAML and MDX. Zellij renders the rest.
-visual: assets/hero.png
+subhead: Write in Markdown. Publish for the screen and the printed page.
+visual: assets/home/book.webp
 gradient: true
 actions: "[Get started :: /guide] [Browse sections :: /sections]"
+visualStyle: stage
+visualDark: assets/home/book-night.webp
+alt: Three book designs show a Fourier series, a kingfisher cover and an architectural essay.

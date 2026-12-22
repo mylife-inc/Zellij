@@ -99,7 +99,7 @@ try {
   const products = productExamples.map((match) => match[1]).join('\n\n');
   await writeFile(
     file('notes/products.md'),
-    '# Field guide\n\n' + products.replaceAll(/assets\/recorder\/[\w-]+\.svg/g, 'wave.png'),
+    '# Field guide\n\n' + products.replaceAll(/assets\/(?:editorial|editions)\/[\w-]+\.webp/g, 'wave.png'),
   );
   const showcase = productExamples
     .map(([, block]) => {
@@ -114,7 +114,7 @@ try {
   await writeFile(
     file('notes/showcase.md'),
     '---\npresentation: { layout: showcase, theme: cupertino }\n---\n' +
-      showcase.replaceAll(/assets\/recorder\/[\w-]+\.svg/g, 'portrait.svg'),
+      showcase.replaceAll(/assets\/(?:editorial|editions)\/[\w-]+\.webp/g, 'portrait.svg'),
   );
   run('html', 'notes/showcase.md');
   for (const engine of [chromium, webkit]) {
@@ -136,19 +136,19 @@ try {
     'Travel',
     'Desk',
     'Studio Plus',
-    'Leave some headroom',
-    'Independent monitoring',
-    'Swap the battery',
-    'With headphones',
-    'With a microphone',
+    'A frame within a frame',
+    'On the shelf',
+    'A first glimpse',
+    'With a field guide',
+    'With a print',
     'With a stand',
     'Blue hour',
     'First light',
-    'Recording formats',
-    'How do I avoid clipping',
-    'monitoring level',
+    'Trim sizes',
+    'Can I see a sample',
+    'choose the binding',
     'Explore the field guide',
-    'Battery life depends',
+    'Printed colours depend',
   ]) {
     const at = print.indexOf(detail, cursor);
     assert(at >= 0, 'Missing or out-of-order text in the product PDF: ' + detail);

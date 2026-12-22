@@ -5,10 +5,10 @@ padding: none
 ---
 
 ::: promo-grid
-### A page, piece by piece.
-Pair a gallery with a story that unfolds as you scroll. See the result alongside the Markdown.
-::image assets/home/panels.webp
-::alt Four glass panels come together to form a sunset over mountain ridges.
+### A story in motion.
+Reveal a scene as you scroll. Slide between two views. See the Markdown behind each effect.
+::image assets/editorial/betta.webp
+::alt A blue and scarlet betta spreads its fins against a black background.
 ::options tone=dark
 ::links [Open the gallery :: /sections/gallery] [Learn the syntax :: /sections/authoring]
 :::

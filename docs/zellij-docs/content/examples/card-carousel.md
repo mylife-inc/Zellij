@@ -6,32 +6,32 @@ cardWidth: medium
 ---
 
 ::: card-carousel
-## Why teams pick Zellij
-Everything below ships in the engine.
+## Explore Zellij
+Follow a project from its first page to publication.
 
-### [Write YAML, not components. :: /guide/content-model]
+### [Start with one file. :: /guide/content-model]
 ::eyebrow Content
-::image assets/card-content.png
+::image assets/editorial/museum.webp
 A section is a file with a type and some fields.
 
 ### [Twenty-five ways to say it. :: /sections]
 ::eyebrow Sections
-::image assets/card-sections.png
+::image assets/editorial/wave.webp
 Each one is documented with its source and its output.
 
 ### Nineteen looks, no redesign.
 ::eyebrow Themes
-::image assets/card-themes.png
+::image assets/editorial/egret.webp
 ::options background=tinted
 Swap a single line in site.yaml.
 
 ### [MDX with the parts you actually want. :: /guide]
 ::eyebrow Guides
-::image assets/card-guides.png
+::image assets/editorial/valley.webp
 Callouts, steps, tabs, code groups and a table of contents.
 
 ### [Check before you ship. :: /cli]
 ::eyebrow CLI
-::image assets/card-cli.png
+::image assets/editions/ink-front.webp
 One command validates the whole content folder.
 :::

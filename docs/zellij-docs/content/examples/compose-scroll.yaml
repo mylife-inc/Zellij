@@ -17,4 +17,4 @@ children:
       - {type: heading, text: A story in motion., level: 2}
       - {type: text, text: "A quiet change of scale. A gradual arrival. Scroll to see the composition settle into place."}
       - {type: button, label: Read without waiting, href: /sections/compose}
-  - {type: image, image: assets/compose-study.svg, alt: A folded paper composition, ratio: landscape}
+  - {type: image, image: assets/editorial/valley.webp, alt: A river between green ridges, ratio: landscape}
