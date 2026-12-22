@@ -404,6 +404,14 @@
         visibility: hidden;
       }
     }
+    /* Overlap the slide from the track side. A negative top margin on
+       sticky controls lets them appear before the slide enters the viewport,
+       where offscreen playback protection immediately stops a manual start.
+       Campaign controls sit below the image and need no overlap. */
+    &:not([data-campaign]) > .zs-section[data-look='cinema'] .zs-collection
+      > .zellij-carousel-track:has(+ .zellij-carousel-arrows) {
+      margin-bottom: -5rem;
+    }
     & > .zs-section[data-look='cinema'][data-surface] {
       padding-block: 0 calc(var(--band) + 5rem);
       & > h2:first-child {
@@ -473,7 +481,7 @@
       & .zellij-carousel-arrows {
         position: sticky;
         bottom: 2rem;
-        margin: -5rem auto 0;
+        margin: 0 auto;
         padding-bottom: 2rem;
         width: max-content;
         max-width: 100%;

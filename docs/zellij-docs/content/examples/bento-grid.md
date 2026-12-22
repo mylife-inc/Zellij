@@ -1,8 +1,8 @@
 ::: bento-grid
-## One engine, not five tools
+## Inside a Zellij project
 
 ### [A folder is the whole input :: /guide/content-model]
-::image assets/bento-model.png
+::image assets/editorial/valley.webp
 ::options span=large
 site.yaml, a menu, some sections, a guide folder. That is the build.
 

@@ -1,10 +1,10 @@
 media-panel: Take a closer look.
 title: One image, and the copy laid over it
 body: The panel grows past its ratio when the copy needs more room.
-image: assets/example/wide-1.png
+image: assets/editorial/wave.webp
 alt: ""
 align: left
 tone: dark
 ratio: ultrawide
 scrim: 0.45
-actions: "[Watch the tour :: /guide]"
+actions: "[Explore the guide :: /guide]"

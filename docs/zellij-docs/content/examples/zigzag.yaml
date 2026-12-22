@@ -2,10 +2,10 @@ zigzag: How it works
 rows:
   - title: Point the engine at a folder
     body: One config object names your content directory. Zellij reads **everything else** from what it finds there.
-    image: assets/example/wide-1.png
+    image: assets/editorial/wave.webp
     align: image-right
     cta: "[See the content model :: /guide/content-model]"
-  - title: Write sections, not components
+  - title: Build a page in sections
     body: A section is a YAML file with a `type` and some fields. Pages list the ones they want, in order.
-    image: assets/example/wide-2.png
+    image: assets/editorial/egret.webp
     align: image-left

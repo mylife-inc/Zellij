@@ -48,18 +48,18 @@ children:
   - type: carousel
     label: Three principles
     items:
-      - {title: Space, body: "Room for the idea.", image: assets/compose-study.svg, alt: Folded paper study, href: /sections/compose}
-      - {title: Structure, body: "A clear path through the story.", image: assets/compose-study.svg, alt: Copper and paper study, href: /sections/compose}
-      - {title: Care, body: "Details that make reading easier.", image: assets/compose-study.svg, alt: Geometric paper study, href: /guide}
+      - {title: Space, body: "Room for the idea.", image: assets/editorial/museum.webp, alt: Curved white gallery, href: /sections/compose}
+      - {title: Structure, body: "A clear path through the story.", image: assets/editorial/valley.webp, alt: River through the hills, href: /sections/compose}
+      - {title: Care, body: "Details that make reading easier.", image: assets/editorial/kingfisher.webp, alt: Kingfisher in profile, href: /guide}
   - type: gallery
-    label: Paper studies
+    label: Light studies
     items:
-      - {image: assets/compose-study.svg, alt: First paper study, caption: "One vocabulary. A different point of view."}
-      - {image: assets/compose-study.svg, alt: Second paper study, caption: "A study in balance."}
+      - {image: assets/editorial/egret.webp, alt: An egret in flight, caption: "One vocabulary. A different point of view."}
+      - {image: assets/editorial/wave.webp, alt: Light through a wave, caption: "A study in balance."}
   - type: gallery
     label: An independent gallery
     items:
-      - {image: assets/compose-study.svg, alt: Independent paper study, caption: "A separate collection."}
+      - {image: assets/editorial/betta.webp, alt: A scarlet betta, caption: "A separate collection."}
   - type: prose
     body: |
       A final note, in its own space.[^care]

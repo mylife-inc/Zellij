@@ -1,7 +1,13 @@
+---
+visualStyle: stage
+visualDark: assets/home/book-night.webp
+alt: Three book designs show a Fourier series, a kingfisher cover and an architectural essay.
+---
+
 ::: native hero gradient
-## A folder of content is a website
+## From field notes to a book
 ::badge Zellij
-Write YAML and MDX. Zellij renders the rest.
-::visual assets/hero.png
+Write in Markdown. Publish for the screen and the printed page.
+::visual assets/home/book.webp
 ::actions [Get started :: /guide] [Browse sections :: /sections]
 :::

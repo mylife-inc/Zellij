@@ -9,8 +9,8 @@ gap: tight
 ### Nineteen themes.
 Try the palette in the menu bar. Watch the type, shapes and colours change together.
 ::options width=half tone=light
-::image assets/home/glazes.webp
-::alt A spectrum of glazed ceramic stars, from cobalt to coral.
+::image assets/home/palette.webp
+::alt A fan of coloured paper swatches from cobalt blue to magenta.
 ::links [Explore themes :: /guide/themes]
 
 ### Your next book.

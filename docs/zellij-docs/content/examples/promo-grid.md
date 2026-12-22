@@ -4,21 +4,21 @@ gap: tight
 
 ::: promo-grid
 
-### A folder of content is a website.
-::eyebrow The engine
-::image assets/example/promo-wide.png
+### From the hills to the sea.
+::eyebrow Field studies
+::image assets/editorial/valley.webp
 ::options width=full height=short align=top tone=dark scrim=0.5
-Point it at a directory and it builds the marketing pages and the docs.
-::links [Read the guide :: /guide] [Browse sections :: /sections]
+Tell a story with a full-width photograph and a short caption.
+::links [See the photo essay :: /sections/gallery/editorial] [Browse sections :: /sections]
 
-### Nineteen of them.
+### Explore the palette.
 ::eyebrow Themes
-::image assets/example/promo-1.png
+::image assets/editorial/betta.webp
 ::options width=half height=short align=top tone=dark scrim=0.45
 ::links [Learn more :: /guide/themes]
 
-### [Check before you ship. :: /cli]
-::eyebrow CLI
-::image assets/example/promo-2.png
-::options width=half height=short align=top tone=light scrim=0
+### [Make a book. :: /guide/quickstart/books]
+::eyebrow Print
+::image assets/editorial/museum.webp
+::options width=half height=short align=top tone=dark scrim=0.55
 :::

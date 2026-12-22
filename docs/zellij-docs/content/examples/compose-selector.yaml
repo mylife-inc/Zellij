@@ -15,33 +15,33 @@ children:
     presentation: swatches
     initial: copper
     items:
-      - id: silver
-        label: Silver
-        swatch: "#b9bec4"
+      - id: slate
+        label: Slate
+        swatch: "#424855"
         heading: Quiet clarity.
-        body: A clean, balanced finish for a room full of ideas.
+        body: White walls catch the changing light in a coastal gallery.
         media:
-          image: assets/choice-silver.svg
-          alt: Original silver studio speaker study
-          caption: An original illustration of a fictional product.
+          image: assets/editions/slate-front.webp
+          alt: Form with a curved white gallery against a blue sky
+          caption: From the Field Studies collection.
         facts:
           - label: Finish
-            value: Silver
+            value: Slate
           - label: Weight
             value: 560 g
         cta:
-          label: Explore silver
+          label: Explore slate
           href: /sections/compose
           style: secondary
       - id: copper
         label: Copper
-        swatch: "#b97650"
+        swatch: "#ad4b2c"
         heading: A warmer perspective.
-        body: Soft copper brings a little warmth to your everyday listening.
+        body: A white egret lifts off in the first light of day.
         media:
-          image: assets/choice-copper.svg
-          alt: Original copper studio speaker study
-          caption: An original illustration of a fictional product.
+          image: assets/editions/clay-front.webp
+          alt: First light with a white egret taking flight
+          caption: From the Field Studies collection.
         facts:
           - label: Finish
             value: Copper
@@ -53,13 +53,13 @@ children:
           style: secondary
       - id: night
         label: Night
-        swatch: "#344b62"
+        swatch: "#042844"
         heading: Depth in every detail.
-        body: A deep blue finish that gives the sound centre stage.
+        body: A study of a breaking wave, seen from below.
         media:
-          image: assets/choice-night.svg
-          alt: Original night studio speaker study
-          caption: An original illustration of a fictional product.
+          image: assets/editions/ink-front.webp
+          alt: Tidal with a turquoise wave seen from below
+          caption: From the Field Studies collection.
         facts:
           - label: Finish
             value: Night
