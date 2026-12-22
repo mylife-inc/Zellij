@@ -27,15 +27,17 @@ const powershell = `
 function Invoke-RestMethod($Uri, $Headers, $TimeoutSec) {
     [IO.File]::AppendAllText($env:LOG_PATH, ($Uri + [Environment]::NewLine))
     $page = ($Uri -split '&page=')[-1]
-    $items = @(Get-Content -Raw -LiteralPath "page-$page.json" -ErrorAction Stop | ConvertFrom-Json)
-    # Invoke-RestMethod sends a returned array as a single object.
-    return ,$items
+    # 5.1 returns the JSON array as one pipeline object, 7 enumerates it.
+    # Capture first, then emulate the single array object from Invoke-RestMethod.
+    $items = Get-Content -Raw -LiteralPath "page-$page.json" -ErrorAction Stop | ConvertFrom-Json
+    return ,@($items)
 }
 function Invoke-WebRequest($Uri, $OutFile, $TimeoutSec, [switch]$UseBasicParsing) {
     [IO.File]::AppendAllText($env:LOG_PATH, ($Uri + [Environment]::NewLine))
     throw 'Stopped before downloading the archive'
 }
 & $env:INSTALLER_PATH
+exit $LASTEXITCODE
 `;
 
 for (const shell of windows ? ['powershell.exe', 'pwsh'] : ['sh']) {
