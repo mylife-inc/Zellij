@@ -178,7 +178,18 @@ The subsequent Orchid crawl covered 105 pages in Chromium and WebKit at
 both to 322px. Slash-separated command names could not break across lines.
 `fd49a314` rewrites both lists and lets long identifiers break in ordinary
 paragraphs. The hosted regression also injects a long plain path so the
-protection is independent of the example wording.
+protection is independent of the example wording. The rebuilt preview
+passed all 210 route visits at 320px, the nested steps matrix passed 380
+checks, and all six hosted preservation regressions passed.
+
+In [the initial showcase run](https://github.com/mylife-inc/Zellij/actions/runs/51124387966/job/157878161330),
+Ubuntu downloaded 140 MB of system packages in 20m08s. The browser
+installation step took 20m56s overall. All 569 applicable Playwright
+cases passed with no retries or runner errors and 183 conditional skips.
+The deployment prefix check also passed. The job reached its 30-minute
+limit during the subsequent development reload check. `73d151c9` raises
+only this combined job limit to 45 minutes. Actionlint passed. The
+cancelled development check still needs a complete run.
 
 ## Renderer follow-up · 2026-12-22 UTC
 
