@@ -8,6 +8,37 @@ External test projects are not Zellij deliverables or product backlog.
 Last refreshed: **2026-12-22**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
 
+## Rapid guide navigation and candidate preparation · 2026-12-22 UTC
+
+The [documentation PR](https://github.com/mylife-inc/Zellij/pull/318) at
+`08d75102` passed the preservation and complete browser checks. The Playwright
+report contained 567 expected results, 185 conditional skips, no retries
+and no runner errors. All 26 homepage and gallery images in the clean CI
+export matched their sources. With route responses delayed by 175 ms,
+Chromium and WebKit each completed 33 page visits including rapid link
+clicks and Back navigation with no HTTP or browser errors.
+
+The forced-navigation observation below is reproducible outside the engine.
+A plain same-origin HTML page fetched a delayed text response. WebKit
+reported an access-control error when the cancellation handler started
+another fetch during document teardown, and when a fetch started in
+`pagehide`. Both controls reproduced on six of six replacements. A single
+pending request and eight concurrent pending requests produced no such
+errors. No control dispatched a page-level error or unhandled rejection.
+This isolates the trigger in the test browser. Keep unexpected browser
+errors visible and exercise real navigation without waiting for network
+idle. The WebKit result does not establish behavior on physical devices.
+
+`71d35209` extends guide coverage to phones and desktop. It checks article
+headings, history and search after three pager clicks, two Back actions and
+one Forward action. Four repetitions on each of desktop Chromium, mobile
+Chromium and mobile WebKit passed without retries. `bc086895` prepares
+[rc.30](specs/releases/v0.2.0-rc.30.md) for qualification. Local checks
+passed type checking, schema comparison, formatting, Clippy, 720 engine
+tests and 953 Rust tests with five skips. With an empty executable path,
+all 86 command help paths returned usage and each had a literal mention
+in the guides. This inventory checks discoverability, not option coverage.
+
 ## Editorial artwork and reliability review · 2026-12-22 UTC
 
 Local review after rc.29. The published release and website are unchanged.
