@@ -8,6 +8,30 @@ External test projects are not Zellij deliverables or product backlog.
 Last refreshed: **2026-12-22**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
 
+## Published preview and Mac installation · 2026-12-22 UTC
+
+[PR #320](https://github.com/mylife-inc/Zellij/pull/320) merged at
+`39fa8f1a` with the same tree as `185c713c`. All 38 applicable jobs passed
+after retries for Apple Silicon runner capacity.
+
+The annotated tag `v0.2.0-rc.30` points to `950a7bb2`. The first five
+release attempts did not acquire an Apple Silicon runner for the cached
+PDF check. [The sixth attempt](https://github.com/mylife-inc/Zellij/actions/runs/51037929453/job/157712691824)
+ran that check successfully. The [primary release](https://github.com/mylife-inc/Zellij/releases/tag/v0.2.0-rc.30)
+and [public mirror](https://github.com/mylife-inc/releases/releases/tag/zellij-v0.2.0-rc.30)
+each contain 58 files totalling 1,543,622,538 bytes. Names, lengths and
+SHA-256 digests match. The 31 archive checksums agree with both inventories.
+The installer downloads match the tag. Rebuilding the Homebrew formula and
+Scoop manifest from the checksums reproduces the downloads.
+
+Both public distributions passed the Intel Mac installation and cached
+renderer, editable source, development and template checks. The standalone
+upgrade from rc.29 matched the tested rc.30 executable byte for byte. With
+an empty executable search path, the first Quickstart chapter export and
+the offline repeat matched in HTML bytes and PDF pixels. The release
+workflow checks all supported targets independently of this Mac test.
+Stable promotion remains a separate decision.
+
 ## Publication, source checks and browser timing · 2026-12-22 UTC
 
 [PR #318](https://github.com/mylife-inc/Zellij/pull/318) merged at
