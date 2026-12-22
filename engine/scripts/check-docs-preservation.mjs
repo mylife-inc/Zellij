@@ -106,6 +106,31 @@ try {
       assert.match(await example.locator('.zellij-code code').innerText(), /^::: /m, route);
     }
   }
+  // Nested steps, callouts and a long filename share the phone viewport.
+  // A clipped Copy button can be lost even when the page itself still fits.
+  const guideViewport = page.viewportSize();
+  await page.setViewportSize({ width: 320, height: 800 });
+  await visit('/guide/quickstart/from-scratch');
+  const procedure = await page.evaluate(async () => {
+    await document.fonts.ready;
+    const bars = [...document.querySelectorAll('.zellij-steps .zellij-code-bar')];
+    return {
+      overflow: document.documentElement.scrollWidth - innerWidth,
+      nested: !!document.querySelector('.zellij-steps .zellij-steps .zellij-callout'),
+      titles: bars.filter(bar => bar.querySelector('.zellij-code-title')).length,
+      clipped: bars.filter(bar => {
+        const button = bar.querySelector('.zellij-code-copy');
+        if (!button) return true;
+        const box = button.getBoundingClientRect();
+        const bounds = bar.getBoundingClientRect();
+        return box.width === 0 || box.left < bounds.left - 1 || box.right > bounds.right + 1;
+      }).map(bar => bar.textContent.trim()),
+    };
+  });
+  assert.ok(procedure.nested && procedure.titles > 0, 'Missing nested steps or code titles');
+  assert.ok(procedure.overflow <= 1, 'Nested steps widened the guide by ' + procedure.overflow + 'px');
+  assert.deepEqual(procedure.clipped, [], 'Code controls outside their toolbar');
+  await page.setViewportSize(guideViewport);
   await visit('/sections/compact');
   for (const type of ['feature-grid', 'hero-split']) {
     const example = page.locator('[data-example="' + type + '"]');

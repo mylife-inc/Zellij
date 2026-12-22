@@ -175,3 +175,20 @@ supersede any inference that successful job status means no recurrence; the
 original records and separate focus fixes remain intact. No further hydration
 timeout was found in the review's bounded ordinary-CI scope. Both original
 findings remain unresolved.
+
+## Recurrence on 22 December 2026
+
+The [documentation check](https://github.com/mylife-inc/Zellij/actions/runs/51074826693/job/157704422908)
+at `d0834814` timed out waiting for the theme control at
+`/cli/fmt#what-it-is-for`. There were no recorded browser errors. The
+separate 1.5-second capture expired before even the attribute-only DOM
+snapshot came back. The 100 retained pending requests included 92 fetches
+and eight images across multiple visits. Eight entries were observed
+during the final visit. The last 100 failed requests were cancelled
+fetches, all observed on earlier visits.
+
+The [unchanged retry](https://github.com/mylife-inc/Zellij/actions/runs/51074826693/job/157708366154)
+passed. The snapshot does not establish why Chromium stopped responding
+to the check. The next capture should distinguish whether the renderer,
+the automation connection or the test process stalled. Keep the 15-second
+readiness assertion and the original failure evidence.
