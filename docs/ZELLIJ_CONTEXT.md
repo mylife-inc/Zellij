@@ -39,6 +39,25 @@ tests and 953 Rust tests with five skips. With an empty executable path,
 all 86 command help paths returned usage and each had a literal mention
 in the guides. This inventory checks discoverability, not option coverage.
 
+## Stable installer discovery · 2026-12-22 UTC
+
+`26601cfb` fixes the standalone installer lookup in development after the
+rc.30 tag. The shell installer read only the first page and matched tag
+text without checking release flags. A synthetic preview with a stable-looking
+tag could be selected. Both installers now search up to ten pages of
+100 records for the first matching published stable tag. The PowerShell
+installer counts the release records in the response array. Explicit
+version pins continue to bypass discovery. Keep the pinned instructions
+for prereleases and preserve the installers attached to earlier tags.
+
+The previous shell script failed three discovery cases. All six new
+shell regressions passed locally, including pagination, the bounded scan,
+a failed second request and an explicit preview pin. The combined release
+tooling run passed 55 tests. The tagged Intel Mac archive passed the
+native installation, replacement, preservation and preview checks with
+the updated shell script. The native package workflow runs the discovery
+fixtures on Linux, macOS and both Windows shells.
+
 ## Editorial artwork and reliability review · 2026-12-22 UTC
 
 Local review after rc.29. The published release and website are unchanged.
