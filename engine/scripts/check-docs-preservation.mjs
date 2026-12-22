@@ -90,6 +90,22 @@ try {
       .evaluateAll(links => links.map(link => link.getAttribute('href')));
     assert.deepEqual(relativeLinks, [], route + ' needs site-root links for the offline edition');
   };
+  let headingCount = 0;
+  for (const entry of baseline.pages) {
+    await visit(entry.route);
+    const result = await page.evaluate(ids => ids.map(id => ({ id, count: [...document.querySelectorAll('[id]')].filter(el => el.id === id).length })), entry.heading_ids);
+    for (const { id, count } of result) assert.equal(count, 1, `${entry.route}#${id}: expected one target`);
+    headingCount += entry.heading_ids.length;
+  }
+  for (const route of addedRoutes) {
+    await visit(route);
+    if (gallery.includes(route)) {
+      const example = page.locator('[data-variant="document"]');
+      assert.equal(await example.locator('.zellij-preview-document .zs-section').count() > 0, true, route);
+      await example.getByRole('tab', { name: 'Markdown source', exact: true }).click();
+      assert.match(await example.locator('.zellij-code code').innerText(), /^::: /m, route);
+    }
+  }
   // Nested steps, callouts and a long filename share the phone viewport.
   // A clipped Copy button can be lost even when the page itself still fits.
   const guideViewport = page.viewportSize();
@@ -115,22 +131,6 @@ try {
   assert.ok(procedure.overflow <= 1, 'Nested steps widened the guide by ' + procedure.overflow + 'px');
   assert.deepEqual(procedure.clipped, [], 'Code controls outside their toolbar');
   await page.setViewportSize(guideViewport);
-  let headingCount = 0;
-  for (const entry of baseline.pages) {
-    await visit(entry.route);
-    const result = await page.evaluate(ids => ids.map(id => ({ id, count: [...document.querySelectorAll('[id]')].filter(el => el.id === id).length })), entry.heading_ids);
-    for (const { id, count } of result) assert.equal(count, 1, `${entry.route}#${id}: expected one target`);
-    headingCount += entry.heading_ids.length;
-  }
-  for (const route of addedRoutes) {
-    await visit(route);
-    if (gallery.includes(route)) {
-      const example = page.locator('[data-variant="document"]');
-      assert.equal(await example.locator('.zellij-preview-document .zs-section').count() > 0, true, route);
-      await example.getByRole('tab', { name: 'Markdown source', exact: true }).click();
-      assert.match(await example.locator('.zellij-code code').innerText(), /^::: /m, route);
-    }
-  }
   await visit('/sections/compact');
   for (const type of ['feature-grid', 'hero-split']) {
     const example = page.locator('[data-example="' + type + '"]');
