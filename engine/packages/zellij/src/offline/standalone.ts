@@ -1,5 +1,5 @@
 /** The downloaded renderer's entry point. No Next build, npm or external tools. */
-import { readFile, writeFile, mkdir, cp } from 'node:fs/promises';
+import { cp, lstat, mkdir, readdir, readFile, realpath, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createElement } from 'react';
@@ -27,9 +27,25 @@ async function main() {
   if (typeof content !== 'string' || !path.isAbsolute(content)) throw new Error('Expected absolute content path');
   if (operation === 'build' && (typeof output !== 'string' || !path.isAbsolute(output))) throw new Error('Expected absolute output path');
   if (!Array.isArray(features) || features.some(f => !['maths', 'diagrams'].includes(f))) throw new Error('Invalid feature selection');
-  // All writes stay in the CLI-owned temporary work directory and staged output.
+  // The CLI and the docs preview each create a fresh directory containing
+  // only request.json. A direct invocation from a checkout must never
+  // replace its package manifest, configuration or public assets.
   const appRoot = process.cwd();
-  await writeFile(path.join(appRoot, 'package.json'), JSON.stringify({ zellij: { features } }));
+  const files = await readdir(appRoot, { withFileTypes: true });
+  if (files.length !== 1 || files[0]!.name !== 'request.json' || !files[0]!.isFile() ||
+      await realpath(process.argv[2]!) !== await realpath(path.join(appRoot, 'request.json'))) {
+    throw new Error('Expected a fresh renderer work directory containing only the supplied request.json');
+  }
+  if (operation === 'build') {
+    // Rust pre-creates the staging directory. The docs preview leaves it absent.
+    const existing = await lstat(output).catch(error => {
+      if (error.code !== 'ENOENT') throw error;
+    });
+    if (existing && (!existing.isDirectory() || (await readdir(output)).length)) {
+      throw new Error('Expected an empty output directory for the staged site');
+    }
+  }
+  await writeFile(path.join(appRoot, 'package.json'), JSON.stringify({ zellij: { features } }), { flag: 'wx' });
   process.env.ZELLIJ_MATHS = String(features.includes('maths'));
   process.env.NEXT_PUBLIC_ZELLIJ_DIAGRAMS = String(features.includes('diagrams'));
   if (operation === 'document') {

@@ -368,6 +368,7 @@ jobs:
       - name: Prepare the current cached renderer
         run: |
           node engine/scripts/build-standalone-engine.mjs
+          node --test engine/scripts/renderer-workspace.test.mjs
           node engine/scripts/prepare-standalone-test-cache.mjs "$RUNNER_TEMP/current-renderer"
           printf 'ZEL_ENGINE_CACHE=%s\n' "$RUNNER_TEMP/current-renderer" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v6
