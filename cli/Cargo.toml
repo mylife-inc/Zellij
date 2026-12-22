@@ -20,7 +20,7 @@ biblatex = { path = "vendor/biblatex" }
 hayagriva = { path = "vendor/hayagriva" }
 
 [workspace.package]
-version = "0.2.0-rc.29"
+version = "0.2.0-rc.30"
 edition = "2024"
 rust-version = "1.85"
 license = "UNLICENSED"
