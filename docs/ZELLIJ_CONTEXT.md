@@ -8,6 +8,46 @@ External test projects are not Zellij deliverables or product backlog.
 Last refreshed: **2026-12-22**. Initial review baseline: local `main` at
 `6356b05deaddf5421b24d7c8a1e30f868d4923c0`.
 
+## Publication, source checks and browser timing · 2026-12-22 UTC
+
+[PR #318](https://github.com/mylife-inc/Zellij/pull/318) merged at
+`e4fe8a48` with the same tree as `08d75102`. The
+[production run](https://github.com/mylife-inc/Zellij/actions/runs/51021277953)
+verified Netlify deployment `6b2a4639cb1256fd7e772341` on
+[zellij.shebka.net](https://zellij.shebka.net/). All 26 homepage and
+gallery image digests matched the clean CI build. Chromium and WebKit
+checked light and dark artwork, themes, the gallery, Quickstart, the book
+and compiler guides and the repaired print-styling link. Both engines
+also exercised play, pause, slide selection and source/preview switching
+in [the wide image rail](https://zellij.shebka.net/sections/gallery/cinema)
+on the live site and in the offline build. The earlier local review below
+predates publication.
+
+[PR #319](https://github.com/mylife-inc/Zellij/pull/319) merged at
+`950a7bb2` with the same tree as `566d5a02`. The
+[source record](specs/evidence/zellij-rc30-source-2026-12-22.json)
+covers all 38 applicable CI jobs and nine PDF jobs. One Apple Silicon
+Homebrew job received no runner and passed on retry. The browser suite
+had 569 expected outcomes, 183 conditional skips and zero retries. The
+six native receipts each cover offline generation, HTTP builds, cache
+integrity, failure preservation and 12 interrupted downloads. The Intel
+and Apple Silicon PDF preview tests passed in 70.2 and 39.7 seconds.
+The local renderer built 105 published routes with an empty executable
+path. The offline crawl checked 8,327 references, all resolved.
+[Tagged distribution](https://github.com/mylife-inc/Zellij/actions/runs/51037929453)
+has its own acceptance checks after source qualification.
+
+On the subsequent main run, [job 157595921358](https://github.com/mylife-inc/Zellij/actions/runs/51037184659/job/157595921358)
+hit its 15-minute ceiling. Installing browser dependencies used 12m08s
+and checking the packaged CLI used 2m24s. The final offline browser
+step ran for only 16s before cancellation. `4400c2f8` matches the
+30-minute job budget of the related rich export test. Individual
+assertions and their deadlines are unchanged. Actionlint passed.
+[The unchanged retry](https://github.com/mylife-inc/Zellij/actions/runs/51037184659/job/157606951414)
+passed after 45s of dependency installation, 1m56s of packaged CLI checks
+and 12s of offline browser checks. The original job cancellation does
+not establish a browser failure.
+
 ## Rapid guide navigation and candidate preparation · 2026-12-22 UTC
 
 The [documentation PR](https://github.com/mylife-inc/Zellij/pull/318) at

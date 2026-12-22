@@ -1,0 +1,514 @@
+{
+  "schemaVersion": 1,
+  "version": "v0.2.0-rc.30",
+  "status": "source-qualified",
+  "observed": "2026-12-22T10:43:07.980282+00:00",
+  "source": {
+    "pr": 319,
+    "head": "566d5a026ec83619d2b00ba79b8c4e835c387764",
+    "tree": "14110214c0cb3faa5a49d2761b5f0eee6565bc9e",
+    "ci": {
+      "id": 51020821178,
+      "name": "CI",
+      "head": "566d5a026ec83619d2b00ba79b8c4e835c387764",
+      "attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178",
+      "jobs": [
+        {
+          "id": 157572907283,
+          "name": "websites / Websites (ubuntu-24.04-arm)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572907283"
+        },
+        {
+          "id": 157572907462,
+          "name": "Embedded schema is current",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572907462"
+        },
+        {
+          "id": 157572908015,
+          "name": "Rich website without HTTP",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572908015"
+        },
+        {
+          "id": 157572908925,
+          "name": "book-pdf / LuaLaTeX (ubuntu-latest, podman)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572908925"
+        },
+        {
+          "id": 157572909065,
+          "name": "Combined image manifests",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572909065"
+        },
+        {
+          "id": 157572909693,
+          "name": "native-packages / Compile shared rich renderer",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572909693"
+        },
+        {
+          "id": 157572910021,
+          "name": "native-packages / Package and install (x86_64-unknown-linux-gnu)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572910021"
+        },
+        {
+          "id": 157572910673,
+          "name": "native-packages / Package and install (aarch64-unknown-linux-gnu)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572910673"
+        },
+        {
+          "id": 157572910858,
+          "name": "native-packages / Package and install (x86_64-apple-darwin)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572910858"
+        },
+        {
+          "id": 157572911057,
+          "name": "native-packages / Package and install (x86_64-pc-windows-msvc)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572911057"
+        },
+        {
+          "id": 157572911118,
+          "name": "homebrew / Homebrew (macos-15)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572911118"
+        },
+        {
+          "id": 157572911134,
+          "name": "native-packages / Package and install (aarch64-apple-darwin)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572911134"
+        },
+        {
+          "id": 157572911366,
+          "name": "native-packages / Package and install (aarch64-pc-windows-msvc)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572911366"
+        },
+        {
+          "id": 157572912771,
+          "name": "Rich standalone file website",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572912771"
+        },
+        {
+          "id": 157572912932,
+          "name": "homebrew / Homebrew (ubuntu-latest)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572912932"
+        },
+        {
+          "id": 157572913084,
+          "name": "scoop / Scoop (aarch64-pc-windows-msvc, powershell.exe)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572913084"
+        },
+        {
+          "id": 157572913094,
+          "name": "scoop / Scoop (x86_64-pc-windows-msvc, pwsh)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572913094"
+        },
+        {
+          "id": 157572913145,
+          "name": "scoop / Scoop (x86_64-pc-windows-msvc, powershell.exe)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572913145"
+        },
+        {
+          "id": 157572913269,
+          "name": "homebrew / Homebrew (ubuntu-24.04-arm)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572913269"
+        },
+        {
+          "id": 157572914326,
+          "name": "homebrew / Homebrew (macos-15-intel)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572914326"
+        },
+        {
+          "id": 157572914337,
+          "name": "winget / WinGet lifecycle (x86_64-pc-windows-msvc)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572914337"
+        },
+        {
+          "id": 157572914432,
+          "name": "winget / WinGet lifecycle (aarch64-pc-windows-msvc)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572914432"
+        },
+        {
+          "id": 157572914676,
+          "name": "winget / WinGet binary (${{ matrix.target }})",
+          "conclusion": "skipped",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572914676"
+        },
+        {
+          "id": 157572914951,
+          "name": "scoop / Scoop (aarch64-pc-windows-msvc, pwsh)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572914951"
+        },
+        {
+          "id": 157572964240,
+          "name": "book-pdf / LuaLaTeX (ubuntu-latest, docker)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572964240"
+        },
+        {
+          "id": 157572967706,
+          "name": "Native images (amd64)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572967706"
+        },
+        {
+          "id": 157572977141,
+          "name": "CLI",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572977141"
+        },
+        {
+          "id": 157572977523,
+          "name": "Portable docs (windows-latest)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572977523"
+        },
+        {
+          "id": 157572978489,
+          "name": "next-pdf / Next PDF (ubuntu-latest)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572978489"
+        },
+        {
+          "id": 157572978834,
+          "name": "websites / Websites (ubuntu-latest)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572978834"
+        },
+        {
+          "id": 157572983047,
+          "name": "Portable docs (ubuntu-latest)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572983047"
+        },
+        {
+          "id": 157572986097,
+          "name": "next-pdf / Next PDF (ubuntu-24.04-arm)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572986097"
+        },
+        {
+          "id": 157572988289,
+          "name": "native-packages / Windows preparation locks",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572988289"
+        },
+        {
+          "id": 157572990975,
+          "name": "Website and book templates",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572990975"
+        },
+        {
+          "id": 157572997186,
+          "name": "Showcase end to end",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157572997186"
+        },
+        {
+          "id": 157573011336,
+          "name": "book-pdf / LuaLaTeX (ubuntu-24.04-arm, docker)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157573011336"
+        },
+        {
+          "id": 157573012198,
+          "name": "Portable docs (macos-latest)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157573012198"
+        },
+        {
+          "id": 157573014620,
+          "name": "Native images (arm64)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157573014620"
+        },
+        {
+          "id": 157573017318,
+          "name": "Engine",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821178/job/157573017318"
+        }
+      ]
+    },
+    "pdf": {
+      "id": 51020821127,
+      "name": "Cached PDF feasibility",
+      "head": "566d5a026ec83619d2b00ba79b8c4e835c387764",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821127",
+      "jobs": [
+        {
+          "id": 157520096361,
+          "name": "PDF source correspondence",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821127/job/157520096361"
+        },
+        {
+          "id": 157520097224,
+          "name": "Compile PDF companion renderer",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821127/job/157520097224"
+        },
+        {
+          "id": 157520710973,
+          "name": "Offline LuaHBTeX (windows-11-arm)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821127/job/157520710973"
+        },
+        {
+          "id": 157520711017,
+          "name": "Offline LuaHBTeX (windows-latest)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821127/job/157520711017"
+        },
+        {
+          "id": 157520711050,
+          "name": "Offline LuaHBTeX (ubuntu-24.04-arm)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821127/job/157520711050"
+        },
+        {
+          "id": 157520711179,
+          "name": "Offline LuaHBTeX (macos-latest)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821127/job/157520711179"
+        },
+        {
+          "id": 157520711192,
+          "name": "Offline LuaHBTeX (ubuntu-latest)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821127/job/157520711192"
+        },
+        {
+          "id": 157520711224,
+          "name": "Offline LuaHBTeX (macos-15-intel)",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821127/job/157520711224"
+        },
+        {
+          "id": 157566938859,
+          "name": "PDF package and source parity",
+          "conclusion": "success",
+          "url": "https://github.com/mylife-inc/Zellij/actions/runs/51020821127/job/157566938859"
+        }
+      ]
+    },
+    "browser": {
+      "resultsSha256": "f5d31b0a5cbfe0a386f3e196539b0f312602c0e8212c304eb4a52eadaa819858",
+      "expected": 569,
+      "skipped": 183,
+      "unexpected": 0,
+      "flaky": 0,
+      "runnerErrors": 0,
+      "retries": 0
+    },
+    "packages": [
+      {
+        "job": 157572910021,
+        "platform": "linux-x64",
+        "initialDownloads": 2,
+        "pages": 16,
+        "completeStarterPages": 28,
+        "cachedOfflineBuild": true,
+        "cachedHttpBuild": true,
+        "failedBuildPreservedSite": true,
+        "tamperRejected": true,
+        "unlistedCacheEntriesRejected": true,
+        "cancelledAcquisitions": 12,
+        "routeTraversalRejected": true,
+        "metadataOverrides": true,
+        "systemTools": false
+      },
+      {
+        "job": 157572910673,
+        "platform": "linux-arm64",
+        "initialDownloads": 2,
+        "pages": 16,
+        "completeStarterPages": 28,
+        "cachedOfflineBuild": true,
+        "cachedHttpBuild": true,
+        "failedBuildPreservedSite": true,
+        "tamperRejected": true,
+        "unlistedCacheEntriesRejected": true,
+        "cancelledAcquisitions": 12,
+        "routeTraversalRejected": true,
+        "metadataOverrides": true,
+        "systemTools": false
+      },
+      {
+        "job": 157572910858,
+        "platform": "darwin-x64",
+        "initialDownloads": 2,
+        "pages": 16,
+        "completeStarterPages": 28,
+        "cachedOfflineBuild": true,
+        "cachedHttpBuild": true,
+        "failedBuildPreservedSite": true,
+        "tamperRejected": true,
+        "unlistedCacheEntriesRejected": true,
+        "cancelledAcquisitions": 12,
+        "routeTraversalRejected": true,
+        "metadataOverrides": true,
+        "systemTools": false
+      },
+      {
+        "job": 157572911057,
+        "platform": "win-x64",
+        "initialDownloads": 2,
+        "pages": 16,
+        "completeStarterPages": 28,
+        "cachedOfflineBuild": true,
+        "cachedHttpBuild": true,
+        "failedBuildPreservedSite": true,
+        "tamperRejected": true,
+        "unlistedCacheEntriesRejected": true,
+        "cancelledAcquisitions": 12,
+        "routeTraversalRejected": true,
+        "metadataOverrides": true,
+        "systemTools": false
+      },
+      {
+        "job": 157572911134,
+        "platform": "darwin-arm64",
+        "initialDownloads": 2,
+        "pages": 16,
+        "completeStarterPages": 28,
+        "cachedOfflineBuild": true,
+        "cachedHttpBuild": true,
+        "failedBuildPreservedSite": true,
+        "tamperRejected": true,
+        "unlistedCacheEntriesRejected": true,
+        "cancelledAcquisitions": 12,
+        "routeTraversalRejected": true,
+        "metadataOverrides": true,
+        "systemTools": false
+      },
+      {
+        "job": 157572911366,
+        "platform": "win-arm64",
+        "initialDownloads": 2,
+        "pages": 16,
+        "completeStarterPages": 28,
+        "cachedOfflineBuild": true,
+        "cachedHttpBuild": true,
+        "failedBuildPreservedSite": true,
+        "tamperRejected": true,
+        "unlistedCacheEntriesRejected": true,
+        "cancelledAcquisitions": 12,
+        "routeTraversalRejected": true,
+        "metadataOverrides": true,
+        "systemTools": false
+      }
+    ],
+    "merge": "950a7bb20591c664c4fd82fc708d7779ea11f8a5",
+    "observations": [
+      {
+        "id": 157555352765,
+        "detail": "Homebrew on macOS arm64 received no runner on the first attempt. Zero steps ran. The same source passed on the next attempt."
+      }
+    ],
+    "local": {
+      "engine": 720,
+      "rust": 953,
+      "rustSkipped": 5,
+      "offlineRoutes": 105,
+      "referencesChecked": 8327,
+      "unresolved": 0,
+      "guideNavigationNoRetry": 12,
+      "standaloneHtmlMatched": true,
+      "editorialSlideshow": [
+        "webkit",
+        "chromium"
+      ]
+    },
+    "documentation": {
+      "source": {
+        "source": "e4fe8a48ebf3a8bfae18d24a2fe055bee218c439",
+        "domain": "zellij.shebka.net",
+        "state": "verified",
+        "deploy_id": "6b2a4639cb1256fd7e772341",
+        "published_at": "2026-12-22T09:43:43.184Z"
+      },
+      "productionWorkflow": "https://github.com/mylife-inc/Zellij/actions/runs/51021277953",
+      "publishedTree": "30b028e790ff950b95c3b9db36f6ec6c37d556b6",
+      "reviewedHead": "08d751029c21bab2c16821ddc13451db91cd0af6",
+      "pr": 318,
+      "browser": {
+        "expected": 567,
+        "skipped": 185,
+        "unexpected": 0,
+        "flaky": 0,
+        "runnerErrors": 0,
+        "retries": 0
+      },
+      "productionChecks": [
+        "light and dark artwork",
+        "theme selection",
+        "mobile gallery",
+        "Quickstart",
+        "book guides",
+        "document compilation",
+        "compact section files",
+        "CI guide print styling anchor",
+        "slideshow playback and Markdown source"
+      ],
+      "engines": [
+        "chromium",
+        "webkit"
+      ],
+      "liveAssetsSha256": {
+        "_zellij/assets/home/book-night.webp": "584d5f7cf8b72a4ca8bf6e6e59454de4d1f0022549d196e3ab1f4c4019c93102",
+        "_zellij/assets/home/book.webp": "5d180cd0f7b548ba24d50c83ec8cfb1a1d56a93b0012fc7096bacc452d763298",
+        "_zellij/assets/home/editions.webp": "db86c24a15a8b85b96e90e653ef422905754f5100751e9b17ee06430899f4070",
+        "_zellij/assets/home/glazes.webp": "94983b5dbcc842f1fd4d3dee14162af88ee8e8b6e9efe7fd4db768e9cc992d2b",
+        "_zellij/assets/home/palette.webp": "a58c36512e379f408133f00174204d3ed63eabb946ace6a2a6b0859de722c23a",
+        "_zellij/assets/home/panels.webp": "18ebe64b36d9118e80b8be9d4a12398fcddf66fe38439b7a36967f1a21d23e99",
+        "_zellij/assets/editions/base.webp": "3e39635d76fea1a064c8a9404505cd7a6a3651dc3dfd174f12f963c5c16d5174",
+        "_zellij/assets/editions/clay-back.webp": "c1cf6b89400720feb7e72ae3faa19f4bf4fd98f1e829c0fc01161c6f46a2b695",
+        "_zellij/assets/editions/clay-front.webp": "1d71b09d4d7e039e7ec7f406ebd4a089c68c5f062c78deee68981a3dd9b913cb",
+        "_zellij/assets/editions/clay-side.webp": "e81871f558872f8eda602891ee4e1a6e013b12638e3b372ccc5baad0c3cef06c",
+        "_zellij/assets/editions/collection.webp": "4f83a09d0e0109bcc95a768664e9b460c6ad955359a1ff08aa5c4bcbabf173c1",
+        "_zellij/assets/editions/edge.webp": "1d3c23d9772f4b0bf2b9a1a6ed1056af09bf9ab877c08750e38a335de9167571",
+        "_zellij/assets/editions/ink-back.webp": "194a5055ef0b3948ec3552707102150621f42c690b535be916b71acb681c00bb",
+        "_zellij/assets/editions/ink-front.webp": "7105ffdcda39c52ad5eef2c5fc350df9c85e3e0f33e305549e81e197ec80d384",
+        "_zellij/assets/editions/ink-side.webp": "c7b489bdab98b356ce9af6e1cb5a11fc7c7fa9158bd438595e07b59ee3c8d84b",
+        "_zellij/assets/editions/lid.webp": "65821da6c079791d0c52eeb59201e2ac043ea03f34921cf1b8429f7ab1afe3e0",
+        "_zellij/assets/editions/pages.webp": "c51ada3b9a3947304050b9f9dcab21a55f35acf7b49d8b5ff9ec608100ead6aa",
+        "_zellij/assets/editions/proof-0.webp": "8a1cdc426cd6f5e35f8ee316e697383dad9524306029711405338202da0fcd19",
+        "_zellij/assets/editions/proof-1.webp": "a75bf318cdcae986a96baa9e631c863e45080b66fde946f67dcd33390de49feb",
+        "_zellij/assets/editions/proof-2.webp": "c60a6bfd3bab7ec2536178abb815c0b0ac023527162f95f792f7e028838a869d",
+        "_zellij/assets/editions/sage-back.webp": "0a64e523eb34f7a15c51079ac67e60e9671704a6467a307360b571b462b1935c",
+        "_zellij/assets/editions/sage-front.webp": "a03d75f4ef5133d9873b8bccd3d6f21ec2b25badd4034ea188d20183c10a0a7a",
+        "_zellij/assets/editions/sage-side.webp": "420b72be58f1336498bf41c2962fe06a9d47ce71497afd5a42fae7ddce871e8d",
+        "_zellij/assets/editions/slate-back.webp": "370f4f0ada030038d48aa4ac4e58c0ee9ebb5fd84039e5b0ecffc326d8f1b1f5",
+        "_zellij/assets/editions/slate-front.webp": "946c0e7290e58d0e295a25fabffcecb9bac9b10ba921245e3068017b3c32b882",
+        "_zellij/assets/editions/slate-side.webp": "ade8e9d202cc67e1bb2a8be6219bf99e7739a553c3669b0407978eb3b5446a53"
+      },
+      "scope": "Separate publication of the approved editorial changes in PR #318 before candidate release."
+    }
+  }
+}
