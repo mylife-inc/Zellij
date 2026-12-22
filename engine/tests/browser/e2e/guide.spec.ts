@@ -32,14 +32,6 @@ test.describe('docs layout', () => {
     await expect(page.locator('[data-direction="next"]')).toContainText('Configuration overview');
   });
 
-  test('pager navigates through the guide in sidebar order', async ({ page }) => {
-    await page.goto('/guide/quickstart');
-    await expect(page.locator('[data-direction="prev"]')).toHaveCount(0);
-
-    await page.locator('[data-direction="next"]').click();
-    await expect(page).toHaveURL(/\/guide\/installation$/);
-  });
-
   test('TOC links jump to headings that clear the sticky bar', async ({ page }) => {
     await page.goto('/guide/installation');
     await page.getByRole('complementary', { name: 'On this page' })
@@ -51,6 +43,44 @@ test.describe('docs layout', () => {
     const target = await page.locator('#verifying').boundingBox();
     expect(target!.y).toBeGreaterThanOrEqual(headerBox!.y + headerBox!.height - 2);
   });
+});
+
+test('guide pager stays interactive through rapid navigation and browser history', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
+  const checkPage = async (path: string, heading: string) => {
+    await expect(page).toHaveURL('/guide/' + path);
+    await expect(page.locator('main h1')).toHaveText(heading);
+    expect(errors).toEqual([]);
+  };
+
+  // Follow rendered links as soon as the next article appears. Waiting for
+  // network idle between hops would miss races with route prefetches.
+  await page.goto('/guide/quickstart');
+  await checkPage('quickstart', 'Quickstart');
+  await expect(page.locator('[data-direction="prev"]')).toHaveCount(0);
+  const next = page.locator('[data-direction="next"]');
+  await next.click();
+  await checkPage('installation', 'Installation');
+  await next.click();
+  await checkPage('config/overview', 'Configuration overview');
+  await next.click();
+  await checkPage('config/database', 'Database');
+  await expect(next).toHaveCount(0);
+  await page.goBack();
+  await checkPage('config/overview', 'Configuration overview');
+  await page.goBack();
+  await checkPage('installation', 'Installation');
+  await page.goForward();
+  await checkPage('config/overview', 'Configuration overview');
+
+  // A history entry with the correct markup can still have lost its handlers.
+  await page.keyboard.press('ControlOrMeta+k');
+  await expect(page.getByRole('dialog', { name: 'Search the guide' })).toBeVisible();
+  expect(errors).toEqual([]);
 });
 
 test.describe('MDX components', () => {
